@@ -2,11 +2,13 @@
  {
   "nome": "storia",
   "repo": "DeployGio/clipping",
-  "repo_nome": "clipping"
+  "repo_nome": "clipping",
+  "motore": "omini"
  },
  {
   "nome": "mappamondo",
   "repo": "DeployGio/Mappamondo",
-  "repo_nome": "Mappamondo"
+  "repo_nome": "Mappamondo",
+  "motore": "atlante"
  }
 ]

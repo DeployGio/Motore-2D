@@ -27,7 +27,7 @@ def load_config() -> dict:
 def tipo(cfg: dict) -> str:
     """Format del canale: "omini" (storie con gli omini, canale storia) o "atlante" (globo 3D, Mappamondo).
     Le parti di codice che servono a un solo format si accendono da qui (canale.motore nel config.yaml)."""
-    return str((cfg.get("canale") or {}).get("motore") or "omini").strip().lower()
+    return str((cfg.get("canale") or {}).get("motore") or os.environ.get("MOTORE_TIPO") or "omini").strip().lower()
 
 
 def env(name: str, required: bool = True) -> str | None:

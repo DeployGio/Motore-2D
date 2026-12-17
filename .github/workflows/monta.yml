@@ -147,6 +147,7 @@ jobs:
         if: steps.switch.outputs.on == 'true'
         env:
           CANALE_DIR: ${{ github.workspace }}/canale
+          MOTORE_TIPO: ${{ matrix.canale.motore }}  # se il config del canale non dice canale.motore
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GH_REPO: ${{ matrix.canale.repo }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

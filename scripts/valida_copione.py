@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(os.environ.get("CANALE_DIR") or Path.cwd())
 os.environ["CANALE_DIR"] = str(ROOT)
 try:
-    tipo = str((yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")).get("canale") or {}).get("motore") or "omini")
+    tipo = str((yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")).get("canale") or {}).get("motore") or os.environ.get("MOTORE_TIPO") or "omini")
 except Exception:
     tipo = "omini"
 script = Path(__file__).resolve().parent / ("valida_atlante.py" if tipo == "atlante" else "valida_omini.py")
