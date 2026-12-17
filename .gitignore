@@ -1,0 +1,12 @@
+output/
+__pycache__/
+*.pyc
+.env
+client_secret*.json
+scripts/client_secret.json
+.cache/
+video/node_modules/
+video/public/run/
+video/public/test/
+video/out/
+canale/

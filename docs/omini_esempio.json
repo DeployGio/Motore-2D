@@ -1,0 +1,1350 @@
+{
+ "fascia": "storia",
+ "argomento": "La Russia vendette l'Alaska agli Stati Uniti nel 1867 per 7,2 milioni di dollari",
+ "angolo": "perché lo zar l'ha venduta e perché la chiamavano ghiacciaia",
+ "formato": "perché",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-15",
+ "copione": {
+  "filo_narrativo": "Nel 1867 la Russia vende l'Alaska agli USA per 7,2 milioni di dollari: era lontana e indifendibile accanto al Canada britannico, dopo la sconfitta in Crimea. Seward firma, i giornali lo deridono ('la ghiacciaia di Seward'). Poi l'oro del Klondike (1896) porta migliaia di cercatori, nel 1968 il petrolio. Tra le isole Diomede Russia e USA distano meno di 4 km.",
+  "titolo": "Perché la Russia ha venduto l'Alaska?",
+  "musica": "Mountain-King",
+  "voce": {
+   "voce": "it-IT-DiegoNeural",
+   "velocita": "+20%",
+   "tono": "+0Hz"
+  },
+  "copertina": [
+   "ALASKA",
+   "IN SVENDITA"
+  ],
+  "descrizione": "Nel 1867 lo zar ha venduto l'Alaska agli Stati Uniti per poco più di 7 milioni di dollari. I giornali la chiamavano ghiacciaia. Poi arrivò l'oro. #storia #alaska #shorts",
+  "tag": [
+   "alaska",
+   "russia",
+   "stati uniti",
+   "1867",
+   "seward",
+   "zar",
+   "corsa all'oro",
+   "storia",
+   "curiosità storiche",
+   "mappe"
+  ],
+  "pronuncia": {
+   "Seward": "Siuard"
+  },
+  "voto_revisione": 9,
+  "problemi_corretti": [
+   "Oro del 1896: Klondike, in Canada 'qui accanto', non in Alaska; da lì l'arrivo in massa in Alaska (Skagway, poi Nome 1899)",
+   "Seward era Segretario di Stato: detto 'ministro'",
+   "Distanza Diomede: circa 3,8 km"
+  ],
+  "ricerca": {
+   "storia_vera": "Trattato firmato il 30 marzo 1867 tra Russia e USA: 7,2 milioni di dollari. Lo zar Alessandro II temeva di perdere l'Alaska contro la Gran Bretagna (Canada britannico) dopo la guerra di Crimea (1853-56) ed era difficile da rifornire. Il Segretario di Stato William Seward fu deriso ('Seward's Folly', 'Seward's Icebox'). Passaggio a Sitka il 18 ottobre 1867. Corsa all'oro del Klondike (Yukon, 1896) con passaggio dall'Alaska; Nome 1899. Petrolio a Prudhoe Bay nel 1968. Tra Grande Diomede (Russia) e Piccola Diomede (USA) circa 3,8 km.",
+   "fatti": [
+    "Alaska venduta nel 1867 per 7,2 milioni di dollari",
+    "Russia sconfitta nella guerra di Crimea 1853-1856",
+    "Canada britannico confinante",
+    "Seward deriso: 'Seward's Icebox'",
+    "Oro del Klondike scoperto nel 1896",
+    "Petrolio a Prudhoe Bay scoperto nel 1968",
+    "Isole Diomede distanti circa 3,8 km"
+   ],
+   "fonti": [
+    "https://it.wikipedia.org/wiki/Acquisto_dell%27Alaska",
+    "https://en.wikipedia.org/wiki/Alaska_Purchase",
+    "https://en.wikipedia.org/wiki/Diomede_Islands",
+    "https://en.wikipedia.org/wiki/Prudhoe_Bay_Oil_Field"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "La Russia ha venduto l'Alaska. Perché?",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Nel 1867, per sette milioni di dollari.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 1,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Lo zar aveva i suoi motivi.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 2,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Primo: l'Alaska era troppo lontana.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 3,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Secondo: il Canada accanto era inglese.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 4,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "E gli inglesi avevano appena battuto la Russia.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 5,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Con una guerra, l'Alaska diventava loro.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 6,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Così lo zar la vende agli americani.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 7,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Il ministro Seward firma subito.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 8,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "I giornali ridono: «La ghiacciaia di Seward!»",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 9,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Poi, nel 1896, qui trovano l'oro.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 10,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Arrivano migliaia di cercatori.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 11,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Nel 1968 trovano anche il petrolio.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 12,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "E la Russia? Si vede ancora.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 13,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Due isole distano meno di quattro chilometri.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 14,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Tutto per sette milioni di dollari.",
+    "cosa_si_vede": "mappa animata con omini e fumetti",
+    "ricerca_video": "old map",
+    "ricerche_alternative": [
+     "ocean waves"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 15,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   }
+  ],
+  "omini": {
+   "personaggi": {
+    "zar": {
+     "tipo": "zar",
+     "barba": false,
+     "baffi": true,
+     "colori": [
+      "#1F3A68",
+      "#E8C14A"
+     ]
+    },
+    "seward": {
+     "tipo": "mercante",
+     "capelli": "#BBBBBB",
+     "colori": [
+      "#2B2B2B",
+      "#B08D57"
+     ]
+    },
+    "inglese": {
+     "tipo": "soldato",
+     "colori": [
+      "#C8102E",
+      "#F5F5F5"
+     ]
+    },
+    "cercatore": {
+     "tipo": "cercatore",
+     "barba": true
+    }
+   },
+   "tappe": [
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "shock",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "fumetti": [
+      {
+       "dove": [
+        -150,
+        69
+       ],
+       "testo": "Venduta?!",
+       "ritardo": 0.5
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "sad",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "id": "soldi",
+       "tipo": "soldi",
+       "dove": [
+        -150,
+        60
+       ],
+       "scala": 1.2
+      }
+     ],
+     "numeri": [
+      {
+       "id": "dollari",
+       "a": 7.2,
+       "testo": "MILIONI $",
+       "schermo": [
+        540,
+        1080
+       ]
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -160,
+        61
+       ],
+       "umore": "calm"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "?",
+       "dove": [
+        -146,
+        66
+       ]
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -160,
+        61
+       ],
+       "umore": "sad",
+       "fumetto": "Troppo\nlontana!"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -125,
+      58,
+      70
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      },
+      "Canada": {
+       "colore": "#F28C28",
+       "faccia": "sly",
+       "dove": [
+        -108,
+        58
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -150,
+        62
+       ],
+       "umore": "shock"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -125,
+      58,
+      70
+     ],
+     "anno": 1856,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      },
+      "Canada": {
+       "colore": "#F28C28",
+       "dove": [
+        -108,
+        58
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -150,
+        62
+       ],
+       "umore": "angry"
+      },
+      {
+       "chi": "inglese",
+       "dove": [
+        -115,
+        56
+       ],
+       "umore": "happy",
+       "oggetto": "fucile",
+       "gira": true,
+       "fumetto": "Vittoria!"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -125,
+      58,
+      70
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      },
+      "Canada": {
+       "colore": "#F28C28",
+       "dove": [
+        -108,
+        58
+       ]
+      }
+     },
+     "linee": [
+      {
+       "tipo": "freccia",
+       "punti": [
+        [
+         -118,
+         58
+        ],
+        [
+         -130,
+         61
+        ],
+        [
+         -142,
+         63
+        ]
+       ],
+       "colore": "#F28C28"
+      }
+     ],
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -150,
+        62
+       ],
+       "umore": "shock"
+      },
+      {
+       "chi": "inglese",
+       "dove": [
+        -115,
+        56
+       ],
+       "umore": "sly",
+       "oggetto": "fucile",
+       "gira": true
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -160,
+        61
+       ],
+       "umore": "happy",
+       "fumetto": "Chi la vuole?"
+      },
+      {
+       "chi": "seward",
+       "dove": [
+        -139,
+        59.5
+       ],
+       "umore": "happy",
+       "gira": true
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "omini": [
+      {
+       "chi": "zar",
+       "dove": [
+        -160,
+        61
+       ],
+       "umore": "happy",
+       "oggetto": "soldi"
+      },
+      {
+       "chi": "seward",
+       "dove": [
+        -139,
+        59.5
+       ],
+       "umore": "happy",
+       "oggetto": "penna",
+       "gira": true,
+       "fumetto": "Affare\nfatto!"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "sad",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "tipo": "ghiaccio",
+       "dove": [
+        -150,
+        61
+       ],
+       "scala": 1.2
+      }
+     ],
+     "omini": [
+      {
+       "chi": "seward",
+       "dove": [
+        -139,
+        59.5
+       ],
+       "umore": "shock",
+       "gira": true
+      }
+     ],
+     "fumetti": [
+      {
+       "schermo": [
+        300,
+        380
+       ],
+       "testo": "Che follia!",
+       "ritardo": 0.4
+      },
+      {
+       "schermo": [
+        800,
+        420
+       ],
+       "testo": "Una ghiacciaia!",
+       "ritardo": 1.0
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1896,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "shock",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "id": "oro",
+       "tipo": "oro",
+       "dove": [
+        -141.5,
+        64
+       ],
+       "scala": 1.2
+      }
+     ],
+     "omini": [
+      {
+       "chi": "cercatore",
+       "dove": [
+        -145,
+        62
+       ],
+       "umore": "happy",
+       "oggetto": "piccone",
+       "fumetto": "Oro!"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1898,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "happy",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "id": "oro",
+       "tipo": "oro",
+       "dove": [
+        -141.5,
+        64
+       ],
+       "scala": 1.2
+      }
+     ],
+     "omini": [
+      {
+       "chi": "cercatore",
+       "dove": [
+        -136,
+        58.5
+       ],
+       "verso": [
+        -143,
+        63
+       ],
+       "umore": "happy",
+       "oggetto": "piccone",
+       "gira": true
+      }
+     ],
+     "linee": [
+      {
+       "tipo": "rotta",
+       "punti": [
+        [
+         -123,
+         48
+        ],
+        [
+         -130,
+         53
+        ],
+        [
+         -135.3,
+         58.5
+        ]
+       ],
+       "nave": "#1F6FD1"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1968,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "sly",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "cartello": {
+      "sopra": "SCOPERTO NEL 1968",
+      "testo": "PETROLIO",
+      "schermo": [
+       540,
+       1180
+      ],
+      "colore": "#14110F"
+     },
+     "omini": [
+      {
+       "chi": "seward",
+       "dove": [
+        -139,
+        59.5
+       ],
+       "umore": "happy",
+       "gira": true,
+       "fumetto": "Ve l'avevo\ndetto!"
+      }
+     ]
+    },
+    {
+     "camera": [
+      -169,
+      65.8,
+      9
+     ],
+     "anno": null,
+     "paesi": {
+      "Russia": {
+       "colore": "#E0352B",
+       "faccia": "sly",
+       "dove": [
+        -172.5,
+        66.2
+       ],
+       "scala": 0.6
+      },
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "happy",
+       "dove": [
+        -165.5,
+        65.4
+       ],
+       "scala": 0.6
+      }
+     }
+    },
+    {
+     "camera": [
+      -169,
+      65.8,
+      9
+     ],
+     "paesi": {
+      "Russia": "#E0352B",
+      "Stati Uniti d'America#alaska": {
+       "colore": "#8E5BE8",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "id": "i1",
+       "tipo": "isola",
+       "schermo": [
+        480,
+        760
+       ],
+       "colori": [
+        "#E0352B"
+       ],
+       "testo": "Grande Diomede",
+       "scala": 1.0
+      },
+      {
+       "id": "i2",
+       "tipo": "isola",
+       "schermo": [
+        720,
+        820
+       ],
+       "colori": [
+        "#8E5BE8"
+       ],
+       "testo": "Piccola Diomede",
+       "scala": 1.0,
+       "ritardo": 0.6
+      }
+     ],
+     "numeri": [
+      {
+       "id": "km",
+       "a": 4,
+       "testo": "KM",
+       "schermo": [
+        545,
+        620
+       ],
+       "ritardo": 1.2
+      }
+     ]
+    },
+    {
+     "camera": [
+      -148,
+      62,
+      46
+     ],
+     "anno": 1867,
+     "paesi": {
+      "Stati Uniti d'America#alaska": {
+       "colore": "#E0352B",
+       "taglio": [
+        -180,
+        50,
+        -141,
+        73
+       ],
+       "faccia": "shock",
+       "dove": [
+        -152,
+        64.5
+       ]
+      }
+     },
+     "oggetti": [
+      {
+       "id": "soldi",
+       "tipo": "soldi",
+       "dove": [
+        -150,
+        60
+       ],
+       "scala": 1.2
+      }
+     ],
+     "numeri": [
+      {
+       "id": "dollari2",
+       "a": 7.2,
+       "testo": "MILIONI $",
+       "schermo": [
+        540,
+        1080
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

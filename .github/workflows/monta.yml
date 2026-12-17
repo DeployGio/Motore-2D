@@ -1,0 +1,200 @@
+name: Monta i video
+
+# Motore unico (Gio 17/12). Per ogni canale in canali.json: legge config e copioni dal repo del canale, monta i video
+# e li mette nella release privata "in-uscita" DEL CANALE. Qui non si carica mai niente su YouTube o TikTok:
+# lo fa il workflow "Pubblica all'orario" del repo del canale, con i suoi token, come prima.
+# Un canale viene montato qui solo se nel suo config.yaml c'è  montaggio: "motore"  (prima del passaggio lo monta il
+# suo repo). Ogni canale è un lavoro separato: se uno si rompe, gli altri vanno avanti.
+# Gli orari (schedule) vanno aggiunti a mano dal sito di GitHub: quelli pushati da un bot non partono.
+on:
+  workflow_dispatch:
+    inputs:
+      canale:
+        description: "Solo questo canale (storia, mappamondo). Vuoto = tutti"
+        default: ""
+      prova:
+        description: "Prova: copioni già usciti (percorsi in data/copioni_pronti, separati da virgola), montati senza caricare nulla"
+        default: ""
+      quanti:
+        description: "Quanti video (vuoto = quelli del config)"
+        default: ""
+      copione:
+        description: "Solo il copione pronto il cui nome contiene questo testo"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  canali:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          SOLO: ${{ inputs.canale }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          solo = os.environ.get("SOLO", "").strip().lower()
+          c = [x for x in json.load(open("canali.json")) if not solo or x["nome"] == solo]
+          print("lista=" + json.dumps(c))
+          PY
+
+  monta:
+    needs: canali
+    if: needs.canali.outputs.lista != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        canale: ${{ fromJson(needs.canali.outputs.lista) }}
+    concurrency:
+      group: monta-${{ matrix.canale.nome }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Libera spazio sul disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h / | tail -1
+
+      - name: Chiave per il repo del canale
+        id: token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: DeployGio
+          repositories: ${{ matrix.canale.repo_nome }}
+
+      - uses: actions/checkout@v4
+
+      - name: Repo del canale
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.canale.repo }}
+          token: ${{ steps.token.outputs.token }}
+          path: canale
+          fetch-depth: ${{ inputs.prova != '' && 300 || 1 }}
+
+      - name: Interruttore
+        id: switch
+        env:
+          PROVA: ${{ inputs.prova }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, yaml
+          c = yaml.safe_load(open("canale/config.yaml"))
+          prova = bool(os.environ.get("PROVA", "").strip())
+          on = prova or (c.get("attivo") and c.get("montaggio") == "motore")
+          print("on=" + ("true" if on else "false"))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.switch.outputs.on == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Dipendenze
+        if: steps.switch.outputs.on == 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        if: steps.switch.outputs.on == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Remotion
+        if: steps.switch.outputs.on == 'true'
+        working-directory: video
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+
+      - name: Cache modelli (Whisper, CLIP, ritaglio)
+        if: steps.switch.outputs.on == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.u2net
+          key: modelli-v1
+
+      - name: Copioni di prova (dalla storia del repo del canale)
+        if: steps.switch.outputs.on == 'true' && inputs.prova != ''
+        env:
+          PROVA: ${{ inputs.prova }}
+        run: |
+          cd canale
+          mkdir -p /tmp/prova
+          IFS=',' read -ra P <<< "$PROVA"
+          for p in "${P[@]}"; do
+            p=$(echo "$p" | xargs)
+            [ -f "$p" ] && { cp "$p" /tmp/prova/; continue; }
+            h=$(git log --diff-filter=D -1 --format=%H -- "$p" || true)
+            [ -n "$h" ] && git show "$h^:$p" > "/tmp/prova/$(basename "$p")" && echo "Recuperato $p" || echo "Non trovato: $p"
+          done
+          ls /tmp/prova
+
+      - name: Monta
+        if: steps.switch.outputs.on == 'true'
+        env:
+          CANALE_DIR: ${{ github.workspace }}/canale
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ matrix.canale.repo }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PROVA: ${{ inputs.prova }}
+          MOTORE_PROVA: ${{ inputs.prova != '' && '1' || '' }}
+          QUANTI: ${{ inputs.quanti }}
+          COPIONE: ${{ inputs.copione }}
+        run: |
+          if [ -n "$PROVA" ]; then
+            # prova: ogni copione montato da solo, nessun caricamento, nessun dato del canale salvato
+            rc=0
+            for f in /tmp/prova/*.json; do
+              cp "$f" canale/data/copioni_pronti/
+              python -m clipping.main --no-upload --copione "$(basename "$f" .json)" || rc=1
+            done
+            exit $rc
+          fi
+          python -m clipping.main --solo-montaggio ${QUANTI:+--n "$QUANTI"} ${COPIONE:+--copione "$COPIONE"}
+
+      - name: Salva storico e coda nel repo del canale
+        if: always() && steps.switch.outputs.on == 'true' && inputs.prova == ''
+        run: |
+          cd canale
+          git config user.name "motore-bot"
+          git config user.email "motore-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Motore: storico e coda"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep $((i*5))
+          done
+          exit 1
+
+      - name: Anteprime (release privata "anteprime" del canale)
+        if: always() && steps.switch.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ matrix.canale.repo }}
+          PROVA: ${{ inputs.prova }}
+        run: |
+          shopt -s nullglob
+          files=()
+          pre=""; [ -n "$PROVA" ] && pre="motore-prova-"
+          for v in canale/output/*/video.mp4; do
+            d=$(basename "$(dirname "$v")"); cp "$v" "/tmp/$pre$d.mp4"; files+=("/tmp/$pre$d.mp4")
+            c="$(dirname "$v")/copertina.jpg"; [ -f "$c" ] && { cp "$c" "/tmp/$pre$d.jpg"; files+=("/tmp/$pre$d.jpg"); }
+          done
+          [ ${#files[@]} -eq 0 ] && exit 0
+          gh release view anteprime >/dev/null 2>&1 || gh release create anteprime --title "Anteprime video" --notes "Video montati (anche quelli non caricati)." --prerelease
+          gh release upload anteprime "${files[@]}" --clobber
+          gh release view anteprime --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[60:] | .[].name' | while read -r n; do gh release delete-asset anteprime "$n" -y; done

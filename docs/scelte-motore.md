@@ -1,0 +1,31 @@
+# Cosa viene da quale canale (17/12)
+
+Regola di Gio: **la base è Mappamondo**. Dove i due codici erano diversi vince Mappamondo; da Storia restano solo
+le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
+
+## Da Mappamondo, per tutti i canali
+- Sottotitoli (Captions), mappe (MapScene), globo 3D (Globe), mix audio (voce, musica, effetti), effetti sonori di base.
+- Ritmo della voce per format (`voce.ritmo_format`), pause col timer ⏱ per quiz e vero o falso.
+- Parole al secondo usate per stimare la durata (2,1).
+- Copertine rifiutate da YouTube: anche la coda oraria di Mappamondo.
+
+## Solo per i canali "atlante" (oggi Mappamondo), come prima
+- Palinsesto per orario (classico / indovina / vero o falso), varietà degli argomenti, ordine casuale delle tappe.
+- Blocco qualità prima dell'uscita (un video difettoso va in `data/da_rifare/`).
+- Copertina per format, adesivi e ritagli, formula B, voce scelta dal copione.
+- Controllo copioni: `scripts/valida_atlante.py` (identico a quello di Mappamondo).
+
+## Solo per i canali "omini" (oggi Storia), come prima
+- Omini, animazioni continue (Continuo, Entrata dal globo, Geo), le scene di storia in più (Story2).
+- Fasce orarie (storia / crimine / relax) e copertine per fascia.
+- Pronuncia "storia": numeri romani, a.C./d.C., %, km letti per esteso.
+- Controllo copioni: `scripts/valida_omini.py` (identico a quello di Storia).
+
+## Cose di Storia NON prese (decidere se aggiungerle)
+- Mix audio di Storia, dove anche gli effetti si abbassano sotto la voce (Gio 14/12: "non si capisce").
+  Ora vale quello di Mappamondo per tutti.
+
+## Cose da provare dopo il passaggio (una alla volta, misurando)
+- Voce e popup di Mappamondo anche su Storia: già attivi con questa base, da guardare nei video di prova.
+- Blocco qualità e varietà degli argomenti anche per Storia (`video.blocco_qualita: true`).
+- Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.

@@ -1,0 +1,565 @@
+import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains} from 'd3-geo';
+import {AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {Segment, Theme} from './Short';
+import {useCountries, shortName, mainPart, frameOf, OFFS, BRIGHT} from './MapScene';
+
+// Mappamondo (Gio 14/12): l'atlante si svolge su un GLOBO 3D. Il rilievo (globe.jpg, equirettangolare,
+// scripts/texture_globo.py) è proiettato pixel per pixel in proiezione ortografica su un canvas a metà
+// risoluzione; sopra, in SVG con la stessa proiezione d3: reticolo, confini, paesi accesi, nomi e adesivi.
+const W = 1080;
+const H = 1920;
+const CW = 810, CH = 1440; // canvas a 3/4 di risoluzione (15/12: a metà il globo sembrava sfocato)
+const DEG = Math.PI / 180;
+
+type Tex = {w: number; h: number; d: Uint8ClampedArray};
+let texCache: Promise<Tex> | null = null;
+const loadTex = () => {
+  if (!texCache) {
+    texCache = new Promise((res, rej) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        const g = c.getContext('2d')!;
+        g.drawImage(img, 0, 0);
+        res({w: img.width, h: img.height, d: g.getImageData(0, 0, img.width, img.height).data});
+      };
+      img.onerror = rej;
+      img.src = staticFile('globe.jpg');
+    });
+  }
+  return texCache;
+};
+
+const useTex = () => {
+  const [tex, setTex] = useState<Tex | null>(null);
+  const [handle] = useState(() => delayRender('globe texture'));
+  useEffect(() => {
+    loadTex().then((t) => { setTex(t); continueRender(handle); }).catch(() => continueRender(handle));
+  }, [handle]);
+  return tex;
+};
+
+const GlobeRaster: React.FC<{tex: Tex; lon: number; lat: number; R: number; cy: number}> = ({tex, lon, lat, R, cy}) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const g = c.getContext('2d')!;
+    const img = g.createImageData(CW, CH);
+    const o = img.data;
+    const SC = CW / W, r = R * SC, cx = CW / 2, cyy = cy * SC;
+    const s0 = Math.sin(lat * DEG), c0 = Math.cos(lat * DEG);
+    const {w, h, d} = tex;
+    const y0 = Math.max(0, Math.floor(cyy - r)), y1 = Math.min(CH, Math.ceil(cyy + r));
+    for (let Y = y0; Y < y1; Y++) {
+      const py = (cyy - (Y + 0.5)) / r;
+      const span = Math.sqrt(Math.max(0, 1 - py * py));
+      const x0 = Math.max(0, Math.floor(cx - span * r)), x1 = Math.min(CW, Math.ceil(cx + span * r));
+      for (let X = x0; X < x1; X++) {
+        const px = ((X + 0.5) - cx) / r;
+        const q = 1 - px * px - py * py;
+        if (q <= 0) continue;
+        const z = Math.sqrt(q);
+        const phi = Math.asin(Math.max(-1, Math.min(1, z * s0 + py * c0)));
+        let lam = lon * DEG + Math.atan2(px, z * c0 - py * s0);
+        // coordinate nella texture (bilineare)
+        let u = ((lam / (2 * Math.PI)) + 0.5) * w;
+        u = ((u % w) + w) % w;
+        const v = (0.5 - phi / Math.PI) * h - 0.5;
+        const ui = Math.floor(u), vi = Math.max(0, Math.min(h - 2, Math.floor(v)));
+        const fu = u - ui, fv = Math.max(0, Math.min(1, v - vi));
+        const u2 = (ui + 1) % w;
+        const i00 = (vi * w + ui) * 4, i10 = (vi * w + u2) * 4, i01 = ((vi + 1) * w + ui) * 4, i11 = ((vi + 1) * w + u2) * 4;
+        // luce: bordo più scuro + un po' di luce da sinistra in alto
+        const light = Math.min(1.08, 0.55 + 0.45 * z + 0.12 * (-px * 0.6 + py * 0.4));
+        const k = (Y * CW + X) * 4;
+        for (let ch = 0; ch < 3; ch++) {
+          const a = d[i00 + ch] * (1 - fu) + d[i10 + ch] * fu;
+          const b = d[i01 + ch] * (1 - fu) + d[i11 + ch] * fu;
+          o[k + ch] = (a * (1 - fv) + b * fv) * light;
+        }
+        // bordo antialias
+        const edge = Math.min(1, (1 - Math.sqrt(px * px + py * py)) * r * 1.5);
+        o[k + 3] = 255 * Math.max(0, edge);
+      }
+    }
+    g.putImageData(img, 0, 0);
+  }, [tex, lon, lat, R, cy]);
+  return <canvas ref={ref} width={CW} height={CH} style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} />;
+};
+
+// cielo stellato fisso (deterministico)
+const STARS = Array.from({length: 160}, (_, i) => {
+  const a = Math.sin(i * 12.9898) * 43758.5453;
+  const b = Math.sin(i * 78.233) * 12345.678;
+  return {x: (a - Math.floor(a)) * W, y: (b - Math.floor(b)) * H, r: 1 + ((i * 7) % 3), o: 0.3 + ((i * 13) % 7) / 10};
+});
+
+type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; cut?: boolean};
+type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]};
+
+// Gio 15/12: nei quiz un orologio lascia il tempo di rispondere prima che compaia la risposta
+// Gio 15/12: nel vero o falso, alla risposta un velo verde (vero) o rosso (falso) che lascia vedere il video
+const Verdict: React.FC<{b: number; t: number; fps: number; ver: string}> = ({b, t, fps, ver}) => {
+  const d = t - b;
+  if (d < 0 || d > 1.1) return null;
+  const vero = ver === 'vero';
+  const col = vero ? '34,197,94' : '239,68,68';
+  const op = d < 0.08 ? d / 0.08 : Math.max(0, 1 - (d - 0.08) / 1.0);
+  const st = spring({frame: d * fps, fps, config: {damping: 9, stiffness: 200}});
+  const shake = vero ? 0 : Math.sin(d * 60) * 14 * Math.max(0, 1 - d * 3);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 45%, rgba(${col},${0.18 * op}) 0%, rgba(${col},${0.42 * op}) 100%)`,
+        boxShadow: `inset 0 0 0 ${18 * op}px rgba(${col},${0.9 * op})`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', opacity: Math.min(1, op * 1.6),
+        transform: `translateX(${shake}px) scale(${0.4 + 0.6 * st}) rotate(${vero ? -6 : 6}deg)`}}>
+        <span style={{display: 'inline-block', padding: '10px 44px', borderRadius: 28, background: `rgb(${col})`, border: '8px solid white',
+          fontFamily: 'Anton, Impact, sans-serif', fontSize: 120, color: 'white', letterSpacing: 4, boxShadow: '0 12px 30px rgba(0,0,0,0.5)'}}>
+          {vero ? 'VERO ✓' : 'FALSO ✗'}</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Pannello finale degli indovina (Gio 16/12: "qualcosa di veloce"): "quante ne hai indovinate? ?/N".
+// Il numero NON si dice: il "?" lampeggia, così la risposta la scrivono loro nei commenti (senza chiederlo a voce).
+const SCORE_DUR = 1.8;
+const ScoreCard: React.FC<{n: number; age: number; fps: number}> = ({n, age, fps}) => {
+  const inS = spring({frame: age * fps, fps, config: {damping: 10, stiffness: 220}});
+  const blink = 0.55 + 0.45 * Math.cos(age * 2 * Math.PI * 2.2);
+  const wob = Math.sin(age * 2 * Math.PI * 1.6) * 6;
+  return (
+    <div style={{position: 'absolute', left: 110, right: 110, top: 380, transform: `scale(${inS}) rotate(-3deg)`, transformOrigin: '50% 40%',
+      background: '#FFE54C', borderRadius: 44, border: '8px solid #111', boxShadow: '0 24px 60px rgba(0,0,0,0.6)', padding: '30px 20px 10px',
+      textAlign: 'center', fontFamily: 'Anton, Impact, sans-serif', color: '#111'}}>
+      <div style={{fontSize: 74, lineHeight: 1.05}}>QUANTE NE HAI<br />INDOVINATE?</div>
+      <div style={{fontSize: 220, lineHeight: 1.1}}>
+        <span style={{display: 'inline-block', color: '#DC2626', opacity: blink, transform: `rotate(${wob}deg)`}}>?</span>
+        <span style={{fontSize: 130}}>/{n}</span>
+      </div>
+      <div style={{fontSize: 50, marginBottom: 10, color: '#1D4ED8'}}>SCRIVILO NEI COMMENTI!</div>
+    </div>
+  );
+};
+
+const QuizClock: React.FC<{a: number; b: number; t: number; fps: number; color: string; ver?: string}> = ({a, b, t, fps, color, ver}) => {
+  const p = Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const inS = spring({frame: (t - a) * fps, fps, config: {damping: 10, stiffness: 180}});
+  const out = t > b ? Math.max(0, 1 - (t - b) / 0.25) : 1;
+  const sc = inS * out * (1 + 0.06 * Math.sin(t * 2 * Math.PI * 2.5));
+  const r = 92, c = 2 * Math.PI * r;
+  const left = Math.max(1, Math.ceil((b - t) / ((b - a) / 3)));
+  return (
+    <div style={{position: 'absolute', left: 475 - 130, top: 110, width: 260, height: 340, transform: `scale(${sc * 1.15})`, transformOrigin: '50% 40%'}}>
+      <svg width={260} height={260}>
+        <circle cx={130} cy={130} r={112} fill="white" stroke="#111" strokeWidth={6} />
+        <circle cx={130} cy={130} r={r} fill="none" stroke="#E5E7EB" strokeWidth={26} />
+        <circle cx={130} cy={130} r={r} fill="none" stroke={p > 0.66 ? '#EF4444' : color} strokeWidth={26} strokeLinecap="round"
+          strokeDasharray={`${c * (1 - p)} ${c}`} transform="rotate(-90 130 130)" />
+        <text x={130} y={162} textAnchor="middle" fontSize={96} fontWeight={900} fontFamily="Anton, Impact, sans-serif" fill="#111">{t < b ? left : '!'}</text>
+      </svg>
+      <div style={{position: 'absolute', left: '50%', top: 254, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontFamily: 'Anton, Impact, sans-serif', fontSize: 64, letterSpacing: 2, color: 'white',
+        WebkitTextStroke: '3px #111', textShadow: '0 4px 10px rgba(0,0,0,0.6)'}}>{ver ? 'VERO O FALSO?' : 'INDOVINA!'}</div>
+    </div>
+  );
+};
+
+// Quanto prima della parola parte l'entrata (la caduta deve TOCCARE terra quando la voce dice il nome)
+// Gio 15/12 sera, "formula B" (video test): fino a 5 cose per paese, più grandi e più sparse, come un album di figurine
+const OFFS_B: [number, number][][] = [
+  [[0, 0]],
+  [[-210, -90], [210, 90]],
+  [[0, -270], [-250, 160], [250, 160]],
+  [[-230, -230], [230, -230], [-230, 230], [230, 230]],
+  [[0, -400], [-290, -70], [290, -70], [-190, 320], [190, 320]],
+];
+
+// adesivo senza foto: la parola intera su 1-2 righe, grande quanto ci sta (prima: solo l'iniziale, "f" per farina colorata)
+const NoPhoto: React.FC<{label: string; size: number}> = ({label, size}) => {
+  const words = label.toUpperCase().split(/\s+/).filter(Boolean);
+  const half = Math.ceil(words.length / 2);
+  const lines = words.length > 1 && label.length > 9 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [words.join(' ')];
+  const longest = Math.max(...lines.map((l) => l.length), 1);
+  const fs = Math.min(size * 0.3, (size * 0.82) / (longest * 0.5));
+  return (
+    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      fontFamily: 'Anton, Montserrat', fontSize: fs, lineHeight: 1.05, color: 'white', textAlign: 'center',
+      textShadow: '0 3px 8px rgba(0,0,0,0.45)'}}>
+      {lines.map((l, i) => <div key={i}>{l}</div>)}
+    </div>
+  );
+};
+
+// Gio 17/12 — REGOLA FISSA per tutti i video: le immagini NON si sovrappongono mai.
+// 1) dentro una tappa le distanze tra gli adesivi si allargano finché gli ingombri (foto + etichetta) non si toccano;
+// 2) il gruppo intero si rimpicciolisce (foto e distanze insieme) se non sta nella zona sicura, poi si sposta dentro;
+// 3) quando la camera va al paese successivo gli adesivi vecchi spariscono (niente collage che si accumula).
+const SAFE = {x0: 50, x1: 900, y0: 200, y1: 1450};
+const GAP = 26;
+export const layoutNoOverlap = (offs: [number, number][], size: number, ax: number, ay: number, forma: string) => {
+  const fwOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.3 : 1.06) + GAP;
+  const fhOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.32 : forma === 'cartolina' ? 1.2 : 1.16) + GAP;
+  let fw = fwOf(size), fh = fhOf(size);
+  // 1) allarga le distanze: per ogni coppia basta essere separati in x OPPURE in y
+  let g = 1;
+  for (let a = 0; a < offs.length; a++) for (let b = a + 1; b < offs.length; b++) {
+    const dx = Math.abs(offs[a][0] - offs[b][0]), dy = Math.abs(offs[a][1] - offs[b][1]);
+    g = Math.max(g, Math.min(dx > 0 ? fw / dx : Infinity, dy > 0 ? fh / dy : Infinity));
+  }
+  let pts = offs.map(([x, y]) => [x * g, y * g]);
+  // 2) se il gruppo non sta nella zona sicura, rimpicciolisce tutto in proporzione (così resta senza sovrapposizioni)
+  const bw = Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0])) + fw;
+  const bh = Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1])) + fh;
+  const f = Math.min(1, (SAFE.x1 - SAFE.x0) / bw, (SAFE.y1 - SAFE.y0) / bh);
+  pts = pts.map(([x, y]) => [x * f, y * f]);
+  const sz = size * f;
+  fw = fwOf(sz) - GAP; fh = fhOf(sz) - GAP;
+  // 3) sposta il gruppo intero (non il singolo adesivo) dentro la zona sicura
+  const minx = Math.min(...pts.map((p) => p[0])) - fw / 2, maxx = Math.max(...pts.map((p) => p[0])) + fw / 2;
+  const miny = Math.min(...pts.map((p) => p[1])) - fh / 2, maxy = Math.max(...pts.map((p) => p[1])) + fh / 2;
+  const cx = Math.max(SAFE.x0 - minx, Math.min(SAFE.x1 - maxx, ax));
+  const cy = Math.max(SAFE.y0 - miny, Math.min(SAFE.y1 - maxy, ay));
+  return {size: sz, pos: pts.map(([x, y]) => [cx + x, cy + y] as [number, number])};
+};
+
+export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05};
+
+// Gio 14/12: pop-up vari che "compaiono dal nulla" o "cadono dal cielo", ognuno col suo suono (clipping/sfx.py).
+const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: number; color: string; tilt: number; fps: number;
+  forma?: string; sx0?: number; sy0?: number}> = ({x, y, it, age, size, color, tilt, fps, forma = 'cerchio', sx0 = 540, sy0 = 820}) => {
+  // 17/12: senza foto (Commons non l'ha trovata) niente entrata "grande": un cartellino gigante con una lettera
+  // copriva mezzo schermo (feste d'Europa, sec. 22). Entra piccolo e mostra la parola intera, non solo l'iniziale.
+  const anim = !it.src && it.anim === 'grande' ? 'pop' : (it.anim || 'pop');
+  const pre = PRE[anim] ?? 0;
+  const a = age + pre; // secondi dall'inizio dell'entrata
+  if (a < 0) return null;
+  let dx = 0, dy = 0, sc = 1, rot = tilt, sx = 1, op = 1, blur = 0;
+  const sp = (f: number, d = 9, k = 170) => spring({frame: f * fps, fps, config: {damping: d, stiffness: k}});
+  const extras: React.ReactNode[] = [];
+  if (anim === 'pop') {
+    sc = sp(a, 8, 220);
+    // lampo ad anello + scintille
+    const r = interpolate(a, [0, 0.35], [0.3, 1.25], {extrapolateRight: 'clamp'});
+    const o = interpolate(a, [0, 0.35], [0.9, 0], {extrapolateRight: 'clamp'});
+    extras.push(<div key="ring" style={{position: 'absolute', left: -size * r / 2 * 1.3, top: -size * r / 2 * 1.3, width: size * r * 1.3, height: size * r * 1.3,
+      borderRadius: '50%', border: `${Math.max(4, size * 0.05)}px solid white`, opacity: o, boxShadow: `0 0 30px ${color}`}} />);
+    for (let q = 0; q < 8; q++) {
+      const ang = (q / 8) * Math.PI * 2 + 0.3;
+      const dist = size * interpolate(a, [0, 0.4], [0.35, 0.95], {extrapolateRight: 'clamp'});
+      extras.push(<div key={`s${q}`} style={{position: 'absolute', left: Math.cos(ang) * dist - 7, top: Math.sin(ang) * dist - 7, width: 14, height: 14,
+        borderRadius: '50%', background: q % 2 ? 'white' : color, opacity: o}} />);
+    }
+  } else if (anim === 'drop') {
+    const fall = Math.min(1, a / pre);
+    dy = -(1 - fall * fall) * 1100; // gravità
+    const land = a - pre;
+    if (land >= 0) {
+      const b = sp(land, 6, 260);
+      sx = 1 + 0.18 * Math.sin(Math.min(1, land / 0.25) * Math.PI) * (1 - b * 0.5);
+      sc = 1;
+      dy = -Math.abs(Math.sin(land * 14)) * 40 * Math.exp(-land * 9);
+      const po = interpolate(land, [0, 0.4], [0.8, 0], {extrapolateRight: 'clamp'});
+      for (let q = 0; q < 6; q++) {
+        const ang = Math.PI * (0.05 + 0.9 * q / 5);
+        const dd = size * (0.45 + land * 1.6);
+        extras.push(<div key={`d${q}`} style={{position: 'absolute', left: -Math.cos(ang) * dd - 16, top: size * 0.42 - Math.sin(ang) * dd * 0.25 - 10,
+          width: 32, height: 20, borderRadius: '50%', background: 'rgba(255,255,255,0.85)', opacity: po}} />);
+      }
+    }
+    rot = tilt + (1 - fall) * 12;
+    const sh = interpolate(fall, [0, 1], [0.2, 1]);
+    extras.push(<div key="sh" style={{position: 'absolute', left: -size * 0.42 * sh, top: size * 0.5 - 10, width: size * 0.84 * sh, height: 26,
+      borderRadius: '50%', background: 'rgba(0,0,0,0.45)', filter: 'blur(6px)'}} />);
+    blur = (1 - fall) * 4;
+  } else if (anim === 'spin') {
+    const p = sp(a, 10, 150);
+    sc = p;
+    sx = Math.cos((1 - Math.min(1, a / 0.45)) * Math.PI * 4);
+    rot = tilt;
+  } else if (anim === 'grande') {
+    // Gio 15/12: entra ENORME al centro dello schermo, si ferma un attimo e poi vola a posarsi sul paese
+    const p1 = sp(a, 11, 210);
+    const fl = Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, (a - 0.5) / 0.35)));
+    dx = (sx0 - x) * (1 - fl);
+    dy = (sy0 - y) * (1 - fl);
+    sc = p1 * (1 + 1.25 * (1 - fl));
+    rot = tilt * fl;
+    blur = fl > 0.15 && fl < 0.85 ? 3 : 0;
+  } else { // zoom: arriva dalla camera
+    const p = sp(a, 12, 140);
+    sc = 3.2 - 2.2 * p;
+    op = Math.min(1, a / 0.15);
+    blur = (1 - p) * 10;
+  }
+  const lab = sp(a - (anim === 'grande' ? 0.85 : 0.12 + pre), 12, 200);
+  const fs = Math.max(30, Math.min(58, (size * 1.5) / Math.max(6, it.label.length) * 1.1));
+  return (
+    <div style={{position: 'absolute', left: x + dx, top: y, width: 0, height: 0}}>
+      {anim === 'drop' ? extras.filter((e: any) => e.key === 'sh') : null}
+      <div style={{position: 'absolute', left: 0, top: dy, width: 0, height: 0}}>
+        {extras.filter((e: any) => e.key !== 'sh')}
+        <div style={{position: 'absolute', left: -size / 2, top: -size / 2, width: size, height: size, opacity: op,
+          transform: `scale(${sc}) scaleX(${sx}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined}}>
+          {forma === 'bolla' ? <div style={{position: 'absolute', left: size / 2 - size * 0.11, top: size * 0.965, width: 0, height: 0,
+            borderLeft: `${size * 0.11}px solid transparent`, borderRight: `${size * 0.11}px solid transparent`, borderTop: `${size * 0.2}px solid white`,
+            filter: 'drop-shadow(0 8px 8px rgba(0,0,0,0.4))'}} /> : null}
+          {forma === 'ritaglio' && it.cut && it.src ? (
+            // Gio 15/12: niente adesivo, solo il soggetto scontornato con un bordo bianco da sticker e l'ombra
+            <Img src={staticFile(it.src)} style={{position: 'absolute', left: -size * 0.15, top: -size * 0.25, width: size * 1.3, height: size * 1.3,
+              objectFit: 'contain', filter: 'drop-shadow(0 0 3px white) drop-shadow(0 0 3px white) drop-shadow(0 0 2px white) drop-shadow(0 16px 14px rgba(0,0,0,0.6))'}} />
+          ) : forma === 'cartolina' ? (
+            // cartolina/polaroid: foto con bordo bianco largo sotto e il nome scritto sulla carta
+            <div style={{position: 'absolute', left: size * 0.02, top: -size * 0.06, width: size * 0.96, height: size * 1.14, background: '#fbf8f1',
+              borderRadius: 8, boxShadow: '0 20px 36px rgba(0,0,0,0.55)', padding: size * 0.05, boxSizing: 'border-box'}}>
+              <div style={{width: '100%', height: size * 0.8, overflow: 'hidden', background: color, borderRadius: 3}}>
+                {it.src ? <Img src={staticFile(it.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> :
+                  <NoPhoto label={it.label} size={size * 0.9} />}
+              </div>
+              <div style={{textAlign: 'center', fontFamily: 'Anton, Montserrat', color: '#222', fontSize: Math.min(size * 0.13, size * 1.4 / Math.max(6, it.label.length)),
+                marginTop: size * 0.025, opacity: Math.min(1, lab)}}>{it.label.toUpperCase()}</div>
+            </div>
+          ) : (
+          <div style={{width: size, height: size, borderRadius: forma === 'quadrato' ? size * 0.2 : '50%', overflow: 'hidden', background: color,
+            border: forma === 'quadrato' ? `${Math.round(size * 0.06)}px solid ${color}` : `${Math.round(size * 0.045)}px solid white`,
+            outline: forma === 'quadrato' ? `${Math.round(size * 0.025)}px solid white` : undefined,
+            boxShadow: '0 18px 34px rgba(0,0,0,0.55)', boxSizing: 'border-box',
+            display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            {it.src ? <Img src={staticFile(it.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> :
+              <NoPhoto label={it.label} size={size} />}
+          </div>)}
+        </div>
+        {it.nota && lab > 0.01 ? <div style={{position: 'absolute', left: size * 0.18, top: -size * 0.62, transform: `scale(${lab}) rotate(8deg)`,
+          background: '#FFD23F', color: '#111', fontFamily: 'Anton, Montserrat', fontSize: Math.max(28, size * 0.12), padding: '4px 14px',
+          borderRadius: 40, border: '4px solid white', boxShadow: '0 8px 16px rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>{it.nota.toUpperCase()}</div> : null}
+        {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * 0.36, transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
+          background: '#111', color: 'white', fontFamily: 'Anton, Montserrat', fontSize: fs, letterSpacing: 1.5,
+          padding: `${fs * 0.08}px ${fs * 0.45}px`, borderRadius: fs * 0.3, border: `4px solid ${color}`,
+          boxShadow: '0 8px 18px rgba(0,0,0,0.5)'}}>{it.label.toUpperCase()}</div> : null}
+      </div>
+    </div>
+  );
+};
+
+export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string}> = ({seg, theme, countries}) => {
+  const features = useCountries(countries);
+  const tex = useTex();
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const stops = useMemo(() => {
+    if (!features) return [];
+    const norm = (x: string) => x.trim().toLowerCase();
+    return (seg.stops as GStop[]).map((st) => {
+      const byName = features.find((x) => norm(x.properties.n) === norm(st.name) || norm(shortName(x.properties.n)) === norm(st.name));
+      const f = byName || (st.lon != null ? features.find((x) => geoContains(x as any, [st.lon!, st.lat!])) : undefined);
+      // scala "paese" (Gio 15/12): una città/regione dentro un paese -> la camera punta le sue coordinate, non il centro del paese
+      const local = !byName && st.lon != null;
+      const cam = f && !local ? frameOf(f) : {lon: st.lon || 0, lat: st.lat || 0, span: f ? Math.min(12, frameOf(f).span) : 20};
+      if (st.span) cam.span = st.span;
+      const anchor = (f && !local ? geoCentroid(mainPart(f) as any) : [cam.lon, cam.lat]) as [number, number];
+      cam.lon = anchor[0]; cam.lat = anchor[1];
+      return {...st, f, cam, anchor, local};
+    });
+  }, [features, seg.stops]);
+  if (!features || !stops.length) return null;
+  const t = frame / fps;
+  const B = seg.formula === 'B';
+  let i = 0;
+  const LEAD = 0.18; // Gio 14/12 "più fluido": la camera parte un attimo PRIMA che la voce dica il paese
+  while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
+  const st = stops[i];
+  // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
+  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(14, s * 1.35));  // formula B: camera più vicina
+  // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
+  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
+  const flyOf = (j: number) => (j === 0 ? Math.min(1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide
+  const holdOf = (j: number, tt: number) => Math.max(0, tt - t0cOf(j) - flyOf(j));
+  // mai ferma: nella pausa sul paese la camera scivola piano (il globo gira) e si avvicina un po'
+  // Gio 16/12: "deve sembrare casuale, si deve muovere": ogni video e ogni tappa hanno direzioni diverse
+  // (numeri pseudo-casuali ma fissi per video, così ogni fotogramma del render è coerente)
+  const seed = stops.reduce((a, s2) => a + [...(s2.name || '')].reduce((b, ch) => (b * 31 + ch.charCodeAt(0)) % 9973, 7), 0);
+  const rnd = (k: number) => {const x = Math.sin((k + 1) * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x);};
+  const restOf = (j: number, tt: number) => {
+    const h = holdOf(j, tt);
+    const sp = spanOf(stops[j].cam.span);
+    const d = Math.min(1, h / 0.6) * h * sp * 0.035;
+    const a = rnd(j) * 2 * Math.PI;  // direzione della scivolata, diversa a ogni tappa
+    const zin = 0.06 + rnd(j + 50) * 0.1;  // quanto si avvicina, diverso a ogni tappa
+    return {lon: stops[j].cam.lon + d * Math.cos(a), lat: stops[j].cam.lat + d * 0.6 * Math.sin(a), span: sp * (1 - Math.min(zin, h * 0.05))};
+  };
+  const cur = {lon: st.cam.lon, lat: st.cam.lat, span: spanOf(st.cam.span)};
+  // si parte dal globo intero, che gira piano verso la prima tappa; il volo parte da dove la camera era davvero
+  // Gio 16/12 00:12: l'animazione iniziale del globo ci deve essere SEMPRE, anche nella formula B
+  const prev = i > 0 ? restOf(i - 1, t0cOf(i)) : {lon: cur.lon + 38 * Math.cos(rnd(99) * 2 * Math.PI), lat: cur.lat + 22 * Math.sin(rnd(99) * 2 * Math.PI), span: 100}  // Gio 15/12: l'intro parte SEMPRE dal globo intero nello spazio e si tuffa sul primo paese (entro 1 s)
+  const fly = flyOf(i);
+  const t0c = t0cOf(i);
+  const u = Math.max(0, Math.min(1, (t - t0c) / fly));
+  const e = Easing.inOut(Easing.cubic)(u);
+  const speed = i > 0 ? Math.sin(Math.PI * u) * (u < 1 ? 1 : 0) : 0; // mosso nel momento più veloce del volo
+  const ip = geoInterpolate([prev.lon, prev.lat], [cur.lon, cur.lat]);
+  const hold = holdOf(i, t);
+  const rest = restOf(i, t);
+  const [lon0, lat0] = ip(e);
+  const dist = geoDistance([prev.lon, prev.lat], [cur.lon, cur.lat]) / DEG; // gradi di arco
+  // il volo non è una linea dritta: curva un po' a destra o a sinistra (a caso), come un aereo che vira
+  const curva = Math.sin(Math.PI * e) * (rnd(i + 200) < 0.5 ? -1 : 1) * Math.min(14, dist * 0.18) * (i === 0 ? 0.5 : 1);
+  const lon = lon0 + (rest.lon - cur.lon) + curva * 0.5, lat = lat0 + (rest.lat - cur.lat) + curva;
+  // durante il volo la camera si allontana tanto più quanto è lungo il viaggio: si vede il globo girare
+  const out = Math.min(130, Math.max(prev.span, cur.span, dist * 1.5));
+  const base = prev.span * Math.pow(cur.span / prev.span, e);
+  const bump = Math.sin(Math.PI * e);
+  const span = (base + (out - Math.max(base, 0)) * bump * (i === 0 ? 0 : 1)) * (rest.span / cur.span);
+  const R = Math.min(2600000, W / (Math.max(span, 1) * DEG) * 0.95);
+  const cy = 760;
+  const proj = geoOrthographic().rotate([-lon, -lat]).scale(R).translate([W / 2, cy]).clipAngle(90).precision(0.3);
+  const path = geoPath(proj);
+  const center: [number, number] = [lon, lat];
+  const visible = (p: [number, number]) => geoDistance(p, center) < Math.PI / 2 - 0.05;
+  const zoomedOut = Math.max(0, Math.min(1, (span - 60) / 60));
+  const hl = new Map<string, {color: string; amount: number; nameP: number}>();
+  stops.forEach((s, j) => {
+    if (!s.f || t < s.t0) return;
+    const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
+    const lt = (t - s.t0 - fly * 0.7) * fps;
+    const firstItem = s.items.length ? Math.max(s.t0 + fly, s.items[0].t) : s.t1;
+    const fade = interpolate(t, [firstItem - 0.05, firstItem + 0.25], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const seen = stops.slice(0, j).some((p) => p.name === s.name);
+    hl.set(s.f.properties.n, {
+      color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
+        // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
+        (s.local ? 0.3 : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
+      nameP: s === st && !seen && !B ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
+    });
+  });
+  const grat = path(geoGraticule10()) || '';
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #13233F 0%, #070B16 70%)'}}>
+      <svg width={W} height={H} style={{position: 'absolute', opacity: 0.4 + 0.6 * zoomedOut}}>
+        {STARS.map((s, k) => <circle key={k} cx={s.x} cy={s.y} r={s.r} fill="white" opacity={s.o} />)}
+      </svg>
+      {/* alone dell'atmosfera */}
+      <div style={{position: 'absolute', left: W / 2 - R * 1.08, top: cy - R * 1.08, width: R * 2.16, height: R * 2.16, borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(120,190,255,0) 88%, rgba(120,190,255,0.45) 92.5%, rgba(120,190,255,0) 100%)'}} />
+      <div style={{position: 'absolute', inset: 0, filter: speed > 0.35 ? `blur(${(speed - 0.35) * 5}px)` : undefined}}>{tex ? <GlobeRaster tex={tex} lon={lon} lat={lat} R={R} cy={cy} /> : null}</div>
+      <svg width={W} height={H} style={{position: 'absolute'}}>
+        <defs>
+          <linearGradient id="gShine" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0" stopColor="white" stopOpacity="0.38" />
+            <stop offset="0.45" stopColor="white" stopOpacity="0.05" />
+            <stop offset="1" stopColor="black" stopOpacity="0.18" />
+          </linearGradient>
+          <filter id="gShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.55" />
+          </filter>
+        </defs>
+        <path d={grat} fill="none" stroke="white" strokeOpacity={0.12 + 0.1 * zoomedOut} strokeWidth={1.2} />
+        {features.map((f, k) => (hl.has(f.properties.n) ? null :
+          <path key={`b${k}`} d={path(f) || ''} fill="none" stroke="white" strokeOpacity={0.35} strokeWidth={1.4} strokeLinejoin="round" />))}
+        {features.filter((f) => hl.has(f.properties.n)).map((f, k) => {
+          const h = hl.get(f.properties.n)!;
+          if (h.amount <= 0) return null;
+          // Gio 15/12 "mappe troppo basiche": il paese si SOLLEVA dal globo (spessore + ombra) e il colore lascia vedere il rilievo
+          const d = path(f) || '';
+          const lift = 14 * h.amount;
+          return <g key={`h${k}`}>
+            <path d={d} transform={`translate(0, ${lift * 0.6})`} fill="#000" fillOpacity={0.35 * h.amount} style={{filter: 'blur(8px)'}} />
+            <path d={d} transform={`translate(0, ${lift * 0.25})`} fill={h.color} fillOpacity={h.amount} stroke={h.color} strokeWidth={6} strokeLinejoin="round"
+              style={{filter: 'brightness(0.55)'}} />
+            <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill={h.color} fillOpacity={0.72 * h.amount} stroke="white" strokeOpacity={h.amount}
+              strokeWidth={4.5} strokeLinejoin="round" />
+            <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill="url(#gShine)" fillOpacity={h.amount} stroke="none" />
+          </g>;
+        })}
+        {features.filter((f) => hl.has(f.properties.n)).map((f, k) => {
+          const h = hl.get(f.properties.n)!;
+          if (h.nameP <= 0.01) return null;
+          const main = mainPart(f);
+          const c = geoCentroid(main as any) as [number, number];
+          if (!visible(c)) return null;
+          const p = proj(c) as [number, number];
+          const b = path.bounds(main as any);
+          const name = shortName(f.properties.n).toUpperCase();
+          const size = Math.max(60, Math.min(170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
+          // zona sicura (Gio 16/12 "centra bene le cose"): il nome sta tra x 50 e 900 e sotto la barra in alto
+          const x = Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
+          const y = Math.max(250, Math.min(H * 0.6, p[1]));
+          return (
+            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}>
+              <text textAnchor="middle" dominantBaseline="central" fontFamily="Anton, Montserrat" fontSize={size} fill="white"
+                stroke="rgba(0,0,0,0.75)" strokeWidth={size * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={size * 0.03}>{name}</text>
+            </g>
+          );
+        })}
+        {/* 15/12 notte: scala "paese" -> il nome della regione/città in alto e un punto sul posto (prima non si vedeva) */}
+        {st.local && t >= st.t0 ? (() => {
+          const lp = spring({frame: (t - st.t0 - fly * 0.6) * fps, fps, config: {damping: 12, stiffness: 150}});
+          const p = visible(st.anchor) ? (proj(st.anchor) as [number, number]) : null;
+          const name = st.name.toUpperCase();
+          const size = Math.min(120, 820 / (name.length * 0.5));
+          return <g opacity={Math.min(1, lp * 1.5)}>
+            {p ? <circle cx={p[0]} cy={p[1]} r={16 * lp} fill="white" stroke={BRIGHT[((seg.seed || 0) + i) % BRIGHT.length]} strokeWidth={7} /> : null}
+            <text x={475} y={250} textAnchor="middle" dominantBaseline="central" fontFamily="Anton, Montserrat" fontSize={size * (0.6 + 0.4 * lp)}
+              fill="white" stroke="rgba(0,0,0,0.75)" strokeWidth={size * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={size * 0.03}>{name}</text>
+          </g>;
+        })() : null}
+      </svg>
+      {stops.flatMap((s, j) => {
+        if (t < s.t0 || !visible(s.anchor)) return [];
+        // 15/12 notte: al ritorno sullo stesso paese (loop) l'adesivo vecchio sparisce quando esce quello nuovo, niente doppioni
+        const again = stops.slice(j + 1).find((p) => p.name === s.name);
+        if (again && t >= (again.items[0]?.t ?? again.t0) - 0.1) return [];
+        let [ax, ay] = proj(s.anchor) as [number, number];
+        // paese piccolo (Corea, Bhutan...): l'adesivo non lo copre, sta sopra con una linea che lo indica
+        let pin: [number, number] | null = null;
+        if (s.f) {
+          const bb = path.bounds(mainPart(s.f) as any);
+          const bw = bb[1][0] - bb[0][0], bh = bb[1][1] - bb[0][1];
+          if (s === st && bw < 300 && bh < 420) {
+            pin = [ax, ay];
+            ay = ay - bh / 2 - 260;
+          }
+        }
+        // gli adesivi seguono lo zoom (più piccoli quando la camera si allontana) e si inclinano verso il bordo del globo
+        const k = Math.max(0.35, Math.min(1.2, spanOf(s.cam.span) / span));
+        const depth = Math.cos(geoDistance(s.anchor, center));
+        const OF = B ? OFFS_B : OFFS;
+        const nIt = Math.min(B ? 5 : 4, s.items.length);
+        const offs = OF[Math.min(OF.length - 1, nIt - 1)] || [];
+        const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
+        const lines = pin && t >= (s.items[0]?.t ?? 0) - 0.4 ? [<svg key={`pin${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+          <line x1={pin[0]} y1={pin[1]} x2={ax} y2={ay} stroke="white" strokeWidth={6} strokeDasharray="14 10" strokeLinecap="round" />
+          <circle cx={pin[0]} cy={pin[1]} r={14} fill={color} stroke="white" strokeWidth={5} />
+        </svg>] : [];
+        // Gio 17/12: gli adesivi della tappa precedente escono (si rimpiccioliscono e svaniscono) appena la camera riparte
+        const nxt = stops[j + 1];
+        const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
+        if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
+        const big = (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio');
+        const ex = Easing.in(Easing.cubic)(leave);
+        return [...lines, ...s.items.slice(0, nIt).map((it, q) => {
+          const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
+          const [px, py] = lay.pos[q];
+          return <div key={`${j}-${q}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
+            transform: `scale(${1 - 0.6 * ex})`, transformOrigin: `${px}px ${py}px`}}>
+            <PopSticker x={px} y={py + bob}
+              it={it} age={t - it.t} size={lay.size} tilt={(q % 2 ? 4 : -4) * (seg.stile === 'cartolina' ? 2 : 1)} color={color} fps={fps}
+              forma={seg.stile || 'cerchio'} sx0={W / 2} sy0={H * 0.42} />
+          </div>;
+        })];
+      })}
+      {stops.flatMap((s, j) => (s.timer || []).filter(([a, b]) => t >= a && t <= b + 0.3).map(([a, b, ver], q) =>
+        <QuizClock key={`clk${j}-${q}`} a={a} b={b} t={t} fps={fps} color="#22C55E" ver={ver} />))}
+      {stops.flatMap((s, j) => (s.timer || []).filter((x) => x[2] && t >= x[1] && t <= x[1] + 1.1).map(([, b, ver], q) =>
+        <Verdict key={`ver${j}-${q}`} b={b} t={t} fps={fps} ver={ver} />))}
+      {(() => {  // Gio 16/12: negli indovina, alla fine "quante ne hai indovinate?"
+        const nq = stops.reduce((a, s2) => a + (s2.timer || []).filter((x) => !x[2]).length, 0);
+        const dur = seg.end - seg.start;
+        return nq >= 2 && t >= dur - SCORE_DUR ? <ScoreCard n={nq} age={t - (dur - SCORE_DUR)} fps={fps} /> : null;
+      })()}
+    </AbsoluteFill>
+  );
+};
