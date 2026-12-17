@@ -3,7 +3,7 @@ name: Monta i video
 # Motore unico (Gio 17/12). Per ogni canale in canali.json: legge config e copioni dal repo del canale, monta i video
 # e li mette nella release privata "in-uscita" DEL CANALE. Qui non si carica mai niente su YouTube o TikTok:
 # lo fa il workflow "Pubblica all'orario" del repo del canale, con i suoi token, come prima.
-# Un canale viene montato qui solo se nel suo config.yaml c'è  montaggio: "motore"  (prima del passaggio lo monta il
+# Un canale viene montato qui solo se nel suo config.yaml c'è  dove_montare: "motore"  (prima del passaggio lo monta il
 # suo repo). Ogni canale è un lavoro separato: se uno si rompe, gli altri vanno avanti.
 # Gli orari (schedule) vanno aggiunti a mano dal sito di GitHub: quelli pushati da un bot non partono.
 on:
@@ -89,7 +89,7 @@ jobs:
           import os, yaml
           c = yaml.safe_load(open("canale/config.yaml"))
           prova = bool(os.environ.get("PROVA", "").strip())
-          on = prova or (c.get("attivo") and c.get("montaggio") == "motore")
+          on = prova or (c.get("attivo") and c.get("dove_montare") == "motore")
           print("on=" + ("true" if on else "false"))
           PY
           cat "$GITHUB_OUTPUT"
