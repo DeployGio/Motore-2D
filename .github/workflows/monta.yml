@@ -65,7 +65,7 @@ jobs:
         id: token
         uses: actions/create-github-app-token@v1
         with:
-          app-id: ${{ vars.APP_ID }}
+          app-id: 6273695  # GitHub App "motore-deploygio" (non è un segreto)
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: DeployGio
           repositories: ${{ matrix.canale.repo_nome }}
