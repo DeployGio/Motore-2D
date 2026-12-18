@@ -38,4 +38,4 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
   - "Monta i video" con `prova` + `solo_foto`: cerca solo le foto e mette `foto-<copione>.jpg` in "anteprime" (pochi minuti).
   - "Monta i video" con `prova` + `riprendi`: riusa voce, tempi, ordine delle tappe e foto del montaggio precedente
     dello stesso copione (release privata "pacchetti" del canale, `clipping/pacchetto.py`); rifà solo ciò che è cambiato.
-    Ogni montaggio di prova salva il suo pacchetto.
+    Il primo montaggio con `riprendi` (o il foglio foto) crea il pacchetto; senza `riprendi` non si salva niente.

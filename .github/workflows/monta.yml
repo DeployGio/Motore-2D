@@ -22,7 +22,7 @@ on:
         description: "Solo il copione pronto il cui nome contiene questo testo"
         default: ""
       riprendi:
-        description: "Con prova: riusa voce, ordine e foto del montaggio precedente dello stesso copione; rifà solo ciò che è cambiato"
+        description: "Con prova: salva il pacchetto del video e, se c'è già, riusa voce, ordine e foto del montaggio precedente; rifà solo ciò che è cambiato"
         type: boolean
         default: false
       solo_foto:
@@ -186,7 +186,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PROVA: ${{ inputs.prova }}
           MOTORE_PROVA: ${{ inputs.prova != '' && '1' || '' }}
-          MOTORE_PACCHETTI: ${{ inputs.prova != '' && '/tmp/pacchetti' || '' }}
+          MOTORE_PACCHETTI: ${{ inputs.prova != '' && inputs.riprendi && '/tmp/pacchetti' || '' }}
           QUANTI: ${{ inputs.quanti }}
           COPIONE: ${{ inputs.copione }}
         run: |
@@ -216,7 +216,7 @@ jobs:
           exit 1
 
       - name: Salva pacchetti (release privata "pacchetti" del canale)
-        if: always() && steps.switch.outputs.on == 'true' && inputs.prova != ''
+        if: always() && steps.switch.outputs.on == 'true' && inputs.prova != '' && (inputs.riprendi || inputs.solo_foto)
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GH_REPO: ${{ matrix.canale.repo }}
