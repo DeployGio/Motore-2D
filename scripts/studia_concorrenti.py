@@ -19,7 +19,7 @@ import urllib.request
 
 MOTORE = pathlib.Path(__file__).resolve().parents[1]
 MAX_DURATA = 90        # secondi: solo Short
-PER_RICERCA = 30
+PER_RICERCA = 50
 MINIATURE = 30         # quante miniature scaricare (le più viste)
 
 
