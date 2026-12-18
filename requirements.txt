@@ -13,3 +13,4 @@ transformers
 torch
 pillow
 rembg[cpu]>=2.0
+opencv-python-headless>=4.8  # Gio 18/12: inquadratura sul volto degli adesivi (YuNet)

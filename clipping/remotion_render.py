@@ -231,12 +231,12 @@ def _volto(im: Image.Image):
         det = cv2.FaceDetectorYN.create(str(model), "", (a.shape[1], a.shape[0]), 0.75)
         _, fs = det.detect(a)
         if fs is None or len(fs) == 0:
-            return None
+            return False  # nessuna faccia
         x, y, w, h = max(fs, key=lambda f: f[2] * f[3])[:4]
         if w * h < (min(a.shape[:2]) * 0.05) ** 2:
-            return None  # faccia minuscola (folla, tribuna): non conta
+            return False  # faccia minuscola (folla, tribuna): non conta
         return x / k, y / k, w / k, h / k
-    except Exception as e:
+    except Exception as e:  # rilevatore non disponibile: non si scarta la foto, si ritaglia come prima
         print(f"Ricerca del volto non riuscita: {e}")
         return None
 
@@ -246,7 +246,7 @@ def _quadrato_migliore(im: Image.Image, persona: bool = False) -> Image.Image:
     senza faccia, per le persone si tiene la parte alta della foto, per le cose il centro."""
     W0, H0 = im.size
     f = _volto(im)
-    if f:
+    if f:  # (x, y, w, h); False = nessuna faccia, None = rilevatore non disponibile
         x, y, w, h = f
         side = min(min(W0, H0), max(w * 2.8, h * 2.8))
         cx, cy = x + w / 2, y + h / 2 + h * 0.45  # la faccia un po' sopra il centro: si vedono anche le spalle
@@ -298,7 +298,7 @@ def _sticker_cerca(el: dict, run: Path, name: str, ritaglio: bool = False) -> tu
                     p = run / f"{name}.png"
                     cut.save(p)
                     return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", True
-            elif INQUADRATURA[0] == "volto" and (PERSONE[0] or el.get("persona") or el.get("nel_titolo")) and _volto(found[0]) is None:
+            elif INQUADRATURA[0] == "volto" and (PERSONE[0] or el.get("persona") or el.get("nel_titolo")) and _volto(found[0]) is False:
                 print(f"Adesivo '{el.get('nome')}': nella foto non si vede il volto, provo la ricerca dopo")
                 continue  # Gio 18/12: per le persone serve una foto dove si vede la faccia (la prima resta di riserva)
             else:
