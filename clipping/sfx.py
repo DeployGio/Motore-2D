@@ -516,7 +516,7 @@ def _rewind(rng: np.random.Generator, dur: float = 1.7) -> np.ndarray:
     return snd / np.abs(snd).max()
 
 
-def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: float | None = None) -> Path:
+def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: float | None = None, entrata: bool = True) -> Path:
     """Un suono pensato per ogni tipo di visual, così l'audio segue ciò che si vede."""
     rng = np.random.default_rng(seed)
     track = np.zeros(int(SR * (total + 1)))
@@ -529,7 +529,7 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: f
         if 0 <= i < len(track):
             track[i:j] += vol * sound[: j - i]
 
-    if any(sg.get("testo", "").split("]")[0].lstrip("[") in CONTINUI for sg in segs):  # solo video con gli omini (canale storia): Mappamondo resta com'è
+    if entrata and any(sg.get("testo", "").split("]")[0].lstrip("[") in CONTINUI for sg in segs):  # solo video con gli omini (canale storia): Mappamondo resta com'è
         # entrata comune (video/src/Entrata.tsx): volo dal globo in 1 s -> aria che sale nella picchiata + atterraggio
         add(_riser(rng, 0.75), 0.1, 0.22)
         add(whoosh[0], 0.45, 0.3)
