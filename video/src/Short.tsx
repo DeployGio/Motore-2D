@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {
   AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile,
-  useCurrentFrame, useVideoConfig, Easing,
+  useCurrentFrame, useVideoConfig, Easing, Freeze,
 } from 'remotion';
 import {Captions, CaptionGroup} from './Captions';
 import {MapScene, RouteScene, TourScene, AtlasScene} from './MapScene';
@@ -23,6 +23,8 @@ export type ShortProps = {
   segments: Segment[];
   captions: CaptionGroup[];
   countries: string;
+  // Gio 18/12: alla fine il video si riavvolge (animazione all'indietro) fino al primo fotogramma della storia
+  riavvolgi?: {da: number; a: number; verso?: number} | null;
 };
 
 export const defaultProps: ShortProps = {
@@ -132,14 +134,43 @@ const blocks = (segments: Segment[]): Block[] => {
   return out;
 };
 
-export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries}) => {
+// Riavvolgimento finale: tra `da` e `a` (secondi) si rivede tutto il video all'indietro, sempre più veloce, fino a `verso`
+// (il primo fotogramma della storia dopo l'entrata). Righe da videocassetta e il simbolo ◀◀ in alto.
+const Rewind: React.FC<{r: NonNullable<ShortProps['riavvolgi']>; children: React.ReactNode}> = ({r, children}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const on = t >= r.da;
+  const q = interpolate(t, [r.da, r.a - 0.25], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  const target = (r.verso ?? 1.05) * fps;
+  const f = Math.round(r.da * fps + (target - r.da * fps) * q);
+  const band = (frame * 47) % 1920;
+  return (
+    <AbsoluteFill>
+      <Freeze frame={f} active={on}>{children}</Freeze>
+      {on && q < 1 ? (
+        <AbsoluteFill style={{pointerEvents: 'none'}}>
+          <svg width={1080} height={1920} style={{position: 'absolute'}}>
+            {Array.from({length: 96}).map((_, i) => <rect key={i} x={0} y={i * 20} width={1080} height={3} fill="black" opacity={0.18} />)}
+            <rect x={0} y={band} width={1080} height={70} fill="white" opacity={0.12} />
+            <rect x={0} y={(band + 900) % 1920} width={1080} height={26} fill="white" opacity={0.1} />
+          </svg>
+          <div style={{position: 'absolute', left: 70, top: 90, fontFamily: 'Anton', fontSize: 92, color: 'white', letterSpacing: -14,
+            textShadow: '4px 0 #FF2A4A, -4px 0 #2AD4FF, 0 8px 20px rgba(0,0,0,0.6)', opacity: frame % 16 < 11 ? 1 : 0.25}}>◀◀</div>
+        </AbsoluteFill>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries, riavvolgi}) => {
   useFont();
   const {fps} = useVideoConfig();
   const bl = blocks(segments);
   // entrata dal globo e partenza "in volo" (Gio 15/12): solo nei video con gli omini / animazioni continue (canale storia)
   const omini = segments.some((s) => !!CONTINUOUS[s.type]);
-  return (
-    <AbsoluteFill style={{backgroundColor: theme.bg, fontFamily: 'Montserrat'}}>
+  const body = (
+    <>
       {bl.map(({seg, keys}, i) => {
         const from = Math.max(0, Math.round((seg.start - (i === 0 ? 0 : XF / 2)) * fps));
         const to = Math.round((seg.end + (i === bl.length - 1 ? 1 : XF / 2)) * fps);
@@ -153,6 +184,11 @@ export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, c
         );
       })}
       {omini ? <Entrata accent={theme.gold} accent2={theme.red} target={(segments[0] as any)?.spec?.camera || null} /> : null}
+    </>
+  );
+  return (
+    <AbsoluteFill style={{backgroundColor: theme.bg, fontFamily: 'Montserrat'}}>
+      {riavvolgi ? <Rewind r={riavvolgi}>{body}</Rewind> : body}
       <Overlay />
       <Captions groups={captions} theme={theme} />
       {audio ? <Audio src={staticFile(audio)} /> : null}

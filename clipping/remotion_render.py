@@ -138,7 +138,8 @@ def _visual(raw: dict, scene: dict, run: Path, name: str, dur: float, seed: int,
     if t == "omini":  # motore generico "omini" (15/12): la tappa viene dal blocco "omini" del copione
         tappe = (OMINI[0] or {}).get("tappe") or []
         k = max(0, min(len(tappe) - 1, int(raw.get("valore") or 0))) if tappe else 0
-        return {"type": "omini", "stage": k, "spec": tappe[k] if tappe else {}, "cast": (OMINI[0] or {}).get("personaggi") or {}}, ""
+        return {"type": "omini", "stage": k, "spec": tappe[k] if tappe else {}, "cast": (OMINI[0] or {}).get("personaggi") or {},
+                "stile": (OMINI[0] or {}).get("stile") or ""}, ""
     if t in TAPPE:  # animazioni a tappe (14/12): "valore" = tappa
         r = [x for x in raw.get("righe", []) if x]
         did = (raw.get("didascalia") or "")
@@ -381,6 +382,11 @@ def _cover_frame(segs: list[dict], out: Path, browser: str | None) -> str:
     if not story:
         return ""
     seg = max(story, key=lambda s: s["end"] - s["start"])
+    # Gio 18/12: in copertina i protagonisti dell'animazione principale (es. Crips e Bloods), non una tappa qualsiasi:
+    # il copione sceglie la tappa con "omini": {"copertina_tappa": N}
+    want = (OMINI[0] or {}).get("copertina_tappa")
+    if want is not None:
+        seg = next((s for s in segs if s["type"] == "omini" and s.get("stage") == want), seg)
     t = seg["start"] + 0.75 * (seg["end"] - seg["start"])
     rel = f"run/{out.name}/cover_bg.jpg"  # dentro public/, così Cover la legge con staticFile
     props = json.loads((out / "props.json").read_text())
@@ -446,17 +452,22 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     run.mkdir(parents=True)
     try:
         segs, credits, issues, plain = build_segments(timed, run, words)
+        # Gio 18/12 (attrezzo, da Storia): finale che si riavvolge fino al primo fotogramma (copione: "omini": {"riavvolgi": true})
+        rew = 2.2 if (omini or {}).get("riavvolgi") else 0.0
         fx = None
         try:
             from . import sfx
-            fx = sfx.build(plain, timed[-1]["end"] + 0.6, out)
+            fx = sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None)
         except Exception as e:
             print(f"Effetti sonori non creati: {e}")
         from . import render as ff
-        audio, total = ff.mix_audio(cfg, voice, out, fx)
+        audio, total = ff.mix_audio(cfg, voice, out, fx, coda=rew)
         shutil.copy(audio, run / "audio.wav")
         props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
                  "countries": "countries.json", "segments": segs, "captions": caption_groups(words)}
+        if rew:
+            segs[-1]["end"] = round(total, 2)
+            props["riavvolgi"] = {"da": round(timed[-1]["end"] + 0.45, 2), "a": round(total, 2), "verso": 1.05}
         pfile = out / "props.json"
         pfile.write_text(json.dumps(props, ensure_ascii=False))
         video = out / "video.mp4"

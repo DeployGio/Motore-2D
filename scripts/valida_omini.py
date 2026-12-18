@@ -71,7 +71,7 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
     if not omini:  # vecchio stile: poteva chiedere fino a 75 s; gli omini MAI (Gio 15/12: 40-50 s)
         hi = min(75, int(sc.get("durata_max") or hi))
     elif sc.get("durata_max"):
-        warn.append("durata_max ignorato: i video omini stanno sempre in 40-50 s")
+        warn.append("durata_max ignorato: la durata viene da config video.durata_secondi")
     # misurato sui video montati: ~2,0 parole/s con voce +12% (anni e numeri letti per esteso pesano).
     # Gio 15/12 sera: "sulle parole non per forza, mantieni la durata che ci vuole: aumenta un po' la velocità"
     # -> omini con voce +20% (~2,3 parole/s): 90-110 parole stanno in ~50 s, errore oltre 115.
@@ -82,8 +82,8 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
         vel_n = 0
     wps = 2.3 if omini and vel_n >= 18 else 2.0
     n = sum(len(s.get("testo", "").split()) for s in sc["scene"])
-    if omini and vel_n < 18:
-        warn.append(f'voce "{vel}": per gli omini usa "velocita": "+20%" (Gio: parlare un po\' più veloce invece di tagliare)')
+    if omini and vel_n > 8:
+        warn.append(f'voce "{vel}": Gio 18/12 "la voce è troppo rapida" per raccontare: usa "velocita": "+5%"')
     if n > round(hi * wps):
         err.append(f"troppo lungo: {n} parole, massimo {round(hi * wps)} (= {hi} s): taglia i passaggi secondari")
     elif n > hi * wps - 5:

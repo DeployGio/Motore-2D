@@ -398,6 +398,100 @@ def _omini(add, sp: dict, pv: dict, t0: float, dur: float, rng, whoosh, pop, boo
             add(_rain(rng, min(dur, 2.0)), r, 0.12)
         else:
             add(pop, r, 0.4)
+    _azioni(add, sp, t0, dur, rng, whoosh)
+    _ambiente(add, sp, pv, t0, dur, rng)
+
+
+# ------------------------------------------------------------------ Gio 18/12: azioni degli omini e ambienti delle scene
+def _colpi(r: float, dur: float) -> list[float]:
+    """Stessi tempi di COLPI in video/src/Omini.tsx."""
+    return [r + 0.35 + k * 0.62 for k in range(5) if r + 0.35 + k * 0.62 < dur - 0.15]
+
+
+def _punch(rng: np.random.Generator) -> np.ndarray:
+    n = int(SR * 0.16)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * (140 - 300 * t) * t) * np.exp(-t * 30)
+    slap = rng.standard_normal(n) * np.exp(-t * 90)
+    k = np.ones(6) / 6
+    slap = np.convolve(slap, k, mode="same")
+    snd = 0.9 * body + 0.7 * slap
+    return snd / np.abs(snd).max()
+
+
+def _thud(dur: float = 0.35) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    snd = np.sin(2 * np.pi * (90 - 60 * t) * t) * np.exp(-t * 12)
+    return snd / np.abs(snd).max()
+
+
+def _cheer(rng: np.random.Generator, dur: float = 1.4) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    noise = np.convolve(rng.standard_normal(n), np.ones(12) / 12, mode="same")
+    voices = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * (1 + 0.3 * np.sin(2 * np.pi * rng.uniform(3, 7) * t)) for f in (310, 370, 455, 520, 610))
+    env = np.minimum(1, t / 0.15) * np.exp(-t * 1.2)
+    snd = (0.6 * noise + 0.15 * voices) * env
+    return snd / np.abs(snd).max()
+
+
+def _siren(dur: float = 2.5) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 700 + 350 * np.sin(2 * np.pi * 0.5 * t)
+    snd = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.4) * np.minimum(1, (dur - t) / 0.4)
+    return snd
+
+
+def _kick() -> np.ndarray:
+    n = int(SR * 0.25)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (110 * np.exp(-t * 18) + 45) * t) * np.exp(-t * 14)
+
+
+def _azioni(add, sp: dict, t0: float, dur: float, rng, whoosh) -> None:
+    for o in sp.get("omini") or []:
+        az = o.get("azione")
+        if not az:
+            continue
+        r = float(o.get("azione_da", 0.3))
+        if az == "pugno":
+            for h in _colpi(r, dur):
+                add(whoosh[0][: int(SR * 0.18)], t0 + h - 0.16, 0.18)
+                add(_punch(rng), t0 + h, 0.55)
+        elif az == "spinge":
+            add(_thud(0.3), t0 + r + 0.35, 0.4)
+        elif az == "cade":
+            add(whoosh[1], t0 + r + 0.1, 0.25)
+            add(_thud(), t0 + r + 0.6, 0.6)
+        elif az in ("corre", "scappa"):
+            for j in range(int((dur - r) * 7)):
+                add(_hoof(rng), t0 + r + j / 7, 0.12)
+        elif az == "esulta":
+            add(_cheer(rng), t0 + r, 0.3)
+        elif az == "lancia":
+            add(whoosh[2], t0 + r + 0.4, 0.35)
+        elif az == "ammanettato":
+            add(_chime(2600), t0 + r, 0.12)
+            add(_chime(3100), t0 + r + 0.06, 0.1)
+
+
+def _ambiente(add, sp: dict, pv: dict, t0: float, dur: float, rng) -> None:
+    """Suono di fondo della scena disegnata (Scenari.tsx), basso sotto la voce."""
+    sf_ = sp.get("sfondo")
+    tipo = sf_ if isinstance(sf_, str) else (sf_ or {}).get("tipo")
+    fuoco = isinstance(sf_, dict) and sf_.get("fuoco")
+    if not tipo:
+        return
+    if tipo == "festa":
+        for j in range(int(dur * 2)):
+            add(_kick(), t0 + j * 0.5, 0.25)
+    elif tipo == "citta" and fuoco:
+        add(_siren(min(dur, 3.0)), t0 + 0.2, 0.06)
+        add(_rain(rng, min(dur, 3.0)), t0, 0.08)
+    elif tipo == "strada" and sf_ != pv.get("sfondo"):
+        add(_siren(2.0), t0 + 0.4, 0.025)
 
 
 POP_TYPES = {"mappa", "mappa_immagine", "rotta", "corona", "dipinto", "confronto"}
@@ -407,7 +501,22 @@ TICK_TYPES = {"contatore", "orologio", "linea_tempo"}
 CHIME_TYPES = {"dettaglio", "vetrina"}
 
 
-def build(segs: list[dict], total: float, out: Path, seed: int = 0) -> Path:
+def _rewind(rng: np.random.Generator, dur: float = 1.7) -> np.ndarray:
+    """Nastro che si riavvolge: cinguettio acuto che accelera + fruscio, con lo scatto finale."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 500 + 2600 * (t / dur) ** 1.6 + 300 * np.sin(2 * np.pi * (6 + 20 * t / dur) * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = 0.35 * np.sign(np.sin(ph)) * 0.5 + 0.25 * np.sin(ph * 0.5)
+    hiss = 0.25 * rng.standard_normal(n)
+    env = np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.05)
+    snd = (tone + hiss) * env
+    clk = int(SR * 0.04)
+    snd[-clk:] += 0.9 * rng.standard_normal(clk) * np.exp(-np.arange(clk) / (SR * 0.006))
+    return snd / np.abs(snd).max()
+
+
+def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: float | None = None) -> Path:
     """Un suono pensato per ogni tipo di visual, così l'audio segue ciò che si vede."""
     rng = np.random.default_rng(seed)
     track = np.zeros(int(SR * (total + 1)))
@@ -578,5 +687,7 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0) -> Path:
             delay = 0.45 * dur if tipo.startswith("mappa") else 0.25
             add(pop, t0 + delay, 0.5)
     path = out / "sfx.wav"
+    if riavvolgi is not None:  # Gio 18/12: finale riavvolto
+        add(_rewind(rng), riavvolgi, 0.45)
     sf.write(str(path), np.clip(track, -1, 1).astype(np.float32), SR)
     return path

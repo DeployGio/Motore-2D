@@ -65,3 +65,43 @@ fumetti, tic per anni e numeri, fruscio+colpo per righe e frecce, onde per le na
   oppure accendi la regione di cui parla la voce con un `taglio` di un altro colore (17/12: `"Stati Uniti d'America#nd": {"colore": "#F2B705", "taglio": [-104.05, 45.94, -96.55, 49.0]}` per il Nord Dakota).
 - (17/12) Il centro della camera finisce nel terzo alto dello schermo: per vedere un paese a metà schermo metti la latitudine della camera un po' più a nord del paese.
 - (17/12) Due omini con `dove` vicini (meno di ~0,8 gradi con camera 5) si sovrappongono: allontanali o usa `schermo`.
+
+## Scene disegnate al posto della mappa (Gio 18/12, video/src/Scenari.tsx)
+Nella tappa: `"sfondo": "strada"` oppure `{"tipo": "citta", "fuoco": true}`. Copre la mappa con una scena viva (dissolvenza
+0,5 s, zoom lento). Tipi: `strada` (notte a Los Angeles: palme, villette, lampioni, rete), `case` (case popolari al tramonto,
+`colori` = tinta dei 3 palazzi, es. blu/blu/rosso per i territori), `sala` (archi, tappeto, tavolo: firme e riunioni),
+`festa` (lucine, fari blu e rossi, coriandoli, barbecue), `citta` (skyline; `fuoco: true` = rivolta lontana, fumo, elicottero).
+Tutto si posiziona con `schermo`: piedi degli omini a y 1120, cartelli a y ~500 (sotto l'anno), oggetti in alto 380-760.
+Senza `sfondo` la tappa torna sulla mappa (si possono alternare).
+- Omino con `"bandana": "#1D5FD1"` nei personaggi = bandana al collo del colore della gang.
+- Oggetti nuovi: `trattato` (le righe si scrivono, poi due firme; `colori` = [firma 1, firma 2], `testo` = titolo),
+  `stretta` (stretta di mano; `colori` = [manica sx, manica dx]), `bandana` (`colori` = [colore]), `note` (nota musicale).
+- `verso_schermo: [x, y]` fa camminare un omino posizionato con `schermo`.
+- `"omini": {"riavvolgi": true}` = finale che si riavvolge fino al primo fotogramma; `"copertina_tappa": N` = tappa per la copertina.
+Esempio completo: docs/esempio_crimine_watts.json.
+
+## Azioni degli omini (Gio 18/12: "una vera animazione 2D", si deve VEDERE cosa succede)
+Nell'omino della tappa: `"azione": "pugno"` (+ `"azione_da": 0.3` = secondi dall'inizio della tappa). Braccia snodate,
+corpo che si piega, effetti e suoni sincronizzati (clipping/sfx.py `_azioni`, stessi tempi di `COLPI` in Omini.tsx).
+- `pugno`: colpi ripetuti col braccio verso dove guarda (senza `gira` = verso destra), "POW!" giallo; chi colpisce si
+  disegna sopra. Mettere il bersaglio a ~260 px, girato verso di lui, con `"azione": "colpito"` (rinculo + stelline).
+- `cade` (cade all'indietro con polvere e tonfo), `a_terra` (sdraiato con le stelline), `corre` / `scappa` (corsa con righe
+  di velocità e passi veloci; con `verso_schermo` si sposta), `braccia_su` (mani in alto: arresto), `esulta` (salta,
+  folla che urla), `indica`, `spinge`, `parla` (gesticola), `lancia`, `ammanettato` (suono di manette), `conta_soldi`.
+- Niente armi da fuoco puntate né sangue (monetizzazione): risse cartoon sì, sparatorie mostrate solo con oggetti
+  (`esplosione`, `sirena`) o fuori scena.
+- Ogni scena disegnata ha anche il suo suono di fondo (festa = cassa ritmata, città in fiamme = sirena e crepitio, strada = sirena lontana).
+
+## Personaggi da cartone animato (Gio 18/12 notte: "non sticker, personaggi da cartone dove sono le persone")
+`"omini": {"stile": "cartone", ...}` = al posto degli omini-sticker, persone intere da cartone animato (video/src/Persone.tsx):
+proporzioni normali (~520 px a scala 1, piedi a y 1120 con `schermo`), vista di 3/4, braccia e gambe a due segmenti che si
+piegano, faccia con sopracciglia, occhi e bocca per `umore`. **Da usare SEMPRE nei video nuovi.**
+- Vestiti dal `tipo`: ragazzo (felpa + cappellino), generico, donna, poliziotto (divisa + berretto), mafioso / politico /
+  giornalista (giacca e cravatta; mafioso col borsalino), detective (impermeabile), hacker (cappuccio), giudice (toga),
+  carcerato (tuta arancione), medico (camice). `colori` = [maglia, accessorio/cappellino, pantaloni]; `pelle`, `capelli`,
+  `barba`, `baffi`, `bandana` (al collo), `cappello` = "berretto" / "bandana" / "borsalino".
+- Azioni (stesse di sopra, più): `cammina`, `minaccia`, `telefono`, `nasconde` (si accuccia), `barcolla` (ferito, senza sangue).
+  `oggetto`: telefono, soldi, valigetta, manette, giornale, computer.
+- Scala 1 = persona normale; due persone che si affrontano a ~250 px; chi cade all'indietro va messo con spazio alle spalle.
+- Storie drammatiche (Gio 18/12: es. gang che accoltella la persona sbagliata, che corre fino all'ospedale e muore davanti):
+  si raccontano TUTTE, ma il momento violento non si mostra: stacco, `barcolla`, sirena, ospedale, faccia triste. Mai armi o sangue a schermo.

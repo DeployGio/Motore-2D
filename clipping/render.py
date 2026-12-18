@@ -122,9 +122,10 @@ def render(cfg: dict, segments: list[dict], voice: Path, ass: Path, out: Path, s
     return final
 
 
-def mix_audio(cfg: dict, voice: Path, out: Path, sfx: Path | None = None) -> tuple[Path, float]:
-    """Solo audio: voce + musica con ducking + effetti sonori, in un unico file (per Remotion)."""
-    total = sf.info(str(voice)).duration + 0.6
+def mix_audio(cfg: dict, voice: Path, out: Path, sfx: Path | None = None, coda: float = 0.0) -> tuple[Path, float]:
+    """Solo audio: voce + musica con ducking + effetti sonori, in un unico file (per Remotion).
+    coda = secondi in più dopo la voce (riavvolgimento finale)."""
+    total = sf.info(str(voice)).duration + 0.6 + coda
     music = _pick_music()
     vol = cfg["montaggio"]["volume_musica"]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice)]

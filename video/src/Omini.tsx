@@ -11,6 +11,9 @@ import type {Segment} from './Short';
 import {useStageClock} from './Continuo';
 import type {ContinuousProps} from './Continuo';
 import {Bubble, Face, Hatch, INK, SKIN} from './Geo';
+import {Sfondo} from './Scenari';
+import {Persona, posaC, manoDavanti} from './Persone';
+import type {SfondoSpec} from './Scenari';
 import type {Mood} from './Geo';
 
 const W = 1080, H = 1920;
@@ -24,7 +27,7 @@ const rnd = (i: number, s = 1) => (((Math.sin(i * 12.9898 * s + 78.233) * 43758.
 type LL = [number, number];
 type Where = {dove?: LL; schermo?: [number, number]};
 type PaeseSpec = string | {colore?: string; faccia?: Mood; dove?: LL; fumetto?: string; taglio?: [number, number, number, number]; nome?: string; scala?: number};
-type OminoSpec = Where & {chi: string; umore?: Mood; fumetto?: string; ritardo?: number; oggetto?: string; verso?: LL; verso_schermo?: [number, number]; scala?: number; gira?: boolean};
+type OminoSpec = Where & {azione?: string; azione_da?: number; chi: string; umore?: Mood; fumetto?: string; ritardo?: number; oggetto?: string; verso?: LL; verso_schermo?: [number, number]; scala?: number; gira?: boolean};
 type LineaSpec = {id?: string; punti: LL[]; tipo?: 'rotta' | 'freccia' | 'riga' | 'confine'; colore?: string; nave?: string; etichetta?: string};
 type OggettoSpec = Where & {id?: string; tipo: string; testo?: string; sopra?: string; colori?: string[]; scala?: number; ritardo?: number};
 type Tappa = {
@@ -39,8 +42,9 @@ type Tappa = {
   numeri?: (Where & {id?: string; a: number; da?: number; testo?: string; colore?: string; ritardo?: number})[];
   cartello?: (Where & {sopra?: string; testo: string; colore?: string}) | null;
   oggetti?: OggettoSpec[];
+  sfondo?: SfondoSpec | null; // scena disegnata al posto della mappa (Scenari.tsx)
 };
-type CastSpec = Record<string, {tipo?: string; colori?: string[]; pelle?: string; barba?: boolean; baffi?: boolean; capelli?: string; nome?: string}>;
+type CastSpec = Record<string, {cappello?: string; tipo?: string; colori?: string[]; pelle?: string; barba?: boolean; baffi?: boolean; capelli?: string; nome?: string; bandana?: string}>;
 
 // ------------------------------------------------------------------ paesi (caricati una volta, filtrati sulla zona del video)
 type Feature = {type: 'Feature'; properties: {n: string; lx: number; ly: number}; geometry: any};
@@ -82,8 +86,95 @@ const DEFAULT_COLORS: Record<string, [string, string]> = {
 const SUIT = new Set(['mafioso', 'politico', 'detective', 'giornalista']);
 const PANTS: Record<string, string> = {hacker: '#22252B', mafioso: '#1E1E22', politico: '#283247', poliziotto: '#16223F', detective: '#4A3A28', ragazzo: '#2F3E5C', giornalista: '#3A3A3A'};
 
-const Omino: React.FC<{tipo?: string; colori?: string[]; pelle?: string; barba?: boolean; baffi?: boolean; capelli?: string; mood?: Mood; bob?: number; flip?: boolean; prop?: string; propColors?: string[]; walk?: boolean}> = (
-  {tipo = 'generico', colori, pelle = SKIN, barba, baffi, capelli = '#3B2412', mood = 'calm', bob = 0, flip, prop, walk}) => {
+// ------------------------------------------------------------------ AZIONI (Gio 18/12: "una vera animazione 2D", azioni vere)
+// pugno, colpito, cade, a_terra, corre, scappa, braccia_su, esulta, indica, spinge, parla, lancia, ammanettato, conta_soldi.
+// t = secondi dall'inizio della tappa, r = quando parte l'azione. Gli stessi tempi stanno in clipping/sfx.py (_azioni).
+export const COLPI = (r: number, len: number) => { const out: number[] = []; for (let k = 0; k < 5; k++) { const h = r + 0.35 + k * 0.62; if (h < len - 0.15) out.push(h); } return out; };
+type Posa = {la: number; ra: number; le: number; re: number; lean: number; dx: number; dy: number; walk: number; fx?: string; fxP?: number};
+const ease = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const posa = (az: string | undefined, t: number, r: number, len: number): Posa => {
+  const P: Posa = {la: 16, ra: 16, le: 1, re: 1, lean: 0, dx: 0, dy: 0, walk: 0};
+  if (!az || t < r - 0.05) return P;
+  const u = t - r;
+  const hits = COLPI(r, len);
+  const last = hits.filter((h) => h <= t + 0.12).pop();
+  switch (az) {
+    case 'pugno': {
+      const h = hits.find((x) => t >= x - 0.18 && t < x + 0.44);
+      const e = h === undefined ? 0 : t < h ? ease((t - (h - 0.18)) / 0.18) : Math.max(0, 1 - (t - h - 0.08) / 0.36);
+      return {...P, la: 140, le: 0.8, ra: 16 + 100 * e, re: 1 + 0.6 * e, lean: 9 * e, dx: 26 * e, fx: h !== undefined && t >= h ? 'pow' : undefined, fxP: h !== undefined ? (t - h) / 0.35 : 0};
+    }
+    case 'colpito': {
+      const q = last !== undefined && t >= last + 0.0 ? Math.exp(-(t - last) * 7) : 0;
+      return {...P, la: 40 + 50 * q, ra: 40 + 50 * q, lean: -15 * q, dx: -34 * q, fx: last !== undefined ? 'stelle' : undefined, fxP: u};
+    }
+    case 'cade': {
+      const f = ease((u - 0.15) / 0.45);
+      return {...P, la: 16 + 100 * f, ra: 16 + 120 * f, lean: -86 * f, dy: 0, fx: f > 0.95 ? 'polvere' : undefined, fxP: u - 0.6};
+    }
+    case 'a_terra': return {...P, la: 100, ra: 130, lean: -86, fx: 'stelle', fxP: u};
+    case 'corre': case 'scappa': {
+      const sw = Math.sin(t * 16);
+      return {...P, la: 16 + 50 * sw, ra: 16 - 50 * sw, lean: 10, walk: 1, dy: -Math.abs(Math.sin(t * 16)) * 14, fx: 'velocita', fxP: u};
+    }
+    case 'braccia_su': { const f = ease(u / 0.3); return {...P, la: 16 + 150 * f, ra: 16 + 150 * f, re: 1.1, le: 1.1}; }
+    case 'esulta': { const f = ease(u / 0.25); const j = Math.abs(Math.sin(u * 7)); return {...P, la: 16 + 140 * f + 10 * Math.sin(u * 14), ra: 16 + 140 * f - 10 * Math.sin(u * 14), dy: -j * 34 * f}; }
+    case 'indica': { const f = ease(u / 0.3); return {...P, ra: 16 + 76 * f, re: 1 + 0.4 * f}; }
+    case 'spinge': {
+      const h = hits[0] ?? r + 0.35; const e = t < h ? ease((t - h + 0.25) / 0.25) : Math.max(0.6, 1 - (t - h) / 0.8);
+      return {...P, la: 16 + 74 * e, ra: 16 + 74 * e, le: 1 + 0.4 * e, re: 1 + 0.4 * e, lean: 12 * e, dx: 30 * e};
+    }
+    case 'parla': return {...P, ra: 50 + 30 * Math.sin(u * 7), re: 1.05, la: 30 + 12 * Math.sin(u * 5 + 1)};
+    case 'lancia': { const f = ease((u - 0.1) / 0.25), g = ease((u - 0.45) / 0.15); return {...P, ra: 16 + 160 * f - 100 * g, re: 1.2, lean: -6 * f + 14 * g}; }
+    case 'ammanettato': return {...P, la: -8, ra: -8, le: 0.9, re: 0.9, lean: 4};
+    case 'conta_soldi': return {...P, la: 60, ra: 60 + 18 * Math.sin(u * 12), le: 0.85, re: 0.85};
+    default: return P;
+  }
+};
+
+const Braccio: React.FC<{side: number; ang: number; ext: number; robe: string; pelle: string}> = ({side, ang, ext, robe, pelle}) => {
+  const sx = side * 48, sy = -98, L = 66 * ext;
+  const a = (ang * Math.PI) / 180;
+  const hx = sx + side * Math.sin(a) * L, hy = sy + Math.cos(a) * L;
+  const ex = sx + side * Math.sin(a * 0.85) * L * 0.5 + side * 6, ey = sy + Math.cos(a * 0.85) * L * 0.5;
+  const d = `M${sx},${sy} Q${ex},${ey} ${hx},${hy}`;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={INK} strokeWidth={36} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={robe} strokeWidth={26} strokeLinecap="round" />
+      <circle cx={hx} cy={hy} r={13} fill={pelle} stroke={INK} strokeWidth={4} />
+    </g>
+  );
+};
+
+const Effetto: React.FC<{fx?: string; p: number; frame: number; hand: [number, number]}> = ({fx, p, frame, hand}) => {
+  if (!fx) return null;
+  if (fx === 'pow' && p >= 0 && p < 1) {
+    const sc = 0.6 + 0.6 * ease(p * 2.5);
+    return (
+      <g transform={`translate(${hand[0] + 40} ${hand[1] - 10}) scale(${sc}) rotate(${-10 + p * 20})`} opacity={1 - Math.max(0, p - 0.6) / 0.4}>
+        <path d="M0,-70 L18,-28 L66,-40 L34,-4 L72,30 L22,24 L8,70 L-10,28 L-60,46 L-30,4 L-70,-30 L-18,-24 Z" fill="#FFE14D" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <text x={0} y={8} textAnchor="middle" dominantBaseline="central" fontFamily="Anton" fontSize={44} fill="#D62828">POW!</text>
+      </g>
+    );
+  }
+  if (fx === 'stelle') return (
+    <g>{[0, 1, 2].map((i) => { const a = frame / 8 + (i * Math.PI * 2) / 3; return <path key={i} transform={`translate(${Math.cos(a) * 70} ${-250 + Math.sin(a) * 18}) scale(0.9)`} d="M0,-16 L5,-5 L16,-4 L7,4 L10,16 L0,9 L-10,16 L-7,4 L-16,-4 L-5,-5 Z" fill="#FFE14D" stroke={INK} strokeWidth={3} />; })}</g>
+  );
+  if (fx === 'polvere' && p < 1.2) return (
+    <g opacity={Math.max(0, 1 - p / 1.2)}>{[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * (60 + p * 120 + i * 30)} cy={-10 - i * 14 - p * 20} r={18 + p * 20 - i * 4} fill="#D8CFC2" stroke={INK} strokeWidth={3} />))}</g>
+  );
+  if (fx === 'velocita') return (
+    <g opacity={0.8}>{[0, 1, 2, 3].map((i) => { const o = (frame * 9 + i * 37) % 120; return <path key={i} d={`M${-90 - o},${-200 + i * 50} h${-70 + i * 8}`} stroke="white" strokeWidth={8} strokeLinecap="round" />; })}</g>
+  );
+  return null;
+};
+
+const Omino: React.FC<{azione?: string; azT?: number; azR?: number; azLen?: number; frame?: number; bandana?: string; tipo?: string; colori?: string[]; pelle?: string; barba?: boolean; baffi?: boolean; capelli?: string; mood?: Mood; bob?: number; flip?: boolean; prop?: string; propColors?: string[]; walk?: boolean}> = (
+  {tipo = 'generico', colori, pelle = SKIN, barba, baffi, capelli = '#3B2412', mood = 'calm', bob = 0, flip, prop, walk: walk0, bandana, azione, azT = 0, azR = 0.3, azLen = 3, frame = 0}) => {
+  const ps = posa(azione, azT, azR, azLen);
+  const walk = walk0 || ps.walk > 0;
+  if (ps.walk) bob = azT * 8;
   const [robe, det] = [colori?.[0] || (DEFAULT_COLORS[tipo] || DEFAULT_COLORS.generico)[0], colori?.[1] || (DEFAULT_COLORS[tipo] || DEFAULT_COLORS.generico)[1]];
   const royal = tipo === 're' || tipo === 'regina' || tipo === 'zar' || tipo === 'imperatore';
   const longHair = tipo === 'regina' || tipo === 'donna';
@@ -92,6 +183,9 @@ const Omino: React.FC<{tipo?: string; colori?: string[]; pelle?: string; barba?:
   const shoe = PANTS[tipo] ? '#1A1A1A' : '#3B2412';
   return (
     <g transform={`translate(0 ${-Math.abs(Math.sin(bob)) * 10}) scale(${flip ? -1 : 1} 1)`}>
+    {ps.fx === 'velocita' ? <Effetto fx={ps.fx} p={ps.fxP || 0} frame={frame} hand={[0, 0]} /> : null}
+    {ps.fx === 'polvere' ? <Effetto fx={ps.fx} p={ps.fxP || 0} frame={frame} hand={[0, 0]} /> : null}
+    <g transform={`translate(${ps.dx} ${ps.dy}) rotate(${ps.lean})`}>
       <ellipse cx={0} cy={8} rx={74} ry={14} fill="black" opacity={0.3} />
       {/* piedi e gambe */}
       {[-1, 1].map((side) => (
@@ -140,11 +234,16 @@ const Omino: React.FC<{tipo?: string; colori?: string[]; pelle?: string; barba?:
       {tipo === 'romano' ? <path d="M-40,-116 Q10,-70 50,-6" fill="none" stroke={det} strokeWidth={16} /> : null}
       {tipo === 'monaco' ? <path d="M-6,-118 V0" stroke={det} strokeWidth={8} /> : null}
       {tipo === 'faraone' ? <path d="M-40,-118 Q0,-80 40,-118 L44,-96 Q0,-60 -44,-96 Z" fill={det} stroke={INK} strokeWidth={4} /> : null}
+      {bandana ? ( // bandana al collo (gang: Crips blu, Bloods rossi)
+        <g>
+          <path d="M-46,-120 Q0,-104 46,-120 L0,-58 Z" fill={bandana} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          {[[-18, -108], [14, -106], [0, -86], [-6, -100], [24, -114]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.5} fill="white" opacity={0.85} />)}
+          <path d="M-46,-120 Q0,-104 46,-120" fill="none" stroke="white" strokeOpacity={0.3} strokeWidth={4} />
+        </g>
+      ) : null}
       {/* braccia e mani */}
-      <ellipse cx={-58} cy={-62} rx={16} ry={30} fill={robe} stroke={INK} strokeWidth={5} transform="rotate(18 -58 -62)" />
-      <ellipse cx={58} cy={-62} rx={16} ry={30} fill={robe} stroke={INK} strokeWidth={5} transform="rotate(-18 58 -62)" />
-      <circle cx={-64} cy={-34} r={12} fill={pelle} stroke={INK} strokeWidth={4} />
-      <circle cx={64} cy={-34} r={12} fill={pelle} stroke={INK} strokeWidth={4} />
+      <Braccio side={-1} ang={ps.la} ext={ps.le} robe={robe} pelle={pelle} />
+      <Braccio side={1} ang={ps.ra} ext={ps.re} robe={robe} pelle={pelle} />
       {tipo === 'hacker' ? <path d="M-84,-160 Q-90,-262 0,-264 Q90,-262 84,-160 Q80,-110 40,-108 L-40,-108 Q-80,-110 -84,-160 Z" fill={robe} stroke={INK} strokeWidth={6} /> : null}
       {/* testa */}
       <circle cx={0} cy={-178} r={66} fill={pelle} stroke={INK} strokeWidth={6} />
@@ -290,6 +389,9 @@ const Omino: React.FC<{tipo?: string; colori?: string[]; pelle?: string; barba?:
       {prop === 'martelletto' ? <g transform="translate(70 -40) rotate(-30)"><path d="M0,0 V-80" stroke="#8B5A2B" strokeWidth={9} strokeLinecap="round" /><rect x={-28} y={-106} width={56} height={30} rx={8} fill="#A0522D" stroke={INK} strokeWidth={4} /></g> : null}
       {prop === 'pizza' ? <g transform="translate(80 -40)"><circle r={38} fill="#E9B872" stroke={INK} strokeWidth={4} /><circle r={30} fill="#D9442B" />{[[-12, -8], [10, 6], [-4, 14], [14, -12]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={6} fill="#FFF3C4" />)}</g> : null}
       {prop === 'piccone' ? <g transform="translate(66 -36) rotate(-20)"><path d="M0,10 V-130" stroke="#8B5A2B" strokeWidth={10} strokeLinecap="round" /><path d="M-50,-120 Q0,-150 50,-120" fill="none" stroke="#777" strokeWidth={12} strokeLinecap="round" /></g> : null}
+      {ps.fx === 'stelle' ? <Effetto fx="stelle" p={ps.fxP || 0} frame={frame} hand={[0, 0]} /> : null}
+      {ps.fx === 'pow' ? (() => { const a = (ps.ra * Math.PI) / 180, L = 66 * ps.re; return <g transform={`translate(${48 + Math.sin(a) * L} ${-98 + Math.cos(a) * L}) scale(${flip ? -1 : 1} 1)`}><Effetto fx="pow" p={ps.fxP || 0} frame={frame} hand={[flip ? -80 : 0, 0]} /></g>; })() : null}
+    </g>
     </g>
   );
 };
@@ -303,9 +405,45 @@ const Bag: React.FC = () => (
   </g>
 );
 
-const Oggetto: React.FC<{o: OggettoSpec; frame: number; num?: string}> = ({o, frame, num}) => {
+const Oggetto: React.FC<{o: OggettoSpec; frame: number; num?: string; loc?: number}> = ({o, frame, num, loc = 9}) => {
   const col = o.colori || [];
   switch (o.tipo) {
+    case 'trattato': { // foglio del trattato: le righe si scrivono, poi due firme (colori = [firma 1, firma 2])
+      const lines = [-70, -40, -10, 20, 50];
+      const wr = (i: number) => Math.max(0, Math.min(1, (loc - 0.3 - i * 0.18) / 0.25));
+      const sig = (i: number) => Math.max(0, Math.min(1, (loc - 1.4 - i * 0.6) / 0.5));
+      return (
+        <g transform={`rotate(${-4 + Math.sin(frame / 40) * 1.5})`}>
+          <rect x={-150} y={-190} width={300} height={380} rx={8} fill="#F6EEDB" stroke={INK} strokeWidth={6} />
+          <rect x={-150} y={-190} width={300} height={380} rx={8} fill="none" stroke="#C9A44C" strokeWidth={3} transform="scale(0.92)" />
+          <text x={0} y={-140} textAnchor="middle" fontFamily="Anton" fontSize={34} fill={INK}>{o.testo || 'TRATTATO DI PACE'}</text>
+          {lines.map((y, i) => <path key={y} d={`M-110,${y} H${-110 + 220 * wr(i)}`} stroke="#8A7A5A" strokeWidth={6} strokeLinecap="round" />)}
+          {[0, 1].map((i) => <path key={i} d={`M${i ? 20 : -120},140 q15,-30 25,0 t25,0 t25,-10 t25,5`} fill="none" stroke={col[i] || (i ? '#D62828' : '#1D5FD1')} strokeWidth={6} strokeLinecap="round"
+            pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - sig(i)} />)}
+          <path d="M-120,160 H-20 M20,160 H120" stroke={INK} strokeWidth={3} />
+        </g>
+      );
+    }
+    case 'stretta': { // stretta di mano (colori = [manica sinistra, manica destra])
+      const sh = Math.sin(frame / 4) * 6;
+      return (
+        <g transform={`translate(0 ${sh})`}>
+          <path d="M-260,40 L-70,-10 L-60,40 L-250,90 Z" fill={col[0] || '#1D5FD1'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M260,40 L70,-10 L60,40 L250,90 Z" fill={col[1] || '#D62828'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-80,-14 Q-20,-50 40,-20 Q70,0 50,30 Q0,60 -70,44 Z" fill="#8D5A3B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M80,-14 Q30,-40 -20,-26 Q-50,-10 -30,20 Q10,50 70,44 Z" fill="#A86E48" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {[-10, 6, 22].map((y) => <path key={y} d={`M-30,${y} Q-10,${y - 6} 10,${y}`} fill="none" stroke={INK} strokeWidth={4} />)}
+        </g>
+      );
+    }
+    case 'bandana': return ( // bandana piegata (colori = [colore])
+      <g transform={`rotate(${Math.sin(frame / 12) * 6})`}>
+        <path d="M-110,-40 Q0,-70 110,-40 L0,90 Z" fill={col[0] || '#1D5FD1'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        {Array.from({length: 9}).map((_, i) => <circle key={i} cx={-60 + (i % 5) * 30 + (i > 4 ? 15 : 0)} cy={-30 + (i > 4 ? 40 : 0) + (i % 2) * 8} r={6} fill="white" opacity={0.85} />)}
+        <path d="M-110,-40 Q-140,-60 -150,-30 M110,-40 Q140,-60 150,-30" fill="none" stroke={col[0] || '#1D5FD1'} strokeWidth={14} strokeLinecap="round" />
+      </g>
+    );
+    case 'note': return <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fontSize={120} fill={col[0] || 'white'} stroke={INK} strokeWidth={4} paintOrder="stroke" transform={`rotate(${Math.sin(frame / 8) * 12}) translate(0 ${Math.sin(frame / 6) * 10})`}>♫</text>;
     case 'soldi': return <g transform="scale(1.4)"><Bag /></g>;
     case 'oro': return (
       <g>{[[-34, 10], [30, 14], [0, -18]].map(([x, y], i) => (
@@ -639,6 +777,7 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
   const c = useStageClock(keys, t0);
   const {frame, k, local, len, sp} = c;
   const cast: CastSpec = keys[0]?.cast || {};
+  const cartone = keys[0]?.stile === 'cartone'; // Gio 18/12: personaggi da cartone animato (Persone.tsx)
   const cur = T(c.cur);
   const prevT = k > 0 ? T(keys[k - 1]) : null;
 
@@ -718,11 +857,25 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
   const zoneX = pt([zoneLon, 0])[0];
   const zsrc = zone || prevT?.zone || null;
 
+  // ---------- sfondo disegnato (Scenari.tsx) al posto della mappa: dissolvenza di 0,5 s tra tappe
+  const bgC = cur.sfondo || null, bgP = prevT?.sfondo || null;
+  const bgSame = !!bgC && !!bgP && JSON.stringify(bgC) === JSON.stringify(bgP);
+  const bgQ = interpolate(local, [0, 0.5], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
+  const mapVis = 1 - (bgC && bgP ? 1 : bgC ? bgQ : bgP ? 1 - bgQ : 0);
+  // la scena si avvicina piano per tutta la tappa (mai ferma), un piccolo stacco quando cambia scena
+  let bgRun = 0;
+  for (let i = k; i >= 0 && JSON.stringify(T(keys[i]).sfondo || null) === JSON.stringify(bgC); i--) bgRun = i;
+  const bgT = c.t - keys[bgRun].start;
+  const bgZoom = 1.04 + Math.min(0.12, bgT * 0.012);
+
   return (
     <AbsoluteFill style={{backgroundColor: '#1F5F8F', overflow: 'hidden'}}>
       <Img src={staticFile('relief.jpg')} style={{position: 'absolute', left: 0, top: 0, width: RW, height: RH, maxWidth: 'none',
         transformOrigin: '0 0', transform: `translate(${rx}px, ${ry}px) scale(${s})`, filter: 'saturate(1.15) brightness(1.02)'}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 36%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5) 100%)'}} />
+      {bgP && !bgSame && mapVis < 0.999 ? <AbsoluteFill style={{opacity: bgC ? 1 : 1 - bgQ}}><Sfondo spec={bgP} frame={frame} zoom={1.04 + Math.min(0.12, (c.t - c.cur.start + 3) * 0.012)} /></AbsoluteFill> : null}
+      {bgC ? <AbsoluteFill style={{opacity: bgSame ? 1 : bgQ}}><Sfondo spec={bgC} frame={frame} zoom={bgZoom} /></AbsoluteFill> : null}
+      {bgC || bgP ? <AbsoluteFill style={{opacity: 1 - mapVis, background: 'radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)'}} /> : null}
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <defs>
           <filter id="omShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.55" /></filter>
@@ -730,6 +883,7 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
           {zsrc ? <><Hatch id="omW" color={zsrc.ovest || '#E0352B'} /><Hatch id="omE" color={zsrc.est || '#1FB24A'} /></> : null}
         </defs>
 
+        <g opacity={mapVis}>
         {feats.map((f, i) => <path key={`b${i}`} d={path(f) || ''} fill="none" stroke="white" strokeOpacity={0.45} strokeWidth={1.8} strokeLinejoin="round" />)}
 
         {zsrc && zoneP > 0.01 ? (
@@ -810,6 +964,8 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
           );
         })}
 
+        </g>
+
         {/* etichette scritte a mano */}
         {[...(cur.etichette || []).map((e) => ({e, here: true})), ...(prevT?.etichette || []).filter((e) => !(cur.etichette || []).find((x) => x.testo === e.testo)).map((e) => ({e, here: false}))].map(({e, here}, i) => {
           const before = !!(prevT?.etichette || []).find((x) => x.testo === e.testo);
@@ -832,11 +988,11 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
           let num: string | undefined;
           const a = Number(o.testo), b = Number(prevO?.testo);
           if (here && prevO && o.testo && prevO.testo && !isNaN(a) && !isNaN(b) && a !== b) num = String(Math.round(interpolate(local, [0.2, 1.2], [b, a], clamp)));
-          return <g key={key} transform={`translate(${x} ${y}) scale(${Math.max(0, p) * (o.scala ?? 1) * zs})`}><Oggetto o={o} frame={frame} num={num} /></g>;
+          return <g key={key} transform={`translate(${x} ${y}) scale(${Math.max(0, p) * (o.scala ?? 1) * zs})`}><Oggetto o={o} frame={frame} num={num} loc={here ? local : 9} /></g>;
         })}
 
         {/* facce dei paesi */}
-        {entries.map((n) => {
+        {mapVis > 0.01 && entries.map((n) => {
           const P = cur.paesi?.[n] ? paeseObj(cur.paesi[n]) : null;
           const Q = prevT?.paesi?.[n] ? paeseObj(prevT.paesi[n]) : null;
           const here = !!P?.faccia, before = !!Q?.faccia;
@@ -872,7 +1028,9 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
         })}
 
         {/* omini */}
-        {chis.map((chi, ci) => {
+        {/* chi dà un pugno o spinge si disegna per ultimo: il braccio e il POW! stanno sopra all'altro */}
+        {[...chis].sort((x, y) => { const w = (c2: string) => (['pugno', 'spinge', 'lancia'].includes(ominoAt(k, c2)?.azione || '') ? 1 : 0); return w(x) - w(y); }).map((chi) => {
+          const ci = chis.indexOf(chi);
           const o = ominoAt(k, chi);
           const ob = k > 0 ? ominoAt(k - 1, chi) : undefined;
           const p = pop(!!o, !!ob, (o?.ritardo ?? 0.15) + ci * 0.12, {damping: 9, stiffness: 150});
@@ -899,11 +1057,24 @@ export const OminiStory: React.FC<ContinuousProps> = ({keys, t0}) => {
           const lines = text.split('\n').length;
           return (
             <g key={chi}>
-              <g transform={`translate(${x} ${y}) scale(${scl})`}>
-                <Omino tipo={look.tipo} colori={look.colori} pelle={look.pelle} barba={look.barba} baffi={look.baffi} capelli={look.capelli}
+              {cartone ? (() => {
+                const pc = posaC(o ? o.azione : undefined, local, o?.azione_da ?? 0.3, len, walking);
+                const sc2 = (me.scala ?? 1) * Math.max(0, p);
+                const hd = manoDavanti(pc);
+                return (
+                  <g transform={`translate(${x} ${y}) scale(${sc2})`}>
+                    {pc.fx === 'velocita' || pc.fx === 'polvere' ? <g transform={`scale(${me.gira ? -1 : 1} 1)`}><Effetto fx={pc.fx} p={pc.fxP || 0} frame={frame} hand={[0, 0]} /></g> : null}
+                    <Persona tipo={look.tipo} colori={look.colori} pelle={look.pelle} capelli={look.capelli} barba={look.barba} baffi={look.baffi}
+                      bandana={look.bandana} cappello={look.cappello} mood={me.umore || 'calm'} flip={me.gira} posa={pc} frame={frame} prop={me.oggetto} />
+                    {pc.fx === 'stelle' ? <g transform="translate(0 -230)"><Effetto fx="stelle" p={pc.fxP || 0} frame={frame} hand={[0, 0]} /></g> : null}
+                    {pc.fx === 'pow' ? <g transform={`translate(${(me.gira ? -1 : 1) * hd[0]} ${hd[1]})`}><Effetto fx="pow" p={pc.fxP || 0} frame={frame} hand={[me.gira ? -80 : 0, 0]} /></g> : null}
+                  </g>
+                );
+              })() : <g transform={`translate(${x} ${y}) scale(${scl})`}>
+                <Omino azione={o ? o.azione : undefined} azT={local} azR={o?.azione_da ?? 0.3} azLen={len} frame={frame} bandana={look.bandana} tipo={look.tipo} colori={look.colori} pelle={look.pelle} barba={look.barba} baffi={look.baffi} capelli={look.capelli}
                   mood={me.umore || 'calm'} bob={walking ? bob * 1.6 + ci : bob * 0.6 + ci} flip={me.gira} prop={me.oggetto} walk={walking} />
-              </g>
-              {text ? <Bubble x={x} y={Math.max(290 + (lines * 64 * 1.08 + 40) / 2, y - 330 * 1.2 * (me.scala ?? 1) - (lines * 64 * 1.08 + 40) / 2 - 44)} text={text} p={bubP} size={64} /> : null}
+              </g>}
+              {text ? <Bubble x={x} y={Math.max(290 + (lines * 64 * 1.08 + 40) / 2, y - (cartone ? 530 : 396) * (me.scala ?? 1) - (lines * 64 * 1.08 + 40) / 2 - 44)} text={text} p={bubP} size={64} /> : null}
             </g>
           );
         })}
