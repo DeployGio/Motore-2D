@@ -1,7 +1,12 @@
 # Regole del motore: si aggiunge, non si cambia
 
-Gio 18/12: il motore è una cassetta degli attrezzi che cresce. Chiunque lo usa (le discussioni dei canali,
-le sessioni notturne) può migliorarlo, ma **solo aggiungendo capacità**. Quello che c'è già non si cambia.
+Gio 18/12: il motore è una cassetta degli attrezzi che cresce. Lo migliorano **solo Gio e le sue sessioni Claude**
+(le discussioni di ogni canale e le sessioni notturne), **solo aggiungendo capacità**. Quello che c'è già non si cambia.
+Proposte da persone esterne (pull request da fork) non si accettano.
+
+Divisione dei compiti: il repo del canale decide **cosa** esce (regole, copioni, config, orari, pubblicazione);
+il motore sa **come** montarlo (attrezzi). Quando una discussione di canale crea un'animazione o una capacità nuova,
+la scrive **direttamente qui** come attrezzo, non nel repo del canale.
 
 ## Cosa si può fare
 
@@ -21,8 +26,10 @@ le sessioni notturne) può migliorarlo, ma **solo aggiungendo capacità**. Quell
 
 ## Come si prova prima di unire
 
-1. Lavoro su un ramo, mai direttamente su `main`, e PR verso `main`.
+1. Lavoro su un ramo del motore (serve il repo DeployGio/motore nella sessione).
 2. Lanciare **Monta i video** con `prova: true` sul ramo, per **ogni** canale di `canali.json`.
 3. I video di prova dei canali che non accendono l'attrezzo nuovo devono restare uguali a prima
-   (stessa durata, stesse scene). Scriverlo nella PR con i link alle anteprime `motore-prova-*`.
-4. Gio unisce la PR.
+   (stessa durata, stesse scene). Il canale che lo accende: controllare l'anteprima `motore-prova-*`.
+4. Se tutto va: push del ramo su `main` del motore, poi accendere l'interruttore nel config/copione del canale.
+   Se qualcosa cambia negli altri canali: non andare su `main`, scrivere il problema a Gio.
+5. Annotare l'attrezzo nuovo (nome, interruttore, chi lo usa) in `docs/scelte-motore.md`.
