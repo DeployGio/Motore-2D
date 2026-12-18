@@ -206,6 +206,7 @@ def _cutout(im):
 
 
 INQUADRATURA = [""]  # Gio 18/12 (attrezzo, config montaggio.inquadratura): "volto" = quadrato centrato sulla faccia, mai teste tagliate
+COPERTINA_ADESIVI = [0]  # Gio 18/12 (attrezzo, config montaggio.copertina_adesivi): quante foto degli adesivi in copertina (1-4)
 POPUP_DOPO_VOLO = [False]  # Gio 18/12 (attrezzo, config montaggio.popup_dopo_volo): l'adesivo esce solo quando la camera è arrivata
 
 
@@ -507,6 +508,17 @@ def cover(segs: list[dict], lines: list[str], out: Path, browser: str | None = N
     if ATLANTE[0]:  # Mappamondo: copertina per format
         fmt = {"vero o falso": "vero_falso", "quiz": "indovina", "indovina": "indovina"}.get(PRESENTAZIONE[0], "classico")
         props = {"image": img, "lines": lines, "tag": "GIRO DEL MONDO", "theme": _theme(), "format": fmt}  # Gio 16/12: copertina per format
+        if COPERTINA_ADESIVI[0]:  # Gio 18/12: in copertina i protagonisti (foto degli adesivi), non solo la mappa
+            srcs = []
+            for sg in segs:
+                for st in sg.get("stops") or []:
+                    for it in st.get("items") or []:
+                        if it.get("src") and not it.get("cut") and it["src"] not in srcs:
+                            srcs.append(it["src"])
+            if srcs:
+                k = min(COPERTINA_ADESIVI[0], 4, len(srcs))
+                step = len(srcs) / k  # sparsi nel video, non solo i primi
+                props["adesivi"] = [srcs[int(i * step)] for i in range(k)]
     else:  # storia: una copertina diversa per ogni fascia
         stile = stile if stile in COVER_TAG else "storia"  # Gio 15/12 notte: una copertina diversa per ogni fascia
         props = {"image": img, "lines": lines, "tag": COVER_TAG[stile], "theme": _theme(), "stile": stile}
@@ -536,6 +548,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     ATLANTE[0] = tipo(cfg) == "atlante"
     INQUADRATURA[0] = str(cfg.get("montaggio", {}).get("inquadratura") or "")
     POPUP_DOPO_VOLO[0] = bool(cfg.get("montaggio", {}).get("popup_dopo_volo"))
+    COPERTINA_ADESIVI[0] = int(cfg.get("montaggio", {}).get("copertina_adesivi") or 0)
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)

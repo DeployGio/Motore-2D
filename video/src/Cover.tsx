@@ -3,7 +3,7 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remoti
 import type {Theme} from './Short';
 
 // stile = fascia del video (Gio 15/12 notte: 3 copertine diverse, canale storia) · format = copertina per format (Gio 16/12, Mappamondo)
-export type CoverProps = {image: string; lines: string[]; tag: string; theme: Theme; stile?: string; format?: 'classico' | 'vero_falso' | 'indovina' | string};
+export type CoverProps = {image: string; lines: string[]; tag: string; theme: Theme; stile?: string; format?: 'classico' | 'vero_falso' | 'indovina' | string; adesivi?: string[]};
 
 export const defaultCover: CoverProps = {
   image: '', lines: ['LE CAROTE', 'ERANO VIOLA'], tag: 'STORIA VERA',
@@ -128,7 +128,7 @@ const CoverStoria: React.FC<CoverProps> = ({image, lines, tag, theme}) => {
 };
 
 // Mappamondo (Gio 16/12): copertina per format (classico, vero o falso, indovina).
-const CoverAtlante: React.FC<CoverProps> = ({image, lines, tag, theme, format = 'classico'}) => {
+const CoverAtlante: React.FC<CoverProps> = ({image, lines, tag, theme, format = 'classico', adesivi}) => {
   const [handle] = useState(() => delayRender('font-cover'));
   useEffect(() => {
     new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat-ExtraBold.ttf')})`, {weight: '800'}).load()
@@ -171,6 +171,7 @@ const CoverAtlante: React.FC<CoverProps> = ({image, lines, tag, theme, format = 
             padding: '14px 34px', borderRadius: 14, letterSpacing: 3, boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>{tag}</span>
         </div>
       ) : null}
+      {adesivi && adesivi.length ? <CoverAdesivi adesivi={adesivi} /> : null}
       <div style={{position: 'absolute', bottom: 330, left: 50, right: 50, textAlign: 'center'}}>
         {lines.map((l, i) => (
           <div key={i} style={{
@@ -182,5 +183,27 @@ const CoverAtlante: React.FC<CoverProps> = ({image, lines, tag, theme, format = 
         ))}
       </div>
     </AbsoluteFill>
+  );
+};
+
+// Gio 18/12 (attrezzo, config copertina_adesivi): in copertina si vedono i protagonisti del video (le foto degli
+// adesivi, 1-4, in cerchi grandi), non solo la mappa. Senza "adesivi" nelle props la copertina resta com'era.
+const CoverAdesivi: React.FC<{adesivi: string[]}> = ({adesivi}) => {
+  const a = adesivi.slice(0, 4);
+  const n = a.length;
+  const S = n === 1 ? 640 : n === 2 ? 470 : 430;
+  const pos: [number, number][] = n === 1 ? [[540, 760]] : n === 2 ? [[290, 720], [790, 800]]
+    : n === 3 ? [[300, 520], [780, 520], [540, 990]] : [[300, 520], [780, 520], [300, 990], [780, 990]];
+  const rot = [-5, 4, 3, -4];
+  return (
+    <>
+      {a.map((src, i) => (
+        <div key={i} style={{position: 'absolute', left: pos[i][0] - S / 2, top: pos[i][1] - S / 2, width: S, height: S,
+          borderRadius: '50%', overflow: 'hidden', border: '14px solid white', boxShadow: '0 18px 46px rgba(0,0,0,0.6)',
+          transform: `rotate(${rot[i]}deg)`, background: '#222'}}>
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        </div>
+      ))}
+    </>
   );
 };

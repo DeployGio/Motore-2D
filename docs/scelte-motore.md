@@ -45,3 +45,6 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
     per le persone una foto senza faccia visibile passa alla ricerca dopo (resta di riserva).
   - `popup_dopo_volo: true`: l'adesivo non esce mentre la camera vola ancora verso il paese (con i nomi a inizio frase
     usciva in volo, fuori dal paese).
+- **Copertina coi protagonisti** (Gio 18/12: "nella copertina non si vedono i calciatori"). Interruttore
+  `montaggio.copertina_adesivi: N` (1-4) nel config del canale: la copertina atlante mostra N foto degli adesivi del video
+  in cerchi grandi sopra la mappa (`CoverAdesivi` in `video/src/Cover.tsx`). Senza, la copertina resta com'era.
