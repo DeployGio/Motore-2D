@@ -205,16 +205,70 @@ def _cutout(im):
     return cut
 
 
+INQUADRATURA = [""]  # Gio 18/12 (attrezzo, config montaggio.inquadratura): "volto" = quadrato centrato sulla faccia, mai teste tagliate
+POPUP_DOPO_VOLO = [False]  # Gio 18/12 (attrezzo, config montaggio.popup_dopo_volo): l'adesivo esce solo quando la camera è arrivata
+
+
+def _volto(im: Image.Image):
+    """La faccia più grande nella foto (x, y, w, h), con il rilevatore YuNet di OpenCV (modello da 230 kB
+    scaricato una volta in ~/.u2net, la cartella dei modelli già in cache nel workflow), o None."""
+    try:
+        import cv2
+        import numpy as np
+        import requests
+        model = Path.home() / ".u2net" / "face_detection_yunet_2023mar.onnx"
+        if not model.exists():
+            model.parent.mkdir(parents=True, exist_ok=True)
+            r = requests.get("https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/"
+                             "face_detection_yunet_2023mar.onnx", timeout=60)
+            r.raise_for_status()
+            model.write_bytes(r.content)
+        a = cv2.cvtColor(np.array(im.convert("RGB")), cv2.COLOR_RGB2BGR)
+        k = min(1.0, 900 / max(a.shape[:2]))
+        if k < 1:
+            a = cv2.resize(a, (int(a.shape[1] * k), int(a.shape[0] * k)))
+        det = cv2.FaceDetectorYN.create(str(model), "", (a.shape[1], a.shape[0]), 0.75)
+        _, fs = det.detect(a)
+        if fs is None or len(fs) == 0:
+            return None
+        x, y, w, h = max(fs, key=lambda f: f[2] * f[3])[:4]
+        if w * h < (min(a.shape[:2]) * 0.05) ** 2:
+            return None  # faccia minuscola (folla, tribuna): non conta
+        return x / k, y / k, w / k, h / k
+    except Exception as e:
+        print(f"Ricerca del volto non riuscita: {e}")
+        return None
+
+
+def _quadrato_migliore(im: Image.Image, persona: bool = False) -> Image.Image:
+    """Quadrato per l'adesivo: centrato sulla faccia se c'è (testa e spalle, niente teste tagliate);
+    senza faccia, per le persone si tiene la parte alta della foto, per le cose il centro."""
+    W0, H0 = im.size
+    f = _volto(im)
+    if f:
+        x, y, w, h = f
+        side = min(min(W0, H0), max(w * 2.8, h * 2.8))
+        cx, cy = x + w / 2, y + h / 2 + h * 0.45  # la faccia un po' sopra il centro: si vedono anche le spalle
+    else:
+        side = min(W0, H0)
+        cx = W0 / 2
+        cy = (side / 2 + (H0 - side) * 0.12) if persona else H0 / 2
+    left = max(0, min(W0 - side, cx - side / 2))
+    top = max(0, min(H0 - side, cy - side / 2))
+    return im.crop((int(left), int(top), int(left + side), int(top + side)))
+
+
 def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
     """Adesivo di un elemento. Gio 18/12: se c'è un pacchetto del montaggio precedente (clipping/pacchetto.py)
     e l'elemento non è cambiato, riusa la stessa foto invece di cercarla di nuovo."""
     from . import pacchetto
-    hit = pacchetto.riusa_foto(el, ritaglio, run, name)
+    chiave = f"{ritaglio}|{INQUADRATURA[0]}" if INQUADRATURA[0] else ritaglio
+    hit = pacchetto.riusa_foto(el, chiave, run, name)
     if hit:
         return hit
     st = _sticker_cerca(el, run, name, ritaglio)
     if st:
-        pacchetto.salva_foto(el, ritaglio, run, st)
+        pacchetto.salva_foto(el, chiave, run, st)
     return st
 
 
@@ -223,6 +277,7 @@ def _sticker_cerca(el: dict, run: Path, name: str, ritaglio: bool = False) -> tu
     (o scontornata, senza sfondo, se lo stile del video è "ritaglio").
     Attrezzi del 18/12 (spenti se il copione non li usa): "file": "File:Nome esatto.jpg" prende proprio quella foto
     di Commons; "nel_titolo": "Lautaro Martínez" accetta solo foto col nome nel titolo del file (persone precise)."""
+    found_ok = None
     first = None  # 15/12 sera: se nessuna foto si scontorna bene, meglio la prima foto giusta in riquadro che una lettera
     # formula B: niente ricerca col nome italiano ("casetta" trovava un paesino), solo le ricerche scritte nel copione
     fonti = ([("file", el["file"])] if el.get("file") else []) + [("cerca", q) for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" or el.get("nel_titolo") else [el.get("nome", "")])]
@@ -242,14 +297,22 @@ def _sticker_cerca(el: dict, run: Path, name: str, ritaglio: bool = False) -> tu
                     p = run / f"{name}.png"
                     cut.save(p)
                     return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", True
+            elif INQUADRATURA[0] == "volto" and (PERSONE[0] or el.get("persona") or el.get("nel_titolo")) and _volto(found[0]) is None:
+                print(f"Adesivo '{el.get('nome')}': nella foto non si vede il volto, provo la ricerca dopo")
+                continue  # Gio 18/12: per le persone serve una foto dove si vede la faccia (la prima resta di riserva)
             else:
+                found_ok = found
                 break
-    found = first
+    found = found_ok or first
     if found:
         im = found[0].convert("RGB")
-        side = min(im.size)
-        left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
-        im = im.crop((left, top, left + side, top + side)).resize((640, 640))
+        if INQUADRATURA[0] == "volto":
+            im = _quadrato_migliore(im, persona=bool(PERSONE[0] or el.get("persona") or el.get("nel_titolo")))
+        else:
+            side = min(im.size)
+            left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
+            im = im.crop((left, top, left + side, top + side))
+        im = im.resize((640, 640))
         p = run / f"{name}.jpg"
         im.save(p, quality=90)
         return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", False
@@ -290,6 +353,10 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
         if st:
             credits.append(st[1])
         t = _word_time(words, el.get("nome", ""), s["start"], end) or first + k * (end - first) / (n + 0.5)
+        if POPUP_DOPO_VOLO[0]:  # come in Globe.tsx: volo di 1 s alla prima tappa, 0,55 s (partenza 0,18 s prima) alle altre
+            dur = end - s["start"]
+            arrivo = min(1.0, dur * 0.4) if idx == 0 else min(0.55, dur * 0.35) - 0.18
+            t = max(t, s["start"] + arrivo + 0.08 + k * 0.25)
         if FORMULA[0] == "B" and idx == 0 and k == 0:
             t = min(t, s["start"] + 1.0)  # formula B: la prima immagine arriva appena il globo atterra sul paese (1 s)
         # entrate a rotazione (Gio 14/12: "varia"): dal nulla, dal cielo, girando, dalla camera; il copione può sceglierla
@@ -467,6 +534,8 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     OMINI[0] = omini
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
+    INQUADRATURA[0] = str(cfg.get("montaggio", {}).get("inquadratura") or "")
+    POPUP_DOPO_VOLO[0] = bool(cfg.get("montaggio", {}).get("popup_dopo_volo"))
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)

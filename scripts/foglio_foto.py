@@ -19,6 +19,9 @@ def foglio(path: Path) -> Path:
     doc = json.loads(path.read_text())
     sc = doc.get("copione", doc)
     pacchetto.NOME[0] = path.stem
+    from clipping.config import load_config
+    m = load_config().get("montaggio", {})
+    rr.INQUADRATURA[0] = str(m.get("inquadratura") or "")
     rr.PERSONE[0] = doc.get("soggetto") == "persone"
     rr.FORMULA[0] = str(sc.get("formula") or doc.get("formula") or "").upper()
     stile = sc.get("stile") or doc.get("stile") or ""

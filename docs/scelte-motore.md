@@ -39,3 +39,9 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
   - "Monta i video" con `prova` + `riprendi`: riusa voce, tempi, ordine delle tappe e foto del montaggio precedente
     dello stesso copione (release privata "pacchetti" del canale, `clipping/pacchetto.py`); rifà solo ciò che è cambiato.
     Il primo montaggio con `riprendi` (o il foglio foto) crea il pacchetto; senza `riprendi` non si salva niente.
+- **Inquadratura sul volto e popup dopo il volo** (Gio 18/12: "teste tagliate", "i pop-up non escono quando li dice").
+  Interruttori nel `config.yaml` del canale, sezione `montaggio`:
+  - `inquadratura: "volto"`: l'adesivo è un quadrato centrato sulla faccia (YuNet di OpenCV, modello in ~/.u2net);
+    per le persone una foto senza faccia visibile passa alla ricerca dopo (resta di riserva).
+  - `popup_dopo_volo: true`: l'adesivo non esce mentre la camera vola ancora verso il paese (con i nomi a inizio frase
+    usciva in volo, fuori dal paese).
