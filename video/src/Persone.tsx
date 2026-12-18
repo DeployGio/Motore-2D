@@ -65,6 +65,11 @@ export const posaC = (az: string | undefined, t: number, r: number, len: number,
     case 'conta_soldi': return {...P, fa: 40, fe: 95 + 12 * Math.sin(u * 14), ba: 35, be: 95};
     case 'telefono': return {...P, fa: 20, fe: 150, head: -4};
     case 'nasconde': return {...P, fa: 30, fe: 140, ba: 20, be: 140, lean: -6, fl: 10, fk: -40, bk: -40, dy: 40};
+    // Gio 18/12: azioni che MOSTRANO quello che dice la voce (programmare, montare un telefono, scrivere, fotografare)
+    case 'programma': return {...P, fa: 50, fe: 40 + 9 * Math.sin(u * 23), ba: 46, be: 44 + 9 * Math.sin(u * 19 + 1), head: 6 + 2 * Math.sin(u * 3), lean: 0, fx: 'scrivania', fxP: u};
+    case 'costruisce': return {...P, fa: 52, fe: 36 + 6 * Math.sin(u * 9), ba: 46, be: 46, head: 10, lean: 0, fx: 'banco', fxP: u};
+    case 'messaggia': return {...P, fa: 30, fe: 100 + 4 * Math.sin(u * 20), ba: 26, be: 104 + 4 * Math.sin(u * 17), head: 12, fx: 'messaggi', fxP: u};
+    case 'fotografa': return {...P, fa: 92, fe: 2, ba: 80, be: 14, head: 2, fx: 'flash', fxP: u};
     case 'barcolla': return {...P, fa: 30, fe: 80, ba: -20, be: 60, lean: 8 + 6 * Math.sin(u * 5), head: 14, ...{fl: 14 * Math.sin(u * 5), bl: -14 * Math.sin(u * 5)}};
     default: return P;
   }
@@ -191,6 +196,52 @@ export const Persona: React.FC<PersonaProps> = ({tipo = 'generico', colori, pell
           {cappello === 'borsalino' || (!cappello && (tipo === 'mafioso' || tipo === 'detective')) ? <g transform="translate(4 -474)"><ellipse cx={0} cy={8} rx={66} ry={12} fill={tipo === 'detective' ? '#8A6D45' : '#1A1A1A'} stroke={INK} strokeWidth={4.5} /><path d="M-38,8 Q-40,-36 -12,-40 Q4,-30 18,-40 Q44,-36 40,8 Z" fill={tipo === 'detective' ? '#9C7C50' : '#222'} stroke={INK} strokeWidth={4.5} /><path d="M-38,0 Q2,8 40,0" stroke={acc === '#F2C14E' ? '#7A1F1F' : acc} strokeWidth={8} fill="none" /></g> : null}
           {!cappello && tipo === 'poliziotto' ? <g transform="translate(4 -472)"><path d="M-46,-20 Q4,-52 54,-20 L44,8 H-38 Z" fill={top} stroke={INK} strokeWidth={4.5} /><path d="M-38,8 H44 L60,22 Q10,28 -30,18 Z" fill="#111" stroke={INK} strokeWidth={4} /><circle cx={6} cy={-14} r={8} fill="#E8C14A" stroke={INK} strokeWidth={2.5} /></g> : null}
         </g>
+        {/* attrezzi delle azioni nuove (davanti al corpo, dietro la mano) */}
+        {p.fx === 'scrivania' || p.fx === 'banco' ? (
+          <g>
+            <rect x={40} y={-296} width={300} height={22} rx={4} fill="#6A4A2E" stroke={INK} strokeWidth={5} />
+            <path d="M60,-274 V-6 M320,-274 V-6" stroke={INK} strokeWidth={10} />
+            {p.fx === 'scrivania' ? (
+              <g>
+                <path d="M120,-300 H270 L262,-296 H128 Z" fill="#3A3D44" stroke={INK} strokeWidth={4} />
+                <g transform="translate(236 -300) rotate(-12)">
+                  <rect x={0} y={-130} width={110} height={130} rx={8} fill="#2A2D34" stroke={INK} strokeWidth={5} />
+                  <rect x={9} y={-121} width={92} height={110} fill="#0A1E14" />
+                  {Array.from({length: 7}).map((_, i) => {
+                    const yy = -24 - ((Math.floor((p.fxP || 0) * 8) + i) % 7) * 14;
+                    return <rect key={i} x={16 + (i % 3) * 6} y={yy} width={20 + ((i * 37 + Math.floor((p.fxP || 0) * 8) * 13) % 56)} height={7} fill={i % 3 === 0 ? '#F2C14E' : '#39FF88'} />;
+                  })}
+                </g>
+              </g>
+            ) : (
+              <g>
+                <rect x={140} y={-330} width={84} height={36} rx={6} fill="#1A1A1A" stroke={INK} strokeWidth={4} />
+                <rect x={148} y={-324} width={68} height={24} fill="#2E7D4F" />
+                {[0, 1, 2, 3].map((i) => <rect key={i} x={153 + i * 16} y={-319} width={10} height={12} fill="#E8C14A" />)}
+                <rect x={232} y={-312} width={70} height={18} rx={3} fill="#2A2A2A" stroke={INK} strokeWidth={3} />
+                <path d="M240,-303 H294" stroke="#888" strokeWidth={4} />
+                {((p.fxP || 0) * 3) % 1 < 0.3 ? Array.from({length: 6}).map((_, i) => <path key={i} d={`M190,-318 l${Math.cos(i) * 26},${-14 - Math.abs(Math.sin(i * 2)) * 22}`} stroke="#FFD94A" strokeWidth={4} strokeLinecap="round" />) : null}
+              </g>
+            )}
+          </g>
+        ) : null}
+        {p.fx === 'messaggi' ? (
+          <g>
+            <rect x={128} y={-372} width={34} height={58} rx={7} fill="#1A1A1A" stroke={INK} strokeWidth={4} />
+            <rect x={133} y={-366} width={24} height={44} fill="#3A5A7A" />
+            {[0, 1].map((k) => { const q = ((p.fxP || 0) * 0.9 + k * 0.5) % 1; return (
+              <g key={k} opacity={1 - q} transform={`translate(${150 + 30 * q} ${-390 - 120 * q})`}>
+                <rect x={-26} y={-16} width={52} height={28} rx={12} fill={k ? '#2E8B57' : '#3D7BE0'} stroke={INK} strokeWidth={3} />
+                <path d="M-14,-2 H14" stroke="white" strokeWidth={4} strokeLinecap="round" />
+              </g>); })}
+          </g>
+        ) : null}
+        {p.fx === 'flash' ? (
+          <g>
+            <rect x={196} y={-410} width={26} height={46} rx={6} fill="#1A1A1A" stroke={INK} strokeWidth={4} />
+            {((p.fxP || 0) % 1.1) < 0.18 ? <circle cx={222} cy={-404} r={60} fill="white" opacity={0.85} /> : null}
+          </g>
+        ) : null}
         {/* braccio davanti */}
         <Limb pts={armF} w={24} col={sleeve} />
         {hand(armF)}

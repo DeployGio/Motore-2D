@@ -29,6 +29,8 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
 - Voce e popup di Mappamondo anche su Storia: già attivi con questa base, da guardare nei video di prova.
 - Blocco qualità e varietà degli argomenti anche per Storia (`video.blocco_qualita: true`).
 - Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.
+- 18/12 (Storia/Clipping, Gio a voce): interruttore `"omini": {"entrata": false}` nel copione = niente "volo dal globo" (né il
+  suo suono), il video parte subito dalla prima scena. Senza il campo resta tutto come prima.
 
 ## Regia del testo (18/12, Gio: "ogni idea con il racconto migliore, ma per Mappamondo non serve")
 - Attrezzo: `scripts/regia_testo.py` (0 crediti) + procedura `docs/regia-testo.md`: prima capire che video è (dai copioni del

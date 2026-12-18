@@ -25,6 +25,7 @@ export type ShortProps = {
   countries: string;
   // Gio 18/12: alla fine il video si riavvolge (animazione all'indietro) fino al primo fotogramma della storia
   riavvolgi?: {da: number; a: number; verso?: number} | null;
+  senzaEntrata?: boolean; // Gio 18/12 (Storia): niente volo dal globo all'inizio
 };
 
 export const defaultProps: ShortProps = {
@@ -163,7 +164,7 @@ const Rewind: React.FC<{r: NonNullable<ShortProps['riavvolgi']>; children: React
   );
 };
 
-export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries, riavvolgi}) => {
+export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries, riavvolgi, senzaEntrata}) => {
   useFont();
   const {fps} = useVideoConfig();
   const bl = blocks(segments);
@@ -183,7 +184,7 @@ export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, c
           </Sequence>
         );
       })}
-      {omini ? <Entrata accent={theme.gold} accent2={theme.red} target={(segments[0] as any)?.spec?.camera || null} /> : null}
+      {omini && !senzaEntrata ? <Entrata accent={theme.gold} accent2={theme.red} target={(segments[0] as any)?.spec?.camera || null} /> : null}
     </>
   );
   return (
