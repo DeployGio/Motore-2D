@@ -207,6 +207,10 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
     if ready_path and ready_doc.get("ordine"):
         sc["_ordine_doc"] = ready_doc.get("ordine")
     _mescola_tappe(sc)
+    from . import pacchetto  # Gio 18/12: rimontaggio che riusa quello che non cambia (acceso solo con MOTORE_PACCHETTI)
+    pacchetto.NOME[0] = ready_path.stem if ready_path else ""
+    pacchetto.riusa_ordine(sc)
+    pacchetto.salva_ordine(sc)
     run.set(titolo=sc["titolo"], descrizione=sc["descrizione"], tag=sc["tag"],
             testo=" ".join(s["testo"] for s in sc["scene"]),
             ricerche_clip=[s["ricerca_video"] for s in sc["scene"]],
@@ -248,12 +252,18 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
             voce = cfg["voce"]["edge_voce"]
         run.set(voce_edge=voce)
         print(f"Voce: {voce}")
-        with run.step("voce"):
-            cfg["_pronuncia"] = sc.get("pronuncia") or {}
-            voice, timed = tts.synthesize(cfg, sc["scene"], out)
+        cfg["_pronuncia"] = sc.get("pronuncia") or {}
+        gia = pacchetto.riusa_voce(cfg, sc["scene"], out)
+        if gia:
+            voice, timed, words = gia
+        else:
+            with run.step("voce"):
+                voice, timed = tts.synthesize(cfg, sc["scene"], out)
         run.set(durata_video_s=round(timed[-1]["end"] + 0.6, 1))
         with run.step("sottotitoli"):
-            words = tts.word_timestamps(cfg, voice, timed)
+            if not gia:
+                words = tts.word_timestamps(cfg, voice, timed)
+                pacchetto.salva_voce(cfg, sc["scene"], voice, timed, words)
             ass = captions.build_ass(cfg, words, out)
         problemi_visual = []
         video = None

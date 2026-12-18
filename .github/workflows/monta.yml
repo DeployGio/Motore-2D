@@ -21,6 +21,14 @@ on:
       copione:
         description: "Solo il copione pronto il cui nome contiene questo testo"
         default: ""
+      riprendi:
+        description: "Con prova: riusa voce, ordine e foto del montaggio precedente dello stesso copione; rifà solo ciò che è cambiato"
+        type: boolean
+        default: false
+      solo_foto:
+        description: "Con prova: cerca solo le foto e crea il foglio foto-<copione>.jpg in anteprime, senza montare (pochi minuti)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -107,14 +115,14 @@ jobs:
           pip install -r requirements.txt
 
       - uses: actions/setup-node@v4
-        if: steps.switch.outputs.on == 'true'
+        if: steps.switch.outputs.on == 'true' && !inputs.solo_foto
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: video/package-lock.json
 
       - name: Remotion
-        if: steps.switch.outputs.on == 'true'
+        if: steps.switch.outputs.on == 'true' && !inputs.solo_foto
         working-directory: video
         run: npm ci --no-audit --no-fund && npx remotion browser ensure
 
@@ -143,8 +151,33 @@ jobs:
           done
           ls /tmp/prova
 
+      - name: Pacchetti del montaggio precedente (riprendi)
+        # Gio 18/12: rimontare un video rifacendo solo quello che cambia. I pacchetti stanno nella release privata
+        # "pacchetti" del canale (uno per copione: voce, tempi, ordine tappe, foto).
+        if: steps.switch.outputs.on == 'true' && inputs.prova != '' && (inputs.riprendi || inputs.solo_foto)
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ matrix.canale.repo }}
+        run: |
+          mkdir -p /tmp/pacchetti
+          for f in /tmp/prova/*.json; do
+            n=$(basename "$f" .json)
+            if gh release download pacchetti -p "$n.tar.gz" -D /tmp --clobber 2>/dev/null; then
+              tar -xzf "/tmp/$n.tar.gz" -C /tmp/pacchetti && echo "Pacchetto trovato: $n"
+            else
+              echo "Nessun pacchetto per $n: si parte da zero"
+            fi
+          done
+
+      - name: Foglio foto (senza montare)
+        if: steps.switch.outputs.on == 'true' && inputs.prova != '' && inputs.solo_foto
+        env:
+          CANALE_DIR: ${{ github.workspace }}/canale
+          MOTORE_PACCHETTI: /tmp/pacchetti
+        run: python scripts/foglio_foto.py /tmp/prova/*.json
+
       - name: Monta
-        if: steps.switch.outputs.on == 'true'
+        if: steps.switch.outputs.on == 'true' && !inputs.solo_foto
         env:
           CANALE_DIR: ${{ github.workspace }}/canale
           MOTORE_TIPO: ${{ matrix.canale.motore }}  # se il config del canale non dice canale.motore
@@ -153,6 +186,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PROVA: ${{ inputs.prova }}
           MOTORE_PROVA: ${{ inputs.prova != '' && '1' || '' }}
+          MOTORE_PACCHETTI: ${{ inputs.prova != '' && '/tmp/pacchetti' || '' }}
           QUANTI: ${{ inputs.quanti }}
           COPIONE: ${{ inputs.copione }}
         run: |
@@ -181,6 +215,20 @@ jobs:
           done
           exit 1
 
+      - name: Salva pacchetti (release privata "pacchetti" del canale)
+        if: always() && steps.switch.outputs.on == 'true' && inputs.prova != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ matrix.canale.repo }}
+        run: |
+          [ -d /tmp/pacchetti ] || exit 0
+          shopt -s nullglob
+          files=()
+          for d in /tmp/pacchetti/*/; do n=$(basename "$d"); tar -czf "/tmp/$n.tar.gz" -C /tmp/pacchetti "$n"; files+=("/tmp/$n.tar.gz"); done
+          [ ${#files[@]} -eq 0 ] && exit 0
+          gh release view pacchetti >/dev/null 2>&1 || gh release create pacchetti --title "Pacchetti dei video" --notes "Voce, tempi, ordine e foto di ogni copione montato in prova: servono a rimontare rifacendo solo ciò che cambia." --prerelease
+          gh release upload pacchetti "${files[@]}" --clobber
+
       - name: Anteprime (release privata "anteprime" del canale)
         if: always() && steps.switch.outputs.on == 'true'
         env:
@@ -195,6 +243,7 @@ jobs:
             d=$(basename "$(dirname "$v")"); cp "$v" "/tmp/$pre$d.mp4"; files+=("/tmp/$pre$d.mp4")
             c="$(dirname "$v")/copertina.jpg"; [ -f "$c" ] && { cp "$c" "/tmp/$pre$d.jpg"; files+=("/tmp/$pre$d.jpg"); }
           done
+          for f in canale/output/foto-*.jpg; do cp "$f" "/tmp/$(basename "$f")"; files+=("/tmp/$(basename "$f")"); done
           [ ${#files[@]} -eq 0 ] && exit 0
           gh release view anteprime >/dev/null 2>&1 || gh release create anteprime --title "Anteprime video" --notes "Video montati (anche quelli non caricati)." --prerelease
           gh release upload anteprime "${files[@]}" --clobber

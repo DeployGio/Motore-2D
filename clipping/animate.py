@@ -321,7 +321,51 @@ def titolo_fuori_tema(title: str, query: str) -> str:
     return ""
 
 
-def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bool = False) -> tuple[Image.Image, str] | None:
+def _senza_accenti(t: str) -> str:
+    import unicodedata
+    t = t.replace("ı", "i").replace("ł", "l").replace("ø", "o").replace("đ", "d")
+    return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
+
+
+def _nel_titolo(title: str, nome: str) -> bool:
+    """Vero se tutte le parole di "nome" (senza accenti) sono nel titolo del file."""
+    t = _senza_accenti(title)
+    return all(w in t for w in re.findall(r"\w+", _senza_accenti(nome)) if len(w) > 1)
+
+
+def commons_file(title: str) -> tuple[Image.Image, str] | None:
+    """18/12: una foto precisa di Commons dal nome del file ("File:..."), senza ricerca. Solo licenze libere."""
+    try:
+        title = title if title.lower().startswith("file:") else f"File:{title}"
+        for attempt in range(4):
+            r = _wm_get("https://commons.wikimedia.org/w/api.php", timeout=30, params={
+                "action": "query", "format": "json", "titles": title, "prop": "imageinfo",
+                "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600})
+            r.raise_for_status()
+            if not r.json().get("error"):
+                break
+            import time
+            time.sleep(3 + 3 * attempt)
+        pg = next(iter(r.json().get("query", {}).get("pages", {}).values()), {})
+        ii = (pg.get("imageinfo") or [{}])[0]
+        lic = (ii.get("extmetadata", {}).get("LicenseShortName", {}) or {}).get("value", "")
+        if not ii.get("url") or not any(k in lic.lower() for k in ("cc", "public domain", "pd")):
+            print(f"Commons: file '{title}' non trovato o senza licenza libera")
+            return None
+        img = _wm_get(ii.get("thumburl") or ii["url"], timeout=60)
+        img.raise_for_status()
+        pic = Image.open(io.BytesIO(img.content)).convert("RGB")
+        if pic.width < 1200:
+            pic = pic.resize((1200, int(pic.height * 1200 / pic.width)), Image.LANCZOS)
+        pic = pic.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=3))
+        print(f"Commons: file scelto nel copione {pg.get('title', title)} ({lic})")
+        return pic, f"{pg.get('title', title)} ({lic})"
+    except Exception as e:
+        print(f"Wikimedia Commons: file '{title}' non scaricato: {e}")
+    return None
+
+
+def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bool = False, nel_titolo: str = "") -> tuple[Image.Image, str] | None:
     """Cerca su Wikimedia Commons un'immagine D'EPOCA (dipinto, incisione, foto storica):
     scarta le foto moderne guardando la data dell'opera e, tra i candidati, sceglie con CLIP
     quello che somiglia di più a ciò che si deve vedere (scarta quelli fuori tema)."""
@@ -345,6 +389,8 @@ def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bo
             ii = (pg.get("imageinfo") or [{}])[0]
             if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 700:
                 continue
+            if nel_titolo and not _nel_titolo(pg.get("title", ""), nel_titolo):
+                continue  # 18/12: persona precisa, il suo nome deve stare nel titolo del file
             ft = titolo_fuori_tema(pg.get("title", ""), f"{query} {check}")
             if ft:
                 print(f"Commons '{query}': scartata {pg.get('title')} (nel nome c'è '{ft}')")

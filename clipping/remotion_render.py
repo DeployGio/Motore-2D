@@ -206,14 +206,34 @@ def _cutout(im):
 
 
 def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
+    """Adesivo di un elemento. Gio 18/12: se c'è un pacchetto del montaggio precedente (clipping/pacchetto.py)
+    e l'elemento non è cambiato, riusa la stessa foto invece di cercarla di nuovo."""
+    from . import pacchetto
+    hit = pacchetto.riusa_foto(el, ritaglio, run, name)
+    if hit:
+        return hit
+    st = _sticker_cerca(el, run, name, ritaglio)
+    if st:
+        pacchetto.salva_foto(el, ritaglio, run, st)
+    return st
+
+
+def _sticker_cerca(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
     """Mappamondo: foto libera (anche moderna) di un elemento, ritagliata quadrata per l'adesivo
-    (o scontornata, senza sfondo, se lo stile del video è "ritaglio")."""
+    (o scontornata, senza sfondo, se lo stile del video è "ritaglio").
+    Attrezzi del 18/12 (spenti se il copione non li usa): "file": "File:Nome esatto.jpg" prende proprio quella foto
+    di Commons; "nel_titolo": "Lautaro Martínez" accetta solo foto col nome nel titolo del file (persone precise)."""
     first = None  # 15/12 sera: se nessuna foto si scontorna bene, meglio la prima foto giusta in riquadro che una lettera
     # formula B: niente ricerca col nome italiano ("casetta" trovava un paesino), solo le ricerche scritte nel copione
-    for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
+    fonti = ([("file", el["file"])] if el.get("file") else []) + [("cerca", q) for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" or el.get("nel_titolo") else [el.get("nome", "")])]
+    for tipo_fonte, q in fonti:
         if not q:
             continue
-        found = animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
+        if tipo_fonte == "file":
+            found = animate.commons_file(q)
+        else:
+            found = animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")),
+                                          nel_titolo=el.get("nel_titolo", ""))
         if found:
             first = first or found
             if ritaglio:

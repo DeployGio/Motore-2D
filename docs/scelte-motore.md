@@ -29,3 +29,13 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
 - Voce e popup di Mappamondo anche su Storia: già attivi con questa base, da guardare nei video di prova.
 - Blocco qualità e varietà degli argomenti anche per Storia (`video.blocco_qualita: true`).
 - Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.
+
+## Attrezzi aggiunti
+- **Foto precise e rimontaggio veloce** (Gio 18/12, dopo il video Serie A rifatto 4 volte). Tutti spenti se non usati:
+  - elemento `"file": "File:Nome esatto.jpg"`: prende proprio quella foto di Commons, senza ricerca.
+  - elemento `"nel_titolo": "Nome Cognome"`: accetta solo foto con quel nome nel titolo del file (persone precise;
+    niente ripiego sul nome breve, meglio nessuna foto che la persona sbagliata).
+  - "Monta i video" con `prova` + `solo_foto`: cerca solo le foto e mette `foto-<copione>.jpg` in "anteprime" (pochi minuti).
+  - "Monta i video" con `prova` + `riprendi`: riusa voce, tempi, ordine delle tappe e foto del montaggio precedente
+    dello stesso copione (release privata "pacchetti" del canale, `clipping/pacchetto.py`); rifà solo ciò che è cambiato.
+    Ogni montaggio di prova salva il suo pacchetto.
