@@ -31,3 +31,7 @@ scrive i copioni per **tutti i canali elencati in `canali.json`**, uno dopo l'al
 repo (`docs/claude-qui.md`). Per un canale nuovo basta aggiungerlo a `canali.json`: monta e notte lo prendono da soli.
 Un canale con `"notte": false` viene montato ma la notte lo salta (per esempio se ha ancora un suo compito notturno).
 
+**Giro di miglioramento (ogni 3 giorni, dentro la notte unica):** guarda i nostri numeri e gli Short più visti dei
+canali simili (workflow "Studia i concorrenti", 0 crediti) e fa un solo cambio per canale più al massimo un attrezzo
+nuovo nel motore. Regole in `docs/giro-miglioramento.md`, ogni quanto in `giro.json`.
+

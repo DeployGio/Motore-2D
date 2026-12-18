@@ -3,12 +3,48 @@
   "nome": "storia",
   "repo": "DeployGio/clipping",
   "repo_nome": "clipping",
-  "motore": "omini"
+  "motore": "omini",
+  "studio": {
+   "ricerche": [
+    "mafia storia vera #shorts",
+    "narcos storia vera #shorts",
+    "pablo escobar #shorts",
+    "cosa nostra #shorts",
+    "rapina del secolo #shorts",
+    "colpo milionario storia vera #shorts",
+    "true crime italiano #shorts",
+    "storie criminali vere #shorts",
+    "truffa incredibile storia vera #shorts",
+    "cartel history #shorts",
+    "mafia history #shorts",
+    "famous heist #shorts",
+    "true crime story #shorts",
+    "how they got caught criminal #shorts"
+   ]
+  }
  },
  {
   "nome": "mappamondo",
   "repo": "DeployGio/Mappamondo",
   "repo_nome": "Mappamondo",
-  "motore": "atlante"
+  "motore": "atlante",
+  "studio": {
+   "ricerche": [
+    "ogni paese #shorts",
+    "paesi del mondo curiosità #shorts",
+    "mappa del mondo #shorts",
+    "quiz geografia #shorts",
+    "indovina il paese #shorts",
+    "every country #shorts",
+    "map of every country #shorts",
+    "geography facts #shorts",
+    "guess the country #shorts",
+    "countries ranked #shorts",
+    "what every country is famous for #shorts",
+    "chaque pays #shorts",
+    "cada país #shorts",
+    "jedes land #shorts"
+   ]
+  }
  }
 ]

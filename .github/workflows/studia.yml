@@ -1,0 +1,80 @@
+name: Studia i concorrenti
+
+# Giro di miglioramento (Gio 18/12). Per ogni canale in canali.json con il campo "studio": cerca gli Short più visti
+# dei canali simili (solo elenchi pubblici e miniature, nessun video scaricato, 0 crediti, 0 quota YouTube API)
+# e li salva in data/studio/ DEL CANALE. Lo lancia la notte unica nelle notti di giro (docs/giro-miglioramento.md).
+on:
+  workflow_dispatch:
+    inputs:
+      canale:
+        description: "Solo questo canale (storia, mappamondo). Vuoto = tutti"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  canali:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          SOLO: ${{ inputs.canale }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          solo = os.environ.get("SOLO", "").strip().lower()
+          c = [{"nome": x["nome"], "repo": x["repo"], "repo_nome": x["repo_nome"]} for x in json.load(open("canali.json"))
+               if x.get("studio") and (not solo or x["nome"] == solo)]
+          print("lista=" + json.dumps(c))
+          PY
+
+  studia:
+    needs: canali
+    if: needs.canali.outputs.lista != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        canale: ${{ fromJson(needs.canali.outputs.lista) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Chiave per il repo del canale
+        id: token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: 6273695  # GitHub App "motore-deploygio" (non è un segreto)
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: DeployGio
+          repositories: ${{ matrix.canale.repo_nome }}
+      - uses: actions/checkout@v4
+      - name: Repo del canale
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.canale.repo }}
+          token: ${{ steps.token.outputs.token }}
+          path: canale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -U yt-dlp
+      - name: Studia
+        env:
+          CANALE_DIR: ${{ github.workspace }}/canale
+        run: python scripts/studia_concorrenti.py "${{ matrix.canale.nome }}"
+      - name: Salva nel repo del canale
+        working-directory: canale
+        run: |
+          git config user.name "motore-deploygio[bot]"
+          git config user.email "motore-deploygio[bot]@users.noreply.github.com"
+          git add data/studio
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Studio dei canali simili (giro di miglioramento)"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep $((i*5))
+          done
+          exit 1
