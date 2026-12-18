@@ -46,27 +46,23 @@ def salva_ordine(sc: dict) -> None:
 
 
 def riusa_ordine(sc: dict) -> bool:
-    """Rimette le tappe nell'ordine del montaggio precedente. Le tappe nuove vanno prima dell'ultima."""
+    """Rimette le tappe di mezzo nell'ordine del montaggio precedente. Prima e ultima tappa restano quelle del copione;
+    le tappe nuove vanno prima dell'ultima."""
     d = _dir()
     f = d / "ordine.json" if d else None
     if not f or not f.exists():
         return False
     old = json.loads(f.read_text())
     sce = sc.get("scene", [])
-    if len(sce) < 3:
+    if len(sce) < 4 or sc.get("ordine") == "fisso":
         return False
     pos = {k: i for i, k in enumerate(old)}
-    note, nuove = [s for s in sce if _chiave(s) in pos], [s for s in sce if _chiave(s) not in pos]
+    mid = sce[1:-1]
+    note, nuove = [s for s in mid if _chiave(s) in pos], [s for s in mid if _chiave(s) not in pos]
     note.sort(key=lambda s: pos[_chiave(s)])
-    ultima = sce[-1]
-    if ultima in note and nuove:
-        note.remove(ultima)
-        note += nuove + [ultima]
-    else:
-        note += nuove
-    sc["scene"] = note
+    sc["scene"] = [sce[0]] + note + nuove + [sce[-1]]
     print("Pacchetto: ordine tappe del montaggio precedente: " + " > ".join(
-        ((s.get("visuals") or [{}])[0].get("luogo1") or {}).get("nome", "?") for s in note))
+        ((s.get("visuals") or [{}])[0].get("luogo1") or {}).get("nome", "?") for s in sc["scene"]))
     return True
 
 
