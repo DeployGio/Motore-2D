@@ -6,8 +6,11 @@ Procedura completa: docs/regia-testo.md. Due comandi, dal repo del canale:
          la traccia della regia da compilare dopo una ricerca breve.
   CANALE_DIR=$PWD python3 <motore>/scripts/regia_testo.py controlla data/copioni_pronti/FILE.json [...]
       -> avvisi sul racconto (mai errori: esce sempre con 0, non blocca niente).
-Interruttore (Gio 18/12: "per Mappamondo non serve, per storia sì"): `regia_testo: true` nel config.yaml del canale.
-Spento = il comando dice solo "spento" e non fa niente. Ricerca UNA volta per tipo di storia, salvata come ricetta in
+  CANALE_DIR=$PWD python3 <motore>/scripts/regia_testo.py impara
+      -> riscrive data/regia/canale.md: come racconta il canale, imparato dai suoi copioni (il dossier lo crea da solo).
+Interruttore `regia_testo` nel config.yaml del canale (Gio 18/12): "su_misura" (o true) = regia per ogni idea, come
+Storia; "fisso" = il canale sa già come raccontare (Mappamondo): il motore impara il suo modo e lo tiene, niente ricerca.
+Senza la riga = spento, il comando non fa niente. Ricerca UNA volta per tipo di storia, salvata come ricetta in
 data/regia/<tipo>.md del canale e riusata per tutti i video di quel tipo (consistenza, pochi minuti, 0 crediti API).
 """
 from __future__ import annotations
@@ -77,45 +80,71 @@ def _cfg() -> dict:
     return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
 
 
-def acceso() -> bool:
-    return _cfg().get("regia_testo") is True
+def modo() -> str:
+    """"su_misura" (regia per ogni idea, ricette per tipo di storia), "fisso" (il canale ha già il suo modo), "" = spento."""
+    v = _cfg().get("regia_testo")
+    return "su_misura" if v is True or v == "su_misura" else ("fisso" if v == "fisso" else "")
+
+
+def stile(cs: list[dict]) -> str:
+    """Come scrive davvero il canale, letto dai suoi copioni: è la ricetta del canale (data/regia/canale.md)."""
+    ch = _cfg().get("canale") or {}
+    vid = _cfg().get("video") or {}
+    r = ["# Come racconta questo canale (imparato dai suoi copioni)", ""]
+    for k in ("nicchia", "tono", "pubblico", "lingua", "motore"):
+        if ch.get(k):
+            r.append(f"- {k}: {ch[k]}")
+    if vid.get("durata_secondi"):
+        r.append(f"- durata del parlato: {vid['durata_secondi']} s")
+    if not cs:
+        r.append("- nessun copione ancora: canale nuovo, parti da nicchia e tono")
+        return "\n".join(r)
+    formati = Counter(str(d.get("formato") or d.get("fascia") or "?") for d in cs)
+    scene = [len(d["copione"]["scene"]) for d in cs]
+    parole = [sum(len(s.get("testo", "").split()) for s in d["copione"]["scene"]) for d in cs]
+    tutte = [f for d in cs for s in d["copione"]["scene"] for f in _frasi(s.get("testo", ""))]
+    r += [f"- formati: {', '.join(f'{k} ×{v}' for k, v in formati.most_common())}",
+          f"- scene per video: {min(scene)}-{max(scene)}; parole per video: {min(parole)}-{max(parole)} "
+          f"(~{round(sum(parole) / max(1, sum(scene)))} per scena, ~{round(sum(len(f.split()) for f in tutte) / max(1, len(tutte)))} per frase)",
+          f"- domande allo spettatore: {sum(f.endswith('?') for f in tutte)} su {len(tutte)} frasi; "
+          f"pause quiz ⏱: {'sì' if any('⏱' in s.get('testo', '') for d in cs for s in d['copione']['scene']) else 'no'}",
+          "", "## Esempi (inizio -> fine)"]
+    for d in cs[-5:]:
+        sc = d["copione"]["scene"]
+        r.append(f"- {d['copione'].get('titolo', '')} ({d.get('formato', '')})\n  inizio: {sc[0].get('testo', '')[:120]}\n"
+                 f"  fine:   {sc[-1].get('testo', '')[:120]}")
+    return "\n".join(r)
+
+
+def impara(forza: bool = False) -> Path:
+    """Salva (o aggiorna con forza) la ricetta del canale in data/regia/canale.md."""
+    f = ROOT / "data" / "regia" / "canale.md"
+    if forza or not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(stile(_copioni()) + "\n", encoding="utf-8")
+    return f
 
 
 def dossier(idea: str) -> None:
-    cfg = _cfg()
-    ch, vid = cfg.get("canale") or {}, cfg.get("video") or {}
-    print("# 1. CHE VIDEO È (dal canale)")
-    for k in ("nicchia", "tono", "pubblico", "lingua", "motore"):
-        if ch.get(k):
-            print(f"- {k}: {ch[k]}")
-    if vid.get("durata_secondi"):
-        print(f"- durata del parlato: {vid['durata_secondi']} s")
+    ch = _cfg().get("canale") or {}
     cs = _copioni()
-    if cs:
-        formati = Counter(str(d.get("formato") or d.get("fascia") or "?") for d in cs)
-        scene = [len(d["copione"]["scene"]) for d in cs]
-        parole = [sum(len(s.get("testo", "").split()) for s in d["copione"]["scene"]) for d in cs]
-        print(f"\n# TIPO DI TESTO CHE IL CANALE FA DAVVERO (ultimi {len(cs)} copioni)")
-        print(f"- formati: {', '.join(f'{k} ×{v}' for k, v in formati.most_common())}")
-        print(f"- scene per video: {min(scene)}-{max(scene)}; parole per video: {min(parole)}-{max(parole)} "
-              f"(~{round(sum(parole) / max(1, sum(scene)))} per scena)")
-        print("- come iniziano e finiscono:")
-        for d in cs[-4:]:
-            sc = d["copione"]["scene"]
-            print(f"  · {d['copione'].get('titolo', '')}\n    inizio: {sc[0].get('testo', '')[:110]}\n"
-                  f"    fine:   {sc[-1].get('testo', '')[:110]}")
-        con_regia = sum(1 for d in cs if d["copione"].get("regia"))
-        print(f"- copioni con regia: {con_regia}/{len(cs)}")
-    else:
-        print("\n(nessun copione trovato in data/: canale nuovo, parti da nicchia e tono)")
+    f = impara()
+    print("# 1. CHE VIDEO È (ricetta del canale: data/regia/canale.md, il motore la impara da solo dai copioni)\n")
+    print(f.read_text(encoding="utf-8"))
+    if modo() == "fisso":
+        print("\n# QUESTO CANALE HA GIÀ IL SUO MODO DI RACCONTARE")
+        print("Segui la ricetta del canale qui sopra: stessa forma, stesso ritmo, stessa lunghezza. Niente ricerca e")
+        print("niente forma nuova: cambiano solo i contenuti dell'idea" + (f" ({idea})" if idea else "") + ".")
+        print("Nessun campo nuovo nel copione: le regole del canale restano quelle di sempre.")
+        return
     testo_tipo = " ".join([idea, str(ch.get("nicchia", "")), " ".join(str(d.get("formato", "")) for d in cs[-3:])]).lower()
-    adatte = [f for pat, f in FORME if re.search(pat, idea.lower())] or [f for pat, f in FORME if re.search(pat, testo_tipo)]
+    adatte = [x for pat, x in FORME if re.search(pat, idea.lower())] or [x for pat, x in FORME if re.search(pat, testo_tipo)]
     print("\n# 2. L'IDEA" + (f": {idea}" if idea else ""))
     print("Rispondi in una riga: domanda dopo la prima frase / risposta finale / emozione / cosa la rende diversa.")
-    ricette = sorted((ROOT / "data" / "regia").glob("*.md"))
+    ricette = [r for r in sorted((ROOT / "data" / "regia").glob("*.md")) if r.name != "canale.md"]
     print("\n# 3. RICETTA DEL TIPO DI STORIA (ricerca solo se manca)")
     if ricette:
-        print("Ricette già pronte per questo canale: se una va bene per l'idea, USALA e adatta solo i dettagli (niente ricerca):")
+        print("Ricette già pronte: se una va bene per l'idea, USALA e adatta solo i dettagli (niente ricerca):")
         for r in ricette:
             righe = r.read_text(encoding="utf-8").strip().splitlines()
             print(f"- data/regia/{r.name}: {righe[0].lstrip('# ') if righe else ''}")
@@ -123,8 +152,8 @@ def dossier(idea: str) -> None:
     print(f"(es. \"{idea or 'argomento'}\" shorts / reel / storia raccontata), annota il meccanismo (da dove partono, cosa")
     print("nascondono fino a quando, come chiudono), non le frasi, e salvalo in data/regia/<tipo>.md per i prossimi video.")
     print("\n# 4. FORME CHE PROBABILMENTE SERVONO (scegli tu, o un'altra se la storia lo chiede)")
-    for f in (adatte or [f for _, f in FORME])[:3]:
-        print(f"- {f}")
+    for x in (adatte or [x for _, x in FORME])[:3]:
+        print(f"- {x}")
     print("\n# 5. REGIA DA METTERE NEL COPIONE (campo \"regia\")")
     print(json.dumps({"tipo_video": "", "domanda": "", "risposta": "", "emozione": "", "forma": "",
                       "perche_questa_forma": "", "dalla_ricerca": [], "agganci_provati": ["", "", ""],
@@ -140,6 +169,9 @@ def controlla(path: Path) -> list[str]:
         return ["nessuna scena"]
     av = []
     regia = c.get("regia") or {}
+    fisso = modo() == "fisso"
+    if fisso:  # il canale ha già il suo modo (regole sue): il motore non chiede né cambia niente
+        return av
     if not regia:
         av.append("manca \"regia\": prima capire domanda, risposta, emozione e forma (docs/regia-testo.md)")
     else:
@@ -148,7 +180,7 @@ def controlla(path: Path) -> list[str]:
                 av.append(f"regia: manca '{k}'")
         if len([a for a in regia.get("agganci_provati", []) if str(a).strip()]) < 3:
             av.append("regia: prova almeno 3 agganci diversi e tieni il migliore")
-    forma = str(regia.get("forma", "")).lower() + " " + str(d.get("formato", "")).lower()
+    forma = ("giro " if fisso else "") + str(regia.get("forma", "")).lower() + " " + str(d.get("formato", "")).lower()
     a_tappe = bool(re.search(r"giro|classifica|quiz|indovina|vero|falso|paese|regione|atlante", forma))
     frasi = [f for s in scene for f in _frasi(s)]
     if RIEMPITIVI.search(scene[0].strip()):
@@ -164,7 +196,7 @@ def controlla(path: Path) -> list[str]:
         nude = [s for s in scene[1:-1] if len(s.split()) < 6]
         if len(nude) > len(scene) // 2:
             av.append("molte tappe sono solo un nome: dai a ogni tappa il suo perché, un contrasto o un dettaglio vero")
-        if not regia.get("domanda"):
+        if not regia.get("domanda") and not fisso:
             av.append("giro/quiz senza una domanda che leghi le tappe: quale sorpresa tiene lo spettatore fino all'ultima?")
     cta = str((_cfg().get("canale") or {}).get("cta_finale", ""))
     fine = " ".join(scene[-2:])
@@ -187,11 +219,15 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("dossier")
     p.add_argument("--idea", default="")
+    p = sub.add_parser("impara")
     p = sub.add_parser("controlla")
     p.add_argument("file", nargs="+")
     a = ap.parse_args()
-    if not acceso():
-        print("regia del testo spenta per questo canale (regia_testo: true nel config.yaml per accenderla)")
+    if not modo():
+        print("regia del testo spenta per questo canale (regia_testo: su_misura o fisso nel config.yaml per accenderla)")
+        return 0
+    if a.cmd == "impara":
+        print(f"ricetta del canale aggiornata: {impara(forza=True)}")
         return 0
     if a.cmd == "dossier":
         dossier(a.idea)

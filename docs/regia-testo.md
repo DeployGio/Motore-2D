@@ -5,8 +5,13 @@ come se preparasse il testo ogni volta". Quindi niente stampo fisso uguale per t
 sessione Claude (abbonamento, 0 crediti API) prepara una **regia** su misura e solo dopo scrive il testo.
 Il testo resta **semplice**: frasi corte, parole di tutti i giorni. Cambia il *modo* di raccontare, non la difficoltà.
 
-Attrezzo: `scripts/regia_testo.py`. **Interruttore:** `regia_testo: true` nel `config.yaml` del canale (Gio 18/12:
-"per Mappamondo non serve, per storia sì"). Spento = il comando non fa niente e il canale lavora come prima.
+Attrezzo: `scripts/regia_testo.py`. **Interruttore** `regia_testo` nel `config.yaml` del canale:
+- `"su_misura"` (o `true`): tutta la procedura qui sotto. Per ogni **canale nuovo** si parte così.
+- `"fisso"`: il canale sa già come raccontare (Mappamondo). Il motore impara il suo modo dai copioni
+  (`data/regia/canale.md`) e lo tiene: niente ricerca, niente campi nuovi, i video escono come prima.
+- senza la riga: spento, il comando non fa niente.
+Gio 18/12: per Storia e Mappamondo non si rifà niente da capo: si salva quello che è già stato cercato e deciso
+(Storia: `data/regia/crimine-moderno.md`; Mappamondo: `data/regia/canale.md` in modo fisso). Per i canali nuovi sì.
 Non tocca montaggio, voce, durata o validatori.
 
 **Non una ricerca per ogni video.** La ricerca si fa **una volta per tipo di storia** (es. "colpo di un hacker",
@@ -17,7 +22,8 @@ nascono man mano che arrivano tipi di storia nuovi. Niente regole scritte a mano
 
 ## I passi (per ogni copione, 5-10 minuti)
 
-**1. Capire che video è.** Dal repo del canale:
+**1. Capire che video è.** Dal repo del canale (il dossier crea da solo `data/regia/canale.md` la prima volta;
+`regia_testo.py impara` la aggiorna):
 `CANALE_DIR=$PWD python3 <motore>/scripts/regia_testo.py dossier --idea "<argomento>"`.
 Stampa chi è il canale (nicchia, tono, pubblico, durata) e **che tipo di testo fa davvero**, letto dagli ultimi
 copioni: formati usati, parole per scena, come iniziano e come finiscono. Vale anche per un canale nuovo: il motore
