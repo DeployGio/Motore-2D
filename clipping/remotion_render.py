@@ -457,7 +457,9 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
         fx = None
         try:
             from . import sfx
-            fx = sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None)
+            # Gio 18/12 (attrezzo, da Storia): "omini": {"entrata": false} = niente volo dal globo, si parte dalla prima scena
+            entrata = (omini or {}).get("entrata", True) is not False
+            fx = sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None, entrata=entrata)
         except Exception as e:
             print(f"Effetti sonori non creati: {e}")
         from . import render as ff
@@ -465,6 +467,8 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
         shutil.copy(audio, run / "audio.wav")
         props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
                  "countries": "countries.json", "segments": segs, "captions": caption_groups(words)}
+        if (omini or {}).get("entrata", True) is False:
+            props["senzaEntrata"] = True
         if rew:
             segs[-1]["end"] = round(total, 2)
             props["riavvolgi"] = {"da": round(timed[-1]["end"] + 0.45, 2), "a": round(total, 2), "verso": 1.05}
