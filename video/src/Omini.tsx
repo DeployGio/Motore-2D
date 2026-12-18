@@ -443,6 +443,28 @@ const Oggetto: React.FC<{o: OggettoSpec; frame: number; num?: string; loc?: numb
         <path d="M-110,-40 Q-140,-60 -150,-30 M110,-40 Q140,-60 150,-30" fill="none" stroke={col[0] || '#1D5FD1'} strokeWidth={14} strokeLinecap="round" />
       </g>
     );
+    case 'smartphone': { // telefono grande: testo "calcolatrice" = app nascosta nella calcolatrice; altrimenti chat che scorre
+      const calc = (o.testo || '') === 'calcolatrice';
+      return (
+        <g transform={`rotate(${Math.sin(frame / 30) * 3})`}>
+          <rect x={-110} y={-200} width={220} height={400} rx={30} fill="#1A1A1A" stroke={INK} strokeWidth={7} />
+          <rect x={-96} y={-176} width={192} height={340} rx={10} fill={calc ? '#202020' : '#0E1A12'} />
+          {calc ? <g>
+            <text x={84} y={-110} textAnchor="end" fontFamily="Anton" fontSize={54} fill="white">{['7', '77', '77*', '77*3', '77*3='][Math.floor(frame / 12) % 5]}</text>
+            {Array.from({length: 12}).map((_, i) => <circle key={i} cx={-60 + (i % 3) * 60} cy={-40 + Math.floor(i / 3) * 52} r={22} fill={i % 3 === 2 ? '#F29A2E' : '#505050'} />)}
+          </g> : Array.from({length: 6}).map((_, j) => {
+            const yy = 150 - ((frame * 1.6 + j * 56) % 320);
+            const right = j % 2 === 0;
+            return <rect key={j} x={right ? 0 : -84} y={yy} width={84} height={34} rx={12} fill={right ? '#2E8B57' : '#3A5A7A'} />;
+          })}
+          {o.sopra ? <text x={0} y={236} textAnchor="middle" fontFamily="Anton" fontSize={46} fill="white" stroke={INK} strokeWidth={8} paintOrder="stroke">{o.sopra}</text> : null}
+          <circle cx={0} cy={182} r={9} fill="#333" />
+        </g>
+      );
+    }
+    case 'cocaina': return ( // panetti di droga avvolti (colori = [involucro])
+      <g>{[[-60, 20], [10, 30], [80, 18], [-25, -24], [45, -20]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${i * 7 - 10})`}><rect x={-40} y={-24} width={80} height={48} rx={8} fill={col[0] || '#E8E2D0'} stroke={INK} strokeWidth={5} /><path d="M-40,-4 H40 M-6,-24 V24" stroke="#C9B98A" strokeWidth={6} /></g>)}</g>
+    );
     case 'note': return <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fontSize={120} fill={col[0] || 'white'} stroke={INK} strokeWidth={4} paintOrder="stroke" transform={`rotate(${Math.sin(frame / 8) * 12}) translate(0 ${Math.sin(frame / 6) * 10})`}>♫</text>;
     case 'soldi': return <g transform="scale(1.4)"><Bag /></g>;
     case 'oro': return (

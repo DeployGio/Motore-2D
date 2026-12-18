@@ -271,6 +271,57 @@ const SceneCitta: React.FC<{frame: number; fuoco?: boolean}> = ({frame, fuoco}) 
   </g>
 );
 
+const SceneUfficio: React.FC<{frame: number}> = ({frame}) => (
+  <g>
+    <rect width={W} height={H} fill="#141B2E" />
+    <rect x={0} y={0} width={W} height={1000} fill="url(#scUff)" />
+    {/* tapparelle */}
+    <rect x={40} y={180} width={200} height={300} fill="#0B1020" stroke={INK} strokeWidth={5} />
+    {Array.from({length: 14}).map((_, i) => <rect key={i} x={40} y={184 + i * 21} width={200} height={9} fill="#3A4A6A" opacity={0.8} />)}
+    {/* schermi grandi */}
+    {[[290, 170, 360, 230], [680, 170, 360, 230], [290, 430, 750, 300]].map(([x, y, w, h], i) => (
+      <g key={i}>
+        <rect x={x} y={y} width={w} height={h} rx={10} fill="#07140E" stroke="#2A3346" strokeWidth={10} />
+        {i < 2 ? Array.from({length: 7}).map((_, j) => {
+          const yy = y + h - ((frame * 1.4 + j * 38 + i * 17) % (h - 20)) - 14;
+          const right = (j + i) % 2 === 0;
+          const bw = 80 + ((j * 53 + i * 31) % 140);
+          return <rect key={j} x={right ? x + w - bw - 16 : x + 16} y={yy} width={bw} height={22} rx={10} fill={right ? '#2E8B57' : '#3A5A7A'} opacity={0.9} />;
+        }) : (
+          <g>
+            <path d={`M${x + 60},${y + 120} q60,-60 140,-20 t160,10 t200,-30 t120,40 M${x + 120},${y + 200} q80,30 160,0 t180,20 t150,-10`} fill="none" stroke="#2E8B57" strokeWidth={6} opacity={0.5} />
+            {Array.from({length: 14}).map((_, j) => <circle key={j} cx={x + 50 + ((j * 137) % (w - 100))} cy={y + 50 + ((j * 71) % (h - 100))} r={6 + 4 * Math.abs(Math.sin(frame / 10 + j))} fill="#FF3B3B" opacity={0.5 + 0.5 * Math.abs(Math.sin(frame / 10 + j))} />)}
+          </g>
+        )}
+      </g>
+    ))}
+    <rect x={0} y={1000} width={W} height={H - 1000} fill="#20283C" />
+    {/* scrivania con tastiere e monitor piccoli */}
+    <rect x={120} y={960} width={840} height={40} rx={8} fill="#3A2E28" stroke={INK} strokeWidth={6} />
+    {[230, 540, 850].map((x, i) => <g key={i}><rect x={x - 70} y={860} width={140} height={90} rx={6} fill="#0E1A12" stroke="#2A3346" strokeWidth={8} /><rect x={x - 10} y={950} width={20} height={12} fill="#2A3346" />
+      {[0, 1, 2].map((j) => <rect key={j} x={x - 56} y={872 + j * 24} width={40 + ((frame * 2 + j * 23 + i * 9) % 70)} height={10} fill="#39FF88" opacity={0.8} />)}</g>)}
+  </g>
+);
+
+const ScenePorto: React.FC<{frame: number}> = ({frame}) => (
+  <g>
+    <rect width={W} height={H} fill="url(#scSkyNight)" />
+    <circle cx={200} cy={260} r={56} fill="#FFF3CC" />
+    {/* gru */}
+    {[[760, 360], [980, 300]].map(([x, top], i) => <g key={i} stroke="#C9432A" strokeWidth={14} fill="none"><path d={`M${x},1000 V${top} M${x - 260},${top + 20} H${x + 90} M${x},${top} L${x - 200},${top + 20} M${x - 140},${top + 20} V${top + 160 + Math.sin(frame / 30 + i) * 20}`} /><rect x={x - 170} y={top + 160 + Math.sin(frame / 30 + i) * 20} width={60} height={30} fill="#2E6FBF" stroke={INK} strokeWidth={4} /></g>)}
+    {/* nave */}
+    <path d={`M-20,${900 + Math.sin(frame / 25) * 4} H620 L580,1000 H20 Z`} fill="#2A2A3A" stroke={INK} strokeWidth={6} />
+    {Array.from({length: 12}).map((_, i) => <rect key={i} x={20 + (i % 6) * 90} y={(i < 6 ? 840 : 780) + Math.sin(frame / 25) * 4} width={84} height={58} fill={['#C9432A', '#2E6FBF', '#E8B04A', '#3F8F5A', '#8E5BE8', '#D9D9D9'][(i * 5) % 6]} stroke={INK} strokeWidth={4} />)}
+    <rect x={0} y={1000} width={W} height={120} fill="#1B2A44" />
+    {Array.from({length: 10}).map((_, i) => <path key={i} d={`M${((i * 140 + frame * 2) % (W + 100)) - 60},${1020 + (i % 3) * 30} q20,-8 40,0`} stroke="#5B7FB0" strokeWidth={4} fill="none" />)}
+    {/* banchina con container */}
+    <rect x={0} y={1080} width={W} height={H - 1080} fill="#3A3A44" />
+    {[[640, '#C9432A'], [800, '#2E6FBF'], [720, '#E8B04A']].map(([x, c], i) => <g key={i}><rect x={(x as number) - 10 + (i === 2 ? 0 : 0)} y={i === 2 ? 882 : 960} width={170} height={i === 2 ? 76 : 120} fill={c as string} stroke={INK} strokeWidth={5} opacity={i === 2 ? 0 : 1} />
+      {i < 2 ? Array.from({length: 8}).map((_, j) => <path key={j} d={`M${(x as number) + j * 20},966 V1074`} stroke="black" strokeOpacity={0.2} strokeWidth={4} />) : null}</g>)}
+    <rect x={0} y={1078} width={W} height={10} fill="#E8C14A" opacity={0.7} />
+  </g>
+);
+
 export const Sfondo: React.FC<{spec: SfondoSpec; frame: number; zoom?: number}> = ({spec, frame, zoom = 1}) => {
   const o = opt(spec);
   const dx = Math.sin(frame / 120) * 10;
@@ -284,6 +335,7 @@ export const Sfondo: React.FC<{spec: SfondoSpec; frame: number; zoom?: number}> 
         <linearGradient id="scLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFE9A8" stopOpacity="0.55" /><stop offset="1" stopColor="#FFE9A8" stopOpacity="0" /></linearGradient>
         <linearGradient id="scVetro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C2E5A" /><stop offset="1" stopColor="#3E5E8E" /></linearGradient>
         <pattern id="scRete" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0,0 L28,28 M28,0 L0,28" stroke="#8D8AA0" strokeWidth={2.5} /></pattern>
+        <linearGradient id="scUff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C2540" /><stop offset="1" stopColor="#2A3550" /></linearGradient>
         <filter id="scBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
       </defs>
       <g transform={`translate(${540 + dx} 1000) scale(${zoom}) translate(-540 -1000)`}>
@@ -292,6 +344,8 @@ export const Sfondo: React.FC<{spec: SfondoSpec; frame: number; zoom?: number}> 
         {o.tipo === 'sala' ? <SceneSala frame={frame} /> : null}
         {o.tipo === 'festa' ? <SceneFesta frame={frame} /> : null}
         {o.tipo === 'citta' ? <SceneCitta frame={frame} fuoco={o.fuoco} /> : null}
+        {o.tipo === 'ufficio' ? <SceneUfficio frame={frame} /> : null}
+        {o.tipo === 'porto' ? <ScenePorto frame={frame} /> : null}
       </g>
     </svg>
   );
