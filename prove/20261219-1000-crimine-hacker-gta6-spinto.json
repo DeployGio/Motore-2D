@@ -1,0 +1,3136 @@
+{
+ "fascia": "crimine",
+ "argomento": "L'hacker ragazzino che ha rubato i video di GTA 6 da una stanza d'albergo",
+ "angolo": "2022: un 17enne di Lapsus$, libero su cauzione e senza internet, entra in Rockstar con una Fire Stick attaccata alla TV di un Travelodge; ospedale psichiatrico senza data di uscita, poi a novembre 2026 si dichiara colpevole, 7 anni ed esce lo stesso giorno",
+ "formato": "storia vera",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-18",
+ "copione": {
+  "filo_narrativo": "Arion Kurtaj, 17 anni, di Oxford, è nella banda di hacker ragazzini Lapsus$ (Regno Unito e Brasile) che inganna i dipendenti per avere le password e attacca Nvidia ed EE (riscatto chiesto: 4 milioni di dollari). Arrestato, con il computer sequestrato e i rivali che pubblicano il suo indirizzo per i bitcoin, la polizia lo mette in un Travelodge a Bicester, su cauzione e senza internet. Con una Fire Stick nella TV, tastiera, mouse e un telefono entra a settembre 2022 in Rockstar, scrive sullo Slack interno 'Non sono un dipendente di Rockstar, sono un attaccante', ruba 90 video di GTA 6, dà 24 ore e il 18 settembre li pubblica su un forum. La polizia trova la stanza, lo riarresta. Costo per Rockstar: 5 milioni di dollari. 2023: giudicato non in grado di affrontare un processo; la giuria stabilisce che ha commesso i fatti; ospedale psichiatrico sorvegliato senza data di uscita perché vuole tornare al cybercrimine. Novembre 2026: a 21 anni si dichiara colpevole, 7 anni, esce lo stesso giorno (tempo già passato in ospedale e custodia), 5 anni di divieto di Telegram e Discord. Chiusura: il ragazzo dell'hotel è di nuovo libero.",
+  "titolo": "Ha rubato GTA 6 dalla TV di un hotel",
+  "musica": "Danse-macabre",
+  "voce": {
+   "voce": "it-IT-DiegoNeural",
+   "velocita": "+5%",
+   "tono": "+0Hz"
+  },
+  "copertina": [
+   "GTA 6 RUBATO",
+   "DA UN HOTEL"
+  ],
+  "descrizione": "Nel 2022 un ragazzo di 17 anni, chiuso dalla polizia in un hotel e senza internet, entra nei server di Rockstar con una chiavetta Fire Stick attaccata alla TV e ruba 90 video di GTA 6. Storia vera, fino alla sentenza di novembre 2026.\n\n#gta6 #hacker #lapsus #rockstar #truecrime #shorts",
+  "tag": [
+   "gta 6",
+   "hacker",
+   "lapsus",
+   "rockstar games",
+   "arion kurtaj",
+   "fire stick",
+   "leak gta 6",
+   "true crime",
+   "crimine vero",
+   "cybercrime"
+  ],
+  "pronuncia": {
+   "GTA": "gi ti a",
+   "Arion Kurtaj": "Àrion Kùrtai",
+   "Lapsus": "Làpsus",
+   "Nvidia": "Envìdia",
+   "EE": "i i",
+   "Rockstar": "Ròckstar",
+   "Bicester": "Bìster",
+   "Fire Stick": "Fàier Stic",
+   "Amazon": "Àmazon",
+   "Oxford": "Òxford",
+   "Telegram": "Tèlegram",
+   "Discord": "Dìscord",
+   "TV": "tivù",
+   "hacker": "àcher",
+   "mouse": "màus",
+   "password": "pàssuord"
+  },
+  "scene": [
+   {
+    "testo": "Ha rubato GTA 6 da un hotel.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 1,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Arion Kurtaj ha diciassette anni e vive a Oxford.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 2,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 3,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Fa parte di Lapsus, una banda di hacker ragazzini.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 4,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 5,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Non usano virus: ingannano i dipendenti per avere le password.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 6,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 7,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Entrano in Nvidia e in EE, e chiedono milioni di riscatto.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 8,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 9,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Nel 2022 la polizia lo arresta e gli prende il computer.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 10,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 11,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Hacker rivali vogliono i suoi bitcoin e pubblicano dove abita.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 12,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 13,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "La polizia lo mette in un hotel, per proteggerlo. Ma non può usare internet.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 14,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 15,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Nella stanza c'è una TV. Ci attacca una chiavetta Fire Stick, tastiera e mouse.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 16,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 17,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Da lì, a settembre 2022, entra nei computer di Rockstar, che crea GTA 6.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 18,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 19,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Ai dipendenti scrive: «Non sono un dipendente di Rockstar. Sono un attaccante».",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 20,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 21,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Ruba novanta video del gioco ancora in lavorazione: quasi un'ora di partita.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 22,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 23,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Dà a Rockstar ventiquattro ore. Nessuno risponde.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 24,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 25,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Il diciotto settembre li mette online.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 26,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 27,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "In poche ore li vede tutto il mondo.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 28,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 29,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Ma la polizia trova la stanza, con la chiavetta ancora nella TV.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 30,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 31,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Lo arrestano di nuovo, e stavolta non esce.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 32,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 33,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "L'attacco costa a Rockstar cinque milioni di dollari.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 34,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 35,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "I medici dicono che non può affrontare un processo.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 36,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 37,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Così finisce in un ospedale psichiatrico sorvegliato, senza data di uscita.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 38,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 39,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Perché vuole tornare subito a fare l'hacker.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 40,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 41,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "A novembre 2026 si dichiara colpevole di tutto.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 42,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 43,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Il giudice gli dà sette anni. Ma esce lo stesso giorno: ospedale e cella bastano già.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 44,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 45,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Per cinque anni non potrà usare Telegram né Discord.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 46,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 47,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   },
+   {
+    "testo": "Il ragazzo dell'hotel è di nuovo libero. Seguimi per la prossima storia vera.",
+    "cosa_si_vede": "scena animata con personaggi da cartone",
+    "ricerca_video": "city night",
+    "ricerche_alternative": [
+     "computer"
+    ],
+    "visuals": [
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 48,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     },
+     {
+      "tipo": "omini",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 49,
+      "luogo1": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": ""
+     }
+    ]
+   }
+  ],
+  "omini": {
+   "stile": "cartone",
+   "personaggi": {
+    "arion": {
+     "tipo": "hacker",
+     "colori": [
+      "#4A5A6A",
+      "#2FB57A",
+      "#22262E"
+     ],
+     "pelle": "#F1C9A5",
+     "capelli": "#2A1A10"
+    },
+    "socio": {
+     "tipo": "ragazzo",
+     "colori": [
+      "#E0352B",
+      "#1A1A1A",
+      "#2F3E5C"
+     ],
+     "pelle": "#C98E62",
+     "capelli": "#1A1A1A"
+    },
+    "rivale": {
+     "tipo": "ragazzo",
+     "colori": [
+      "#2A2A2E",
+      "#8E5BE8",
+      "#1E1E22"
+     ],
+     "pelle": "#E3B48A",
+     "capelli": "#3B2412"
+    },
+    "rivale2": {
+     "tipo": "hacker",
+     "colori": [
+      "#5E3A8C",
+      "#E8C14A",
+      "#1E1E22"
+     ],
+     "pelle": "#C98E62"
+    },
+    "poliziotto": {
+     "tipo": "poliziotto",
+     "pelle": "#E0B48C",
+     "capelli": "#8A5A2B"
+    },
+    "impiegata": {
+     "tipo": "donna",
+     "colori": [
+      "#3D7BE0",
+      "#E8C14A",
+      "#2A2A30"
+     ],
+     "pelle": "#F1C9A5",
+     "capelli": "#6B3A1E"
+    },
+    "impiegato": {
+     "tipo": "generico",
+     "colori": [
+      "#F2B705",
+      "#1A1A1A",
+      "#2F3E5C"
+     ],
+     "pelle": "#E8C09A",
+     "capelli": "#1A1A1A",
+     "barba": true
+    },
+    "medico": {
+     "tipo": "medico",
+     "pelle": "#E8C09A",
+     "capelli": "#BBBBBB"
+    },
+    "giudice": {
+     "tipo": "giudice",
+     "pelle": "#F1C9A5",
+     "capelli": "#DDDDDD"
+    }
+   },
+   "tappe": [
+    {
+     "sfondo": {
+      "tipo": "hotel",
+      "testo": "GTA 6"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel",
+      "testo": "GTA 6"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "esulta",
+       "umore": "happy"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "computer",
+       "schermo": [
+        560,
+        420
+       ],
+       "scala": 1.6,
+       "testo": "GTA 6",
+       "colori": [
+        "#3DDC84"
+       ]
+      }
+     ]
+    },
+    {
+     "camera": [
+      -1.6,
+      54.0,
+      9
+     ],
+     "anno": 2022,
+     "paesi": {
+      "Regno Unito": {
+       "colore": "#3D7BE0",
+       "dove": [
+        -3.5,
+        55.5
+       ]
+      }
+     },
+     "etichette": [
+      {
+       "dove": [
+        -1.26,
+        51.6
+       ],
+       "testo": "Oxford"
+      }
+     ],
+     "omini": [
+      {
+       "chi": "arion",
+       "dove": [
+        -1.26,
+        51.9
+       ],
+       "umore": "calm",
+       "azione": "parla"
+      }
+     ]
+    },
+    {
+     "sfondo": "case",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        420,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        600,
+        1120
+       ],
+       "umore": "calm"
+      }
+     ],
+     "numeri": [
+      {
+       "id": "eta",
+       "a": 17,
+       "da": 0,
+       "testo": "anni",
+       "schermo": [
+        540,
+        430
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "case",
+     "cartello": {
+      "sopra": "BANDA DI HACKER",
+      "testo": "LAPSUS",
+      "colore": "#B3261E",
+      "schermo": [
+       540,
+       430
+      ]
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ]
+    },
+    {
+     "sfondo": "case",
+     "cartello": {
+      "sopra": "BANDA DI HACKER",
+      "testo": "LAPSUS",
+      "colore": "#B3261E",
+      "schermo": [
+       540,
+       430
+      ]
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        260,
+        1120
+       ],
+       "azione": "esulta",
+       "umore": "happy"
+      },
+      {
+       "chi": "socio",
+       "schermo": [
+        540,
+        1120
+       ],
+       "azione": "esulta",
+       "umore": "happy",
+       "scala": 0.95
+      },
+      {
+       "chi": "rivale2",
+       "schermo": [
+        820,
+        1120
+       ],
+       "azione": "esulta",
+       "gira": true,
+       "umore": "happy",
+       "scala": 0.9
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        260,
+        1120
+       ],
+       "azione": "telefono",
+       "umore": "sly",
+       "oggetto": "telefono",
+       "fumetto": "Supporto tecnico,\nmi serve la password.",
+       "ritardo": 0.4
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "x",
+       "schermo": [
+        760,
+        520
+       ],
+       "scala": 1.6
+      },
+      {
+       "tipo": "computer",
+       "schermo": [
+        760,
+        520
+       ],
+       "scala": 1.3,
+       "testo": "VIRUS",
+       "colori": [
+        "#E0352B"
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegata",
+       "schermo": [
+        800,
+        1120
+       ],
+       "azione": "messaggia",
+       "gira": true,
+       "umore": "calm"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        260,
+        1120
+       ],
+       "azione": "conta_soldi",
+       "umore": "sly"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        540,
+        520
+       ],
+       "scala": 1.6,
+       "sopra": "PASSWORD",
+       "ritardo": 0.3
+      },
+      {
+       "tipo": "spunta",
+       "schermo": [
+        540,
+        380
+       ],
+       "ritardo": 1.0,
+       "scala": 1.4
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        260,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      },
+      {
+       "chi": "impiegato",
+       "schermo": [
+        840,
+        1120
+       ],
+       "azione": "barcolla",
+       "gira": true,
+       "umore": "shock",
+       "scala": 0.95
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "computer",
+       "schermo": [
+        620,
+        560
+       ],
+       "scala": 1.5,
+       "testo": "NVIDIA",
+       "colori": [
+        "#76B900"
+       ]
+      },
+      {
+       "tipo": "computer",
+       "schermo": [
+        620,
+        560
+       ],
+       "scala": 1.5,
+       "testo": "HACKED",
+       "colori": [
+        "#E0352B"
+       ],
+       "ritardo": 1.0
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "minaccia",
+       "umore": "angry",
+       "fumetto": "Pagate.",
+       "ritardo": 0.3
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "soldi",
+       "schermo": [
+        760,
+        640
+       ],
+       "scala": 2.0,
+       "ritardo": 0.4
+      }
+     ],
+     "numeri": [
+      {
+       "id": "ris",
+       "a": 4,
+       "da": 0,
+       "testo": "milioni di $ chiesti a EE",
+       "schermo": [
+        540,
+        330
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "case",
+     "anno": 2022,
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        120,
+        1120
+       ],
+       "azione": "corre",
+       "verso_schermo": [
+        600,
+        1120
+       ],
+       "umore": "angry"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        820,
+        1120
+       ],
+       "azione": "braccia_su",
+       "gira": true,
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "sirena",
+       "schermo": [
+        880,
+        470
+       ],
+       "scala": 2.0
+      }
+     ]
+    },
+    {
+     "sfondo": "case",
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        640,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        900,
+        1120
+       ],
+       "gira": false,
+       "umore": "calm",
+       "oggetto": "computer"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "ammanettato",
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "computer",
+       "schermo": [
+        540,
+        560
+       ],
+       "scala": 1.5,
+       "colori": [
+        "#3DDC84"
+       ]
+      },
+      {
+       "tipo": "x",
+       "schermo": [
+        540,
+        560
+       ],
+       "ritardo": 1.0,
+       "scala": 1.6
+      }
+     ]
+    },
+    {
+     "sfondo": "strada",
+     "omini": [
+      {
+       "chi": "rivale",
+       "schermo": [
+        420,
+        1120
+       ],
+       "azione": "minaccia",
+       "umore": "angry",
+       "fumetto": "Dove sono\ni bitcoin?",
+       "ritardo": 0.3
+      },
+      {
+       "chi": "rivale2",
+       "schermo": [
+        760,
+        1120
+       ],
+       "azione": "programma",
+       "gira": true,
+       "umore": "sly"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "bitcoin",
+       "schermo": [
+        420,
+        460
+       ],
+       "scala": 1.5
+      }
+     ]
+    },
+    {
+     "sfondo": "strada",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        280,
+        1120
+       ],
+       "azione": "nasconde",
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        700,
+        560
+       ],
+       "scala": 1.7,
+       "sopra": "INDIRIZZO DI ARION"
+      },
+      {
+       "tipo": "!",
+       "schermo": [
+        700,
+        330
+       ],
+       "ritardo": 0.6,
+       "scala": 1.4
+      }
+     ]
+    },
+    {
+     "sfondo": "citta",
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        720,
+        1120
+       ],
+       "azione": "indica",
+       "gira": true,
+       "umore": "calm"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        160,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        420,
+        1120
+       ],
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "palazzo",
+       "schermo": [
+        620,
+        520
+       ],
+       "testo": "HOTEL",
+       "scala": 1.6
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "cartello": {
+      "sopra": "CAUZIONE",
+      "testo": "NIENTE INTERNET",
+      "colore": "#B3261E",
+      "schermo": [
+       540,
+       430
+      ]
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        360,
+        1120
+       ],
+       "azione": "barcolla",
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "x",
+       "schermo": [
+        860,
+        660
+       ],
+       "scala": 1.4,
+       "ritardo": 0.8
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        560,
+        1120
+       ],
+       "azione": "costruisce",
+       "umore": "sly"
+      }
+     ],
+     "fumetti": [
+      {
+       "schermo": [
+        860,
+        460
+       ],
+       "testo": "Fire Stick",
+       "ritardo": 0.5
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        420,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ],
+     "cartello": {
+      "sopra": "TV + CHIAVETTA",
+      "testo": "TASTIERA E MOUSE",
+      "colore": "#2F3E5C",
+      "schermo": [
+       540,
+       430
+      ]
+     }
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "anno": 2022,
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        380,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "computer",
+       "schermo": [
+        760,
+        460
+       ],
+       "scala": 1.4,
+       "testo": "ACCESSO...",
+       "colori": [
+        "#3DDC84"
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegata",
+       "schermo": [
+        280,
+        1120
+       ],
+       "azione": "telefono",
+       "umore": "happy",
+       "oggetto": "telefono"
+      },
+      {
+       "chi": "impiegato",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "parla",
+       "gira": true,
+       "umore": "calm"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "computer",
+       "schermo": [
+        540,
+        560
+       ],
+       "id": "rock",
+       "scala": 1.5,
+       "testo": "ROCKSTAR",
+       "colori": [
+        "#E8C14A"
+       ]
+      }
+     ],
+     "cartello": {
+      "sopra": "CHI CREA GTA 6",
+      "testo": "ROCKSTAR",
+      "colore": "#E8B04A",
+      "schermo": [
+       540,
+       420
+      ]
+     }
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        380,
+        1120
+       ],
+       "azione": "messaggia",
+       "umore": "sly"
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegato",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "barcolla",
+       "gira": true,
+       "umore": "shock"
+      },
+      {
+       "chi": "impiegata",
+       "schermo": [
+        280,
+        1120
+       ],
+       "azione": "braccia_su",
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        540,
+        520
+       ],
+       "scala": 1.6,
+       "sopra": "SLACK"
+      }
+     ],
+     "fumetti": [
+      {
+       "schermo": [
+        540,
+        330
+       ],
+       "testo": "Non sono un dipendente\ndi Rockstar.\nSono un attaccante.",
+       "ritardo": 0.2
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel",
+      "testo": "GTA 6"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "happy"
+      }
+     ],
+     "numeri": [
+      {
+       "id": "vid",
+       "a": 90,
+       "da": 0,
+       "testo": "video di GTA 6",
+       "schermo": [
+        540,
+        420
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel",
+      "testo": "GTA 6"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "esulta",
+       "umore": "happy"
+      }
+     ],
+     "numeri": [
+      {
+       "id": "vid",
+       "a": 90,
+       "da": 90,
+       "testo": "video di GTA 6",
+       "schermo": [
+        540,
+        420
+       ]
+      },
+      {
+       "id": "min",
+       "a": 60,
+       "da": 0,
+       "testo": "minuti di gioco",
+       "schermo": [
+        540,
+        520
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        330,
+        1120
+       ],
+       "azione": "minaccia",
+       "umore": "angry",
+       "fumetto": "Avete 24 ore.",
+       "ritardo": 0.3
+      }
+     ],
+     "numeri": [
+      {
+       "id": "ore",
+       "a": 0,
+       "da": 24,
+       "testo": "ore",
+       "schermo": [
+        540,
+        420
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegato",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "nasconde",
+       "gira": true,
+       "umore": "shock"
+      },
+      {
+       "chi": "impiegata",
+       "schermo": [
+        280,
+        1120
+       ],
+       "azione": "nasconde",
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        540,
+        560
+       ],
+       "scala": 1.5
+      },
+      {
+       "tipo": "?",
+       "schermo": [
+        540,
+        560
+       ],
+       "ritardo": 0.5,
+       "scala": 1.3
+      }
+     ],
+     "cartello": {
+      "sopra": "ROCKSTAR",
+      "testo": "NESSUNA RISPOSTA",
+      "colore": "#2F3E5C",
+      "schermo": [
+       540,
+       360
+      ]
+     }
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        380,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "calendario",
+       "schermo": [
+        760,
+        460
+       ],
+       "sopra": "SETTEMBRE",
+       "testo": "18",
+       "scala": 1.4
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "lancia",
+       "umore": "sly"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        720,
+        480
+       ],
+       "id": "tel",
+       "scala": 1.5,
+       "sopra": "FORUM",
+       "ritardo": 0.3
+      }
+     ]
+    },
+    {
+     "camera": [
+      10,
+      25,
+      170
+     ],
+     "paesi": {
+      "Stati Uniti d'America": {
+       "colore": "#E0352B",
+       "faccia": "shock"
+      },
+      "Brasile": {
+       "colore": "#2FB57A",
+       "faccia": "shock"
+      },
+      "Regno Unito": "#3D7BE0"
+     },
+     "fumetti": [
+      {
+       "dove": [
+        -98,
+        42
+       ],
+       "testo": "GTA 6?!",
+       "ritardo": 0.3
+      }
+     ]
+    },
+    {
+     "camera": [
+      10,
+      25,
+      170
+     ],
+     "paesi": {
+      "Stati Uniti d'America": {
+       "colore": "#E0352B",
+       "faccia": "shock"
+      },
+      "Brasile": {
+       "colore": "#2FB57A",
+       "faccia": "shock"
+      },
+      "Italia": {
+       "colore": "#2FB57A",
+       "faccia": "shock"
+      },
+      "Francia": "#3D7BE0",
+      "Giappone": {
+       "colore": "#E8B04A",
+       "faccia": "shock"
+      },
+      "Australia": "#8E5BE8",
+      "Regno Unito": "#3D7BE0",
+      "Germania": "#F28C28",
+      "India": {
+       "colore": "#E8B04A",
+       "faccia": "happy"
+      }
+     },
+     "fumetti": [
+      {
+       "dove": [
+        12,
+        46
+       ],
+       "testo": "È vero?!",
+       "ritardo": 0.2
+      },
+      {
+       "dove": [
+        138,
+        38
+       ],
+       "testo": "Wow!",
+       "ritardo": 0.6
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        100,
+        1120
+       ],
+       "azione": "corre",
+       "verso_schermo": [
+        460,
+        1120
+       ],
+       "umore": "angry"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        820,
+        1120
+       ],
+       "azione": "braccia_su",
+       "gira": true,
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "sirena",
+       "schermo": [
+        880,
+        470
+       ],
+       "ritardo": 0.1,
+       "scala": 2.0
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        620,
+        1120
+       ],
+       "azione": "indica",
+       "umore": "angry"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        240,
+        1120
+       ],
+       "azione": "nasconde",
+       "umore": "shock"
+      }
+     ],
+     "fumetti": [
+      {
+       "schermo": [
+        900,
+        560
+       ],
+       "testo": "La chiavetta!",
+       "ritardo": 0.3
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "!",
+       "schermo": [
+        1000,
+        700
+       ],
+       "ritardo": 0.6,
+       "scala": 1.2
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel"
+     },
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        360,
+        1120
+       ],
+       "azione": "spinge",
+       "umore": "angry"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        620,
+        1120
+       ],
+       "azione": "ammanettato",
+       "gira": true,
+       "umore": "sad"
+      }
+     ]
+    },
+    {
+     "sfondo": "cella",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        540,
+        1120
+       ],
+       "azione": "barcolla",
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "sbarre",
+       "schermo": [
+        540,
+        640
+       ],
+       "scala": 2.4,
+       "ritardo": 0.5
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegato",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "conta_soldi",
+       "umore": "sad"
+      },
+      {
+       "chi": "impiegata",
+       "schermo": [
+        800,
+        1120
+       ],
+       "azione": "barcolla",
+       "gira": true,
+       "umore": "shock"
+      }
+     ],
+     "numeri": [
+      {
+       "id": "costo",
+       "a": 5,
+       "da": 0,
+       "testo": "milioni di dollari",
+       "schermo": [
+        540,
+        420
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "ufficio",
+     "omini": [
+      {
+       "chi": "impiegato",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "cade",
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "soldi",
+       "schermo": [
+        640,
+        620
+       ],
+       "scala": 2.0
+      },
+      {
+       "tipo": "x",
+       "schermo": [
+        640,
+        620
+       ],
+       "ritardo": 0.6,
+       "scala": 1.6
+      }
+     ],
+     "numeri": [
+      {
+       "id": "costo",
+       "a": 5,
+       "da": 5,
+       "testo": "milioni di dollari",
+       "schermo": [
+        540,
+        420
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "ospedale",
+     "anno": 2023,
+     "omini": [
+      {
+       "chi": "medico",
+       "schermo": [
+        760,
+        1120
+       ],
+       "azione": "parla",
+       "gira": true,
+       "umore": "calm"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        320,
+        1120
+       ],
+       "umore": "sad"
+      }
+     ]
+    },
+    {
+     "sfondo": "tribunale",
+     "omini": [
+      {
+       "chi": "medico",
+       "schermo": [
+        760,
+        1120
+       ],
+       "azione": "indica",
+       "gira": true,
+       "umore": "calm",
+       "fumetto": "Non può fare\nil processo.",
+       "ritardo": 0.2
+      },
+      {
+       "chi": "giudice",
+       "schermo": [
+        320,
+        1120
+       ],
+       "umore": "shock"
+      }
+     ]
+    },
+    {
+     "sfondo": "ospedale",
+     "omini": [
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        160,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        300,
+        1120
+       ],
+       "umore": "calm"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        500,
+        1120
+       ],
+       "azione": "ammanettato",
+       "umore": "sad"
+      }
+     ]
+    },
+    {
+     "sfondo": "ospedale",
+     "cartello": {
+      "sopra": "OSPEDALE SORVEGLIATO",
+      "testo": "SENZA DATA DI USCITA",
+      "colore": "#B3261E",
+      "schermo": [
+       540,
+       430
+      ]
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        380,
+        1120
+       ],
+       "azione": "barcolla",
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "calendario",
+       "schermo": [
+        820,
+        640
+       ],
+       "sopra": "USCITA",
+       "testo": "?",
+       "scala": 1.3
+      }
+     ]
+    },
+    {
+     "sfondo": "ospedale",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "parla",
+       "umore": "sly",
+       "fumetto": "Appena esco,\nricomincio.",
+       "ritardo": 0.3
+      }
+     ]
+    },
+    {
+     "sfondo": "ospedale",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      },
+      {
+       "chi": "medico",
+       "schermo": [
+        820,
+        1120
+       ],
+       "azione": "braccia_su",
+       "gira": true,
+       "umore": "shock"
+      }
+     ]
+    },
+    {
+     "sfondo": "tribunale",
+     "anno": 2026,
+     "omini": [
+      {
+       "chi": "giudice",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "parla",
+       "gira": true,
+       "umore": "calm"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        320,
+        1120
+       ],
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "calendario",
+       "schermo": [
+        540,
+        700
+       ],
+       "sopra": "NOVEMBRE",
+       "testo": "2026",
+       "scala": 1.2
+      }
+     ]
+    },
+    {
+     "sfondo": "tribunale",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        320,
+        1120
+       ],
+       "azione": "parla",
+       "umore": "sad",
+       "fumetto": "Colpevole.",
+       "ritardo": 0.2
+      },
+      {
+       "chi": "giudice",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "indica",
+       "gira": true,
+       "umore": "angry"
+      }
+     ]
+    },
+    {
+     "sfondo": "tribunale",
+     "omini": [
+      {
+       "chi": "giudice",
+       "schermo": [
+        780,
+        1120
+       ],
+       "azione": "indica",
+       "gira": true,
+       "umore": "angry"
+      },
+      {
+       "chi": "arion",
+       "schermo": [
+        320,
+        1120
+       ],
+       "azione": "ammanettato",
+       "umore": "sad"
+      }
+     ],
+     "numeri": [
+      {
+       "id": "anni",
+       "a": 7,
+       "da": 0,
+       "testo": "anni di condanna",
+       "schermo": [
+        540,
+        420
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "strada",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        180,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        600,
+        1120
+       ],
+       "umore": "happy"
+      },
+      {
+       "chi": "poliziotto",
+       "schermo": [
+        880,
+        1120
+       ],
+       "azione": "barcolla",
+       "gira": true,
+       "umore": "shock"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "sbarre",
+       "schermo": [
+        780,
+        600
+       ],
+       "scala": 1.5
+      },
+      {
+       "tipo": "x",
+       "schermo": [
+        780,
+        600
+       ],
+       "ritardo": 0.6,
+       "scala": 1.6
+      }
+     ],
+     "cartello": {
+      "sopra": "ESCE",
+      "testo": "LO STESSO GIORNO",
+      "colore": "#2FB57A",
+      "schermo": [
+       540,
+       430
+      ]
+     }
+    },
+    {
+     "sfondo": "citta",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "messaggia",
+       "umore": "happy"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        700,
+        560
+       ],
+       "id": "tel",
+       "scala": 1.65,
+       "sopra": "TELEGRAM / DISCORD"
+      }
+     ]
+    },
+    {
+     "sfondo": "citta",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "barcolla",
+       "umore": "sad"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "smartphone",
+       "schermo": [
+        700,
+        560
+       ],
+       "id": "tel",
+       "scala": 1.65,
+       "sopra": "TELEGRAM / DISCORD"
+      },
+      {
+       "tipo": "x",
+       "schermo": [
+        700,
+        560
+       ],
+       "ritardo": 0.2,
+       "scala": 1.6
+      }
+     ],
+     "numeri": [
+      {
+       "id": "ban",
+       "a": 5,
+       "da": 0,
+       "testo": "anni",
+       "schermo": [
+        540,
+        1060
+       ]
+      }
+     ]
+    },
+    {
+     "sfondo": "citta",
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        200,
+        1120
+       ],
+       "azione": "cammina",
+       "verso_schermo": [
+        500,
+        1120
+       ],
+       "umore": "happy"
+      }
+     ],
+     "oggetti": [
+      {
+       "tipo": "palazzo",
+       "schermo": [
+        780,
+        520
+       ],
+       "testo": "HOTEL",
+       "scala": 1.6
+      }
+     ]
+    },
+    {
+     "sfondo": {
+      "tipo": "hotel",
+      "testo": "GTA 6"
+     },
+     "omini": [
+      {
+       "chi": "arion",
+       "schermo": [
+        300,
+        1120
+       ],
+       "azione": "programma",
+       "umore": "sly"
+      }
+     ]
+    }
+   ],
+   "copertina_tappa": 29,
+   "entrata": false
+  },
+  "voto_revisione": 8,
+  "problemi_corretti": [
+   "Kurtaj nominato solo perché ora condannato (si è dichiarato colpevole a novembre 2026); il complice di 17 anni non è nominato",
+   "Niente 'la fuga più grande della storia' come fatto: detto 'una delle più grandi'",
+   "Ospedale: 'psichiatrico sorvegliato' (secure hospital), non 'carcere'",
+   "Uscita lo stesso giorno spiegata con il tempo già passato in ospedale e custodia, come detto dal giudice",
+   "Lo Slack è detto 'la chat dei dipendenti'; frase citata tra virgolette perché documentata"
+  ],
+  "ricerca": {
+   "persone_vive": [
+    "Arion Kurtaj: condannato (si è dichiarato colpevole, Woolwich Crown Court, novembre 2026)"
+   ],
+   "storia_vera": "Arion Kurtaj (Oxford), membro di Lapsus$, attacca BT/EE (riscatto chiesto 4 milioni di $), Nvidia (feb 2022), Uber, Revolut. Arrestato gen 2022 e di nuovo 31 mar 2022 dopo essere stato 'doxxato' da rivali che volevano i suoi bitcoin; la polizia gli sequestra il computer e lo mette in un Travelodge a Bicester, su cauzione con divieto di internet. Con una Amazon Fire Stick sulla TV della camera, tastiera e mouse bluetooth e uno smartphone entra in Rockstar (set 2022), scrive su Slack 'I am not a Rockstar employee, I am an attacker', dà 24 ore, pubblica 90 clip (quasi un'ora) di GTA 6 su GTAForums come TeaPotUberHacker (18/9/2022). Riarrestato. Rockstar: costo 5 milioni di $ e migliaia di ore. 2023: inadatto al processo, la giuria lo ritiene autore dei fatti su 12 capi; dicembre 2023 ospedale psichiatrico sicuro a tempo indeterminato (intenzione di tornare al cybercrimine). Nov 2026: si dichiara colpevole, 7 anni, rilasciato su licenza lo stesso giorno; Serious Crime Prevention Order di 5 anni (no Telegram e Discord).",
+   "fatti": [
+    "Kurtaj, di Oxford, membro di Lapsus$; aveva 16-17 anni al momento degli attacchi (21 nel 2026)",
+    "BT/EE agosto 2021: riscatto chiesto 4 milioni di dollari; Nvidia febbraio 2022",
+    "31 marzo 2022: riarrestato dopo essere stato doxxato dai rivali; messo in un Travelodge, cauzione con divieto di internet",
+    "Fire Stick nella TV della camera, tastiera e mouse bluetooth, smartphone",
+    "Messaggio su Slack: 'I am not a Rockstar employee, I am an attacker'; 24 ore per rispondere o pubblicare il codice",
+    "90 clip di GTA 6, quasi un'ora, pubblicate su un forum il 18 settembre 2022",
+    "Rockstar: 5 milioni di dollari e migliaia di ore di lavoro",
+    "Inadatto al processo; giuria: ha commesso i fatti; ospedale sicuro senza data, intenzione di tornare al cybercrimine",
+    "Novembre 2026: si dichiara colpevole, 7 anni, rilasciato lo stesso giorno; 5 anni di divieto Telegram e Discord"
+   ],
+   "fonti": [
+    "https://www.pcgamer.com/teenager-found-liable-for-gta-6-hack-did-it-in-a-travelodge-where-police-put-him-after-he-was-arrested-for-another-hack",
+    "https://www.engadget.com/gta-6-hacker-is-sentenced-to-an-indefinite-hospitalization-194251395.html",
+    "https://techspot.com/news/114586-lapsus-hacker-pleads-guilty-breaching-rockstar-leaking-gta.html",
+    "https://techspot.com/news/114676-gta-vi-hacker-who-used-amazon-fire-stick.html",
+    "https://hothardware.com/news/judge-frees-gta6-hacker-immediately-after-sentencing",
+    "https://www.axios.com/2022/09/18/grand-theft-auto-vi-leak-and-hacker-rockstar"
+   ]
+  }
+ },
+ "nota_prova": "Versione 'animazioni spinte' (Gio 18/12 notte): 2 tappe per frase, ogni tappa un'azione che mostra la frase."
+}
