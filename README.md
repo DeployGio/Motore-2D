@@ -23,3 +23,11 @@ La pubblicazione la fa il repo del canale.
 ## Migliorare il motore
 
 Si aggiungono capacità, non si cambia quello che c'è: vedi [docs/regole-motore.md](docs/regole-motore.md).
+
+## La notte unica (Gio 18/12)
+
+Ogni notte **una sola sessione Claude** (compito programmato "Notte unica: copioni di tutti i canali", 01:44 Zurigo)
+scrive i copioni per **tutti i canali elencati in `canali.json`**, uno dopo l'altro, ognuno seguendo le regole del suo
+repo (`docs/claude-qui.md`). Per un canale nuovo basta aggiungerlo a `canali.json`: monta e notte lo prendono da soli.
+Un canale con `"notte": false` viene montato ma la notte lo salta (per esempio se ha ancora un suo compito notturno).
+
