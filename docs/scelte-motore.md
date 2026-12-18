@@ -31,3 +31,10 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
 - Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.
 - 18/12 (Storia/Clipping, Gio a voce): interruttore `"omini": {"entrata": false}` nel copione = niente "volo dal globo" (né il
   suo suono), il video parte subito dalla prima scena. Senza il campo resta tutto come prima.
+
+## Regia del testo (18/12, Gio: "ogni idea con il racconto migliore, ma per Mappamondo non serve")
+- Attrezzo: `scripts/regia_testo.py` (0 crediti) + procedura `docs/regia-testo.md`: prima capire che video è (dai copioni del
+  canale), poi una ricetta di racconto per tipo di storia (ricerca una volta sola, salvata in `data/regia/` del canale),
+  poi un campo `"regia"` nel copione e un controllo che dà solo avvisi.
+- Interruttore: `regia_testo` nel `config.yaml` del canale: "su_misura" (Storia, canali nuovi), "fisso" (Mappamondo: il motore impara il suo modo e lo tiene), senza riga = spento.
+  Non tocca montaggio né validatori: i video degli altri canali restano identici.
