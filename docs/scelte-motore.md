@@ -29,3 +29,10 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
 - Voce e popup di Mappamondo anche su Storia: già attivi con questa base, da guardare nei video di prova.
 - Blocco qualità e varietà degli argomenti anche per Storia (`video.blocco_qualita: true`).
 - Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.
+
+## Regia del testo (18/12, Gio: "ogni idea con il racconto migliore, ma per Mappamondo non serve")
+- Attrezzo: `scripts/regia_testo.py` (0 crediti) + procedura `docs/regia-testo.md`: prima capire che video è (dai copioni del
+  canale), poi una ricetta di racconto per tipo di storia (ricerca una volta sola, salvata in `data/regia/` del canale),
+  poi un campo `"regia"` nel copione e un controllo che dà solo avvisi.
+- Interruttore: `regia_testo: true` nel `config.yaml` del canale. Spento ovunque di default; da accendere su Storia.
+  Non tocca montaggio né validatori: i video degli altri canali restano identici.
