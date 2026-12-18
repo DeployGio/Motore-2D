@@ -4,9 +4,6 @@ name: Studia i concorrenti
 # dei canali simili (solo elenchi pubblici e miniature, nessun video scaricato, 0 crediti, 0 quota YouTube API)
 # e li salva in data/studio/ DEL CANALE. Lo lancia la notte unica nelle notti di giro (docs/giro-miglioramento.md).
 on:
-  push:  # SOLO PROVA sul ramo, da togliere prima di main
-    branches: [claude/project-thread-2gelel]
-    paths: [.github/workflows/studia.yml, scripts/studia_concorrenti.py]
   workflow_dispatch:
     inputs:
       canale:

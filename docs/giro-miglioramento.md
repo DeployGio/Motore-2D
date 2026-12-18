@@ -34,6 +34,8 @@ Niente statistiche, ricerca, autocontrollo a 1 fps, rapporto lungo: si fanno nel
       views, durata, e le miniature in `data/studio/miniature/` (guardale: sono il primo colpo d'occhio). Cerca 1-3
       cose che loro fanno e noi no: argomenti che tirano, come sono scritti i titoli, cosa si vede subito, durata,
       formati che tornano. Tieni solo quelle che stanno nell'idea del canale (config `canale.nicchia`).
+      Le ricerche portano anche roba fuori tema (trailer, sport...): saltala, e se è troppa migliora le frasi in
+      `canali.json` del motore (campo `studio.ricerche` del canale).
    d. **Un solo cambio per canale per giro**, il più promettente fra a, b e c: una regola di copione o di titolo in
       `data/regole.md`, oppure idee nuove in cima alla coda degli argomenti. Scrivi in `data/miglioramenti.md`:
       data, cosa cambia, da dove viene (nostri numeri / concorrente con link), come lo giudichi al giro dopo.
