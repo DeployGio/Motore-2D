@@ -10,9 +10,9 @@ import {INK} from './Geo';
 const W = 1080, H = 1920;
 const rnd = (i: number, s = 1) => (((Math.sin(i * 12.9898 * s + 78.233) * 43758.5453) % 1) + 1) % 1;
 
-export type SfondoSpec = string | {tipo: string; fuoco?: boolean; colori?: string[]};
+export type SfondoSpec = string | {tipo: string; fuoco?: boolean; colori?: string[]; testo?: string};
 export const sfondoTipo = (s: SfondoSpec | undefined | null) => (s ? (typeof s === 'string' ? s : s.tipo) : '');
-const opt = (s: SfondoSpec) => (typeof s === 'string' ? {tipo: s} as {tipo: string; fuoco?: boolean; colori?: string[]} : s);
+const opt = (s: SfondoSpec) => (typeof s === 'string' ? {tipo: s} as {tipo: string; fuoco?: boolean; colori?: string[]; testo?: string} : s);
 
 // ------------------------------------------------------------------ pezzi riutilizzati
 const Palma: React.FC<{x: number; y: number; h: number; frame: number; i: number; col?: string}> = ({x, y, h, frame, i, col = '#120C22'}) => {
@@ -322,6 +322,68 @@ const ScenePorto: React.FC<{frame: number}> = ({frame}) => (
   </g>
 );
 
+// Camera d'albergo: finestra sulla città di notte, letto, comodino con lampada, TV accesa su un mobile con chiavetta.
+// opzione testo = scritta sullo schermo della TV (es. "GTA 6"); senza testo la TV mostra righe di codice che scorrono.
+const SceneHotel: React.FC<{frame: number; testo?: string}> = ({frame, testo}) => {
+  const flick = 0.85 + 0.15 * Math.abs(Math.sin(frame / 3.3) * Math.sin(frame / 7.1));
+  return (
+    <g>
+      <rect width={W} height={H} fill="#2B2238" />
+      {/* carta da parati a righe */}
+      {Array.from({length: 18}).map((_, i) => <rect key={i} x={i * 64} y={0} width={30} height={1000} fill="#3A2E4A" opacity={0.6} />)}
+      <rect x={0} y={960} width={W} height={40} fill="#4A3A2E" stroke={INK} strokeWidth={5} />
+      {/* finestra con città */}
+      <rect x={70} y={170} width={420} height={420} fill="#0B0E2A" stroke="#E8DCC0" strokeWidth={14} />
+      {Array.from({length: 9}).map((_, i) => {
+        const x = 84 + i * 46, h = 120 + ((i * 73) % 200);
+        return <g key={i}><rect x={x} y={590 - h} width={40} height={h} fill="#1B1E40" />
+          {Array.from({length: Math.floor(h / 30)}).map((_, j) => <rect key={j} x={x + 8 + (j % 2) * 16} y={598 - h + j * 30} width={9} height={12} fill="#FFD97A" opacity={((i * 7 + j * 3 + Math.floor(frame / 40)) % 5) ? 0.9 : 0.15} />)}</g>;
+      })}
+      <path d="M280,170 V590 M70,380 H490" stroke="#E8DCC0" strokeWidth={10} />
+      {/* tende */}
+      <path d={`M40,150 h90 q-${20 + Math.sin(frame / 40) * 6},220 10,470 h-100 Z`} fill="#8E2F3A" stroke={INK} strokeWidth={5} />
+      <path d={`M520,150 h-90 q${20 + Math.sin(frame / 40 + 1) * 6},220 -10,470 h100 Z`} fill="#8E2F3A" stroke={INK} strokeWidth={5} />
+      <rect x={20} y={140} width={520} height={20} rx={8} fill="#B8962E" stroke={INK} strokeWidth={4} />
+      {/* quadro */}
+      <rect x={600} y={190} width={220} height={150} fill="#D9C9A0" stroke="#8A6A2E" strokeWidth={10} />
+      <path d="M612,320 l60,-70 l40,40 l50,-60 l50,90 Z" fill="#5B8F6A" />
+      {/* pavimento moquette */}
+      <rect x={0} y={1000} width={W} height={H - 1000} fill="#5A3E4A" />
+      {Array.from({length: 40}).map((_, i) => <circle key={i} cx={(i * 97) % W} cy={1030 + ((i * 53) % 700)} r={5} fill="#6E4E5A" />)}
+      {/* letto (a sinistra, dietro ai personaggi) */}
+      <rect x={-20} y={700} width={60} height={320} rx={10} fill="#5A3A22" stroke={INK} strokeWidth={6} />
+      <rect x={20} y={820} width={420} height={150} rx={18} fill="#F2EEE6" stroke={INK} strokeWidth={6} />
+      <rect x={160} y={800} width={290} height={190} rx={16} fill="#3E5E9E" stroke={INK} strokeWidth={6} />
+      <path d="M170,860 h270" stroke="#2E4A80" strokeWidth={6} />
+      <ellipse cx={95} cy={815} rx={70} ry={34} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+      <rect x={20} y={970} width={430} height={40} fill="#5A3A22" stroke={INK} strokeWidth={6} />
+      {/* comodino e lampada */}
+      <rect x={470} y={860} width={110} height={140} fill="#6A4A2E" stroke={INK} strokeWidth={5} />
+      <path d="M525,860 v-60" stroke="#B8962E" strokeWidth={8} />
+      <path d="M485,800 h80 l-18,-60 h-44 Z" fill="#F2D27A" stroke={INK} strokeWidth={5} />
+      <ellipse cx={525} cy={800} rx={90} ry={40} fill="#FFE9A8" opacity={0.18} />
+      {/* mobile TV */}
+      <rect x={640} y={860} width={420} height={150} fill="#6A4A2E" stroke={INK} strokeWidth={6} />
+      <path d="M850,870 v130" stroke={INK} strokeWidth={4} />
+      {/* TV */}
+      <rect x={830} y={820} width={60} height={40} fill="#222" stroke={INK} strokeWidth={4} />
+      <rect x={660} y={520} width={400} height={300} rx={12} fill="#111" stroke={INK} strokeWidth={8} />
+      <rect x={678} y={538} width={364} height={248} fill="#0A1E14" opacity={flick} />
+      {testo ? (
+        <text x={860} y={680} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={testo.length > 8 ? 56 : 84} fill="#FFFFFF" opacity={flick}>{testo}</text>
+      ) : Array.from({length: 8}).map((_, j) => {
+        const yy = 770 - ((frame * 1.6 + j * 30) % 230);
+        return <rect key={j} x={694} y={yy} width={60 + ((j * 67) % 240)} height={12} fill="#39FF88" opacity={0.85 * flick} />;
+      })}
+      <ellipse cx={860} cy={660} rx={300} ry={220} fill="#7FFFC0" opacity={0.06 * flick} />
+      {/* chiavetta attaccata di lato */}
+      <rect x={1040} y={760} width={34} height={14} rx={4} fill="#1A1A1A" stroke="#FF9900" strokeWidth={3} />
+      {/* tastiera sul mobile */}
+      <rect x={690} y={838} width={130} height={22} rx={4} fill="#2A2A2A" stroke={INK} strokeWidth={3} />
+    </g>
+  );
+};
+
 export const Sfondo: React.FC<{spec: SfondoSpec; frame: number; zoom?: number}> = ({spec, frame, zoom = 1}) => {
   const o = opt(spec);
   const dx = Math.sin(frame / 120) * 10;
@@ -346,6 +408,7 @@ export const Sfondo: React.FC<{spec: SfondoSpec; frame: number; zoom?: number}> 
         {o.tipo === 'citta' ? <SceneCitta frame={frame} fuoco={o.fuoco} /> : null}
         {o.tipo === 'ufficio' ? <SceneUfficio frame={frame} /> : null}
         {o.tipo === 'porto' ? <ScenePorto frame={frame} /> : null}
+        {o.tipo === 'hotel' ? <SceneHotel frame={frame} testo={o.testo} /> : null}
       </g>
     </svg>
   );

@@ -29,3 +29,6 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
 - Voce e popup di Mappamondo anche su Storia: già attivi con questa base, da guardare nei video di prova.
 - Blocco qualità e varietà degli argomenti anche per Storia (`video.blocco_qualita: true`).
 - Views vere (`clipping/views.py`, di Storia) anche nella dashboard di Mappamondo: già incluse, non toccano i video.
+
+- 18/12 (Storia/Clipping, Gio): scena `hotel` (camera d'albergo con TV e chiavetta, `{"tipo":"hotel","testo":"..."}`) e azioni
+  da cartone `programma`, `costruisce`, `messaggia`, `fotografa` (Persone.tsx). Interruttore: si usano solo se il copione le nomina.
