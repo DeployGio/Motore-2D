@@ -19,3 +19,7 @@ CANALE_DIR=/percorso/repo-del-canale python3 scripts/valida_copione.py data/copi
 (storie raccontate con gli omini). Il workflow **Monta i video** monta i canali elencati in `canali.json`
 che hanno `dove_montare: "motore"` nel loro config, e mette i video nella release privata `in-uscita` del canale.
 La pubblicazione la fa il repo del canale.
+
+## Migliorare il motore
+
+Si aggiungono capacità, non si cambia quello che c'è: vedi [docs/regole-motore.md](docs/regole-motore.md).
