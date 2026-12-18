@@ -105,3 +105,9 @@ piegano, faccia con sopracciglia, occhi e bocca per `umore`. **Da usare SEMPRE n
 - Scala 1 = persona normale; due persone che si affrontano a ~250 px; chi cade all'indietro va messo con spazio alle spalle.
 - Storie drammatiche (Gio 18/12: es. gang che accoltella la persona sbagliata, che corre fino all'ospedale e muore davanti):
   si raccontano TUTTE, ma il momento violento non si mostra: stacco, `barcolla`, sirena, ospedale, faccia triste. Mai armi o sangue a schermo.
+
+## Azioni e scene aggiunte il 18/12 (Gio: "l'animazione deve mostrare esattamente quello che dice la voce")
+- Scena `hotel`: camera d'albergo (finestra sulla città, letto, comodino, TV accesa con chiavetta); `testo` = scritta sulla TV.
+- Azioni dei personaggi da cartone: `programma` (scrivania con portatile e codice che scorre), `costruisce` (banco con un
+  telefono aperto e scintille), `messaggia` (telefono in mano, fumetti di chat che salgono), `fotografa` (flash).
+- Oggetti nelle scene disegnate: `scala` 1.5-2.
