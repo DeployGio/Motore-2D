@@ -476,6 +476,8 @@ def _cover_frame(segs: list[dict], out: Path, browser: str | None) -> str:
     if want is not None:
         seg = next((s for s in segs if s["type"] == "omini" and s.get("stage") == want), seg)
     t = seg["start"] + 0.75 * (seg["end"] - seg["start"])
+    if COPERTINA_ADESIVI[0] and seg["type"] == "atlas":
+        t = seg["start"] + 0.25  # con le foto in primo piano: sfondo = globo dell'apertura, senza adesivi doppi dietro
     rel = f"run/{out.name}/cover_bg.jpg"  # dentro public/, così Cover la legge con staticFile
     props = json.loads((out / "props.json").read_text())
     props["captions"] = []
