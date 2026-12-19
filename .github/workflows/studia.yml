@@ -28,7 +28,7 @@ jobs:
           import json, os
           solo = os.environ.get("SOLO", "").strip().lower()
           c = [{"nome": x["nome"], "repo": x["repo"], "repo_nome": x["repo_nome"]} for x in json.load(open("canali.json"))
-               if x.get("studio") and (not solo or x["nome"] == solo)]
+               if x.get("studio") and (x["nome"] == solo if solo else x.get("notte", True) is not False)]
           print("lista=" + json.dumps(c))
           PY
 
