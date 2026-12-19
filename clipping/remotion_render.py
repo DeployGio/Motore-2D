@@ -252,6 +252,7 @@ STILE = [""]  # impostato da main dal campo "stile" del copione (solo per il vid
 STILE_VIDEO = [""]  # forma scelta per il video in corso (Gio 15/12: varia da video a video, si misura quale va meglio)
 FORMULA = [""]  # "B" = formula B (Gio 15/12 sera, video test): fino a 5 elementi per tappa, prima immagine a 0,2 s
 PRESENTAZIONE = [""]  # "elenco", "quiz", "vero o falso"...: sceglie lo stile della copertina
+CENTRATO = [False]  # Gio 19/12 (Mappamondo): montaggio.atlante_centrato -> adesivi grandi al centro dello schermo, voli più calmi
 REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per regioni si colora e si disegna la regione
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
@@ -305,7 +306,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
@@ -449,6 +450,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     OMINI[0] = omini
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
+    CENTRATO[0] = bool((cfg.get("montaggio") or {}).get("atlante_centrato")) or os.environ.get("MOTORE_CENTRATO") == "1"  # env: solo per le prove
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
