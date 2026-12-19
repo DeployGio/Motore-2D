@@ -98,7 +98,7 @@ const STARS = Array.from({length: 160}, (_, i) => {
   return {x: (a - Math.floor(a)) * W, y: (b - Math.floor(b)) * H, r: 1 + ((i * 7) % 3), o: 0.3 + ((i * 13) % 7) / 10};
 });
 
-type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; cut?: boolean};
+type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean};
 type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]};
 
 // Gio 15/12: nei quiz un orologio lascia il tempo di rispondere prima che compaia la risposta
@@ -298,6 +298,8 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
     blur = (1 - p) * 10;
   }
   const lab = sp(a - (anim === 'grande' ? 0.85 : 0.12 + pre), 12, 200);
+  // Gio 19/12: nel vero o falso la nota esce solo dopo il verdetto (nota_t), altrimenti insieme all'etichetta
+  const notaLab = it.nota_t != null ? sp(a - (it.nota_t - it.t), 12, 200) : lab;
   const fs = Math.max(30, Math.min(58, (size * 1.5) / Math.max(6, it.label.length) * 1.1));
   return (
     <div style={{position: 'absolute', left: x + dx, top: y, width: 0, height: 0}}>
@@ -334,7 +336,7 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
               <NoPhoto label={it.label} size={size} />}
           </div>)}
         </div>
-        {it.nota && lab > 0.01 ? <div style={{position: 'absolute', left: size * 0.18, top: -size * 0.62, transform: `scale(${lab}) rotate(8deg)`,
+        {it.nota && notaLab > 0.01 ? <div style={{position: 'absolute', left: size * 0.18, top: -size * 0.62, transform: `scale(${notaLab}) rotate(8deg)`,
           background: '#FFD23F', color: '#111', fontFamily: 'Anton, Montserrat', fontSize: Math.max(28, size * 0.12), padding: '4px 14px',
           borderRadius: 40, border: '4px solid white', boxShadow: '0 8px 16px rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>{it.nota.toUpperCase()}</div> : null}
         {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * 0.36, transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
