@@ -253,6 +253,7 @@ STILE_VIDEO = [""]  # forma scelta per il video in corso (Gio 15/12: varia da vi
 FORMULA = [""]  # "B" = formula B (Gio 15/12 sera, video test): fino a 5 elementi per tappa, prima immagine a 0,2 s
 PRESENTAZIONE = [""]  # "elenco", "quiz", "vero o falso"...: sceglie lo stile della copertina
 REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per regioni si colora e si disegna la regione
+NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o falso/quiz l'etichetta gialla esce solo dopo la risposta
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -316,6 +317,12 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 it["t"] = round(off + it["t"], 3)
             if s.get("timer"):  # quiz: orologio durante la pausa prima della risposta
                 stop["timer"] = [[round(p[0] - a["start"], 3), round(p[1] - a["start"], 3)] + list(p[2:3]) for p in s["timer"]]
+                if NOTA_DOPO[0] and stop["timer"]:
+                    # Gio 19/12: "uno che deve indovinare se c'è scritto?": la nota non anticipa il verdetto
+                    fine = stop["timer"][0][1]
+                    for it in stop["items"]:
+                        if it.get("nota") and it["t"] < fine:
+                            it["nota_t"] = fine
             a["stops"].append(stop)
             a["end"] = round(end, 3)
             plain[-1]["end"] = a["end"]
@@ -449,6 +456,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     OMINI[0] = omini
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
+    NOTA_DOPO[0] = bool((cfg.get("montaggio") or {}).get("nota_dopo_verdetto"))
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
