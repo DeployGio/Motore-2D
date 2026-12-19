@@ -202,6 +202,8 @@ const SAFE_N = {x0: 50, x1: 900, y0: 200, y1: 1450};
 const GAP = 26;
 // Gio 19/12 (atlante_centrato): zona più stretta, sopra i sottotitoli e lontana dai bordi, così si vede tutto
 const SAFE_C = {x0: 70, x1: 890, y0: 330, y1: 1170};
+// cartografo: un solo disegno, grande e al centro dello schermo
+const SAFE_K = {x0: 40, x1: 1040, y0: 300, y1: 1340};
 export const layoutNoOverlap = (offs: [number, number][], size: number, ax: number, ay: number, forma: string, SAFE = SAFE_N) => {
   const fwOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.3 : 1.06) + GAP;
   const fhOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.32 : forma === 'cartolina' ? 1.2 : 1.16) + GAP;
@@ -228,7 +230,7 @@ export const layoutNoOverlap = (offs: [number, number][], size: number, ax: numb
   return {size: sz, pos: pts.map(([x, y]) => [cx + x, cy + y] as [number, number])};
 };
 
-export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05};
+export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0, ciak: 0, galoppo: 0.1};
 
 // Gio 14/12: pop-up vari che "compaiono dal nulla" o "cadono dal cielo", ognuno col suo suono (clipping/sfx.py).
 const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: number; color: string; tilt: number; fps: number;
@@ -291,6 +293,65 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
     sc = p1 * (1 + 1.25 * (1 - fl));
     rot = tilt * fl;
     blur = fl > 0.15 && fl < 0.85 ? 3 : 0;
+  } else if (anim === 'vietato') {
+    // Gio 19/12 entrate a tema (solo se il copione le chiede): la cosa arriva, poi il cartello di divieto si disegna sopra e il timbro VIETATO cade
+    sc = sp(a, 9, 220);
+    const d = Math.max(0, Math.min(1, (a - 0.45) / 0.35));
+    const st = a - 0.8;
+    extras.push(<svg key="divieto" width={size * 1.24} height={size * 1.24} style={{position: 'absolute', left: -size * 0.62, top: -size * 0.62, overflow: 'visible', zIndex: 3}}>
+      <circle cx={size * 0.62} cy={size * 0.62} r={size * 0.56} fill="none" stroke="#E53935" strokeWidth={size * 0.05} strokeOpacity={0.92} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - d}
+        style={{filter: 'drop-shadow(0 0 4px white)'}} />
+      <line x1={size * 0.62 - size * 0.4} y1={size * 0.62 - size * 0.4} x2={size * 0.62 + size * 0.4} y2={size * 0.62 + size * 0.4} stroke="#E53935" strokeWidth={size * 0.05} strokeOpacity={0.92}
+        pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.max(0, Math.min(1, (a - 0.7) / 0.15))} strokeLinecap="round" />
+    </svg>);
+    if (st > 0) {
+      const ss = 1 + 1.6 * Math.exp(-st * 14) * (st < 0.12 ? 1 : 0.4);
+      extras.push(<div key="timbro" style={{position: 'absolute', left: size * 0.32, top: -size * 0.52, transform: `translate(-50%, -50%) rotate(-12deg) scale(${ss})`, zIndex: 4,
+        border: `${Math.max(5, size * 0.035)}px solid #E53935`, color: '#E53935', background: 'rgba(255,255,255,0.92)', fontFamily: 'Anton, Montserrat',
+        fontSize: Math.max(28, size * 0.14), letterSpacing: 3, padding: '0 16px', borderRadius: 10, opacity: Math.min(1, st / 0.06), whiteSpace: 'nowrap',
+        boxShadow: '0 10px 20px rgba(0,0,0,0.45)'}}>VIETATO</div>);
+    }
+  } else if (anim === 'ciak') {
+    // film: il riquadro entra, l'asta del ciak si chiude sopra con un colpo secco e tutto vibra
+    sc = sp(a, 10, 230);
+    const close = Math.min(1, Math.max(0, (a - 0.05) / 0.23));
+    const ang = -38 * (1 - close * close);
+    const hit = a - 0.28;
+    if (hit > 0) { const sh = Math.exp(-hit * 18); dy = Math.sin(hit * 70) * 7 * sh; rot = tilt + Math.sin(hit * 55) * 1.5 * sh; }
+    const fade = 1 - Math.max(0, Math.min(1, (a - 0.9) / 0.3));
+    if (fade > 0) {
+      const bw = size * 1.02, bh = size * 0.12;
+      const stripes = Array.from({length: 7}, (_, q) => <div key={q} style={{position: 'absolute', left: q * bw / 6 - bw / 12, top: 0, width: bw / 12, height: bh,
+        background: '#fff', transform: 'skewX(-30deg)'}} />);
+      extras.push(<div key="ciak" style={{position: 'absolute', left: -bw / 2, top: -size * 0.5 - bh * 1.05, width: bw, height: bh, zIndex: 4, opacity: fade,
+        transform: `scale(${sc})`, transformOrigin: `${bw / 2}px ${size * 0.5 + bh}px`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: bw, height: bh, background: '#111', overflow: 'hidden', borderRadius: 4,
+          transform: `rotate(${ang}deg)`, transformOrigin: '0% 100%', boxShadow: '0 6px 10px rgba(0,0,0,0.4)'}}>{stripes}</div>
+      </div>);
+      if (hit > 0 && hit < 0.3) extras.push(<div key="flash" style={{position: 'absolute', left: -size * 0.6, top: -size * 0.6, width: size * 1.2, height: size * 1.2,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%)', opacity: 1 - hit / 0.3, zIndex: 2}} />);
+    }
+  } else if (anim === 'corre' || anim === 'galoppo') {
+    // arriva correndo da un lato a passetti, con la polvere dietro (animali, veicoli, persone)
+    const run = Easing.out(Easing.cubic)(Math.min(1, a / 0.75));
+    const side = tilt >= 0 ? 1 : -1;
+    dx = side * -760 * (1 - run);
+    dy = -Math.abs(Math.sin(a * 22)) * 34 * (1 - run * 0.85);
+    rot = tilt + Math.sin(a * 22) * 7 * (1 - run);
+    sc = 1;
+    op = Math.min(1, a / 0.08);
+    for (let q = 0; q < 5; q++) {
+      const age = a - q * 0.09;
+      if (age < 0 || age > 0.9) continue;
+      extras.push(<div key={`p${q}`} style={{position: 'absolute', left: -side * (size * 0.45 + q * 34 + age * 40) - 22, top: size * 0.38 - dy, width: 44 + age * 60, height: 30 + age * 30,
+        borderRadius: '50%', background: 'rgba(235,225,205,0.8)', opacity: Math.max(0, 0.8 - age) * (1 - run * 0.6), filter: 'blur(3px)'}} />);
+    }
+  } else if (anim === 'costruisci') {
+    // si costruisce a blocchi dal basso verso l'alto (case, ponti, materiali, monumenti)
+    const steps = 5;
+    const k = Math.min(steps, Math.floor(a / 0.11) + 1);
+    const frac = Math.min(1, (a % 0.11) / 0.06);
+    sc = 1 + 0.03 * Math.sin(frac * Math.PI) * (k < steps ? 1 : 0);
   } else { // zoom: arriva dalla camera
     const p = sp(a, 12, 140);
     sc = 3.2 - 2.2 * p;
@@ -307,7 +368,8 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
       <div style={{position: 'absolute', left: 0, top: dy, width: 0, height: 0}}>
         {extras.filter((e: any) => e.key !== 'sh')}
         <div style={{position: 'absolute', left: -size / 2, top: -size / 2, width: size, height: size, opacity: op,
-          transform: `scale(${sc}) scaleX(${sx}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined}}>
+          transform: `scale(${sc}) scaleX(${sx}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined,
+          clipPath: anim === 'costruisci' ? `inset(${(1 - Math.min(1, (Math.floor(a / 0.11) + 1) / 5)) * 100}% 0 0 0)` : undefined}}>
           {forma === 'bolla' ? <div style={{position: 'absolute', left: size / 2 - size * 0.11, top: size * 0.965, width: 0, height: 0,
             borderLeft: `${size * 0.11}px solid transparent`, borderRight: `${size * 0.11}px solid transparent`, borderTop: `${size * 0.2}px solid white`,
             filter: 'drop-shadow(0 8px 8px rgba(0,0,0,0.4))'}} /> : null}
@@ -315,6 +377,18 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
             // Gio 15/12: niente adesivo, solo il soggetto scontornato con un bordo bianco da sticker e l'ombra
             <Img src={staticFile(it.src)} style={{position: 'absolute', left: -size * 0.15, top: -size * 0.25, width: size * 1.3, height: size * 1.3,
               objectFit: 'contain', filter: 'drop-shadow(0 0 3px white) drop-shadow(0 0 3px white) drop-shadow(0 0 2px white) drop-shadow(0 16px 14px rgba(0,0,0,0.6))'}} />
+          ) : forma === 'pellicola' ? (
+            // Gio 19/12 riquadro a tema film: fotogramma di pellicola con i fori, foto intera e centrata
+            <div style={{position: 'absolute', left: -size * 0.04, top: size * 0.06, width: size * 1.08, height: size * 0.88, background: '#111', borderRadius: size * 0.04,
+              boxShadow: '0 18px 34px rgba(0,0,0,0.6)', border: `${Math.round(size * 0.012)}px solid #fff`}}>
+              {[0, 1].map((r) => <div key={r} style={{position: 'absolute', left: size * 0.04, right: size * 0.04, top: r ? undefined : size * 0.025, bottom: r ? size * 0.025 : undefined,
+                height: size * 0.06, display: 'flex', justifyContent: 'space-between'}}>
+                {Array.from({length: 9}, (_, q) => <div key={q} style={{width: size * 0.065, height: size * 0.06, background: '#f2f2f2', borderRadius: size * 0.012}} />)}
+              </div>)}
+              <div style={{position: 'absolute', left: size * 0.04, right: size * 0.04, top: size * 0.11, bottom: size * 0.11, overflow: 'hidden', background: color, borderRadius: size * 0.015}}>
+                {it.src ? <Img src={staticFile(it.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <NoPhoto label={it.label} size={size * 0.9} />}
+              </div>
+            </div>
           ) : forma === 'cartolina' ? (
             // cartolina/polaroid: foto con bordo bianco largo sotto e il nome scritto sulla carta
             <div style={{position: 'absolute', left: size * 0.02, top: -size * 0.06, width: size * 0.96, height: size * 1.14, background: '#fbf8f1',
@@ -339,7 +413,7 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
         {it.nota && notaLab > 0.01 ? <div style={{position: 'absolute', left: size * 0.18, top: -size * 0.62, transform: `scale(${notaLab}) rotate(8deg)`,
           background: '#FFD23F', color: '#111', fontFamily: 'Anton, Montserrat', fontSize: Math.max(28, size * 0.12), padding: '4px 14px',
           borderRadius: 40, border: '4px solid white', boxShadow: '0 8px 16px rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>{it.nota.toUpperCase()}</div> : null}
-        {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * 0.36, transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
+        {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * (forma === 'pellicola' ? 0.5 : 0.36), transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
           background: '#111', color: 'white', fontFamily: 'Anton, Montserrat', fontSize: fs, letterSpacing: 1.5,
           padding: `${fs * 0.08}px ${fs * 0.45}px`, borderRadius: fs * 0.3, border: `4px solid ${color}`,
           boxShadow: '0 8px 18px rgba(0,0,0,0.5)'}}>{it.label.toUpperCase()}</div> : null}
@@ -391,9 +465,12 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
-  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
+  const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
+  const spanOf = (s: number) => K ? Math.min(60, Math.max(5, s * 0.72)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
-  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
+  // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
+  const tvOf = (j: number) => ((K || seg.controlli) && (stops[j] as any).tv != null ? (stops[j] as any).tv as number : null);
+  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : tvOf(0) != null ? Math.max(stops[0].t0, tvOf(0)! - 0.6) : stops[j].t0);
   const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
   const holdOf = (j: number, tt: number) => Math.max(0, tt - t0cOf(j) - flyOf(j));
   // mai ferma: nella pausa sul paese la camera scivola piano (il globo gira) e si avvicina un po'
@@ -442,15 +519,16 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   stops.forEach((s, j) => {
     if (!s.f || t < s.t0) return;
     const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
-    const lt = (t - s.t0 - fly * 0.7) * fps;
+    const tvj = tvOf(j);
+    const lt = (tvj != null ? t - tvj : t - s.t0 - fly * 0.7) * fps;
     const firstItem = s.items.length ? Math.max(s.t0 + fly, s.items[0].t) : s.t1;
     const fade = interpolate(t, [firstItem - 0.05, firstItem + 0.25], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const seen = stops.slice(0, j).some((p) => p.name === s.name);
     hl.set(s.f.properties.n, {
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
-        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
-      nameP: s === st && !seen && !B && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
+        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : K ? 0 : s.cam.span > 25 ? 0.22 : 0.45), // cartografo: resta colorato solo il paese di cui si parla
+      nameP: s === st && !seen && (!B || K) && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
   const grat = path(geoGraticule10()) || '';
@@ -474,6 +552,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.55" />
           </filter>
         </defs>
+        {K ? <rect x={0} y={0} width={W} height={H} fill="#050814" fillOpacity={0.38} /> /* cartografo: il resto del mondo si abbassa, il paese spicca */ : null}
         <path d={grat} fill="none" stroke="white" strokeOpacity={0.12 + 0.1 * zoomedOut} strokeWidth={1.2} />
         {features.map((f, k) => (hl.has(f.properties.n) ? null :
           <path key={`b${k}`} d={path(f) || ''} fill="none" stroke="white" strokeOpacity={0.35} strokeWidth={1.4} strokeLinejoin="round" />))}
@@ -520,13 +599,14 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           if (!visible(c)) return null;
           const p = proj(c) as [number, number];
           const b = path.bounds(main as any);
-          const name = shortName(f.properties.n).toUpperCase();
-          const size = Math.max(60, Math.min(170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
+          const name = K ? shortName(f.properties.n) : shortName(f.properties.n).toUpperCase();
+          const size = K ? Math.min(230, 860 / (name.length * 0.52 * 1.3)) : Math.max(60, Math.min(170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
           // zona sicura (Gio 16/12 "centra bene le cose"): il nome sta tra x 50 e 900 e sotto la barra in alto
-          const x = Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
+          const x = K ? W / 2 : Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
           const y = Math.max(250, Math.min(H * 0.6, p[1]));
           return (
-            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}>
+            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${K ? 1.3 - 0.3 * Math.min(1.05, h.nameP) : 0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}
+              style={K ? {filter: `drop-shadow(0 10px 18px rgba(0,0,0,0.6))`} : undefined}>
               <text textAnchor="middle" dominantBaseline="central" fontFamily="Anton, Montserrat" fontSize={size} fill="white"
                 stroke="rgba(0,0,0,0.75)" strokeWidth={size * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={size * 0.03}>{name}</text>
             </g>
@@ -567,7 +647,11 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const k = C ? 1 : Math.max(0.35, Math.min(1.2, spanOf(s.cam.span) / span));
         const depth = C ? 1 : Math.cos(geoDistance(s.anchor, center));
         const OF = B ? OFFS_B : OFFS;
-        const nIt = Math.min(B ? 5 : 4, s.items.length);
+        const nAll = Math.min(B ? 5 : 4, s.items.length);
+        // Gio 19/12 (copione "una_alla_volta"): una sola foto per volta, grande al centro; la successiva prende il suo posto
+        const UNO = !!(seg as any).uno;
+        const curQ = UNO ? Math.max(0, s.items.slice(0, nAll).reduce((m, it, q) => (t >= it.t - 0.05 ? q : m), 0)) : -1;
+        const nIt = UNO ? 1 : nAll;
         const offs = OF[Math.min(OF.length - 1, nIt - 1)] || [];
         const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
         const lines = pin && t >= (s.items[0]?.t ?? 0) - 0.4 ? [<svg key={`pin${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
@@ -578,14 +662,21 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nxt = stops[j + 1];
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
-        const big = C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
-        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio', C ? SAFE_C : SAFE_N);
+        const big = K ? 760 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
-        return [...lines, ...s.items.slice(0, nIt).map((it, q) => {
+        const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
+        return [...lines, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
           const [px, py] = lay.pos[q];
-          return <div key={`${j}-${q}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
+          // cartografo: dietro al disegno un alone del colore del paese e un'ombra morbida a terra che segue il galleggiare
+          const ga = K ? Math.min(1, Math.max(0, (t - it.t) / 0.3)) : 0;
+          return <div key={`${j}-${qq}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
             transform: `scale(${1 - 0.6 * ex})`, transformOrigin: `${px}px ${py}px`}}>
+            {ga > 0 ? <div style={{position: 'absolute', left: px - lay.size * 0.75, top: py - lay.size * 0.75, width: lay.size * 1.5, height: lay.size * 1.5, borderRadius: '50%',
+              background: `radial-gradient(circle, ${color}AA 0%, ${color}44 38%, rgba(0,0,0,0) 68%)`, opacity: ga, transform: `scale(${0.7 + 0.3 * ga})`}} /> : null}
+            {ga > 0 ? <div style={{position: 'absolute', left: px - lay.size * 0.34, top: py + lay.size * 0.56, width: lay.size * 0.68, height: lay.size * 0.1, borderRadius: '50%',
+              background: 'rgba(0,0,0,0.55)', filter: 'blur(12px)', opacity: ga * (1 - bob / 30), transform: `scaleX(${1 - bob / 40})`}} /> : null}
             <PopSticker x={px} y={py + bob}
               it={it} age={t - it.t} size={lay.size} tilt={(q % 2 ? 4 : -4) * (seg.stile === 'cartolina' ? 2 : 1)} color={color} fps={fps}
               forma={seg.stile || 'cerchio'} sx0={W / 2} sy0={H * 0.42} />

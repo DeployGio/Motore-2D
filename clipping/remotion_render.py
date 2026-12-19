@@ -198,6 +198,12 @@ def _cutout(im):
     box = a.point(lambda v: 255 if v > 40 else 0).getbbox()
     if not box:
         return None
+    # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
+    # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
+    m = 3
+    if CONTROLLI[0] and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+        print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
+        return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
     if filled < 0.06 or filled > 0.9:  # quasi vuoto o sfondo non tolto: meglio la foto normale
         return None
@@ -209,12 +215,16 @@ def _cutout(im):
 def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
     """Mappamondo: foto libera (anche moderna) di un elemento, ritagliata quadrata per l'adesivo
     (o scontornata, senza sfondo, se lo stile del video è "ritaglio")."""
+    tried_ai = False
     first = None  # 15/12 sera: se nessuna foto si scontorna bene, meglio la prima foto giusta in riquadro che una lettera
     # formula B: niente ricerca col nome italiano ("casetta" trovava un paesino), solo le ricerche scritte nel copione
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
+        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
+        tried_ai = True  # il disegno AI si prova una volta sola per elemento (stesso prompt), poi le foto
+        found = found or (animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] in ("pixabay", "ai") else None)
+        found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
             first = first or found
             if ritaglio:
@@ -222,18 +232,31 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
                 if cut is not None:
                     p = run / f"{name}.png"
                     cut.save(p)
-                    return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", True
+                    return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith(("Pixabay", "Illustrazione")) else f"Immagine: Wikimedia Commons, {found[1]}"), True
             else:
                 break
     found = first
     if found:
         im = found[0].convert("RGB")
-        side = min(im.size)
-        left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
-        im = im.crop((left, top, left + side, top + side)).resize((640, 640))
+        if CONTROLLI[0] and max(im.size) / min(im.size) > 1.3:
+            # CONTROLLO (Gio 19/12, immagini sempre intere): foto molto larga o alta -> non si taglia,
+            # sta intera al centro e il resto del quadrato è la stessa foto ingrandita e sfocata
+            from PIL import ImageFilter
+            side = min(im.size)
+            bg = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width - side) // 2 + side, (im.height - side) // 2 + side))
+            bg = bg.resize((640, 640)).filter(ImageFilter.GaussianBlur(18))
+            fg = im.copy()
+            fg.thumbnail((600, 600))
+            bg.paste(fg, ((640 - fg.width) // 2, (640 - fg.height) // 2))
+            im = bg
+            print(f"Controllo: foto {found[0].size} messa intera senza tagli")
+        else:
+            side = min(im.size)
+            left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
+            im = im.crop((left, top, left + side, top + side)).resize((640, 640))
         p = run / f"{name}.jpg"
         im.save(p, quality=90)
-        return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", False
+        return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith(("Pixabay", "Illustrazione")) else f"Immagine: Wikimedia Commons, {found[1]}"), False
     return None
 
 
@@ -248,6 +271,7 @@ def _word_time(words: list[dict], label: str, t0: float, t1: float) -> float | N
 
 
 FORME = ["cerchio", "cartolina", "quadrato", "bolla", "ritaglio"]
+FORME_A_RICHIESTA = ["pellicola"]  # Gio 19/12: solo se il copione la chiede (stile), mai a caso
 STILE = [""]  # impostato da main dal campo "stile" del copione (solo per il video test)
 STILE_VIDEO = [""]  # forma scelta per il video in corso (Gio 15/12: varia da video a video, si misura quale va meglio)
 FORMULA = [""]  # "B" = formula B (Gio 15/12 sera, video test): fino a 5 elementi per tappa, prima immagine a 0,2 s
@@ -255,6 +279,11 @@ PRESENTAZIONE = [""]  # "elenco", "quiz", "vero o falso"...: sceglie lo stile de
 CENTRATO = [False]  # Gio 19/12 (Mappamondo): montaggio.atlante_centrato -> adesivi grandi al centro dello schermo, voli più calmi
 REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per regioni si colora e si disegna la regione
 NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o falso/quiz l'etichetta gialla esce solo dopo la risposta
+UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
+FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
+CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
+CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
+STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -273,18 +302,33 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             print(f"Adesivo '{el.get('nome')}' non riuscito: {e}")
         if st:
             credits.append(st[1])
-        t = _word_time(words, el.get("nome", ""), s["start"], end) or first + k * (end - first) / (n + 0.5)
-        if FORMULA[0] == "B" and idx == 0 and k == 0:
-            t = min(t, s["start"] + 1.0)  # formula B: la prima immagine arriva appena il globo atterra sul paese (1 s)
+        wt = _word_time(words, el.get("nome", ""), s["start"], end) or (_word_time(words, el.get("cerca", ""), s["start"], end) if CONTROLLI[0] else None)
+        t = wt or first + k * (end - first) / (n + 0.5)
+        # CONTROLLO (Gio 19/12, errore ricorrente): un'immagine non esce MAI prima che la voce la nomini.
+        # Prima la formula B anticipava la prima immagine a 1 s: ora succede solo se la parola non si trova nella voce.
+        if not CONTROLLI[0] or wt is None:
+            if wt is None:
+                print(f"'{el.get('nome')}' non trovato nella voce, uso un tempo stimato")
+            if FORMULA[0] == "B" and idx == 0 and k == 0 and not (CARTO[0] or UNO[0]):
+                t = min(t, s["start"] + 1.0)  # formula B senza controlli: la prima immagine arriva appena il globo atterra (1 s)
         # entrate a rotazione (Gio 14/12: "varia"): dal nulla, dal cielo, girando, dalla camera; il copione può sceglierla
         anim = el.get("anim") or ["pop", "drop", "grande", "spin", "zoom"][(idx * 3 + k) % 5]
         if FORMULA[0] == "B" and not el.get("anim"):
             anim = "grande" if (idx == 0 and k == 0) else ["pop", "drop", "spin"][(idx + k) % 3]  # entrate rapide, il ritmo non si ferma
         items.append({"label": el.get("nome", ""), "src": st[0] if st else "", "cut": bool(st and st[2]), "t": round(t - s["start"], 3), "anim": anim,
                       "nota": (el.get("nota") or "")[:18]})
+        if el.get("verso"):  # Gio 19/12: il verso vero dell'elemento (solo se il copione lo chiede)
+            v = animate.commons_sound(el["verso"], run / f"a{idx:02d}_{k}_verso.wav")
+            if v:
+                items[-1]["verso"] = str(v.resolve())
     stop = {"name": l1.get("nome", ""), "t0": 0.0, "t1": round(end - s["start"], 3), "items": items}
     if l1.get("lon") or l1.get("lat"):
         stop.update(lon=l1.get("lon"), lat=l1.get("lat"))
+    if CARTO[0] or CONTROLLI[0]:
+        # quando la voce dice il nome del paese: il paese (e il suo nome) si accende solo da lì, mai prima
+        tv = _word_time(words, l1.get("nome", ""), s["start"], end)
+        if tv is not None:
+            stop["tv"] = round(tv - s["start"], 3)
     if raw.get("valore"):
         stop["span"] = float(raw["valore"])  # zoom manuale (gradi visibili), per regioni o paesi piccoli
     return stop
@@ -293,7 +337,7 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
 def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None) -> tuple[list[dict], list[str], list[dict], list[dict]]:
     """Prepara i visual di tutte le scene. Restituisce (segmenti Remotion, crediti, problemi, segmenti per anteprima)."""
     segs, credits, issues, plain = [], [], [], []
-    STILE_VIDEO[0] = STILE[0] if STILE[0] in FORME else random.choice(FORME)
+    STILE_VIDEO[0] = STILE[0] if STILE[0] in FORME + FORME_A_RICHIESTA else random.choice(FORME)
     rng = random.Random(len(timed) * 7 + int(timed[-1]["end"] * 10))
     for i, s in enumerate(timed):
         end = timed[i + 1]["start"] if i + 1 < len(timed) else s["end"] + 0.6
@@ -307,7 +351,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or CARTO[0], "carto": CARTO[0], "controlli": CONTROLLI[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
@@ -316,6 +360,8 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
             stop["t1"] = round(off + stop["t1"], 3)
             for it in stop["items"]:
                 it["t"] = round(off + it["t"], 3)
+            if "tv" in stop:
+                stop["tv"] = round(off + stop["tv"], 3)
             if s.get("timer"):  # quiz: orologio durante la pausa prima della risposta
                 stop["timer"] = [[round(p[0] - a["start"], 3), round(p[1] - a["start"], 3)] + list(p[2:3]) for p in s["timer"]]
                 if NOTA_DOPO[0] and stop["timer"]:
@@ -458,6 +504,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
     NOTA_DOPO[0] = bool((cfg.get("montaggio") or {}).get("nota_dopo_verdetto"))
+    CONTROLLI[0] = CONTROLLI[0] or bool((cfg.get("montaggio") or {}).get("controlli"))
     CENTRATO[0] = bool((cfg.get("montaggio") or {}).get("atlante_centrato")) or os.environ.get("MOTORE_CENTRATO") == "1"  # env: solo per le prove
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
@@ -486,7 +533,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
         audio, total = ff.mix_audio(cfg, voice, out, fx, coda=rew)
         shutil.copy(audio, run / "audio.wav")
         props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
-                 "countries": "countries.json", "segments": segs, "captions": caption_groups(words)}
+                 "countries": "countries.json", "segments": segs, "captions": caption_groups(words, max_words=1 if CARTO[0] else 3)}
         if (omini or {}).get("entrata", True) is False:
             props["senzaEntrata"] = True
         if rew:

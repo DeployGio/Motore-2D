@@ -44,6 +44,15 @@ def _tick(freq: float = 2400, dur: float = 0.025) -> np.ndarray:
     return np.sin(2 * np.pi * freq * t) * np.exp(-t * 180)
 
 
+def _clap(dur: float = 0.12) -> np.ndarray:
+    """Ciak che batte (Gio 19/12, entrate a tema): colpo secco di legno = rumore filtrato + tono corto."""
+    rng = np.random.default_rng(7)
+    t = np.linspace(0, dur, int(SR * dur), endpoint=False)
+    n = rng.standard_normal(len(t))
+    n = np.convolve(n, np.ones(6) / 6, mode="same")
+    return (0.8 * n + 0.6 * np.sin(2 * np.pi * 900 * t)) * np.exp(-t * 60)
+
+
 def _buzzer(dur: float = 0.45) -> np.ndarray:
     """Suono di risposta sbagliata: due onde quadre basse e stonate."""
     t = np.linspace(0, dur, int(SR * dur), endpoint=False)
@@ -589,10 +598,36 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: f
                         add(_chime(1320), t0 + a1, 0.3)
                 for it in st.get("items", []):
                     an, at = it.get("anim", "pop"), t0 + it["t"]
+                    if it.get("verso"):  # Gio 19/12: verso vero (copione), un attimo dopo l'entrata
+                        try:
+                            import soundfile as _sf
+                            vv, vsr = _sf.read(it["verso"], dtype="float32")
+                            if vv.ndim > 1:
+                                vv = vv.mean(axis=1)
+                            if vsr == SR:
+                                add(vv, at + 0.15, 0.55)
+                        except Exception as e:
+                            print(f"Verso non mixato: {e}")
+                    if an == "galoppo":  # zoccoli che arrivano
+                        for q in range(6):
+                            add(_hoof(rng), at + q * 0.12, 0.5)
+                        continue
                     if an == "drop":  # fischio che scende + tonfo all'atterraggio
                         add(_fall(), at - 0.38, 0.28)
                         add(_boom(0.3), at, 0.6)
                         add(pop, at, 0.3)
+                    elif an == "vietato":  # Gio 19/12 entrate a tema: pop, poi il timbro che sbatte
+                        add(pop, at, 0.4)
+                        add(_boom(0.25), at + 0.8, 0.7)
+                    elif an == "ciak":
+                        add(_whoosh(rng, 0.2), at, 0.2)
+                        add(_clap(), at + 0.28, 0.75)
+                    elif an == "corre":
+                        add(_whoosh(rng, 0.5), at - 0.1, 0.4)
+                        add(pop, at + 0.65, 0.3)
+                    elif an == "costruisci":
+                        for q in range(5):
+                            add(pop, at + q * 0.11, 0.22)
                     elif an == "spin":
                         add(_whoosh(rng, 0.3), at - 0.1, 0.35)
                         add(pop, at + 0.05, 0.45)

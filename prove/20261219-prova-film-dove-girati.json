@@ -1,0 +1,432 @@
+{
+ "argomento": "Dove hanno girato i film più famosi",
+ "angolo": "formula B, più film per paese, ciak a tema, riquadro pellicola, finale Italia",
+ "formato": "atlante mondo",
+ "scala": "mondo",
+ "presentazione": "elenco",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "pellicola",
+ "famiglia": "film",
+ "soggetto": "film",
+ "test": "PROVA 2 Gio 19/12: film, ciak + pellicola, non in coda",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-19",
+ "voce": "",
+ "copione": {
+  "filo_narrativo": "giro del mondo dei luoghi dei film più famosi, finale Italia",
+  "titolo": "Dove hanno girato i film più famosi 🎬🌍",
+  "descrizione": "I luoghi veri dei film più famosi: Il Signore degli Anelli, Star Wars, Harry Potter, Indiana Jones... e in Italia?\n\n#shorts #film #cinema #mondo #mappa",
+  "tag": [
+   "film",
+   "cinema",
+   "luoghi dei film",
+   "Star Wars",
+   "Harry Potter",
+   "Il Signore degli Anelli",
+   "mondo",
+   "mappa",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-08",
+  "copertina": [
+   "LUOGHI",
+   "DEI FILM"
+  ],
+  "durata_max": 70,
+  "pronuncia": {
+   "The Beach": "de bìc",
+   "The Martian": "de màrscian",
+   "Dune": "diùn",
+   "Star Wars": "star uòrs",
+   "Interstellar": "interstèllar",
+   "Batman Begins": "bètmen bighìns",
+   "Casino Royale": "casinò roiàl",
+   "Harry Potter": "èrri pòtter",
+   "Hogwarts": "hògwarts",
+   "Luke Skywalker": "lùc scaiuòker",
+   "Wadi Rum": "uàdi rum",
+   "James Bond": "gèims bond",
+   "Skellig Michael": "skèllig màikol",
+   "Tatooine": "tatuìn",
+   "hobbit": "hòbbit",
+   "DiCaprio": "dicàprio",
+   "Indiana Jones": "indiàna giòns"
+  },
+  "scene": [
+   {
+    "testo": "I luoghi veri dei film famosi. In Nuova Zelanda Il Signore degli Anelli: il villaggio degli hobbit esiste ancora.",
+    "cosa_si_vede": "Nuova Zelanda",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Nuova Zelanda",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Il Signore degli Anelli",
+        "cerca": "Hobbiton Movie Set",
+        "alternative": [
+         "Hobbiton Matamata",
+         "Hobbit hole Hobbiton"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Thailandia The Beach con DiCaprio, e James Bond, sull'isola che oggi porta il suo nome.",
+    "cosa_si_vede": "Thailandia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Thailandia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "The Beach",
+        "cerca": "Maya Bay Phi Phi Leh",
+        "alternative": [
+         "Maya Bay",
+         "Ko Phi Phi Le"
+        ],
+        "anim": "ciak"
+       },
+       {
+        "nome": "James Bond",
+        "cerca": "Khao Phing Kan",
+        "alternative": [
+         "James Bond Island",
+         "Ko Tapu"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Giordania, a Petra, Indiana Jones. E nel deserto del Wadi Rum, Dune e The Martian.",
+    "cosa_si_vede": "Giordania",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Giordania",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Indiana Jones",
+        "cerca": "Al-Khazneh Petra",
+        "alternative": [
+         "Petra Treasury",
+         "Al Khazneh"
+        ],
+        "anim": "ciak"
+       },
+       {
+        "nome": "Dune",
+        "cerca": "Wadi Rum desert",
+        "alternative": [
+         "Wadi Rum",
+         "Wadi Rum landscape"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Tunisia c'è Tatooine, il pianeta di Star Wars: la casa di Luke Skywalker è ancora lì.",
+    "cosa_si_vede": "Tunisia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Tunisia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Star Wars",
+        "cerca": "Hotel Sidi Driss Matmata",
+        "alternative": [
+         "Matmata troglodyte house",
+         "Lars homestead Tunisia"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Islanda, sui ghiacciai, Interstellar e Batman Begins.",
+    "cosa_si_vede": "Islanda",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Islanda",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Interstellar",
+        "cerca": "Svínafellsjökull",
+        "alternative": [
+         "Svinafellsjokull glacier",
+         "Vatnajökull glacier"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Nel Regno Unito Harry Potter: il treno per Hogwarts passa davvero su questo ponte, in Scozia.",
+    "cosa_si_vede": "Regno Unito",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Regno Unito",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Harry Potter",
+        "cerca": "Glenfinnan Viaduct Jacobite",
+        "alternative": [
+         "Glenfinnan Viaduct",
+         "Jacobite steam train"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Austria, a Salisburgo, Tutti insieme appassionatamente.",
+    "cosa_si_vede": "Austria",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Austria",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Tutti insieme appassionatamente",
+        "cerca": "Mirabell Gardens Salzburg",
+        "alternative": [
+         "Mirabell Palace garden",
+         "Salzburg Mirabell"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "E in Italia? A Roma La dolce vita e Vacanze romane, a Matera La passione di Cristo, a Venezia Casino Royale. Qual è il tuo preferito? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Italia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "La dolce vita",
+        "cerca": "Trevi Fountain",
+        "alternative": [
+         "Fontana di Trevi",
+         "Trevi Fountain Rome"
+        ],
+        "anim": "ciak"
+       },
+       {
+        "nome": "La passione di Cristo",
+        "cerca": "Sassi di Matera",
+        "alternative": [
+         "Matera Sassi",
+         "Matera panorama"
+        ],
+        "anim": "ciak"
+       },
+       {
+        "nome": "Casino Royale",
+        "cerca": "Grand Canal Venice",
+        "alternative": [
+         "Canal Grande Venezia",
+         "Venice Grand Canal"
+        ],
+        "anim": "ciak"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ricerca": {
+   "fatti": [
+    "Hobbiton (Matamata, Nuova Zelanda): set del Signore degli Anelli e dello Hobbit, ricostruito in modo permanente",
+    "Maya Bay (Ko Phi Phi Le): The Beach (2000) con Leonardo DiCaprio; Khao Phing Kan detta James Bond Island (L'uomo dalla pistola d'oro, 1974)",
+    "Petra, Al-Khazneh: Indiana Jones e l'ultima crociata (1989); Wadi Rum: Dune (2021) e The Martian (2015)",
+    "Tunisia, Hotel Sidi Driss a Matmata: casa dei Lars (Luke Skywalker) in Star Wars (1977)",
+    "Islanda, Svínafellsjökull: Interstellar (2014) e Batman Begins (2005)",
+    "Glenfinnan Viaduct (Scozia): treno per Hogwarts nei film di Harry Potter",
+    "Salisburgo, giardini Mirabell: Tutti insieme appassionatamente (1965)",
+    "Roma: La dolce vita (Fontana di Trevi) e Vacanze romane; Matera: La passione di Cristo (2004); Venezia: Casino Royale (2006)"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Hobbiton_Movie_Set",
+    "https://en.wikipedia.org/wiki/Maya_Bay",
+    "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
+    "https://en.wikipedia.org/wiki/Wadi_Rum",
+    "https://en.wikipedia.org/wiki/Hotel_Sidi_Driss",
+    "https://en.wikipedia.org/wiki/Svínafellsjökull",
+    "https://en.wikipedia.org/wiki/Skellig_Michael",
+    "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct",
+    "https://en.wikipedia.org/wiki/Mirabell_Palace",
+    "https://en.wikipedia.org/wiki/The_Passion_of_the_Christ"
+   ]
+  }
+ }
+}

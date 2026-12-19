@@ -229,6 +229,12 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
                 r"cantant|attor|attric|calciator|sportiv|campion|president|re |regin|personagg|person|famos|scienziat|inventor|artist|pittor|scrittor|youtuber|influencer|sant", arg))
             remotion_render.STILE[0] = sc.get("stile") or (ready_doc.get("stile") if ready_path else "") or ""
             # Gio 15/12 sera: video test "formula B" (niente intro, immagini grandi ritagliate subito, 3-5 cose per paese, finale in Italia)
+            # Gio 19/12: interruttori del copione (spenti se il copione non li chiede): una foto alla volta, foto da Pixabay
+            remotion_render.UNO[0] = bool(sc.get("una_alla_volta") or (ready_doc.get("una_alla_volta") if ready_path else False))
+            remotion_render.CONTROLLI[0] = bool(sc.get("controlli") or (ready_doc.get("controlli") if ready_path else False))
+            remotion_render.CARTO[0] = bool(sc.get("cartografo") or (ready_doc.get("cartografo") if ready_path else False))
+            remotion_render.STILE_AI[0] = str(sc.get("stile_immagini") or (ready_doc.get("stile_immagini") if ready_path else "") or "")
+            remotion_render.FOTO[0] = str(sc.get("foto") or (ready_doc.get("foto") if ready_path else "") or "")
             remotion_render.FORMULA[0] = str(sc.get("formula") or (ready_doc.get("formula") if ready_path else "") or "").upper()
             if remotion_render.FORMULA[0] == "B" and not remotion_render.STILE[0]:
                 remotion_render.STILE[0] = "ritaglio"

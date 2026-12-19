@@ -1,0 +1,581 @@
+{
+ "argomento": "La razza di cavallo di ogni paese",
+ "angolo": "formula Cartografo: titolo e subito elenco, 12 paesi sparsi, Italia finale; galoppo + nitrito, una foto alla volta, foto Pixabay",
+ "formato": "atlante mondo",
+ "scala": "mondo",
+ "presentazione": "elenco",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "ritaglio",
+ "famiglia": "animali",
+ "soggetto": "cavalli",
+ "una_alla_volta": true,
+ "foto": "pixabay",
+ "test": "PROVA 3 Gio 19/12: formula Cartografo, non in coda",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-19",
+ "voce": "",
+ "copione": {
+  "filo_narrativo": "giro del mondo delle razze di cavallo, finale Italia",
+  "titolo": "La razza di cavallo di ogni paese 🐎🌍",
+  "descrizione": "La razza di cavallo di ogni paese: mustang, frisone, purosangue arabo, Akhal-Teke, lipizzano... e in Italia? Qual è il tuo preferito?\n\n#shorts #cavalli #animali #mondo #mappa",
+  "tag": [
+   "cavalli",
+   "razze di cavalli",
+   "animali",
+   "mondo",
+   "mappa",
+   "geografia",
+   "curiosità",
+   "equitazione",
+   "shorts"
+  ],
+  "musica": "Energica-01",
+  "copertina": [
+   "CAVALLI",
+   "DEL MONDO"
+  ],
+  "durata_max": 70,
+  "pronuncia": {
+   "mustang": "mùstang",
+   "Akhal-Teke": "akàl tekè",
+   "percheron": "perscerón",
+   "Shetland": "scètland"
+  },
+  "scene": [
+   {
+    "testo": "I cavalli di ogni paese. Negli Stati Uniti il mustang, il cavallo selvaggio del West.",
+    "cosa_si_vede": "Stati Uniti",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Stati Uniti",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "mustang",
+        "cerca": "Mustang horse",
+        "alternative": [
+         "Wild mustang",
+         "Mustang horses running"
+        ],
+        "anim": "galoppo",
+        "verso": "horse neigh"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Islanda il cavallo islandese, piccolo ma fortissimo.",
+    "cosa_si_vede": "Islanda",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Islanda",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "cavallo islandese",
+        "cerca": "Icelandic horse",
+        "alternative": [
+         "Icelandic horses",
+         "Iceland horse"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Nei Paesi Bassi il frisone, tutto nero.",
+    "cosa_si_vede": "Paesi Bassi",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Paesi Bassi",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "frisone",
+        "cerca": "Friesian horse",
+        "alternative": [
+         "Friesian stallion",
+         "Black Friesian horse"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Arabia Saudita il purosangue arabo, uno dei più antichi del mondo.",
+    "cosa_si_vede": "Arabia Saudita",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Arabia Saudita",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "purosangue arabo",
+        "cerca": "Arabian horse",
+        "alternative": [
+         "Arabian horse white",
+         "Arab horse"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Mongolia il cavallo mongolo, che vive libero nella steppa.",
+    "cosa_si_vede": "Mongolia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Mongolia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "cavallo mongolo",
+        "cerca": "Mongolian horse",
+        "alternative": [
+         "Mongolian horses steppe",
+         "Mongolia horse"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Spagna l'andaluso.",
+    "cosa_si_vede": "Spagna",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Spagna",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "andaluso",
+        "cerca": "Andalusian horse",
+        "alternative": [
+         "Pura Raza Española",
+         "Andalusian stallion"
+        ],
+        "anim": "galoppo",
+        "verso": "horse neigh"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Turkmenistan l'Akhal-Teke, con il pelo che brilla come il metallo.",
+    "cosa_si_vede": "Turkmenistan",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Turkmenistan",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Akhal-Teke",
+        "cerca": "Akhal-Teke horse",
+        "alternative": [
+         "Akhal-Teke",
+         "Akhal Teke golden"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Nel Regno Unito il purosangue inglese, il più veloce nelle corse, e il pony Shetland.",
+    "cosa_si_vede": "Regno Unito",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Regno Unito",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "purosangue inglese",
+        "cerca": "Thoroughbred horse",
+        "alternative": [
+         "Thoroughbred racehorse",
+         "Thoroughbred"
+        ],
+        "anim": "galoppo"
+       },
+       {
+        "nome": "pony Shetland",
+        "cerca": "Shetland pony",
+        "alternative": [
+         "Shetland ponies",
+         "Shetland pony foal"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Francia il percheron, un gigante da tiro.",
+    "cosa_si_vede": "Francia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Francia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "percheron",
+        "cerca": "Percheron horse",
+        "alternative": [
+         "Percheron",
+         "Percheron draft horse"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Slovenia il lipizzano, che nasce scuro e diventa bianco.",
+    "cosa_si_vede": "Slovenia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Slovenia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "lipizzano",
+        "cerca": "Lipizzaner horse",
+        "alternative": [
+         "Lipizzan horse",
+         "Lipizzaner"
+        ],
+        "anim": "galoppo",
+        "verso": "horse neigh"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Norvegia il cavallo dei fiordi.",
+    "cosa_si_vede": "Norvegia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Norvegia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "cavallo dei fiordi",
+        "cerca": "Fjord horse",
+        "alternative": [
+         "Norwegian Fjord horse",
+         "Fjord pony"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "E in Italia il maremmano, il murgese, l'avelignese e il sanfratellano. Qual è il tuo preferito? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Italia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "maremmano",
+        "cerca": "Maremmano horse",
+        "alternative": [
+         "Maremmano",
+         "Maremma horse"
+        ],
+        "anim": "galoppo",
+        "verso": "horse neigh"
+       },
+       {
+        "nome": "murgese",
+        "cerca": "Murgese horse",
+        "alternative": [
+         "Murgese",
+         "Murgese stallion"
+        ],
+        "anim": "galoppo"
+       },
+       {
+        "nome": "avelignese",
+        "cerca": "Haflinger horse",
+        "alternative": [
+         "Haflinger",
+         "Haflinger horses"
+        ],
+        "anim": "galoppo"
+       },
+       {
+        "nome": "sanfratellano",
+        "cerca": "Sanfratellano horse",
+        "alternative": [
+         "San Fratello horse",
+         "Sanfratellano"
+        ],
+        "anim": "galoppo"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ricerca": {
+   "fatti": [
+    "Mustang: cavallo inselvatichito del West americano",
+    "Cavallo islandese: razza piccola e robusta, protetta da importazioni",
+    "Frisone: razza olandese, mantello nero",
+    "Purosangue arabo: tra le razze più antiche, Penisola arabica",
+    "Cavallo mongolo: allevato semi-libero nella steppa",
+    "Andaluso (Pura Raza Española)",
+    "Akhal-Teke: Turkmenistan, mantello dai riflessi metallici",
+    "Purosangue inglese: razza da corsa; pony Shetland dalle isole Shetland",
+    "Percheron: cavallo da tiro francese",
+    "Lipizzano: nato a Lipica (Slovenia), i puledri nascono scuri e diventano grigio-bianchi",
+    "Cavallo dei fiordi norvegese",
+    "Razze italiane: Maremmano, Murgese, Avelignese (Haflinger), Sanfratellano"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Akhal-Teke",
+    "https://en.wikipedia.org/wiki/Lipizzan",
+    "https://en.wikipedia.org/wiki/Icelandic_horse",
+    "https://en.wikipedia.org/wiki/Maremmano",
+    "https://en.wikipedia.org/wiki/Murgese",
+    "https://en.wikipedia.org/wiki/Sanfratellano",
+    "https://en.wikipedia.org/wiki/Mongolian_horse"
+   ]
+  }
+ }
+}

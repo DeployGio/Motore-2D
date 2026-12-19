@@ -402,6 +402,117 @@ def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bo
     return None
 
 
+def commons_sound(query: str, out: Path, max_s: float = 2.6) -> Path | None:
+    """Gio 19/12 (copione: elemento "verso"): il verso vero (animale, strumento...) da Wikimedia Commons,
+    convertito in wav 48 kHz mono, senza silenzio iniziale, al massimo max_s secondi con sfumatura finale."""
+    try:
+        r = _wm_get("https://commons.wikimedia.org/w/api.php", timeout=30, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": f"{query} filetype:audio", "gsrlimit": 8, "prop": "imageinfo", "iiprop": "url|size|mime"})
+        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for pg in pages:
+            ii = (pg.get("imageinfo") or [{}])[0]
+            if not str(ii.get("mime", "")).startswith(("audio/", "application/ogg")) or ii.get("size", 0) > 15_000_000:
+                continue
+            raw = out.with_suffix(".src")
+            raw.write_bytes(_wm_get(ii["url"], timeout=60).content)
+            cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ac", "1", "-ar", "48000",
+                   "-af", f"silenceremove=start_periods=1:start_threshold=-40dB,atrim=0:{max_s},afade=t=out:st={max_s - 0.4}:d=0.4,loudnorm=I=-16",
+                   str(out)]
+            if subprocess.run(cmd).returncode == 0 and out.exists() and out.stat().st_size > 20000:
+                print(f"Verso '{query}': {pg['title']}")
+                return out
+        print(f"Verso '{query}': niente su Commons")
+    except Exception as e:
+        print(f"Verso '{query}' non riuscito: {e}")
+    return None
+
+
+_AI_LAST = [0.0]
+
+
+def ai_image(query: str, stile: str = "", seed: int = 1, check: str = "") -> tuple[Image.Image, str] | None:
+    """Gio 19/12 (come il Cartografo): illustrazione AI gratuita (Pollinations), tutte nello stesso stile, su fondo
+    bianco così il ritaglio viene pulito. Usata solo se il copione chiede "foto": "ai"; se fallisce si torna alle foto."""
+    import urllib.parse
+    st = stile or "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text"
+    prompt = f"{query}, {st}"
+    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + f"?width=1024&height=1024&nologo=true&seed={seed}&model=flux"
+    import time
+    for attempt in range(5):
+        try:
+            # il servizio gratuito accetta una richiesta ogni ~15 s: si aspetta il turno (prima: 9 disegni su 13 rifiutati con 402)
+            wait = _AI_LAST[0] + 16 - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _AI_LAST[0] = time.time()
+            r = requests.get(url, timeout=150)
+            if r.status_code in (402, 429, 503):
+                print(f"AI '{query}': risposta {r.status_code}, aspetto e riprovo")
+                time.sleep(25 * (attempt + 1))
+                continue
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+                pic = Image.open(io.BytesIO(r.content)).convert("RGB")
+                sc = _clip_score(pic, f"an illustration of {check or query}")
+                if sc is not None and sc < 0.2:
+                    print(f"AI '{query}': non somiglia (CLIP {sc:.3f}), riprovo"); url = url.replace(f"seed={seed}", f"seed={seed + 100 + attempt}"); continue
+                print(f"AI '{query}': ok (CLIP {sc if sc is None else round(sc, 3)})")
+                return pic, "Illustrazione AI (Pollinations)"
+            print(f"AI '{query}': risposta {r.status_code}")
+        except Exception as e:
+            print(f"AI '{query}' tentativo {attempt + 1} fallito: {e}")
+    return None
+
+
+def pixabay_image(query: str, check: str = "", persone: bool = False) -> tuple[Image.Image, str] | None:
+    """Gio 19/12: foto professionali da Pixabay (licenza Pixabay, uso libero), scelte con CLIP come per Commons.
+    Usata solo se il copione chiede "foto": "pixabay"; se non trova niente di buono si torna a Commons."""
+    import os
+    import requests
+    key = os.environ.get("PIXABAY_API_KEY", "")
+    if not key or not query:
+        return None
+    try:
+        r = requests.get("https://pixabay.com/api/", params={"key": key, "q": query[:100], "image_type": "photo", "per_page": 12,
+                                                             "safesearch": "true", "order": "popular"}, timeout=30)
+        r.raise_for_status()
+        cands = []
+        for h in r.json().get("hits", [])[:8]:
+            if min(h.get("imageWidth", 0), h.get("imageHeight", 0)) < 900:
+                continue
+            u = h.get("largeImageURL") or h.get("webformatURL")
+            try:
+                pic = Image.open(io.BytesIO(requests.get(u, timeout=30).content)).convert("RGB")
+            except Exception:
+                continue
+            cands.append((pic, f"Pixabay {h.get('id')} ({h.get('user', '')})"))
+            if len(cands) >= 5:
+                break
+        if not cands:
+            print(f"Pixabay '{query}': nessuna immagine")
+            return None
+        text = f"a photo of {check or query}"
+        NEG = ["a photo of a sign with text"] + ([] if persone else ["a portrait photo of a person", "a photo of a crowd of people"])
+        best = None
+        for pic, lab in cands:
+            sc = _clip_score(pic, text)
+            if sc is None:
+                return cands[0]
+            neg = max((_clip_score(pic, n) or 0) for n in NEG)
+            if neg > sc + 0.015:
+                print(f"Pixabay '{query}': scartata {lab} (sembra altro: {neg:.3f} > {sc:.3f})")
+                continue
+            if not best or sc > best[0]:
+                best = (sc, (pic, lab))
+        if best and best[0] >= 0.225:
+            print(f"Pixabay '{query}': migliore {best[1][1]} (CLIP {best[0]:.3f})")
+            return best[1]
+        print(f"Pixabay '{query}': nessuna abbastanza giusta")
+    except Exception as e:
+        print(f"Pixabay: ricerca '{query}' fallita: {e}")
+    return None
+
+
 def painting_card(path: Path, dur: float, img: Image.Image, didascalia: str = "", seed: int = 0) -> Path:
     """Variante: la foto d'epoca salta fuori come una cartolina su uno sfondo sfocato che si muove."""
     bg0 = ImageOps.fit(img, (int(W * 1.2), int(H * 1.2))).filter(ImageFilter.GaussianBlur(30))
