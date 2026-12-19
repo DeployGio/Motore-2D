@@ -7,6 +7,7 @@ montaggio Python (animate + render).
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import shutil
@@ -251,6 +252,7 @@ STILE = [""]  # impostato da main dal campo "stile" del copione (solo per il vid
 STILE_VIDEO = [""]  # forma scelta per il video in corso (Gio 15/12: varia da video a video, si misura quale va meglio)
 FORMULA = [""]  # "B" = formula B (Gio 15/12 sera, video test): fino a 5 elementi per tappa, prima immagine a 0,2 s
 PRESENTAZIONE = [""]  # "elenco", "quiz", "vero o falso"...: sceglie lo stile della copertina
+REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per regioni si colora e si disegna la regione
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -447,6 +449,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     OMINI[0] = omini
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
+    REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)
@@ -454,6 +457,11 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
         return _render_su_misura(cfg, timed, words, voice, out, run, su_misura, cover_lines or [], fascia, browser)
     try:
         segs, credits, issues, plain = build_segments(timed, run, words)
+        if REGIONI[0]:
+            from . import regioni
+            for sg in segs:
+                if sg.get("type") == "atlas":
+                    regioni.aggiungi(sg)
         # Gio 18/12 (attrezzo, da Storia): finale che si riavvolge fino al primo fotogramma (copione: "omini": {"riavvolgi": true})
         rew = 2.2 if (omini or {}).get("riavvolgi") else 0.0
         fx = None
