@@ -1,7 +1,9 @@
 """Voce (Edge neurale, gratis, a rotazione) + tempi delle parole per i sottotitoli."""
 from __future__ import annotations
 
+import json
 import re
+import tempfile
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -156,7 +158,77 @@ def _heard_words(cfg: dict, audio: Path) -> list[dict]:
     return [{"w": w.word.strip(), "start": w.start, "end": w.end} for s in segments for w in s.words]
 
 
-def _synthesize_continuous(cfg: dict, scenes: list[dict], out: Path) -> tuple[Path, list[dict]]:
+# ---------------------------------------------------------------- Gio 19/12: la voce si riascolta e corregge la pronuncia
+def _simile(a: str, b: str) -> float:
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def _varianti(w: str) -> list[str]:
+    """Modi di scrivere una parola perché la voce italiana la dica come si deve (nomi stranieri soprattutto)."""
+    base = w.strip(".,;:!?«»\"'()")
+    low = base.lower()
+    regole = [("sch", "sc"), ("th", "t"), ("sh", "sc"), ("ph", "f"), ("w", "u"), ("y", "i"), ("j", "gi"), ("k", "c"),
+              ("ck", "c"), ("ee", "i"), ("oo", "u"), ("ou", "au"), ("ae", "e"), ("ij", "ei"), ("tz", "z"), ("x", "cs")]
+    out = []
+    for a, b in regole:
+        if a in low:
+            out.append(low.replace(a, b))
+    if len(base) > 5:  # spezzare le parole lunghe aiuta la voce a non mangiarsi le sillabe
+        m = len(base) // 2
+        out.append(f"{base[:m]}-{base[m:]}")
+    out.append(base.upper() if len(base) <= 4 else base.capitalize())
+    seen, res = set(), []
+    for v in out:
+        if v and v.lower() != low and v not in seen:
+            seen.add(v)
+            res.append(v)
+    return res[:5]
+
+
+def _controlla_pronuncia(cfg: dict, script: list[str], heard: list[dict], times: list) -> dict:
+    """Parole del copione che Whisper non ha riconosciuto nella voce: per ognuna prova qualche scrittura diversa,
+    la fa dire alla voce in una frasetta e tiene la prima che Whisper capisce. Restituisce {parola: come_dirla}."""
+    voce = cfg.get("voce", {})
+    if not voce.get("controllo_pronuncia"):
+        return {}
+    gia = cfg.get("_pronuncia") or {}
+    sospette = []
+    for i, w in enumerate(script):
+        t = _tok(w)
+        if times[i] is not None or len(t) < 4 or t.isdigit() or w in gia:
+            continue
+        vicino = [_tok(h["w"]) for h in heard]
+        if any(_simile(t, h) >= 0.8 for h in vicino):
+            continue  # sentita quasi uguale: va bene
+        sospette.append(w.strip(".,;:!?«»\"'()"))
+    sospette = list(dict.fromkeys(sospette))[: int(voce.get("controllo_max_parole", 6))]
+    if not sospette:
+        return {}
+    print(f"Pronuncia da controllare: {sospette}")
+    from faster_whisper import WhisperModel
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    fix = {}
+    for w in sospette:
+        for v in _varianti(w):
+            prova = dict(cfg, _pronuncia={**gia, w: v})
+            try:
+                audio = _edge_scene(prova, f"Ecco {w}, appunto.")
+            except Exception:
+                break
+            tmp = Path(tempfile.gettempdir()) / "prova_pronuncia.wav"
+            sf.write(tmp, audio, SR)
+            segs, _ = model.transcribe(str(tmp), language=cfg["canale"]["lingua"])
+            sentito = " ".join(_tok(x) for s in segs for x in s.text.split())
+            if any(_simile(_tok(w), x) >= 0.8 for x in sentito.split()):
+                fix[w] = v
+                print(f"Pronuncia corretta: {w} -> {v}")
+                break
+        else:
+            print(f"Pronuncia: nessuna variante capita per {w} (resta com'è)")
+    return fix
+
+
+def _synthesize_continuous(cfg: dict, scenes: list[dict], out: Path, _giro: int = 0) -> tuple[Path, list[dict]]:
     """Voce letta tutta di fila (intonazione naturale, niente pause artificiali tra le frasi).
     I confini delle scene si ricavano poi dai tempi delle parole sentite da Whisper."""
     full = " ".join(_senza_timer(s["testo"]) for s in scenes)
@@ -178,6 +250,19 @@ def _synthesize_continuous(cfg: dict, scenes: list[dict], out: Path) -> tuple[Pa
     for a, b, size in sm.get_matching_blocks():
         for k in range(size):
             times[a + k] = (heard[b + k]["start"], heard[b + k]["end"])
+    if _giro == 0:
+        fix = _controlla_pronuncia(cfg, script, heard, times)
+        if fix:  # rifà la voce con le parole corrette e le ricorda per i prossimi video (data/pronuncia.json del canale)
+            cfg["_pronuncia"] = {**(cfg.get("_pronuncia") or {}), **fix}
+            try:
+                from .config import DATA
+                pj = DATA / "pronuncia.json"
+                d = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
+                d.update({k: v for k, v in fix.items() if k not in d})
+                pj.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            except Exception as e:
+                print(f"Pronuncia non salvata: {e}")
+            return _synthesize_continuous(cfg, scenes, out, _giro=1)
     words = _fill_gaps(script, times, 0.0, total)
     pauses = []
     if cuts:

@@ -440,7 +440,7 @@ def available() -> bool:
 
 
 def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Path, browser: str | None = None,
-           cover_lines: list[str] | None = None, omini: dict | None = None, fascia: str = "storia"):
+           cover_lines: list[str] | None = None, omini: dict | None = None, fascia: str = "storia", su_misura: dict | None = None):
     """Crea il video con Remotion. Restituisce (video, segmenti per anteprima, crediti, problemi)."""
     print(f"Tema colori: {animate.set_theme()}")
     animate._WM_WAITED[0] = 0.0
@@ -450,6 +450,8 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)
+    if su_misura:
+        return _render_su_misura(cfg, timed, words, voice, out, run, su_misura, cover_lines or [], fascia, browser)
     try:
         segs, credits, issues, plain = build_segments(timed, run, words)
         # Gio 18/12 (attrezzo, da Storia): finale che si riavvolge fino al primo fotogramma (copione: "omini": {"riavvolgi": true})
@@ -489,4 +491,108 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
             print(f"Copertina non creata: {e}")
         return video, plain, credits, issues
     finally:
+        shutil.rmtree(run, ignore_errors=True)
+
+
+# ------------------------------------------------------------------ Gio 19/12: regia libera ("video su misura")
+SUONI_OK = ("pop", "whoosh", "boom", "tick", "chime", "riser", "punch", "thud", "cheer", "siren", "key", "kick", "clang", "rewind")
+
+
+def _suoni_su_misura(lista: list[dict], timed: list[dict], words: list[dict], total: float, out: Path) -> Path | None:
+    """Effetti scelti dal copione: [{"frase": 3, "parola": "lacca", "suono": "pop", "volume": 0.5, "ritardo": 0.1}]
+    oppure {"t": 12.4, "suono": "boom"}. Il tempo viene dalla voce, così il suono cade sulla parola."""
+    if not lista:
+        return None
+    import numpy as np
+    import soundfile as sf
+    from . import sfx
+    rng = np.random.default_rng(7)
+    track = np.zeros(int(sfx.SR * (total + 1)))
+    fab = {"pop": lambda: sfx._pop(), "whoosh": lambda: sfx._whoosh(rng), "boom": lambda: sfx._boom(), "tick": lambda: sfx._tick(),
+           "chime": lambda: sfx._chime(), "riser": lambda: sfx._riser(rng), "punch": lambda: sfx._punch(rng), "thud": lambda: sfx._thud(),
+           "cheer": lambda: sfx._cheer(rng), "siren": lambda: sfx._siren(), "key": lambda: sfx._key(rng), "kick": lambda: sfx._kick(),
+           "clang": lambda: sfx._clang(), "rewind": lambda: sfx._rewind(rng)}
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    for el in lista:
+        nome = el.get("suono", "pop")
+        if nome not in fab:
+            print(f"Suono sconosciuto: {nome} (validi: {', '.join(SUONI_OK)})")
+            continue
+        if "t" in el:
+            at = float(el["t"])
+        else:
+            f = timed[max(0, min(len(timed) - 1, int(el.get("frase", 0))))]
+            at = f["start"]
+            if el.get("parola"):
+                k = norm(el["parola"])
+                w = next((w for w in words if f["start"] - 0.05 <= w["start"] <= f["end"] + 0.05 and norm(w["word"]).startswith(k)), None)
+                at = w["start"] if w else at
+        at += float(el.get("ritardo", 0))
+        snd = fab[nome]()
+        i = int(at * sfx.SR)
+        j = min(len(track), i + len(snd))
+        if 0 <= i < len(track):
+            track[i:j] += float(el.get("volume", 0.4)) * snd[: j - i]
+    p = out / "sfx_su_misura.wav"
+    sf.write(p, np.clip(track, -1, 1), sfx.SR)
+    return p
+
+
+def _render_su_misura(cfg, timed, words, voice, out, run, sm: dict, cover_lines, fascia, browser):
+    """Copia l'animazione del copione (file .tsx nel repo del canale) in video/src/su_misura/Attuale.tsx e monta."""
+    from .config import ROOT, CODE
+    src = (ROOT / sm["file"]).resolve()
+    if not src.exists():  # copioni di prova salvati nel motore (prove/)
+        src = (CODE / "prove" / Path(sm["file"]).name).resolve()
+    dst = VIDEO / "src" / "su_misura" / "Attuale.tsx"
+    old = dst.read_text()
+    shutil.copy(src, dst)
+    print(f"Animazione su misura: {sm['file']}")
+    try:
+        from . import render as ff
+        total = timed[-1]["end"] + 0.6
+        fx = _suoni_su_misura(sm.get("suoni") or [], timed, words, total, out)
+        audio, total = ff.mix_audio(cfg, voice, out, fx)
+        shutil.copy(audio, run / "audio.wav")
+        frasi = [{"testo": s["testo"], "s": round(s["start"], 3), "e": round(s["end"], 3)} for s in timed]
+        parole = [{"w": w["word"], "s": round(w["start"], 3), "e": round(w["end"], 3)} for w in words]
+        props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(), "countries": "countries.json",
+                 "segments": [], "captions": caption_groups(words), "suMisura": {"parole": parole, "frasi": frasi}}
+        pfile = out / "props.json"
+        pfile.write_text(json.dumps(props, ensure_ascii=False))
+        video = out / "video.mp4"
+        cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(video.resolve()), f"--props={pfile.resolve()}", "--log=warn"]
+        if browser:
+            cmd.append(f"--browser-executable={browser}")
+        subprocess.run(cmd, cwd=VIDEO, check=True, timeout=60 * 40)
+        try:  # copertina: un fotogramma dell'animazione (secondo scelto dal copione) + titolo
+            t = float(sm.get("copertina_secondo", total * 0.3))
+            rel = f"run/{out.name}/cover_bg.jpg"
+            p2 = dict(props, captions=[])
+            pf = out / "cover_bg_props.json"
+            pf.write_text(json.dumps(p2, ensure_ascii=False))
+            c2 = ["npx", "remotion", "still", "src/index.ts", "Short", str((VIDEO / "public" / rel).resolve()), f"--props={pf.resolve()}",
+                  f"--frame={int(t * 30)}", "--jpeg-quality=90", "--log=warn"]
+            if browser:
+                c2.append(f"--browser-executable={browser}")
+            subprocess.run(c2, cwd=VIDEO, check=True, timeout=300)
+            lines = [l for l in cover_lines if l] or ["STORIA", "VERA"]
+            if len(lines) > 2:
+                h = (len(lines) + 1) // 2
+                lines = [" ".join(lines[:h]), " ".join(lines[h:])]
+            stile = fascia if fascia in COVER_TAG else "storia"
+            cp = {"image": rel, "lines": lines, "tag": COVER_TAG[stile], "theme": _theme(), "stile": stile}
+            pfile2 = out / "cover_props.json"
+            pfile2.write_text(json.dumps(cp, ensure_ascii=False))
+            c3 = ["npx", "remotion", "still", "src/index.ts", "Cover", str((out / "copertina.jpg").resolve()), f"--props={pfile2.resolve()}",
+                  "--jpeg-quality=85", "--log=warn"]
+            if browser:
+                c3.append(f"--browser-executable={browser}")
+            subprocess.run(c3, cwd=VIDEO, check=True, timeout=300)
+        except Exception as e:
+            print(f"Copertina non creata: {e}")
+        plain = [{"type": "su_misura", "start": 0, "end": total, "testo": "[su_misura]"}]
+        return video, plain, [], []
+    finally:
+        dst.write_text(old)
         shutil.rmtree(run, ignore_errors=True)

@@ -10,6 +10,7 @@ import {StatueScene, HelmetScene, BattleScene, MatchlockScene} from './Story';
 import {GearsScene, EngineScene, CalendarScene, CrownScene, HeightScene, TerracottaScene, SphereScene, PhysicianScene} from './Story2';
 import {CONTINUOUS} from './Continuo';
 import {Entrata} from './Entrata';
+import {Attuale} from './su_misura/Attuale';
 import {PhotoScene, VideoScene, TitleScene, CounterScene, TelegramScene, TimelineScene, CompareScene, ScrollScene, PanelScene, DetailScene, ShowcaseScene, MothScene} from './Scenes';
 
 export type Theme = {ink: string; gold: string; red: string; sea: string; land: string; landEdge: string; bg: string};
@@ -26,6 +27,8 @@ export type ShortProps = {
   // Gio 18/12: alla fine il video si riavvolge (animazione all'indietro) fino al primo fotogramma della storia
   riavvolgi?: {da: number; a: number; verso?: number} | null;
   senzaEntrata?: boolean; // Gio 18/12 (Storia): niente volo dal globo all'inizio
+  // Gio 19/12 (regia libera): animazione scritta apposta per questo video, con i tempi della voce parola per parola
+  suMisura?: {parole: {w: string; s: number; e: number}[]; frasi: {testo: string; s: number; e: number}[]} | null;
 };
 
 export const defaultProps: ShortProps = {
@@ -164,8 +167,17 @@ const Rewind: React.FC<{r: NonNullable<ShortProps['riavvolgi']>; children: React
   );
 };
 
-export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries, riavvolgi, senzaEntrata}) => {
+export const Short: React.FC<ShortProps> = ({audio, theme, segments, captions, countries, riavvolgi, senzaEntrata, suMisura, duration}) => {
   useFont();
+  if (suMisura) {
+    return (
+      <AbsoluteFill style={{backgroundColor: theme.bg, fontFamily: 'Montserrat'}}>
+        <Attuale parole={suMisura.parole} frasi={suMisura.frasi} durata={duration} />
+        <Captions groups={captions} theme={theme} />
+        {audio ? <Audio src={staticFile(audio)} /> : null}
+      </AbsoluteFill>
+    );
+  }
   const {fps} = useVideoConfig();
   const bl = blocks(segments);
   // entrata dal globo e partenza "in volo" (Gio 15/12): solo nei video con gli omini / animazioni continue (canale storia)
