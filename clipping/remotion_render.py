@@ -182,7 +182,7 @@ _REMBG = [None]
 PERSONE = [False]  # il video parla di persone (cantanti, sportivi, personaggi): le foto di persone sono giuste
 
 
-def _cutout(im):
+def _cutout(im, bordo: bool = True):
     """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, modello u2net, gratis).
     Restituisce un'immagine RGBA rifilata, o None se il ritaglio non è venuto bene."""
     try:
@@ -201,7 +201,7 @@ def _cutout(im):
     # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
     # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
     m = 3
-    if CONTROLLI[0] and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+    if CONTROLLI[0] and bordo and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
         print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
         return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
@@ -221,14 +221,14 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
+        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("cerca") or el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
         tried_ai = True  # il disegno AI si prova una volta sola per elemento (stesso prompt), poi le foto
         found = found or (animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] in ("pixabay", "ai") else None)
         found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
             first = first or found
             if ritaglio:
-                cut = _cutout(found[0])
+                cut = _cutout(found[0], bordo=not found[1].startswith("Illustrazione"))  # i disegni AI sono interi per costruzione
                 if cut is not None:
                     p = run / f"{name}.png"
                     cut.save(p)

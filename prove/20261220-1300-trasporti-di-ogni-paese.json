@@ -78,8 +78,7 @@
                 "alternative": [
                   "tuk-tuk"
                 ],
-                "anim": "corre",
-                "verso": "car horn"
+                "anim": "corre"
               }
             ]
           }
@@ -315,8 +314,7 @@
                 "alternative": [
                   "Shinkansen"
                 ],
-                "anim": "corre",
-                "verso": "train horn"
+                "anim": "corre"
               }
             ]
           }
@@ -355,8 +353,7 @@
                 "alternative": [
                   "London"
                 ],
-                "anim": "corre",
-                "verso": "bus horn"
+                "anim": "corre"
               }
             ]
           }
@@ -396,7 +393,7 @@
                   "classic"
                 ],
                 "anim": "corre",
-                "verso": "car horn old"
+                "verso": "klaxon horn"
               }
             ]
           }
@@ -436,7 +433,7 @@
                   "snowmobile"
                 ],
                 "anim": "corre",
-                "verso": "snowmobile"
+                "verso": "snowmobile engine"
               }
             ]
           }
@@ -470,8 +467,8 @@
             "elementi": [
               {
                 "nome": "il risciò",
-                "disegno": "a colorful decorated cycle rickshaw from Bangladesh",
-                "cerca": "cycle rickshaw Dhaka",
+                "disegno": "a colorful decorated three-wheeled cycle rickshaw with a painted hood",
+                "cerca": "cycle rickshaw",
                 "alternative": [
                   "cycle"
                 ],
@@ -564,7 +561,7 @@
                   "Vespa"
                 ],
                 "anim": "corre",
-                "verso": "scooter engine"
+                "verso": "moped engine"
               }
             ]
           }
