@@ -214,7 +214,8 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] == "pixabay" else None
+        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" else None
+        found = found or (animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] in ("pixabay", "ai") else None)
         found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
             first = first or found
@@ -223,7 +224,7 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
                 if cut is not None:
                     p = run / f"{name}.png"
                     cut.save(p)
-                    return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith("Pixabay") else f"Immagine: Wikimedia Commons, {found[1]}"), True
+                    return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith(("Pixabay", "Illustrazione")) else f"Immagine: Wikimedia Commons, {found[1]}"), True
             else:
                 break
     found = first
@@ -234,7 +235,7 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
         im = im.crop((left, top, left + side, top + side)).resize((640, 640))
         p = run / f"{name}.jpg"
         im.save(p, quality=90)
-        return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith("Pixabay") else f"Immagine: Wikimedia Commons, {found[1]}"), False
+        return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith(("Pixabay", "Illustrazione")) else f"Immagine: Wikimedia Commons, {found[1]}"), False
     return None
 
 
@@ -259,6 +260,8 @@ REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per r
 NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o falso/quiz l'etichetta gialla esce solo dopo la risposta
 UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
+CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
+STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -315,7 +318,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or CARTO[0], "carto": CARTO[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
@@ -494,7 +497,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
         audio, total = ff.mix_audio(cfg, voice, out, fx, coda=rew)
         shutil.copy(audio, run / "audio.wav")
         props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
-                 "countries": "countries.json", "segments": segs, "captions": caption_groups(words)}
+                 "countries": "countries.json", "segments": segs, "captions": caption_groups(words, max_words=1 if CARTO[0] else 3)}
         if (omini or {}).get("entrata", True) is False:
             props["senzaEntrata"] = True
         if rew:

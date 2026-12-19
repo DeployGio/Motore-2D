@@ -428,6 +428,29 @@ def commons_sound(query: str, out: Path, max_s: float = 2.6) -> Path | None:
     return None
 
 
+def ai_image(query: str, stile: str = "", seed: int = 1, check: str = "") -> tuple[Image.Image, str] | None:
+    """Gio 19/12 (come il Cartografo): illustrazione AI gratuita (Pollinations), tutte nello stesso stile, su fondo
+    bianco così il ritaglio viene pulito. Usata solo se il copione chiede "foto": "ai"; se fallisce si torna alle foto."""
+    import urllib.parse
+    st = stile or "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text"
+    prompt = f"{query}, {st}"
+    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + f"?width=1024&height=1024&nologo=true&seed={seed}&model=flux"
+    for attempt in range(3):
+        try:
+            r = requests.get(url, timeout=120)
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+                pic = Image.open(io.BytesIO(r.content)).convert("RGB")
+                sc = _clip_score(pic, f"an illustration of {check or query}")
+                if sc is not None and sc < 0.2:
+                    print(f"AI '{query}': non somiglia (CLIP {sc:.3f}), riprovo"); url = url.replace(f"seed={seed}", f"seed={seed + 100 + attempt}"); continue
+                print(f"AI '{query}': ok (CLIP {sc if sc is None else round(sc, 3)})")
+                return pic, "Illustrazione AI (Pollinations)"
+            print(f"AI '{query}': risposta {r.status_code}")
+        except Exception as e:
+            print(f"AI '{query}' tentativo {attempt + 1} fallito: {e}")
+    return None
+
+
 def pixabay_image(query: str, check: str = "", persone: bool = False) -> tuple[Image.Image, str] | None:
     """Gio 19/12: foto professionali da Pixabay (licenza Pixabay, uso libero), scelte con CLIP come per Commons.
     Usata solo se il copione chiede "foto": "pixabay"; se non trova niente di buono si torna a Commons."""

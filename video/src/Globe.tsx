@@ -463,7 +463,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
-  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
+  const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
+  const spanOf = (s: number) => K ? Math.min(60, Math.max(5, s * 0.72)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
   const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
@@ -522,7 +523,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
         (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
-      nameP: s === st && !seen && !B && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
+      nameP: s === st && !seen && (!B || K) && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
   const grat = path(geoGraticule10()) || '';
@@ -592,8 +593,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           if (!visible(c)) return null;
           const p = proj(c) as [number, number];
           const b = path.bounds(main as any);
-          const name = shortName(f.properties.n).toUpperCase();
-          const size = Math.max(60, Math.min(170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
+          const name = K ? shortName(f.properties.n) : shortName(f.properties.n).toUpperCase();
+          const size = Math.max(K ? 130 : 60, Math.min(K ? 230 : 170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
           // zona sicura (Gio 16/12 "centra bene le cose"): il nome sta tra x 50 e 900 e sotto la barra in alto
           const x = Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
           const y = Math.max(250, Math.min(H * 0.6, p[1]));
@@ -654,7 +655,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nxt = stops[j + 1];
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
-        const big = C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const big = K ? 640 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
         const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio', C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
