@@ -228,7 +228,7 @@ export const layoutNoOverlap = (offs: [number, number][], size: number, ax: numb
   return {size: sz, pos: pts.map(([x, y]) => [cx + x, cy + y] as [number, number])};
 };
 
-export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0};
+export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0, ciak: 0};
 
 // Gio 14/12: pop-up vari che "compaiono dal nulla" o "cadono dal cielo", ognuno col suo suono (clipping/sfx.py).
 const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: number; color: string; tilt: number; fps: number;
@@ -309,6 +309,26 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
         fontSize: Math.max(28, size * 0.14), letterSpacing: 3, padding: '0 16px', borderRadius: 10, opacity: Math.min(1, st / 0.06), whiteSpace: 'nowrap',
         boxShadow: '0 10px 20px rgba(0,0,0,0.45)'}}>VIETATO</div>);
     }
+  } else if (anim === 'ciak') {
+    // film: il riquadro entra, l'asta del ciak si chiude sopra con un colpo secco e tutto vibra
+    sc = sp(a, 10, 230);
+    const close = Math.min(1, Math.max(0, (a - 0.05) / 0.23));
+    const ang = -38 * (1 - close * close);
+    const hit = a - 0.28;
+    if (hit > 0) { const sh = Math.exp(-hit * 18); dy = Math.sin(hit * 70) * 7 * sh; rot = tilt + Math.sin(hit * 55) * 1.5 * sh; }
+    const fade = 1 - Math.max(0, Math.min(1, (a - 0.9) / 0.3));
+    if (fade > 0) {
+      const bw = size * 1.02, bh = size * 0.12;
+      const stripes = Array.from({length: 7}, (_, q) => <div key={q} style={{position: 'absolute', left: q * bw / 6 - bw / 12, top: 0, width: bw / 12, height: bh,
+        background: '#fff', transform: 'skewX(-30deg)'}} />);
+      extras.push(<div key="ciak" style={{position: 'absolute', left: -bw / 2, top: -size * 0.5 - bh * 1.05, width: bw, height: bh, zIndex: 4, opacity: fade,
+        transform: `scale(${sc})`, transformOrigin: `${bw / 2}px ${size * 0.5 + bh}px`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: bw, height: bh, background: '#111', overflow: 'hidden', borderRadius: 4,
+          transform: `rotate(${ang}deg)`, transformOrigin: '0% 100%', boxShadow: '0 6px 10px rgba(0,0,0,0.4)'}}>{stripes}</div>
+      </div>);
+      if (hit > 0 && hit < 0.3) extras.push(<div key="flash" style={{position: 'absolute', left: -size * 0.6, top: -size * 0.6, width: size * 1.2, height: size * 1.2,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%)', opacity: 1 - hit / 0.3, zIndex: 2}} />);
+    }
   } else if (anim === 'corre') {
     // arriva correndo da un lato a passetti, con la polvere dietro (animali, veicoli, persone)
     const run = Easing.out(Easing.cubic)(Math.min(1, a / 0.75));
@@ -355,6 +375,18 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
             // Gio 15/12: niente adesivo, solo il soggetto scontornato con un bordo bianco da sticker e l'ombra
             <Img src={staticFile(it.src)} style={{position: 'absolute', left: -size * 0.15, top: -size * 0.25, width: size * 1.3, height: size * 1.3,
               objectFit: 'contain', filter: 'drop-shadow(0 0 3px white) drop-shadow(0 0 3px white) drop-shadow(0 0 2px white) drop-shadow(0 16px 14px rgba(0,0,0,0.6))'}} />
+          ) : forma === 'pellicola' ? (
+            // Gio 19/12 riquadro a tema film: fotogramma di pellicola con i fori, foto intera e centrata
+            <div style={{position: 'absolute', left: -size * 0.04, top: size * 0.06, width: size * 1.08, height: size * 0.88, background: '#111', borderRadius: size * 0.04,
+              boxShadow: '0 18px 34px rgba(0,0,0,0.6)', border: `${Math.round(size * 0.012)}px solid #fff`}}>
+              {[0, 1].map((r) => <div key={r} style={{position: 'absolute', left: size * 0.04, right: size * 0.04, top: r ? undefined : size * 0.025, bottom: r ? size * 0.025 : undefined,
+                height: size * 0.06, display: 'flex', justifyContent: 'space-between'}}>
+                {Array.from({length: 9}, (_, q) => <div key={q} style={{width: size * 0.065, height: size * 0.06, background: '#f2f2f2', borderRadius: size * 0.012}} />)}
+              </div>)}
+              <div style={{position: 'absolute', left: size * 0.04, right: size * 0.04, top: size * 0.11, bottom: size * 0.11, overflow: 'hidden', background: color, borderRadius: size * 0.015}}>
+                {it.src ? <Img src={staticFile(it.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <NoPhoto label={it.label} size={size * 0.9} />}
+              </div>
+            </div>
           ) : forma === 'cartolina' ? (
             // cartolina/polaroid: foto con bordo bianco largo sotto e il nome scritto sulla carta
             <div style={{position: 'absolute', left: size * 0.02, top: -size * 0.06, width: size * 0.96, height: size * 1.14, background: '#fbf8f1',
@@ -379,7 +411,7 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
         {it.nota && notaLab > 0.01 ? <div style={{position: 'absolute', left: size * 0.18, top: -size * 0.62, transform: `scale(${notaLab}) rotate(8deg)`,
           background: '#FFD23F', color: '#111', fontFamily: 'Anton, Montserrat', fontSize: Math.max(28, size * 0.12), padding: '4px 14px',
           borderRadius: 40, border: '4px solid white', boxShadow: '0 8px 16px rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>{it.nota.toUpperCase()}</div> : null}
-        {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * 0.36, transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
+        {lab > 0.01 && forma !== 'cartolina' ? <div style={{position: 'absolute', left: 0, top: size * (forma === 'pellicola' ? 0.5 : 0.36), transform: `translate(-50%, 0) scale(${lab})`, whiteSpace: 'nowrap',
           background: '#111', color: 'white', fontFamily: 'Anton, Montserrat', fontSize: fs, letterSpacing: 1.5,
           padding: `${fs * 0.08}px ${fs * 0.45}px`, borderRadius: fs * 0.3, border: `4px solid ${color}`,
           boxShadow: '0 8px 18px rgba(0,0,0,0.5)'}}>{it.label.toUpperCase()}</div> : null}

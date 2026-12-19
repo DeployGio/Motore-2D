@@ -248,6 +248,7 @@ def _word_time(words: list[dict], label: str, t0: float, t1: float) -> float | N
 
 
 FORME = ["cerchio", "cartolina", "quadrato", "bolla", "ritaglio"]
+FORME_A_RICHIESTA = ["pellicola"]  # Gio 19/12: solo se il copione la chiede (stile), mai a caso
 STILE = [""]  # impostato da main dal campo "stile" del copione (solo per il video test)
 STILE_VIDEO = [""]  # forma scelta per il video in corso (Gio 15/12: varia da video a video, si misura quale va meglio)
 FORMULA = [""]  # "B" = formula B (Gio 15/12 sera, video test): fino a 5 elementi per tappa, prima immagine a 0,2 s
@@ -293,7 +294,7 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
 def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None) -> tuple[list[dict], list[str], list[dict], list[dict]]:
     """Prepara i visual di tutte le scene. Restituisce (segmenti Remotion, crediti, problemi, segmenti per anteprima)."""
     segs, credits, issues, plain = [], [], [], []
-    STILE_VIDEO[0] = STILE[0] if STILE[0] in FORME else random.choice(FORME)
+    STILE_VIDEO[0] = STILE[0] if STILE[0] in FORME + FORME_A_RICHIESTA else random.choice(FORME)
     rng = random.Random(len(timed) * 7 + int(timed[-1]["end"] * 10))
     for i, s in enumerate(timed):
         end = timed[i + 1]["start"] if i + 1 < len(timed) else s["end"] + 0.6

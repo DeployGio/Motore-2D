@@ -44,6 +44,15 @@ def _tick(freq: float = 2400, dur: float = 0.025) -> np.ndarray:
     return np.sin(2 * np.pi * freq * t) * np.exp(-t * 180)
 
 
+def _clap(dur: float = 0.12) -> np.ndarray:
+    """Ciak che batte (Gio 19/12, entrate a tema): colpo secco di legno = rumore filtrato + tono corto."""
+    rng = np.random.default_rng(7)
+    t = np.linspace(0, dur, int(SR * dur), endpoint=False)
+    n = rng.standard_normal(len(t))
+    n = np.convolve(n, np.ones(6) / 6, mode="same")
+    return (0.8 * n + 0.6 * np.sin(2 * np.pi * 900 * t)) * np.exp(-t * 60)
+
+
 def _buzzer(dur: float = 0.45) -> np.ndarray:
     """Suono di risposta sbagliata: due onde quadre basse e stonate."""
     t = np.linspace(0, dur, int(SR * dur), endpoint=False)
@@ -596,6 +605,9 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: f
                     elif an == "vietato":  # Gio 19/12 entrate a tema: pop, poi il timbro che sbatte
                         add(pop, at, 0.4)
                         add(_boom(0.25), at + 0.8, 0.7)
+                    elif an == "ciak":
+                        add(_whoosh(rng, 0.2), at, 0.2)
+                        add(_clap(), at + 0.28, 0.75)
                     elif an == "corre":
                         add(_whoosh(rng, 0.5), at - 0.1, 0.4)
                         add(pop, at + 0.65, 0.3)
