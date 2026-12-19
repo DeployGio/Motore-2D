@@ -202,6 +202,8 @@ const SAFE_N = {x0: 50, x1: 900, y0: 200, y1: 1450};
 const GAP = 26;
 // Gio 19/12 (atlante_centrato): zona più stretta, sopra i sottotitoli e lontana dai bordi, così si vede tutto
 const SAFE_C = {x0: 70, x1: 890, y0: 330, y1: 1170};
+// cartografo: un solo disegno, grande e al centro dello schermo
+const SAFE_K = {x0: 40, x1: 1040, y0: 300, y1: 1340};
 export const layoutNoOverlap = (offs: [number, number][], size: number, ax: number, ay: number, forma: string, SAFE = SAFE_N) => {
   const fwOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.3 : 1.06) + GAP;
   const fhOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.32 : forma === 'cartolina' ? 1.2 : 1.16) + GAP;
@@ -466,7 +468,9 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
   const spanOf = (s: number) => K ? Math.min(60, Math.max(5, s * 0.72)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
-  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
+  // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
+  const tvOf = (j: number) => ((K || seg.controlli) && (stops[j] as any).tv != null ? (stops[j] as any).tv as number : null);
+  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : tvOf(0) != null ? Math.max(stops[0].t0, tvOf(0)! - 0.6) : stops[j].t0);
   const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
   const holdOf = (j: number, tt: number) => Math.max(0, tt - t0cOf(j) - flyOf(j));
   // mai ferma: nella pausa sul paese la camera scivola piano (il globo gira) e si avvicina un po'
@@ -515,7 +519,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   stops.forEach((s, j) => {
     if (!s.f || t < s.t0) return;
     const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
-    const lt = (t - s.t0 - fly * 0.7) * fps;
+    const tvj = tvOf(j);
+    const lt = (tvj != null ? t - tvj : t - s.t0 - fly * 0.7) * fps;
     const firstItem = s.items.length ? Math.max(s.t0 + fly, s.items[0].t) : s.t1;
     const fade = interpolate(t, [firstItem - 0.05, firstItem + 0.25], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const seen = stops.slice(0, j).some((p) => p.name === s.name);
@@ -595,12 +600,12 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           const p = proj(c) as [number, number];
           const b = path.bounds(main as any);
           const name = K ? shortName(f.properties.n) : shortName(f.properties.n).toUpperCase();
-          const size = Math.max(K ? 130 : 60, Math.min(K ? 230 : 170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
+          const size = K ? Math.min(230, 860 / (name.length * 0.52 * 1.3)) : Math.max(60, Math.min(170, (Math.min(b[1][0] - b[0][0], 850) * 0.85) / (name.length * 0.47)));
           // zona sicura (Gio 16/12 "centra bene le cose"): il nome sta tra x 50 e 900 e sotto la barra in alto
-          const x = Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
+          const x = K ? W / 2 : Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
           const y = Math.max(250, Math.min(H * 0.6, p[1]));
           return (
-            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${K ? 1.7 - 0.7 * Math.min(1.05, h.nameP) : 0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}
+            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${K ? 1.3 - 0.3 * Math.min(1.05, h.nameP) : 0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}
               style={K ? {filter: `drop-shadow(0 10px 18px rgba(0,0,0,0.6))`} : undefined}>
               <text textAnchor="middle" dominantBaseline="central" fontFamily="Anton, Montserrat" fontSize={size} fill="white"
                 stroke="rgba(0,0,0,0.75)" strokeWidth={size * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={size * 0.03}>{name}</text>
@@ -657,8 +662,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nxt = stops[j + 1];
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
-        const big = K ? 640 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
-        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio', C ? SAFE_C : SAFE_N);
+        const big = K ? 760 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
         return [...lines, ...shown.map(([it, qq], q) => {

@@ -215,12 +215,14 @@ def _cutout(im):
 def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
     """Mappamondo: foto libera (anche moderna) di un elemento, ritagliata quadrata per l'adesivo
     (o scontornata, senza sfondo, se lo stile del video è "ritaglio")."""
+    tried_ai = False
     first = None  # 15/12 sera: se nessuna foto si scontorna bene, meglio la prima foto giusta in riquadro che una lettera
     # formula B: niente ricerca col nome italiano ("casetta" trovava un paesino), solo le ricerche scritte nel copione
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" else None
+        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
+        tried_ai = True  # il disegno AI si prova una volta sola per elemento (stesso prompt), poi le foto
         found = found or (animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] in ("pixabay", "ai") else None)
         found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
@@ -322,6 +324,11 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
     stop = {"name": l1.get("nome", ""), "t0": 0.0, "t1": round(end - s["start"], 3), "items": items}
     if l1.get("lon") or l1.get("lat"):
         stop.update(lon=l1.get("lon"), lat=l1.get("lat"))
+    if CARTO[0] or CONTROLLI[0]:
+        # quando la voce dice il nome del paese: il paese (e il suo nome) si accende solo da lì, mai prima
+        tv = _word_time(words, l1.get("nome", ""), s["start"], end)
+        if tv is not None:
+            stop["tv"] = round(tv - s["start"], 3)
     if raw.get("valore"):
         stop["span"] = float(raw["valore"])  # zoom manuale (gradi visibili), per regioni o paesi piccoli
     return stop
@@ -344,7 +351,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or CARTO[0], "carto": CARTO[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or CARTO[0], "carto": CARTO[0], "controlli": CONTROLLI[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
@@ -353,6 +360,8 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
             stop["t1"] = round(off + stop["t1"], 3)
             for it in stop["items"]:
                 it["t"] = round(off + it["t"], 3)
+            if "tv" in stop:
+                stop["tv"] = round(off + stop["tv"], 3)
             if s.get("timer"):  # quiz: orologio durante la pausa prima della risposta
                 stop["timer"] = [[round(p[0] - a["start"], 3), round(p[1] - a["start"], 3)] + list(p[2:3]) for p in s["timer"]]
                 if NOTA_DOPO[0] and stop["timer"]:

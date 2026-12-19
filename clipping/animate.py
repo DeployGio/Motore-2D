@@ -428,6 +428,9 @@ def commons_sound(query: str, out: Path, max_s: float = 2.6) -> Path | None:
     return None
 
 
+_AI_LAST = [0.0]
+
+
 def ai_image(query: str, stile: str = "", seed: int = 1, check: str = "") -> tuple[Image.Image, str] | None:
     """Gio 19/12 (come il Cartografo): illustrazione AI gratuita (Pollinations), tutte nello stesso stile, su fondo
     bianco così il ritaglio viene pulito. Usata solo se il copione chiede "foto": "ai"; se fallisce si torna alle foto."""
@@ -435,9 +438,19 @@ def ai_image(query: str, stile: str = "", seed: int = 1, check: str = "") -> tup
     st = stile or "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text"
     prompt = f"{query}, {st}"
     url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + f"?width=1024&height=1024&nologo=true&seed={seed}&model=flux"
-    for attempt in range(3):
+    import time
+    for attempt in range(5):
         try:
-            r = requests.get(url, timeout=120)
+            # il servizio gratuito accetta una richiesta ogni ~15 s: si aspetta il turno (prima: 9 disegni su 13 rifiutati con 402)
+            wait = _AI_LAST[0] + 16 - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _AI_LAST[0] = time.time()
+            r = requests.get(url, timeout=150)
+            if r.status_code in (402, 429, 503):
+                print(f"AI '{query}': risposta {r.status_code}, aspetto e riprovo")
+                time.sleep(25 * (attempt + 1))
+                continue
             if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                 pic = Image.open(io.BytesIO(r.content)).convert("RGB")
                 sc = _clip_score(pic, f"an illustration of {check or query}")
