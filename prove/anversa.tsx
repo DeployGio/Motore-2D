@@ -12,7 +12,9 @@ const Diamante: React.FC<{x: number; y: number; s?: number; t: number; k?: numbe
   const g = 0.5 + 0.5 * Math.sin(t * 5 + k * 1.7);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={46} rx={34} ry={7} fill="black" opacity={0.3} />
       <path d="M-40,-14 L-24,-34 H24 L40,-14 L0,40 Z" fill="#BFEFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M-40,-14 L-24,-34 H-10 L-10,-14 Z" fill="#E8FBFF" /><path d="M10,-14 L24,-34 L40,-14 L0,40 Z" fill="#8FD3EC" opacity={0.7} />
       <path d="M-40,-14 H40 M-24,-34 L-10,-14 L0,40 L10,-14 L24,-34 M-10,-14 L0,-34 L10,-14" stroke="#5AB8D8" strokeWidth={3} fill="none" />
       <path d={`M28,-44 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4 Z`} fill="white" opacity={g} />
     </g>
@@ -52,10 +54,12 @@ const Etichetta: React.FC<{x: number; y: number; sopra?: string; testo: string; 
 // porta blindata rotonda vista di fronte: angolo della manopola, apertura 0-1
 const Porta: React.FC<{x: number; y: number; s?: number; giro: number; apre: number; t: number}> = ({x, y, s = 1, giro, apre, t}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle r={262} fill="#1A1C22" opacity={0.5} transform="translate(10 16)" />
     <circle r={250} fill="#2A2E36" stroke={INK} strokeWidth={8} />
     {apre > 0 ? <circle r={232} fill="#FFE9A8" opacity={0.25 + 0.6 * apre} /> : null}
     <g transform={`translate(${-apre * 330} 0) scale(${1 - apre * 0.55} 1)`}>
-      <circle r={232} fill="#9AA3AD" stroke={INK} strokeWidth={8} />
+      <circle r={232} fill="url(#metallo)" stroke={INK} strokeWidth={8} />
+      <path d="M-200,-110 A232,232 0 0 1 -60,-224" stroke="white" strokeWidth={14} opacity={0.5} fill="none" strokeLinecap="round" />
       <circle r={190} fill="#B8C0C8" stroke="#6E7781" strokeWidth={6} />
       {Array.from({length: 12}).map((_, i) => {
         const a = (i / 12) * Math.PI * 2;
@@ -148,14 +152,22 @@ const Sacco: React.FC<{x: number; y: number; s?: number; r?: number; label?: str
 const Palazzo: React.FC<{t: number; notte: number; caveau: number}> = ({t, notte, caveau}) => (
   <g>
     {/* cielo */}
-    <rect x={0} y={-1200} width={W} height={1800} fill={notte > 0.5 ? '#0B1030' : '#7FB6E8'} />
+    <rect x={0} y={-1200} width={W} height={1800} fill={notte > 0.5 ? 'url(#notteG)' : 'url(#cieloG)'} />
+    {notte > 0.5 ? Array.from({length: 40}).map((_, k) => <circle key={k} cx={(k * 211) % W} cy={-1150 + ((k * 137) % 700)} r={1.5 + (k % 3)} fill="white" opacity={0.4 + 0.6 * Math.abs(Math.sin(t * 2 + k))} />) : <Nuvole t={t} y={-900} />}
+    {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-40 + k * 200} y={260 - ((k * 53) % 140)} width={150} height={360} fill={notte > 0.5 ? '#141A38' : '#9FB6CC'} opacity={0.8} />)}
     {notte > 0.5 ? <circle cx={880} cy={-80} r={50} fill="#FFF3C4" /> : <circle cx={880} cy={-80} r={60} fill="#FFE58A" />}
     {/* terra */}
     <rect x={0} y={600} width={W} height={1400} fill="#6B4E36" />
     {Array.from({length: 30}).map((_, i) => <circle key={i} cx={(i * 137) % W} cy={640 + ((i * 89) % 1100)} r={8 + (i % 4) * 3} fill="#5A3F2A" />)}
     <rect x={0} y={588} width={W} height={24} fill="#555" />
+    {[100, 980].map((lx) => <g key={lx}><rect x={lx - 6} y={400} width={12} height={190} fill="#333" /><circle cx={lx} cy={396} r={16} fill={notte > 0.5 ? '#FFE9A8' : '#DDD'} />{notte > 0.5 ? <circle cx={lx} cy={396} r={60} fill="#FFE9A8" opacity={0.25} filter="url(#bagliore)" /> : null}</g>)}
+    {[250, 830].map((fx) => <g key={fx}><rect x={fx - 3} y={-150} width={6} height={110} fill="#555" /><path d={`M${fx},-150 q40,${10 + Math.sin(t * 3 + fx) * 8} 80,0 v50 q-40,${10 + Math.sin(t * 3 + fx) * 8} -80,0 Z`} fill={fx < 500 ? '#E0352B' : '#F2C14E'} stroke={INK} strokeWidth={3} /></g>)}
     {/* palazzo sopra */}
     <rect x={190} y={0} width={700} height={600} fill="#C9B79A" stroke={INK} strokeWidth={8} />
+    <rect x={190} y={0} width={700} height={600} fill="#888" filter="url(#cemento)" />
+    {[0, 1, 2].map((r) => <rect key={r} x={180} y={176 + r * 190} width={720} height={14} fill="#A8957A" stroke={INK} strokeWidth={3} />)}
+    <rect x={470} y={470} width={140} height={130} fill="#3A2A1E" stroke={INK} strokeWidth={6} />
+    <rect x={478} y={478} width={58} height={114} fill="#5A7A9A" opacity={0.7} /><rect x={544} y={478} width={58} height={114} fill="#5A7A9A" opacity={0.7} />
     <rect x={190} y={-40} width={700} height={50} fill="#A8957A" stroke={INK} strokeWidth={8} />
     <text x={540} y={-2} textAnchor="middle" fontFamily="Anton" fontSize={40} fill={INK}>DIAMOND CENTER</text>
     {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => (
@@ -163,6 +175,9 @@ const Palazzo: React.FC<{t: number; notte: number; caveau: number}> = ({t, notte
     )))}
     {/* piani sotto terra */}
     <rect x={190} y={612} width={700} height={560} fill="#8A8A8A" stroke={INK} strokeWidth={8} />
+    <rect x={190} y={612} width={700} height={560} fill="#888" filter="url(#cemento)" />
+    <path d="M200,700 H880 M200,720 H880" stroke="#5E646E" strokeWidth={8} />
+    {[260, 820].map((x) => <rect key={x} x={x} y={640} width={14} height={240} fill="#6E7781" />)}
     <path d="M190,890 H890" stroke={INK} strokeWidth={8} />
     <text x={230} y={660} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#333">-1</text>
     <text x={230} y={940} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#333">-2</text>
@@ -189,6 +204,88 @@ const Icona: React.FC<{k: number}> = ({k}) => {
   };
   return <>{g[k]}</>;
 };
+
+
+// ---------------------------------------------------------------- grafica curata (Gio 19/12): luci, ombre, materiali
+const Defs: React.FC = () => (
+  <defs>
+    <filter id="ombra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.35" /></filter>
+    <filter id="grana" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0" /><feComposite in2="SourceGraphic" operator="in" /></filter>
+    <filter id="cemento" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="8" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0" /><feComposite in2="SourceGraphic" operator="in" /></filter>
+    <filter id="sfoca"><feGaussianBlur stdDeviation="6" /></filter>
+    <filter id="bagliore" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" /></filter>
+    <radialGradient id="faro" cx="0.5" cy="0.38" r="0.6"><stop offset="0" stopColor="#3E5A92" /><stop offset="0.55" stopColor="#1B2A4A" /><stop offset="1" stopColor="#0B1226" /></radialGradient>
+    <linearGradient id="muroG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2B2F38" /><stop offset="0.55" stopColor="#4A505C" /><stop offset="1" stopColor="#30343C" /></linearGradient>
+    <linearGradient id="pavG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A3E46" /><stop offset="1" stopColor="#16181D" /></linearGradient>
+    <linearGradient id="cieloG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4F8FD6" /><stop offset="0.7" stopColor="#A8D4F5" /><stop offset="1" stopColor="#E8F4FF" /></linearGradient>
+    <linearGradient id="notteG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#060A24" /><stop offset="0.7" stopColor="#1A2350" /><stop offset="1" stopColor="#3A2E5A" /></linearGradient>
+    <linearGradient id="erbaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6FB352" /><stop offset="1" stopColor="#3E7A34" /></linearGradient>
+    <linearGradient id="metallo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E4E9EE" /><stop offset="0.45" stopColor="#A9B2BC" /><stop offset="0.55" stopColor="#C8D0D8" /><stop offset="1" stopColor="#7C8691" /></linearGradient>
+    <linearGradient id="legno" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#6E4A2C" /><stop offset="0.5" stopColor="#8A5E38" /><stop offset="1" stopColor="#6A4428" /></linearGradient>
+    <linearGradient id="carta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F2E6CC" /><stop offset="1" stopColor="#D9C8A4" /></linearGradient>
+    <radialGradient id="cono" cx="0.5" cy="0" r="1"><stop offset="0" stopColor="#FFF1C4" stopOpacity="0.55" /><stop offset="1" stopColor="#FFF1C4" stopOpacity="0" /></radialGradient>
+  </defs>
+);
+
+// muro del sotterraneo: cemento con grana, pannelli rivettati, tubi, lampade con coni di luce, pavimento lucido
+const Sotterraneo: React.FC<{t: number; w?: number; x0?: number}> = ({t, w = 1080, x0 = 0}) => (
+  <g>
+    <rect x={x0} width={w} height={1140} fill="url(#muroG)" />
+    <rect x={x0} width={w} height={1140} fill="#888" filter="url(#cemento)" />
+    {Array.from({length: Math.ceil(w / 270)}).map((_, k) => (
+      <g key={k} transform={`translate(${x0 + k * 270} 0)`}>
+        <rect x={10} y={640} width={250} height={480} rx={6} fill="#3E434D" stroke="#2A2D34" strokeWidth={4} />
+        {[0, 1, 2, 3].map((j) => <circle key={j} cx={j % 2 ? 248 : 22} cy={j < 2 ? 652 : 1108} r={5} fill="#7C8691" />)}
+        <path d="M40,700 H230 M40,1060 H230" stroke="#4E5460" strokeWidth={3} />
+      </g>
+    ))}
+    <rect x={x0} y={70} width={w} height={22} fill="#5E646E" stroke="#2A2D34" strokeWidth={3} />
+    <rect x={x0} y={104} width={w} height={12} fill="#8A6A2E" stroke="#2A2D34" strokeWidth={2} />
+    {Array.from({length: Math.ceil(w / 360)}).map((_, k) => {
+      const lx = x0 + 180 + k * 360, fl = 0.85 + 0.15 * Math.sin(t * 9 + k * 3) * Math.sin(t * 2.3 + k);
+      return (
+        <g key={k}>
+          <path d={`M${lx - 40},150 L${lx - 260},1140 H${lx + 260} L${lx + 40},150 Z`} fill="url(#cono)" opacity={0.55 * fl} />
+          <rect x={lx - 50} y={120} width={100} height={30} rx={8} fill="#2A2D34" />
+          <ellipse cx={lx} cy={152} rx={44} ry={10} fill="#FFF1C4" opacity={fl} />
+          <ellipse cx={lx} cy={160} rx={90} ry={40} fill="#FFF1C4" opacity={0.25 * fl} filter="url(#bagliore)" />
+        </g>
+      );
+    })}
+    <rect x={x0} y={1130} width={w} height={800} fill="url(#pavG)" />
+    <rect x={x0} y={1130} width={w} height={8} fill="#5E646E" />
+    {Array.from({length: 12}).map((_, k) => <path key={k} d={`M${x0 + k * 110},1138 L${x0 + k * 110 - 240},1920`} stroke="#2A2D34" strokeWidth={3} opacity={0.6} />)}
+    {Array.from({length: 18}).map((_, k) => {
+      const px = x0 + ((k * 173 + t * 14) % w), py = 300 + ((k * 97 + t * 9) % 800);
+      return <circle key={k} cx={px} cy={py} r={2 + (k % 3)} fill="#FFF1C4" opacity={0.35} />;
+    })}
+  </g>
+);
+
+// panno di velluto con faro dall'alto (aggancio e finale)
+const Velluto: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <rect width={1080} height={1920} fill="url(#faro)" />
+    {Array.from({length: 9}).map((_, k) => <path key={k} d={`M${k * 135 - 40},0 Q${k * 135 + 30 + Math.sin(t + k) * 12},600 ${k * 135 - 20},1300`} stroke="#0B1226" strokeWidth={34} opacity={0.35} fill="none" />)}
+    <path d="M540,-40 L120,1180 H960 Z" fill="url(#cono)" opacity={0.45} />
+    <ellipse cx={540} cy={1060} rx={460} ry={90} fill="#0B1226" opacity={0.6} />
+    <rect width={1080} height={1920} fill="#888" filter="url(#grana)" />
+  </g>
+);
+
+const Nuvole: React.FC<{t: number; y?: number}> = ({t, y = 120}) => (
+  <g>
+    {[0, 1, 2, 3].map((k) => {
+      const x = ((k * 330 + t * (14 + k * 4)) % 1500) - 200;
+      return (
+        <g key={k} transform={`translate(${x} ${y + (k % 2) * 90}) scale(${0.8 + (k % 3) * 0.25})`} opacity={0.92}>
+          <ellipse cx={0} cy={0} rx={90} ry={40} fill="white" /><ellipse cx={60} cy={-20} rx={60} ry={42} fill="white" /><ellipse cx={-50} cy={-14} rx={50} ry={34} fill="white" />
+          <ellipse cx={10} cy={16} rx={110} ry={18} fill="#D8E8F5" />
+        </g>
+      );
+    })}
+  </g>
+);
 
 // ---------------------------------------------------------------- il video
 export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
@@ -225,8 +322,8 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const cade = molla(t, tp - 0.25, 30, 9);
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill={BLU} />
-        {Array.from({length: 14}).map((_, k) => <path key={k} d={`M540,700 L${540 + Math.cos(k / 14 * 6.28 + t * 0.3) * 1400},${700 + Math.sin(k / 14 * 6.28 + t * 0.3) * 1400}`} stroke="#25365C" strokeWidth={60} />)}
+        <Defs />
+        <Velluto t={t} />
         {Array.from({length: 22}).map((_, k) => <Diamante key={k} x={540 + ((k * 97) % 640) - 320} y={1000 - Math.floor(k / 6) * 80 - ((k * 31) % 50)} s={1.5 + (k % 3) * 0.25} t={t} k={k} />)}
         <Cifra x={540} y={400} testo={`$ ${Math.round(100 * m)} MILIONI`} size={110} col={ORO} />
         <g transform={`translate(0 ${(1 - cade) * -900})`}><Panino x={540} y={820} s={1.9} /></g>
@@ -241,6 +338,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const notteSi = 0;
     scena = (
       <svg width={1080} height={1920}>
+        <Defs />
         <g transform={`translate(540 700) scale(${zoom}) translate(-540 ${-camY})`}>
           <Palazzo t={t} notte={notteSi} caveau={tra(t, Q(2, 'caveau'), Q(2, 'caveau') + 0.5)} />
           {/* cartolina di Anversa nella prima frase: la cattedrale e il porto */}
@@ -286,10 +384,21 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const vaivieni = t > Q(5, 'entra') ? Math.sin((t - Q(5, 'entra')) * 2.4) : 0;
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill="#E8DCC0" />
-        <rect y={1130} width={1080} height={800} fill="#B89A70" />
+        <Defs />
+        <rect width={1080} height={1920} fill="url(#carta)" />
+        {Array.from({length: 14}).map((_, k) => <rect key={k} x={k * 80} y={0} width={34} height={1130} fill="#E6D6B4" opacity={0.6} />)}
+        <rect width={1080} height={1130} fill="#888" filter="url(#grana)" />
+        <rect y={1040} width={1080} height={90} fill="#8A6A44" stroke={INK} strokeWidth={4} />
+        <rect y={1130} width={1080} height={800} fill="url(#legno)" />
+        {Array.from({length: 9}).map((_, k) => <path key={k} d={`M0,${1160 + k * 80} H1080`} stroke="#5A3E26" strokeWidth={4} />)}
+        {Array.from({length: 20}).map((_, k) => <path key={k} d={`M${(k * 131) % 1080},${1140 + Math.floor(k / 3) * 80} q40,10 80,0`} stroke="#7A5434" strokeWidth={2} fill="none" />)}
+        <g transform="translate(110 380)" filter="url(#ombra)"><rect x={-90} y={-70} width={180} height={140} fill="#5B8F6A" stroke="#8A6A2E" strokeWidth={12} /><path d="M-78,58 l50,-60 l30,30 l40,-50 l44,80 Z" fill="#3E6E4A" /><circle cx={50} cy={-30} r={16} fill="#F2D27A" /></g>
+        <g transform="translate(980 1130)"><rect x={-50} y={-110} width={100} height={110} rx={10} fill="#B86F50" stroke={INK} strokeWidth={5} />{[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M0,-110 q${-60 + k * 30},${-120 - (k % 2) * 40} ${-40 + k * 20},-230`} stroke="#2E6B3A" strokeWidth={14} fill="none" strokeLinecap="round" />)}</g>
+        <path d="M540,0 v80" stroke="#333" strokeWidth={4} /><path d="M480,80 h120 l-20,40 h-80 Z" fill="#F2D27A" stroke={INK} strokeWidth={4} /><path d="M500,120 L300,1130 H780 L580,120 Z" fill="url(#cono)" opacity={0.35} />
         {/* porta dell'ufficio */}
-        <rect x={600} y={480} width={300} height={650} fill="#7A5A3A" stroke={INK} strokeWidth={8} />
+        <rect x={590} y={470} width={320} height={662} fill="#4A3220" stroke={INK} strokeWidth={8} />
+        <rect x={600} y={480} width={300} height={650} fill="url(#legno)" stroke={INK} strokeWidth={6} />
+        <rect x={630} y={680} width={240} height={180} fill="none" stroke="#5A3E26" strokeWidth={6} /><rect x={630} y={890} width={240} height={200} fill="none" stroke="#5A3E26" strokeWidth={6} />
         <circle cx={860} cy={820} r={14} fill={ORO} stroke={INK} strokeWidth={4} />
         <g transform={`translate(750 600) scale(${targa})`}>
           <rect x={-130} y={-50} width={260} height={100} rx={8} fill={ORO} stroke={INK} strokeWidth={5} />
@@ -323,10 +432,9 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const panX = 280 * tra(t, F(9).s, F(9).s + 0.6);  // la camera si sposta verso il sensore
     scena = (
       <svg width={1080} height={1920}>
+        <Defs />
         <g transform={`translate(${-panX} 0)`}>
-          <rect x={-200} width={1700} height={1920} fill="#4A4E56" />
-          {Array.from({length: 22}).map((_, k) => <path key={k} d={`M${-200 + k * 80},0 V1130`} stroke="#424650" strokeWidth={4} />)}
-          <rect x={-200} y={1130} width={1700} height={800} fill="#2E3138" />
+          <Sotterraneo t={t} w={1700} x0={-200} />
           <Porta x={480} y={720} s={1} giro={giro} apre={0} t={t} />
           <Estintore x={480} y={300} s={0.9} spaccato={tra(t, tCam, tCam + 0.5)} rec={t > tCam + 0.4 && t < F(10).s} />
           {t > tCam + 0.4 && t < F(9).s ? <path d={`M480,${290} L${300 + giro * 0.3},700 L${660 + giro * 0.3},700 Z`} fill="#5AB8D8" opacity={0.12} /> : null}
@@ -367,6 +475,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const giro = t > tComb && t < tChiave ? (t - tComb) * 400 : t >= tChiave ? 360 : 0;
     scena = (
       <svg width={1080} height={1920}>
+        <Defs />
         {t < F(11).s ? (
           <g>
             <g transform="translate(540 760) scale(0.95) translate(-540 -420)"><Palazzo t={t} notte={1} caveau={0} /></g>
@@ -378,9 +487,9 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
           </g>
         ) : t < tCass ? (
           <g opacity={dentro}>
-            <rect width={1080} height={1920} fill="#2A2D34" />
-            <rect y={1130} width={1080} height={800} fill="#1E2026" />
-            <ellipse cx={540} cy={700} rx={600} ry={500} fill="#FFE9A8" opacity={0.06} />
+            <Sotterraneo t={t} />
+            <rect width={1080} height={1920} fill="#05070E" opacity={0.45} />
+            <path d={`M${540 + Math.sin(t * 1.3) * 160},-40 L${380 + Math.sin(t * 1.3) * 200},1150 H${700 + Math.sin(t * 1.3) * 200} Z`} fill="url(#cono)" opacity={0.6} />
             <Porta x={540} y={700} s={1.05} giro={giro} apre={apre} t={t} />
             {/* sensore magnetico sul bordo della porta: due blocchi, poi piastra e nastro */}
             <g transform="translate(540 250) scale(1.7)" opacity={(1 - apre) * (1 - tra(t, tComb - 0.3, tComb))}>
@@ -404,8 +513,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
           </g>
         ) : (
           <g>
-            <rect width={1080} height={1920} fill="#3A3E46" />
-            <rect y={1130} width={1080} height={800} fill="#2A2D34" />
+            <Sotterraneo t={t} />
             <g transform={`translate(0 ${-80 * tra(t, tBott, tBott + 0.5)}) scale(${1 - 0.12 * tra(t, tBott, tBott + 0.5)})`}><Cassette x={540} y={220} aperte={aperte} t={t} /></g>
             <Tra t={t} a={F(14).s} b={tBott}>
               <g transform="translate(540 760)">
@@ -434,8 +542,8 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const tv = Q(16, 'svuotato');
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill="#3A3E46" />
-        <rect y={1130} width={1080} height={800} fill="#2A2D34" />
+        <Defs />
+        <Sotterraneo t={t} />
         <g transform="scale(0.88) translate(74 40)"><Cassette x={540} y={180} aperte={109} t={t} /></g>
         {Array.from({length: 26}).map((_, k) => <rect key={k} x={60 + ((k * 151) % 960)} y={1110 + ((k * 37) % 40)} width={40} height={10} fill="#C9C2B2" transform={`rotate(${(k * 47) % 90} ${80 + ((k * 151) % 960)} 1115)`} />)}
         <Etichetta x={540} y={150} sopra="LUNEDÌ MATTINA" testo="17 FEBBRAIO" col={BLU} p={molla(t, F(16).s + 0.1)} />
@@ -456,8 +564,13 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const strada = (t - F(17).s) * 900;
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill="#8EC5E8" />
-        <rect y={880} width={1080} height={1040} fill="#5E9E4A" />
+        <Defs />
+        <rect width={1080} height={1920} fill="url(#cieloG)" />
+        <Nuvole t={t} y={160} />
+        <path d="M0,760 Q200,600 420,720 T860,680 T1080,700 V900 H0 Z" fill="#9CC79A" opacity={0.8} />
+        <path d="M0,820 Q260,700 520,800 T1080,780 V900 H0 Z" fill="#7DB36A" />
+        <rect y={880} width={1080} height={1040} fill="url(#erbaG)" />
+        {Array.from({length: 60}).map((_, k) => <path key={k} d={`M${(k * 97) % 1080},${900 + ((k * 61) % 120)} l6,-18 l6,18`} stroke="#3E7A34" strokeWidth={3} fill="none" />)}
         {/* bosco */}
         {Array.from({length: 9}).map((_, k) => (
           <g key={k} transform={`translate(${((k * 160 - (t < tTrova ? strada * 0.2 : 0)) % 1300 + 1300) % 1300 - 100} ${880 - (k % 3) * 30})`}>
@@ -508,7 +621,10 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const lente = tra(t, F(21).s, F(21).s + 0.8);
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill="#5E9E4A" />
+        <Defs />
+        <rect width={1080} height={1920} fill="url(#erbaG)" />
+        <rect width={1080} height={1920} fill="#888" filter="url(#grana)" />
+        {Array.from({length: 24}).map((_, k) => <ellipse key={k} cx={(k * 149) % 1080} cy={(k * 233) % 1200} rx={16} ry={8} fill={['#C9822E', '#B85A2E', '#E0A53A'][k % 3]} transform={`rotate(${k * 37} ${(k * 149) % 1080} ${(k * 233) % 1200})`} />)}
         {Array.from({length: 40}).map((_, k) => <path key={k} d={`M${(k * 113) % 1080},${(k * 71) % 1200} l10,-24 l10,24`} stroke="#4C8A3C" strokeWidth={5} fill="none" />)}
         <Sacco x={540} y={1080} s={1.5} r={-10} />
         <g transform={`translate(${230} ${420 + (1 - molla(t, tB)) * 600}) rotate(-8)`} opacity={tra(t, tB - 0.1, tB + 0.1)}>
@@ -545,9 +661,15 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const sbarre = tra(t, tD, tD + 0.6, Easing.out(Easing.bounce));
     scena = (
       <svg width={1080} height={1920}>
+        <Defs />
         <rect width={1080} height={1920} fill="#C9B79A" />
+        <rect width={1080} height={1130} fill="#888" filter="url(#cemento)" />
+        {Array.from({length: 18}).map((_, k) => <path key={k} d={`M0,${k * 62} H1080`} stroke="#B3A084" strokeWidth={3} />)}
+        <rect x={0} y={60} width={1080} height={60} fill="#1B2A4A" /><text x={540} y={106} textAnchor="middle" fontFamily="Anton" fontSize={46} fill={ORO}>ANTWERP DIAMOND CENTER</text>
         {[0, 1, 2].map((c) => <rect key={c} x={90 + c * 330} y={140} width={240} height={300} fill="#9CC9F0" stroke={INK} strokeWidth={6} />)}
-        <rect y={1130} width={1080} height={800} fill="#777" />
+        <rect y={1130} width={1080} height={800} fill="#8A8A8A" />
+        <rect y={1130} width={1080} height={800} fill="#888" filter="url(#cemento)" />
+        {Array.from({length: 8}).map((_, k) => <path key={k} d={`M${k * 160},1138 V1920`} stroke="#6E6E6E" strokeWidth={4} />)}
         <rect x={0} y={1118} width={1080} height={20} fill="#555" />
         <Etichetta x={540} y={560} sopra="21 FEBBRAIO" testo="TORNA" col={BLU} p={molla(t, Q(22, 'ventuno')) * (1 - tra(t, tA, tA + 0.3))} />
         {Notar(interpolate(t, [F(22).s, tA], [-160, 330], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), 1150, 1.3, t > tA ? 'ammanettato' : 'cammina', t > tA ? tA : F(22).s, t > tA ? 'sad' : 'calm', false)}
@@ -569,8 +691,8 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
     const spariti = tra(t, Q(24, 'mai'), Q(24, 'mai') + 0.8);
     scena = (
       <svg width={1080} height={1920}>
-        <rect width={1080} height={1920} fill={BLU} />
-        {Array.from({length: 14}).map((_, k) => <path key={k} d={`M540,700 L${540 + Math.cos(k / 14 * 6.28 + t * 0.3) * 1400},${700 + Math.sin(k / 14 * 6.28 + t * 0.3) * 1400}`} stroke="#25365C" strokeWidth={60} />)}
+        <Defs />
+        <Velluto t={t} />
         {t < tF ? (
           <g>
             {Array.from({length: 22}).map((_, k) => (
@@ -595,6 +717,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi}) => {
       <AbsoluteFill style={{transform: `translateX(${(1 - pIn) * 1080}px)`, filter: pIn < 1 ? `blur(${(1 - pIn) * 6}px)` : undefined}}>
         {scena}
       </AbsoluteFill>
+      <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)'}} />
     </AbsoluteFill>
   );
 };
