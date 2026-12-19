@@ -70,12 +70,17 @@ def trova(nome: str, lon: float | None, lat: float | None) -> dict | None:
     same = [f for f in fs if n and _norm(f["properties"]["n"]) == n]
     if lon is None or lat is None:
         return same[0] if len(same) == 1 else None
+    # prima il nome (anche "Friuli" per "Friuli-Venezia Giulia"), se la regione è vicina al punto: i confini semplificati
+    # sbagliano sulle coste (Trieste cadeva in Slovenia)
+    if len(n) >= 4:
+        simili = [f for f in fs if _norm(f["properties"]["n"]).startswith(n) or n.startswith(_norm(f["properties"]["n"]))]
+        near = sorted((f for f in (same or simili) if math.dist(_centro(f["geometry"]), (lon, lat)) < 4),
+                      key=lambda f: math.dist(_centro(f["geometry"]), (lon, lat)))
+        if near:
+            return near[0]
     for f in fs:
         if _contains(f["geometry"], lon, lat):
             return f
-    near = [f for f in same if math.dist(_centro(f["geometry"]), (lon, lat)) < 4]
-    if near:
-        return near[0]
     best = min(fs, key=lambda f: math.dist(_centro(f["geometry"]), (lon, lat)))
     return best if math.dist(_centro(best["geometry"]), (lon, lat)) < 1.5 else None
 

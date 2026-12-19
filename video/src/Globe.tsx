@@ -385,7 +385,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
-  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(14, s * 1.35));  // formula B: camera più vicina
+  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
   const flyOf = (j: number) => (j === 0 ? Math.min(1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide
@@ -444,7 +444,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
         (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
-      nameP: s === st && !seen && !B ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
+      nameP: s === st && !seen && !B && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
   const grat = path(geoGraticule10()) || '';
