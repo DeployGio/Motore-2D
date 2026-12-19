@@ -170,6 +170,17 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
     if c.get("titolo", 0) + c.get("telegramma", 0) + c.get("pergamena", 0) > 3:
         warn.append("più di 3 visual solo testo (titolo/telegramma/pergamena)")
     if "atlante" in c:
+        # Gio 18/12 e 19/12: niente loop, ogni luogo compare UNA volta sola (il castello di Puglia è uscito due volte)
+        visti = {}
+        for i, s in enumerate(sc["scene"], 1):
+            v0 = (s.get("visuals") or [{}])[0]
+            if v0.get("tipo") != "atlante":
+                continue
+            nome = ((v0.get("luogo1") or {}).get("nome") or "").strip().lower()
+            if nome and nome in visti:
+                err.append(f"scena {i}: '{nome}' c'è già nella scena {visti[nome]}. Niente loop né doppioni: "
+                           "ogni paese o regione una volta sola, il finale è una tappa nuova")
+            visti.setdefault(nome, i)
         # Gio 15/12: scala diversa a seconda del video e presentazione varia
         if d.get("scala") not in {"mondo", "continente", "paese"}:
             err.append('manca "scala" al primo livello: "mondo", "continente" o "paese" (alternale tra i video)')

@@ -16,7 +16,7 @@ from . import captions, llm, render, runlog, script, topics, tts, uscita
 
 def _mescola_tappe(sc: dict) -> None:
     """Gio 15/12: l'ordine dei paesi è casuale a ogni video. Restano fisse la prima tappa (gancio) e
-    l'ultima (ritorno per il loop); le tappe in mezzo si mescolano, salvo "ordine": "fisso" nel copione
+    l'ultima (il finale, es. l'Italia; Gio 19/12: niente loop, mai lo stesso paese due volte); le tappe in mezzo si mescolano, salvo "ordine": "fisso" nel copione
     (es. una classifica o un viaggio lungo una strada)."""
     if sc.get("ordine") == "fisso" or sc.get("_ordine_doc") == "fisso":  # 16/12: "ordine" vale anche fuori dal copione
         return
