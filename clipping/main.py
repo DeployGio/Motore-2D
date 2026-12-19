@@ -100,7 +100,7 @@ def _fascia(cfg: dict, slot: int, at=None) -> str:
     return fasce.get(ora, "")
 
 
-def _blocco_qualita(cfg: dict, segs, qc) -> list[str]:
+def _blocco_qualita(cfg: dict, segs, qc, sc: dict | None = None) -> list[str]:
     """Controllo automatico prima di mettere in uscita: immagini mancanti, durata, voto qualità."""
     motivi = []
     items = []
@@ -128,9 +128,12 @@ def _blocco_qualita(cfg: dict, segs, qc) -> list[str]:
         print(f"Un'immagine mancante ({vuoti[0]}), tollerata")
     if qc:
         lo, hi = cfg["video"]["durata_secondi"]
+        # Gio 19/12: il vero o falso dura almeno 90 s: vale il durata_max del copione, e ogni pausa ⏱ dura voce.pausa_quiz
+        hi = max(hi, int((sc or {}).get("durata_max") or 0))
+        pq = float((cfg.get("voce") or {}).get("pausa_quiz") or 1.6)
         d = qc.get("durata_s") or 0
         pause = sum(len(st.get("timer") or []) for sg in (segs or []) for st in (sg.get("stops") or []) if isinstance(st, dict))
-        if d and not lo - 6 <= d <= hi + 10 + 1.6 * pause:  # le pause dei quiz allungano il video di proposito
+        if d and not lo - 6 <= d <= hi + 10 + pq * pause:  # le pause dei quiz allungano il video di proposito
             motivi.append(f"durata {d:.0f}s")
         if (qc.get("voto_qualita") or 100) < 55:
             motivi.append(f"voto qualità {qc.get('voto_qualita')}/100")
@@ -312,7 +315,7 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
                 print(f"Controllo qualità non riuscito: {e}")
 
         # controllo prima dell'uscita: acceso per l'atlante (Mappamondo); per gli altri si accende con video.blocco_qualita
-        motivi = _blocco_qualita(cfg, segs, locals().get("qc")) if (tipo(cfg) == "atlante" or cfg["video"].get("blocco_qualita")) else []
+        motivi = _blocco_qualita(cfg, segs, locals().get("qc"), sc) if (tipo(cfg) == "atlante" or cfg["video"].get("blocco_qualita")) else []
         if motivi and upload and not publish_now and not cfg.get("_forza", False):
             # Gio 15/12: "per una settimana non devo controllare": un video difettoso non esce, va rifatto la notte
             print(f"BLOCCATO dal controllo prima della pubblicazione: {motivi}")
