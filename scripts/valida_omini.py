@@ -68,6 +68,15 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
         warn.append(f"tag: {len(sc['tag'])} (meglio 8-12)")
     lo, hi = cfg["video"]["durata_secondi"]
     omini = "omini" in sc
+    # Gio 19/12 (regia libera): copione con "su_misura" = animazione .tsx scritta apposta, una scena per frase.
+    # Le regole dei vecchi omini (2 visual per scena, 150 parole, varietà di tipi) non valgono; resta il resto.
+    sm = sc.get("su_misura") if isinstance(sc.get("su_misura"), dict) else None
+    if sm:
+        f = sm.get("file", "")
+        if not f or not ((ROOT / f).exists() or (Path(__file__).resolve().parent.parent / "prove" / Path(f).name).exists()):
+            err.append(f'su_misura: file "{f}" non trovato nel repo del canale')
+        elif not re.search(r"export\s+const\s+Attuale\b", ((ROOT / f) if (ROOT / f).exists() else Path(__file__).resolve().parent.parent / "prove" / Path(f).name).read_text(encoding="utf-8")):
+            err.append(f'su_misura: "{f}" deve esportare il componente `Attuale`')
     if not omini:  # vecchio stile: poteva chiedere fino a 75 s; gli omini MAI (Gio 15/12: 40-50 s)
         hi = min(75, int(sc.get("durata_max") or hi))
     elif sc.get("durata_max"):
@@ -81,8 +90,10 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
     except ValueError:
         vel_n = 0
     wps = 2.3 if omini and vel_n >= 18 else 2.0
+    if sm:  # Gio 18/12: storie anche da 1:30-2:00
+        hi, wps = int(sc.get("durata_max") or 125), 2.3
     n = sum(len(s.get("testo", "").split()) for s in sc["scene"])
-    if omini and vel_n > 8:
+    if (omini or sm) and vel_n > 8:
         warn.append(f'voce "{vel}": Gio 18/12 "la voce è troppo rapida" per raccontare: usa "velocita": "+5%"')
     if n > round(hi * wps):
         err.append(f"troppo lungo: {n} parole, massimo {round(hi * wps)} (= {hi} s): taglia i passaggi secondari")
@@ -94,7 +105,7 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
     primo = sc["scene"][0].get("testo", "").strip() if sc["scene"] else ""
     prima_frase = re.split(r"(?<=[.!?])\s+", primo)[0]
     np = len(prima_frase.split())
-    if np > 9:
+    if np > (14 if sm else 9):
         err.append(f"aggancio lento: la prima frase ha {np} parole (massimo 9, meglio 4-7 = i primi 2 secondi): "
                    f"\"{prima_frase}\"")
     elif np > 7:
@@ -160,7 +171,7 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
             if k not in s:
                 err.append(f"scena {i}: manca '{k}'")
         vs = s.get("visuals", [])
-        if len(vs) != 2 and not (len(vs) == 1 and vs[0].get("tipo") in CONTINUI):
+        if len(vs) != 2 and not (len(vs) == 1 and (sm or vs[0].get("tipo") in CONTINUI)):
             err.append(f"scena {i}: servono esattamente 2 visuals (ce ne sono {len(vs)})")
         for j, v in enumerate(vs, 1):
             where = f"scena {i} visual {j}"
@@ -235,6 +246,8 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
             err.append(f"visual {i+1}: clip stock '{v.get('cerca')}' non è un'atmosfera senza tempo "
                        "(pioggia, fuoco, mare, cielo, candele...): mostra il soggetto con un dipinto o un'animazione su misura")
     continuo = bool(set(tipi) & CONTINUI) and sum(t in CONTINUI for t in tipi) >= len(tipi) * 0.6
+    if sm:  # l'animazione su misura è il video intero: i controlli sui tipi di visual non servono
+        return err, warn
     if not set(tipi) & NUOVE:
         warn.append("nessuna animazione su misura per questa storia (vedi passo 3b): aggiungine una")
     if c.get("titolo", 0) + c.get("telegramma", 0) + c.get("pergamena", 0) > 3:
