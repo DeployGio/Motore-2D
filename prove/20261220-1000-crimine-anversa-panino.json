@@ -1058,9 +1058,23 @@
    ],
    "copertina_secondo": 40
   },
-  "ricerca": [
-   "https://en.wikipedia.org/wiki/Antwerp_diamond_heist",
-   "https://www.nationalgeographic.com/culture/article/130509-diamond-heist-crime-jewel-thief"
-  ]
+  "ricerca": {
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Antwerp_diamond_heist",
+    "https://www.nationalgeographic.com/culture/article/130509-diamond-heist-crime-jewel-thief"
+   ],
+   "persone_vive": [
+    "Leonardo Notarbartolo: condannato a 10 anni (corte d'appello di Anversa, 2005)"
+   ],
+   "storia_vera": "15-16 febbraio 2003, Antwerp Diamond Center: caveau due piani sotto terra, 10 sistemi di sicurezza; Notarbartolo affitta un ufficio, telecamera nascosta in un estintore registra la combinazione, lacca sul sensore di calore, piastra di alluminio e nastro sul sensore magnetico; 109 cassette su 189 aperte, oltre 100 milioni di dollari; sacco della spazzatura lasciato vicino alla E19, trovato dal proprietario del terreno; panino al salame mezzo mangiato e oggetti legati a Notarbartolo; arrestato il 21 febbraio al Diamond Center; diamanti mai ritrovati.",
+   "fatti": [
+    "Il colpo di Anversa avvenne nel weekend del 15-16 febbraio 2003",
+    "Furono aperte 109 cassette di sicurezza su 189",
+    "Il bottino stimato supera i 100 milioni di dollari",
+    "Notarbartolo fu arrestato il 21 febbraio 2003 al Diamond Center",
+    "Notarbartolo fu condannato a 10 anni",
+    "I diamanti non sono mai stati ritrovati"
+   ]
+  }
  }
 }
