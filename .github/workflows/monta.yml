@@ -199,6 +199,11 @@ jobs:
           for v in canale/output/*/video.mp4; do
             d=$(basename "$(dirname "$v")"); cp "$v" "/tmp/$pre$d.mp4"; files+=("/tmp/$pre$d.mp4")
             c="$(dirname "$v")/copertina.jpg"; [ -f "$c" ] && { cp "$c" "/tmp/$pre$d.jpg"; files+=("/tmp/$pre$d.jpg"); }
+            # Gio 19/12: controllo automatico della grafica per i video su misura (scene ferme, vuoti piatti, buio...)
+            if [ -d canale/video_su_misura ]; then
+              python scripts/controlla_animazione.py "$v" > "/tmp/$pre$d-controllo.txt" 2>&1 && files+=("/tmp/$pre$d-controllo.txt") || true
+              cat "/tmp/$pre$d-controllo.txt" 2>/dev/null || true
+            fi
           done
           [ ${#files[@]} -eq 0 ] && exit 0
           gh release view anteprime >/dev/null 2>&1 || gh release create anteprime --title "Anteprime video" --notes "Video montati (anche quelli non caricati)." --prerelease

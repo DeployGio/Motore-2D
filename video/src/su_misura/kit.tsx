@@ -1,6 +1,7 @@
 // Attrezzi per i video "su misura" (Gio 19/12: regia libera). Ogni video ha la SUA animazione, scritta apposta
 // in un file .tsx del repo del canale (copione: "su_misura": {"file": "..."}) e sincronizzata con la voce parola per parola.
 // Qui solo aiuti generici: tempi della voce, movimenti morbidi, testo che si scrive. Il disegno lo decide ogni video.
+// Per grafica e regia (camera, profondità, luci, ombre, materiali, particelle, personaggi vivi): vedi ./scena.tsx (Gio 19/12).
 import React from 'react';
 import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
