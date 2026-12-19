@@ -297,16 +297,16 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
     const d = Math.max(0, Math.min(1, (a - 0.45) / 0.35));
     const st = a - 0.8;
     extras.push(<svg key="divieto" width={size * 1.24} height={size * 1.24} style={{position: 'absolute', left: -size * 0.62, top: -size * 0.62, overflow: 'visible', zIndex: 3}}>
-      <circle cx={size * 0.62} cy={size * 0.62} r={size * 0.56} fill="none" stroke="#E53935" strokeWidth={size * 0.085} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - d}
+      <circle cx={size * 0.62} cy={size * 0.62} r={size * 0.56} fill="none" stroke="#E53935" strokeWidth={size * 0.05} strokeOpacity={0.92} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - d}
         style={{filter: 'drop-shadow(0 0 4px white)'}} />
-      <line x1={size * 0.62 - size * 0.4} y1={size * 0.62 - size * 0.4} x2={size * 0.62 + size * 0.4} y2={size * 0.62 + size * 0.4} stroke="#E53935" strokeWidth={size * 0.085}
+      <line x1={size * 0.62 - size * 0.4} y1={size * 0.62 - size * 0.4} x2={size * 0.62 + size * 0.4} y2={size * 0.62 + size * 0.4} stroke="#E53935" strokeWidth={size * 0.05} strokeOpacity={0.92}
         pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.max(0, Math.min(1, (a - 0.7) / 0.15))} strokeLinecap="round" />
     </svg>);
     if (st > 0) {
       const ss = 1 + 1.6 * Math.exp(-st * 14) * (st < 0.12 ? 1 : 0.4);
-      extras.push(<div key="timbro" style={{position: 'absolute', left: 0, top: -size * 0.05, transform: `translate(-50%, -50%) rotate(-14deg) scale(${ss})`, zIndex: 4,
+      extras.push(<div key="timbro" style={{position: 'absolute', left: size * 0.32, top: -size * 0.52, transform: `translate(-50%, -50%) rotate(-12deg) scale(${ss})`, zIndex: 4,
         border: `${Math.max(5, size * 0.035)}px solid #E53935`, color: '#E53935', background: 'rgba(255,255,255,0.92)', fontFamily: 'Anton, Montserrat',
-        fontSize: Math.max(34, size * 0.2), letterSpacing: 3, padding: '0 16px', borderRadius: 10, opacity: Math.min(1, st / 0.06), whiteSpace: 'nowrap',
+        fontSize: Math.max(28, size * 0.14), letterSpacing: 3, padding: '0 16px', borderRadius: 10, opacity: Math.min(1, st / 0.06), whiteSpace: 'nowrap',
         boxShadow: '0 10px 20px rgba(0,0,0,0.45)'}}>VIETATO</div>);
     }
   } else if (anim === 'corre') {
