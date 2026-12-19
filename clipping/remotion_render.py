@@ -198,6 +198,12 @@ def _cutout(im):
     box = a.point(lambda v: 255 if v > 40 else 0).getbbox()
     if not box:
         return None
+    # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
+    # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
+    m = 3
+    if box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+        print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
+        return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
     if filled < 0.06 or filled > 0.9:  # quasi vuoto o sfondo non tolto: meglio la foto normale
         return None
@@ -230,9 +236,22 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     found = first
     if found:
         im = found[0].convert("RGB")
-        side = min(im.size)
-        left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
-        im = im.crop((left, top, left + side, top + side)).resize((640, 640))
+        if max(im.size) / min(im.size) > 1.3:
+            # CONTROLLO (Gio 19/12, immagini sempre intere): foto molto larga o alta -> non si taglia,
+            # sta intera al centro e il resto del quadrato è la stessa foto ingrandita e sfocata
+            from PIL import ImageFilter
+            side = min(im.size)
+            bg = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width - side) // 2 + side, (im.height - side) // 2 + side))
+            bg = bg.resize((640, 640)).filter(ImageFilter.GaussianBlur(18))
+            fg = im.copy()
+            fg.thumbnail((600, 600))
+            bg.paste(fg, ((640 - fg.width) // 2, (640 - fg.height) // 2))
+            im = bg
+            print(f"Controllo: foto {found[0].size} messa intera senza tagli")
+        else:
+            side = min(im.size)
+            left, top = (im.width - side) // 2, max(0, (im.height - side) // 2)
+            im = im.crop((left, top, left + side, top + side)).resize((640, 640))
         p = run / f"{name}.jpg"
         im.save(p, quality=90)
         return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith(("Pixabay", "Illustrazione")) else f"Immagine: Wikimedia Commons, {found[1]}"), False
@@ -280,9 +299,14 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             print(f"Adesivo '{el.get('nome')}' non riuscito: {e}")
         if st:
             credits.append(st[1])
-        t = _word_time(words, el.get("nome", ""), s["start"], end) or first + k * (end - first) / (n + 0.5)
-        if FORMULA[0] == "B" and idx == 0 and k == 0 and not (CARTO[0] or UNO[0]):  # Gio 19/12: con le prove nuove la prima immagine esce solo quando la voce la nomina
-            t = min(t, s["start"] + 1.0)  # formula B: la prima immagine arriva appena il globo atterra sul paese (1 s)
+        wt = _word_time(words, el.get("nome", ""), s["start"], end) or _word_time(words, el.get("cerca", ""), s["start"], end)
+        t = wt or first + k * (end - first) / (n + 0.5)
+        # CONTROLLO (Gio 19/12, errore ricorrente): un'immagine non esce MAI prima che la voce la nomini.
+        # Prima la formula B anticipava la prima immagine a 1 s: ora succede solo se la parola non si trova nella voce.
+        if wt is None:
+            print(f"Controllo: '{el.get('nome')}' non trovato nella voce, uso un tempo stimato")
+            if FORMULA[0] == "B" and idx == 0 and k == 0 and not (CARTO[0] or UNO[0]):
+                t = min(t, s["start"] + 1.0)
         # entrate a rotazione (Gio 14/12: "varia"): dal nulla, dal cielo, girando, dalla camera; il copione può sceglierla
         anim = el.get("anim") or ["pop", "drop", "grande", "spin", "zoom"][(idx * 3 + k) % 5]
         if FORMULA[0] == "B" and not el.get("anim"):
