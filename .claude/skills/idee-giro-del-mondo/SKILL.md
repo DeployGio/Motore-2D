@@ -5,9 +5,10 @@ description: Trova idee e scrive copioni "giro del mondo" e "vero o falso" per M
 
 # Idee e copioni che fanno views (Mappamondo)
 
-Le regole del canale (orari, formato del copione, foto, pronuncia) restano in
-`docs/claude-qui.md` e `data/regole.md` del repo Mappamondo. Questa skill dice
-**quale idea scegliere e come scriverla perché renda**.
+Le regole del canale (orari, formato del copione, foto, pronuncia) restano quelle
+del repo Mappamondo (che questa skill non modifica). Questa skill dice
+**quale idea scegliere e come scriverla perché renda**. Per le animazioni:
+skill `animazioni-giro-del-mondo`.
 
 ## 1. Parti dai numeri, non dal gusto
 - Leggi `data/views.json` e `data/storico.json` di Mappamondo. Ordina i video per

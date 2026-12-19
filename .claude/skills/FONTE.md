@@ -7,3 +7,4 @@
 - `retention-script-writer`, `retention-playbook`:
   https://github.com/farzankhanx/retention-skills (MIT, commit 7204adc).
 - `idee-giro-del-mondo`: nostra, con i dati del canale Mappamondo.
+- `animazioni-giro-del-mondo`: nostra, catalogo dai video di riferimento mandati da Gio.
