@@ -1,0 +1,385 @@
+{
+ "argomento": "La legge più assurda di ogni paese",
+ "angolo": "formula B, entrate a tema (timbro VIETATO), finale Italia",
+ "formato": "atlante mondo",
+ "scala": "mondo",
+ "presentazione": "elenco",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "ritaglio",
+ "famiglia": "leggi",
+ "soggetto": "leggi",
+ "test": "PROVA Gio 19/12: entrate a tema (vietato/corre/costruisci), non in coda",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-19",
+ "copione": {
+  "filo_narrativo": "giro del mondo delle leggi più assurde, si chiude in Italia",
+  "titolo": "La legge più assurda di ogni paese 🚫🌍",
+  "descrizione": "La legge più assurda di ogni paese: gomme vietate, pance misurate, monaci che chiedono il permesso per reincarnarsi... e in Italia?\n\n#shorts #leggi #mondo #mappa #curiosità",
+  "tag": [
+   "leggi assurde",
+   "leggi",
+   "mondo",
+   "mappa",
+   "curiosità",
+   "geografia",
+   "shorts",
+   "leggi strane",
+   "vietato",
+   "viaggi"
+  ],
+  "musica": "Energica-03",
+  "copertina": [
+   "LEGGI",
+   "ASSURDE"
+  ],
+  "pronuncia": {},
+  "scene": [
+   {
+    "testo": "Le leggi più assurde del mondo. A Singapore è vietato vendere le gomme da masticare, per non sporcare la metropolitana.",
+    "cosa_si_vede": "Singapore",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Singapore",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "gomme da masticare",
+        "cerca": "Chewing gum",
+        "alternative": [
+         "Chewing gum pieces",
+         "Bubble gum"
+        ],
+        "anim": "vietato"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Giappone, dopo i quarant'anni, per legge ti misurano la pancia ogni anno.",
+    "cosa_si_vede": "Giappone",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Giappone",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "pancia",
+        "cerca": "Tape measure",
+        "alternative": [
+         "Measuring tape",
+         "Waist measurement"
+        ],
+        "anim": "pop"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Cina, i monaci tibetani devono chiedere il permesso allo Stato... per reincarnarsi.",
+    "cosa_si_vede": "Cina",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Cina",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "monaci tibetani",
+        "cerca": "Tibetan Buddhist monk",
+        "alternative": [
+         "Tibetan monk",
+         "Buddhist monks Tibet"
+        ],
+        "anim": "costruisci"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Canada, le radio devono trasmettere almeno il trentacinque per cento di musica canadese.",
+    "cosa_si_vede": "Canada",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Canada",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "radio",
+        "cerca": "Vintage radio receiver",
+        "alternative": [
+         "Radio receiver",
+         "Old radio"
+        ],
+        "anim": "pop"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Ma la più strana deve ancora arrivare. In Germania è vietato restare senza benzina in autostrada: è una sosta inutile.",
+    "cosa_si_vede": "Germania",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Germania",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "benzina",
+        "cerca": "Fuel gauge empty",
+        "alternative": [
+         "Fuel gauge",
+         "Autobahn"
+        ],
+        "anim": "vietato"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Svizzera non puoi tenere un solo porcellino d'India: da solo soffre.",
+    "cosa_si_vede": "Svizzera",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Svizzera",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "porcellino d'India",
+        "cerca": "Guinea pig",
+        "alternative": [
+         "Cavia porcellus",
+         "Domestic guinea pig"
+        ],
+        "anim": "corre"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "In Grecia, sull'Acropoli, sono vietati i tacchi a spillo: rovinano il marmo.",
+    "cosa_si_vede": "Grecia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Grecia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "tacchi a spillo",
+        "cerca": "Stiletto heel shoe",
+        "alternative": [
+         "High heels",
+         "High-heeled shoe"
+        ],
+        "anim": "vietato"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "E in Italia? A Roma è vietato sedersi sulla scalinata di Trinità dei Monti. E a Venezia non puoi dare da mangiare ai piccioni in piazza San Marco. Qual è la più assurda? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Italia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "scalinata di Trinità dei Monti",
+        "cerca": "Spanish Steps Rome",
+        "alternative": [
+         "Spanish Steps",
+         "Trinità dei Monti stairs"
+        ],
+        "anim": "vietato"
+       },
+       {
+        "nome": "piccioni",
+        "cerca": "Pigeons Piazza San Marco",
+        "alternative": [
+         "Feral pigeon",
+         "Rock dove"
+        ],
+        "anim": "vietato"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "durata_max": 70,
+  "ricerca": {
+   "fatti": [
+    "Singapore: vendita di chewing gum vietata dal 1992 (Control of Manufacture Act), per la pulizia, dopo atti vandalici sulla metro",
+    "Giappone: legge Metabo (2008), misura del girovita annuale 40-74 anni, limite 85 cm uomini e 90 cm donne",
+    "Cina: Ordine n. 5 dell'Amministrazione statale per gli affari religiosi (2007): reincarnazione dei lama tibetani solo con approvazione statale",
+    "Canada: regole CRTC sul contenuto canadese, almeno 35% di musica canadese nelle radio commerciali",
+    "Germania: fermarsi senza carburante in Autobahn è sosta evitabile vietata (StVO §18), multa",
+    "Svizzera: ordinanza sulla protezione degli animali (2008): animali sociali come le cavie non si tengono da soli",
+    "Grecia: dal 2009 vietati i tacchi a spillo nei siti archeologici come l'Acropoli",
+    "Roma: dal 2019 vietato sedersi sulla scalinata di Trinità dei Monti (regolamento di polizia urbana), multa",
+    "Venezia: dal 2008 vietato dare da mangiare ai piccioni in piazza San Marco"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+    "https://en.wikipedia.org/wiki/Metabo_law",
+    "https://en.wikipedia.org/wiki/State_Religious_Affairs_Bureau_Order_No._5",
+    "https://en.wikipedia.org/wiki/Canadian_content",
+    "https://www.mentalfloss.com/animals/pets/its-illegal-own-single-guinea-pig-switzerland",
+    "https://www.keeptalkinggreece.com/2017/10/31/greece-ancient-sites-high-heels/",
+    "https://supercarblondie.com/weird-law-german-autobahn/"
+   ]
+  }
+ },
+ "voce": ""
+}

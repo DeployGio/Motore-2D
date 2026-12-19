@@ -228,7 +228,7 @@ export const layoutNoOverlap = (offs: [number, number][], size: number, ax: numb
   return {size: sz, pos: pts.map(([x, y]) => [cx + x, cy + y] as [number, number])};
 };
 
-export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05};
+export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0};
 
 // Gio 14/12: pop-up vari che "compaiono dal nulla" o "cadono dal cielo", ognuno col suo suono (clipping/sfx.py).
 const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: number; color: string; tilt: number; fps: number;
@@ -291,6 +291,45 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
     sc = p1 * (1 + 1.25 * (1 - fl));
     rot = tilt * fl;
     blur = fl > 0.15 && fl < 0.85 ? 3 : 0;
+  } else if (anim === 'vietato') {
+    // Gio 19/12 entrate a tema (solo se il copione le chiede): la cosa arriva, poi il cartello di divieto si disegna sopra e il timbro VIETATO cade
+    sc = sp(a, 9, 220);
+    const d = Math.max(0, Math.min(1, (a - 0.45) / 0.35));
+    const st = a - 0.8;
+    extras.push(<svg key="divieto" width={size * 1.24} height={size * 1.24} style={{position: 'absolute', left: -size * 0.62, top: -size * 0.62, overflow: 'visible', zIndex: 3}}>
+      <circle cx={size * 0.62} cy={size * 0.62} r={size * 0.56} fill="none" stroke="#E53935" strokeWidth={size * 0.085} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - d}
+        style={{filter: 'drop-shadow(0 0 4px white)'}} />
+      <line x1={size * 0.62 - size * 0.4} y1={size * 0.62 - size * 0.4} x2={size * 0.62 + size * 0.4} y2={size * 0.62 + size * 0.4} stroke="#E53935" strokeWidth={size * 0.085}
+        pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.max(0, Math.min(1, (a - 0.7) / 0.15))} strokeLinecap="round" />
+    </svg>);
+    if (st > 0) {
+      const ss = 1 + 1.6 * Math.exp(-st * 14) * (st < 0.12 ? 1 : 0.4);
+      extras.push(<div key="timbro" style={{position: 'absolute', left: 0, top: -size * 0.05, transform: `translate(-50%, -50%) rotate(-14deg) scale(${ss})`, zIndex: 4,
+        border: `${Math.max(5, size * 0.035)}px solid #E53935`, color: '#E53935', background: 'rgba(255,255,255,0.92)', fontFamily: 'Anton, Montserrat',
+        fontSize: Math.max(34, size * 0.2), letterSpacing: 3, padding: '0 16px', borderRadius: 10, opacity: Math.min(1, st / 0.06), whiteSpace: 'nowrap',
+        boxShadow: '0 10px 20px rgba(0,0,0,0.45)'}}>VIETATO</div>);
+    }
+  } else if (anim === 'corre') {
+    // arriva correndo da un lato a passetti, con la polvere dietro (animali, veicoli, persone)
+    const run = Easing.out(Easing.cubic)(Math.min(1, a / 0.75));
+    const side = tilt >= 0 ? 1 : -1;
+    dx = side * -760 * (1 - run);
+    dy = -Math.abs(Math.sin(a * 22)) * 34 * (1 - run * 0.85);
+    rot = tilt + Math.sin(a * 22) * 7 * (1 - run);
+    sc = 1;
+    op = Math.min(1, a / 0.08);
+    for (let q = 0; q < 5; q++) {
+      const age = a - q * 0.09;
+      if (age < 0 || age > 0.9) continue;
+      extras.push(<div key={`p${q}`} style={{position: 'absolute', left: -side * (size * 0.45 + q * 34 + age * 40) - 22, top: size * 0.38 - dy, width: 44 + age * 60, height: 30 + age * 30,
+        borderRadius: '50%', background: 'rgba(235,225,205,0.8)', opacity: Math.max(0, 0.8 - age) * (1 - run * 0.6), filter: 'blur(3px)'}} />);
+    }
+  } else if (anim === 'costruisci') {
+    // si costruisce a blocchi dal basso verso l'alto (case, ponti, materiali, monumenti)
+    const steps = 5;
+    const k = Math.min(steps, Math.floor(a / 0.11) + 1);
+    const frac = Math.min(1, (a % 0.11) / 0.06);
+    sc = 1 + 0.03 * Math.sin(frac * Math.PI) * (k < steps ? 1 : 0);
   } else { // zoom: arriva dalla camera
     const p = sp(a, 12, 140);
     sc = 3.2 - 2.2 * p;
@@ -307,7 +346,8 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
       <div style={{position: 'absolute', left: 0, top: dy, width: 0, height: 0}}>
         {extras.filter((e: any) => e.key !== 'sh')}
         <div style={{position: 'absolute', left: -size / 2, top: -size / 2, width: size, height: size, opacity: op,
-          transform: `scale(${sc}) scaleX(${sx}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined}}>
+          transform: `scale(${sc}) scaleX(${sx}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined,
+          clipPath: anim === 'costruisci' ? `inset(${(1 - Math.min(1, (Math.floor(a / 0.11) + 1) / 5)) * 100}% 0 0 0)` : undefined}}>
           {forma === 'bolla' ? <div style={{position: 'absolute', left: size / 2 - size * 0.11, top: size * 0.965, width: 0, height: 0,
             borderLeft: `${size * 0.11}px solid transparent`, borderRight: `${size * 0.11}px solid transparent`, borderTop: `${size * 0.2}px solid white`,
             filter: 'drop-shadow(0 8px 8px rgba(0,0,0,0.4))'}} /> : null}

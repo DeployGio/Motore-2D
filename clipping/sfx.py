@@ -593,6 +593,15 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: f
                         add(_fall(), at - 0.38, 0.28)
                         add(_boom(0.3), at, 0.6)
                         add(pop, at, 0.3)
+                    elif an == "vietato":  # Gio 19/12 entrate a tema: pop, poi il timbro che sbatte
+                        add(pop, at, 0.4)
+                        add(_boom(0.25), at + 0.8, 0.7)
+                    elif an == "corre":
+                        add(_whoosh(rng, 0.5), at - 0.1, 0.4)
+                        add(pop, at + 0.65, 0.3)
+                    elif an == "costruisci":
+                        for q in range(5):
+                            add(pop, at + q * 0.11, 0.22)
                     elif an == "spin":
                         add(_whoosh(rng, 0.3), at - 0.1, 0.35)
                         add(pop, at + 0.05, 0.45)
