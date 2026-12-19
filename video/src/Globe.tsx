@@ -429,6 +429,23 @@ const regionFrame = (f: any): {lon: number; lat: number; span: number} => {
   return {lon: w + dlon / 2, lat: (s + n) / 2, span: Math.max(2.2, Math.min(30, Math.max(dlon * 1.5, (n - s) * 1.15)))};
 };
 
+// Gio 20/12: la domanda finale a tema, scritta grande parola per parola sopra lo spazio, con un piccolo rimbalzo
+const DomandaFinale: React.FC<{testo: string; age: number; fps: number}> = ({testo, age, fps}) => {
+  const parole = testo.split(/\s+/);
+  const box = spring({frame: (age - 0.5) * fps, fps, config: {damping: 13, stiffness: 120}});
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top: 110, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 22px',
+      opacity: Math.min(1, box * 1.4), transform: `scale(${0.7 + 0.3 * box})`}}>
+      {parole.map((w, k) => {
+        const p = spring({frame: (age - 0.6 - k * 0.12) * fps, fps, config: {damping: 10, stiffness: 180}});
+        return <span key={k} style={{fontFamily: 'Anton, Montserrat', fontSize: 100, color: k === parole.length - 1 || /\?$/.test(w) ? '#FFD84D' : 'white',
+          WebkitTextStroke: '6px rgba(0,0,0,0.75)', paintOrder: 'stroke fill', textShadow: '0 10px 24px rgba(0,0,0,0.6)', lineHeight: 1.05,
+          display: 'inline-block', opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 60}px) scale(${0.6 + 0.4 * p})`}}>{w}</span>;
+      })}
+    </div>
+  );
+};
+
 export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string}> = ({seg, theme, countries}) => {
   const features = useCountries(countries);
   const tex = useTex();
@@ -466,7 +483,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
   const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
-  const spanOf = (s: number) => K ? Math.min(60, Math.max(5, s * 0.72)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
+  const spanOf = (s: number) => K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
   const tvOf = (j: number) => ((K || seg.controlli) && (stops[j] as any).tv != null ? (stops[j] as any).tv as number : null);
@@ -508,13 +525,17 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const base = prev.span * Math.pow(cur.span / prev.span, e);
   const bump = Math.sin(Math.PI * e);
   const span = (base + (out - Math.max(base, 0)) * bump * (i === 0 ? 0 : 1)) * (rest.span / cur.span);
-  const R = Math.min(2600000, W / (Math.max(span, 1) * DEG) * 0.95);
+  // Gio 20/12 domanda finale: il mappamondo si allontana sempre di più e si vede lo spazio attorno
+  const DQ = (seg as any).domanda as {testo: string; t: number} | undefined;
+  const dq = DQ ? Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, (t - DQ.t) / 2.4))) : 0;
+  const R0 = Math.min(2600000, W / (Math.max(span, 1) * DEG) * 0.95);
+  const R = dq > 0 ? R0 * Math.pow(Math.min(1, 230 / R0), dq) : R0;
   const cy = C ? 600 : 760; // centrato: il paese sta più in alto, le foto al centro sotto di lui
   const proj = geoOrthographic().rotate([-lon, -lat]).scale(R).translate([W / 2, cy]).clipAngle(90).precision(0.3);
   const path = geoPath(proj);
   const center: [number, number] = [lon, lat];
   const visible = (p: [number, number]) => geoDistance(p, center) < Math.PI / 2 - 0.05;
-  const zoomedOut = Math.max(0, Math.min(1, (span - 60) / 60));
+  const zoomedOut = Math.max(dq, Math.max(0, Math.min(1, (span - 60) / 60)));
   const hl = new Map<string, {color: string; amount: number; nameP: number}>();
   stops.forEach((s, j) => {
     if (!s.f || t < s.t0) return;
@@ -662,6 +683,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nxt = stops[j + 1];
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
+        if (DQ && t >= DQ.t + 0.6) return lines;  // domanda finale: le immagini lasciano il posto alla scritta
         const big = K ? 760 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
         const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
@@ -683,6 +705,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </div>;
         })];
       })}
+      {DQ && t >= DQ.t ? <DomandaFinale testo={DQ.testo} age={t - DQ.t} fps={fps} /> : null}
       {stops.flatMap((s, j) => (s.timer || []).filter(([a, b]) => t >= a && t <= b + 0.3).map(([a, b, ver], q) =>
         <QuizClock key={`clk${j}-${q}`} a={a} b={b} t={t} fps={fps} color="#22C55E" ver={ver} />))}
       {stops.flatMap((s, j) => (s.timer || []).filter((x) => x[2] && t >= x[1] && t <= x[1] + 1.1).map(([, b, ver], q) =>

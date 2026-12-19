@@ -1,0 +1,596 @@
+{
+  "argomento": "Il mezzo di trasporto di ogni paese",
+  "angolo": "mezzo di trasporto tipico di ogni paese, formula Cartografo con disegni AI, ogni mezzo arriva correndo col suo suono (clacson, campanelli), Italia finale gondola e Vespa",
+  "formato": "atlante mondo",
+  "scala": "mondo",
+  "presentazione": "elenco",
+  "ordine": "fisso",
+  "formula": "B",
+  "stile": "ritaglio",
+  "famiglia": "trasporti",
+  "soggetto": "oggetti",
+  "cartografo": true,
+  "una_alla_volta": true,
+  "foto": "ai",
+  "stile_immagini": "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text",
+  "scritto_da": "claude_qui",
+  "data": "2026-12-20",
+  "voce": "",
+  "copione": {
+    "filo_narrativo": "giro del mondo dei mezzi di trasporto tipici, finale Italia con gondola e Vespa",
+    "titolo": "Il mezzo di trasporto di ogni paese 🛺🌍",
+    "descrizione": "Il mezzo di trasporto di ogni paese: il tuk-tuk, il jeepney, la slitta con le renne, lo Shinkansen... e in Italia la gondola e la Vespa! E nel tuo paese? Scrivilo nei commenti!\n\n#shorts #viaggi #mondo #mappa #curiosità",
+    "tag": [
+      "trasporti",
+      "mezzi di trasporto",
+      "tuk tuk",
+      "gondola",
+      "vespa",
+      "mondo",
+      "mappa",
+      "curiosità",
+      "shorts"
+    ],
+    "musica": "Energica-03",
+    "copertina": [
+      "I TRASPORTI",
+      "DEL MONDO"
+    ],
+    "durata_max": 70,
+    "pronuncia": {
+      "tuk-tuk": "tuk tuk",
+      "jeepney": "gìpni",
+      "Shinkansen": "scinkànsen",
+      "Titicaca": "titicàca",
+      "Dacca": "dàcca"
+    },
+    "scene": [
+      {
+        "testo": "I trasporti di ogni paese. La Thailandia ha il tuk-tuk.",
+        "cosa_si_vede": "Thailandia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Thailandia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il tuk-tuk",
+                "disegno": "a colorful Thai tuk-tuk auto rickshaw",
+                "cerca": "tuk-tuk Bangkok",
+                "alternative": [
+                  "tuk-tuk"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Le Filippine hanno il jeepney, il bus più colorato del mondo.",
+        "cosa_si_vede": "Filippine",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Filippine",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il jeepney",
+                "disegno": "a colorful decorated Filipino jeepney bus",
+                "cerca": "jeepney Manila",
+                "alternative": [
+                  "jeepney"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "I Paesi Bassi hanno la bicicletta: ce ne sono più che abitanti.",
+        "cosa_si_vede": "Paesi Bassi",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Paesi Bassi",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la bicicletta",
+                "disegno": "a classic Dutch city bicycle with a basket of tulips",
+                "cerca": "Dutch bicycle",
+                "alternative": [
+                  "Dutch"
+                ],
+                "anim": "corre",
+                "verso": "bicycle bell"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Finlandia ha la slitta con le renne.",
+        "cosa_si_vede": "Finlandia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Finlandia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la slitta con le renne",
+                "disegno": "a reindeer pulling a wooden sleigh in the snow",
+                "cerca": "reindeer sleigh Lapland",
+                "alternative": [
+                  "reindeer"
+                ],
+                "anim": "corre",
+                "verso": "sleigh bells"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Perù ha la barca di giunco del lago Titicaca.",
+        "cosa_si_vede": "Perù",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Perù",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la barca di giunco",
+                "disegno": "a traditional totora reed boat with a dragon head from Lake Titicaca",
+                "cerca": "totora reed boat Titicaca",
+                "alternative": [
+                  "totora"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "L'Egitto ha la feluca, la barca a vela del Nilo.",
+        "cosa_si_vede": "Egitto",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Egitto",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la feluca",
+                "disegno": "a white-sailed Egyptian felucca sailboat on the Nile",
+                "cerca": "felucca Nile",
+                "alternative": [
+                  "felucca"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Giappone ha lo Shinkansen, il treno proiettile.",
+        "cosa_si_vede": "Giappone",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Giappone",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "lo Shinkansen",
+                "disegno": "a white Japanese Shinkansen bullet train",
+                "cerca": "Shinkansen",
+                "alternative": [
+                  "Shinkansen"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Regno Unito ha il bus rosso a due piani.",
+        "cosa_si_vede": "Regno Unito",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Regno Unito",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il bus a due piani",
+                "disegno": "a red London double-decker bus",
+                "cerca": "London double decker bus",
+                "alternative": [
+                  "London"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Cuba ha le auto americane degli anni Cinquanta.",
+        "cosa_si_vede": "Cuba",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Cuba",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "le auto anni Cinquanta",
+                "disegno": "a shiny pink 1950s American classic car convertible",
+                "cerca": "classic car Havana",
+                "alternative": [
+                  "classic"
+                ],
+                "anim": "corre",
+                "verso": "klaxon horn"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Canada ha la motoslitta.",
+        "cosa_si_vede": "Canada",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Canada",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la motoslitta",
+                "disegno": "a yellow snowmobile in the snow",
+                "cerca": "snowmobile",
+                "alternative": [
+                  "snowmobile"
+                ],
+                "anim": "corre",
+                "verso": "snowmobile engine"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Bangladesh ha il risciò: solo a Dacca ce ne sono centinaia di migliaia.",
+        "cosa_si_vede": "Bangladesh",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Bangladesh",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il risciò",
+                "disegno": "a colorful decorated three-wheeled cycle rickshaw with a painted hood",
+                "cerca": "cycle rickshaw",
+                "alternative": [
+                  "cycle"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Mongolia ha il cavallo, ancora oggi.",
+        "cosa_si_vede": "Mongolia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Mongolia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il cavallo",
+                "disegno": "a Mongolian horse with a colorful traditional saddle",
+                "cerca": "Mongolian horse",
+                "alternative": [
+                  "Mongolian"
+                ],
+                "anim": "corre",
+                "verso": "horse neigh"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "E l'Italia ha la gondola e la Vespa. Su quale saliresti tu? Scrivilo nei commenti.",
+        "cosa_si_vede": "Italia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Italia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la gondola",
+                "disegno": "a black Venetian gondola with a gondolier in a striped shirt",
+                "cerca": "gondola Venice",
+                "alternative": [
+                  "gondola"
+                ],
+                "anim": "corre"
+              },
+              {
+                "nome": "la Vespa",
+                "disegno": "a classic light blue Italian Vespa scooter",
+                "cerca": "Vespa scooter",
+                "alternative": [
+                  "Vespa"
+                ],
+                "anim": "corre",
+                "verso": "moped engine"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ricerca": {
+      "fatti": [
+        "Il tuk-tuk è il taxi a tre ruote tipico della Thailandia",
+        "Il jeepney nasce dalle jeep americane lasciate dopo la Seconda guerra mondiale ed è il mezzo pubblico più diffuso nelle Filippine",
+        "Nei Paesi Bassi ci sono circa 23 milioni di biciclette per circa 18 milioni di abitanti",
+        "Gli Uros del lago Titicaca costruiscono barche di giunco totora",
+        "La feluca è la tradizionale barca a vela del Nilo",
+        "Lo Shinkansen giapponese è in servizio dal 1964",
+        "A Cuba circolano ancora molte auto americane degli anni '50",
+        "Dacca è chiamata la capitale mondiale dei risciò, con centinaia di migliaia di risciò a pedali",
+        "La Vespa è prodotta dalla Piaggio dal 1946"
+      ],
+      "fonti": [
+        "https://en.wikipedia.org/wiki/Jeepney",
+        "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands",
+        "https://en.wikipedia.org/wiki/Uru_people",
+        "https://en.wikipedia.org/wiki/Felucca",
+        "https://en.wikipedia.org/wiki/Shinkansen",
+        "https://en.wikipedia.org/wiki/Cycle_rickshaw",
+        "https://en.wikipedia.org/wiki/Vespa"
+      ]
+    }
+  },
+  "controlli": true,
+  "domanda_finale": "Su quale saliresti tu?"
+}

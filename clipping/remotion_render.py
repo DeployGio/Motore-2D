@@ -182,7 +182,7 @@ _REMBG = [None]
 PERSONE = [False]  # il video parla di persone (cantanti, sportivi, personaggi): le foto di persone sono giuste
 
 
-def _cutout(im):
+def _cutout(im, bordo: bool = True):
     """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, modello u2net, gratis).
     Restituisce un'immagine RGBA rifilata, o None se il ritaglio non è venuto bene."""
     try:
@@ -201,7 +201,7 @@ def _cutout(im):
     # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
     # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
     m = 3
-    if CONTROLLI[0] and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+    if CONTROLLI[0] and bordo and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
         print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
         return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
@@ -221,14 +221,14 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
+        found = animate.ai_image(el.get("disegno") or q, STILE_AI[0], seed=abs(hash(name)) % 997, check=el.get("cerca") or el.get("nome") or q) if FOTO[0] == "ai" and not tried_ai else None
         tried_ai = True  # il disegno AI si prova una volta sola per elemento (stesso prompt), poi le foto
         found = found or (animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] in ("pixabay", "ai") else None)
         found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
             first = first or found
             if ritaglio:
-                cut = _cutout(found[0])
+                cut = _cutout(found[0], bordo=not found[1].startswith("Illustrazione"))  # i disegni AI sono interi per costruzione
                 if cut is not None:
                     p = run / f"{name}.png"
                     cut.save(p)
@@ -283,6 +283,7 @@ UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta,
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
 CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
+DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
 STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
@@ -403,6 +404,18 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
             plain.append({"start": seg["start"], "end": seg["end"], "duration": part, "stops": seg.get("stops"), "stage": seg.get("stage"), "spec": seg.get("spec"),
                           "testo": f"[{raw.get('tipo')}] {s['testo']}" if j == 0 else f"[{raw.get('tipo')}]"})
             print(f"Scena {i + 1}.{j + 1}: {raw.get('tipo')} -> {seg['type']} {cred}")
+    # Gio 20/12: domanda finale a tema ("Qual è la tua fiaba preferita?"): scritta animata sullo schermo mentre il
+    # mappamondo si allontana nello spazio. Solo se il copione ha "domanda_finale"; parte quando la voce la dice.
+    if DOMANDA[0] and segs and segs[-1].get("type") == "atlas" and words:
+        a = segs[-1]
+        norm = lambda x: re.sub(r"[^a-zà-ÿ0-9]", "", x.lower())
+        primo = norm(DOMANDA[0].split()[0])
+        last0 = timed[-1]["start"]
+        tq = next((w["start"] for w in words if w["start"] >= last0 - 0.05 and norm(w["word"]) == primo), None)
+        if tq is not None:
+            a["domanda"] = {"testo": DOMANDA[0], "t": round(tq - a["start"], 3)}
+        else:
+            print(f"Domanda finale: '{DOMANDA[0]}' non trovata nella voce, niente scritta")
     return segs, list(dict.fromkeys(credits)), issues, plain
 
 
