@@ -228,7 +228,7 @@ export const layoutNoOverlap = (offs: [number, number][], size: number, ax: numb
   return {size: sz, pos: pts.map(([x, y]) => [cx + x, cy + y] as [number, number])};
 };
 
-export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0, ciak: 0};
+export const PRE: Record<string, number> = {pop: 0, drop: 0.38, spin: 0.1, zoom: 0.15, grande: 0.05, vietato: 0, corre: 0.1, costruisci: 0, ciak: 0, galoppo: 0.1};
 
 // Gio 14/12: pop-up vari che "compaiono dal nulla" o "cadono dal cielo", ognuno col suo suono (clipping/sfx.py).
 const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: number; color: string; tilt: number; fps: number;
@@ -329,7 +329,7 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
       if (hit > 0 && hit < 0.3) extras.push(<div key="flash" style={{position: 'absolute', left: -size * 0.6, top: -size * 0.6, width: size * 1.2, height: size * 1.2,
         borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%)', opacity: 1 - hit / 0.3, zIndex: 2}} />);
     }
-  } else if (anim === 'corre') {
+  } else if (anim === 'corre' || anim === 'galoppo') {
     // arriva correndo da un lato a passetti, con la polvere dietro (animali, veicoli, persone)
     const run = Easing.out(Easing.cubic)(Math.min(1, a / 0.75));
     const side = tilt >= 0 ? 1 : -1;
@@ -639,7 +639,11 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const k = C ? 1 : Math.max(0.35, Math.min(1.2, spanOf(s.cam.span) / span));
         const depth = C ? 1 : Math.cos(geoDistance(s.anchor, center));
         const OF = B ? OFFS_B : OFFS;
-        const nIt = Math.min(B ? 5 : 4, s.items.length);
+        const nAll = Math.min(B ? 5 : 4, s.items.length);
+        // Gio 19/12 (copione "una_alla_volta"): una sola foto per volta, grande al centro; la successiva prende il suo posto
+        const UNO = !!(seg as any).uno;
+        const curQ = UNO ? Math.max(0, s.items.slice(0, nAll).reduce((m, it, q) => (t >= it.t - 0.05 ? q : m), 0)) : -1;
+        const nIt = UNO ? 1 : nAll;
         const offs = OF[Math.min(OF.length - 1, nIt - 1)] || [];
         const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
         const lines = pin && t >= (s.items[0]?.t ?? 0) - 0.4 ? [<svg key={`pin${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
@@ -653,10 +657,11 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const big = C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
         const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio', C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
-        return [...lines, ...s.items.slice(0, nIt).map((it, q) => {
+        const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
+        return [...lines, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
           const [px, py] = lay.pos[q];
-          return <div key={`${j}-${q}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
+          return <div key={`${j}-${qq}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
             transform: `scale(${1 - 0.6 * ex})`, transformOrigin: `${px}px ${py}px`}}>
             <PopSticker x={px} y={py + bob}
               it={it} age={t - it.t} size={lay.size} tilt={(q % 2 ? 4 : -4) * (seg.stile === 'cartolina' ? 2 : 1)} color={color} fps={fps}

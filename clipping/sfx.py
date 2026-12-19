@@ -598,6 +598,20 @@ def build(segs: list[dict], total: float, out: Path, seed: int = 0, riavvolgi: f
                         add(_chime(1320), t0 + a1, 0.3)
                 for it in st.get("items", []):
                     an, at = it.get("anim", "pop"), t0 + it["t"]
+                    if it.get("verso"):  # Gio 19/12: verso vero (copione), un attimo dopo l'entrata
+                        try:
+                            import soundfile as _sf
+                            vv, vsr = _sf.read(it["verso"], dtype="float32")
+                            if vv.ndim > 1:
+                                vv = vv.mean(axis=1)
+                            if vsr == SR:
+                                add(vv, at + 0.15, 0.55)
+                        except Exception as e:
+                            print(f"Verso non mixato: {e}")
+                    if an == "galoppo":  # zoccoli che arrivano
+                        for q in range(6):
+                            add(_hoof(rng), at + q * 0.12, 0.5)
+                        continue
                     if an == "drop":  # fischio che scende + tonfo all'atterraggio
                         add(_fall(), at - 0.38, 0.28)
                         add(_boom(0.3), at, 0.6)

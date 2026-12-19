@@ -214,7 +214,8 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
         if not q:
             continue
-        found = animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
+        found = animate.pixabay_image(q, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona"))) if FOTO[0] == "pixabay" else None
+        found = found or animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")))
         if found:
             first = first or found
             if ritaglio:
@@ -222,7 +223,7 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
                 if cut is not None:
                     p = run / f"{name}.png"
                     cut.save(p)
-                    return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", True
+                    return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith("Pixabay") else f"Immagine: Wikimedia Commons, {found[1]}"), True
             else:
                 break
     found = first
@@ -233,7 +234,7 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
         im = im.crop((left, top, left + side, top + side)).resize((640, 640))
         p = run / f"{name}.jpg"
         im.save(p, quality=90)
-        return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {found[1]}", False
+        return f"run/{run.name}/{p.name}", (found[1] if found[1].startswith("Pixabay") else f"Immagine: Wikimedia Commons, {found[1]}"), False
     return None
 
 
@@ -256,6 +257,8 @@ PRESENTAZIONE = [""]  # "elenco", "quiz", "vero o falso"...: sceglie lo stile de
 CENTRATO = [False]  # Gio 19/12 (Mappamondo): montaggio.atlante_centrato -> adesivi grandi al centro dello schermo, voli più calmi
 REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per regioni si colora e si disegna la regione
 NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o falso/quiz l'etichetta gialla esce solo dopo la risposta
+UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
+FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -283,6 +286,10 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             anim = "grande" if (idx == 0 and k == 0) else ["pop", "drop", "spin"][(idx + k) % 3]  # entrate rapide, il ritmo non si ferma
         items.append({"label": el.get("nome", ""), "src": st[0] if st else "", "cut": bool(st and st[2]), "t": round(t - s["start"], 3), "anim": anim,
                       "nota": (el.get("nota") or "")[:18]})
+        if el.get("verso"):  # Gio 19/12: il verso vero dell'elemento (solo se il copione lo chiede)
+            v = animate.commons_sound(el["verso"], run / f"a{idx:02d}_{k}_verso.wav")
+            if v:
+                items[-1]["verso"] = str(v.resolve())
     stop = {"name": l1.get("nome", ""), "t0": 0.0, "t1": round(end - s["start"], 3), "items": items}
     if l1.get("lon") or l1.get("lat"):
         stop.update(lon=l1.get("lon"), lat=l1.get("lat"))
@@ -308,7 +315,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
