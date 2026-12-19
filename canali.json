@@ -4,6 +4,8 @@
   "repo": "DeployGio/clipping",
   "repo_nome": "clipping",
   "motore": "omini",
+  "notte": false,
+  "nota_pausa": "Gio 19/12: Storia in pausa, niente copioni/idee/studio automatici finché Gio non chiede un video. Per riaccendere togliere notte e nota_pausa.",
   "studio": {
    "ricerche": [
     "mafia storia vera #shorts",
