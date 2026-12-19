@@ -21,6 +21,9 @@ on:
       copione:
         description: "Solo il copione pronto il cui nome contiene questo testo"
         default: ""
+      regioni:
+        description: "Prova: 1 = accende regioni_delineate anche se il config del canale non lo dice (Gio 19/12)"
+        default: ""
 
 permissions:
   contents: read
@@ -156,6 +159,7 @@ jobs:
           MOTORE_PROVA: ${{ inputs.prova != '' && '1' || '' }}
           QUANTI: ${{ inputs.quanti }}
           COPIONE: ${{ inputs.copione }}
+          MOTORE_REGIONI: ${{ inputs.prova != '' && inputs.regioni || '' }}
         run: |
           if [ -n "$PROVA" ]; then
             # prova: ogni copione montato da solo, nessun caricamento, nessun dato del canale salvato
