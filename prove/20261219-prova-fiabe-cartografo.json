@@ -1,578 +1,579 @@
 {
- "argomento": "La fiaba di ogni paese",
- "angolo": "formula Cartografo: paese a tutto schermo con nome gigante, una illustrazione AI grande per paese, sottotitoli parola per parola, Italia finale",
- "formato": "atlante mondo",
- "scala": "mondo",
- "presentazione": "elenco",
- "ordine": "fisso",
- "formula": "B",
- "stile": "ritaglio",
- "famiglia": "fiabe",
- "soggetto": "fiabe",
- "cartografo": true,
- "una_alla_volta": true,
- "foto": "ai",
- "stile_immagini": "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text",
- "test": "PROVA 4 Gio 19/12: copia struttura Cartografo, non in coda",
- "scritto_da": "claude_qui",
- "data": "2026-12-19",
- "voce": "",
- "copione": {
-  "filo_narrativo": "giro del mondo delle fiabe, finale Italia con Pinocchio",
-  "titolo": "La fiaba di ogni paese 📚🌍",
-  "descrizione": "La fiaba di ogni paese: la Sirenetta, Baba Jaga, Momotaro, Heidi, il topolino Pérez... e in Italia Pinocchio! Qual è la tua preferita?\n\n#shorts #fiabe #mondo #mappa #curiosità",
-  "tag": [
-   "fiabe",
-   "favole",
-   "Pinocchio",
-   "mondo",
-   "mappa",
-   "geografia",
-   "curiosità",
-   "leggende",
-   "shorts"
-  ],
-  "musica": "Energica-03",
-  "copertina": [
-   "LE FIABE",
-   "DEL MONDO"
-  ],
-  "durata_max": 70,
-  "pronuncia": {
-   "Baba Jaga": "bàba iàga",
-   "Momotaro": "momotàro",
-   "Pérez": "pèrez",
-   "troll": "tròll",
-   "Peter Pan": "pìter pan",
-   "Nasreddin": "nasreddìn",
-   "Llorona": "gioróna"
+  "argomento": "La fiaba di ogni paese",
+  "angolo": "formula Cartografo: paese a tutto schermo con nome gigante, una illustrazione AI grande per paese, sottotitoli parola per parola, Italia finale",
+  "formato": "atlante mondo",
+  "scala": "mondo",
+  "presentazione": "elenco",
+  "ordine": "fisso",
+  "formula": "B",
+  "stile": "ritaglio",
+  "famiglia": "fiabe",
+  "soggetto": "fiabe",
+  "cartografo": true,
+  "una_alla_volta": true,
+  "foto": "ai",
+  "stile_immagini": "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text",
+  "test": "PROVA 4 Gio 19/12: copia struttura Cartografo, non in coda",
+  "scritto_da": "claude_qui",
+  "data": "2026-12-19",
+  "voce": "",
+  "copione": {
+    "filo_narrativo": "giro del mondo delle fiabe, finale Italia con Pinocchio",
+    "titolo": "La fiaba di ogni paese 📚🌍",
+    "descrizione": "La fiaba di ogni paese: la Sirenetta, Baba Jaga, Momotaro, Heidi, il topolino Pérez... e in Italia Pinocchio! Qual è la tua preferita?\n\n#shorts #fiabe #mondo #mappa #curiosità",
+    "tag": [
+      "fiabe",
+      "favole",
+      "Pinocchio",
+      "mondo",
+      "mappa",
+      "geografia",
+      "curiosità",
+      "leggende",
+      "shorts"
+    ],
+    "musica": "Energica-03",
+    "copertina": [
+      "LE FIABE",
+      "DEL MONDO"
+    ],
+    "durata_max": 70,
+    "pronuncia": {
+      "Baba Jaga": "bàba iàga",
+      "Momotaro": "momotàro",
+      "Pérez": "pèrez",
+      "troll": "tròll",
+      "Peter Pan": "pìter pan",
+      "Nasreddin": "nasreddìn",
+      "Llorona": "gioróna"
+    },
+    "scene": [
+      {
+        "testo": "La fiaba di ogni paese. La Danimarca ha la Sirenetta.",
+        "cosa_si_vede": "Danimarca",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Danimarca",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la Sirenetta",
+                "disegno": "the Little Mermaid from Andersen's fairy tale, a mermaid with red hair sitting on a rock",
+                "cerca": "Little Mermaid statue Copenhagen",
+                "alternative": [
+                  "The Little Mermaid statue"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Russia ha Baba Jaga, la strega con la casa sulle zampe di gallina.",
+        "cosa_si_vede": "Russia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Russia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Baba Jaga",
+                "disegno": "Baba Yaga the old Slavic witch flying in a mortar with a broom",
+                "cerca": "Baba Yaga",
+                "alternative": [
+                  "Baba Yaga illustration"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Turchia ha Nasreddin, il saggio che cavalca l'asino al contrario.",
+        "cosa_si_vede": "Turchia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Turchia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Nasreddin",
+                "disegno": "Nasreddin Hodja, a smiling old Turkish wise man with a big turban riding a donkey backwards",
+                "cerca": "Nasreddin Hodja",
+                "alternative": [],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Giappone ha Momotaro, il bambino nato da una pesca.",
+        "cosa_si_vede": "Giappone",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Giappone",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Momotaro",
+                "disegno": "Momotaro the Japanese peach boy hero with a samurai headband coming out of a giant peach",
+                "cerca": "Momotaro",
+                "alternative": [
+                  "Momotaro statue Okayama"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "L'Irlanda ha il leprecauno, il folletto con la pentola d'oro.",
+        "cosa_si_vede": "Irlanda",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Irlanda",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il leprecauno",
+                "disegno": "a leprechaun in a green suit and hat holding a pot of gold coins",
+                "cerca": "Leprechaun",
+                "alternative": [
+                  "Leprechaun statue"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Repubblica Ceca ha il Golem di Praga, il gigante di argilla.",
+        "cosa_si_vede": "Repubblica Ceca",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Repubblica Ceca",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il Golem",
+                "disegno": "the Golem of Prague, a giant friendly clay creature",
+                "cerca": "Golem of Prague",
+                "alternative": [],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Francia ha Cappuccetto Rosso.",
+        "cosa_si_vede": "Francia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Francia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Cappuccetto Rosso",
+                "disegno": "Little Red Riding Hood with her basket and the big bad wolf in the forest",
+                "cerca": "Little Red Riding Hood",
+                "alternative": [
+                  "Red Riding Hood illustration"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Messico ha la Llorona, il fantasma che piange.",
+        "cosa_si_vede": "Messico",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Messico",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "la Llorona",
+                "disegno": "La Llorona, a ghostly Mexican woman in a white dress near a river at night, not scary, storybook style",
+                "cerca": "La Llorona",
+                "alternative": [],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Spagna ha il topolino Pérez, che si prende i denti da latte.",
+        "cosa_si_vede": "Spagna",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Spagna",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il topolino Pérez",
+                "disegno": "Ratoncito Perez, a cute little mouse with glasses and a red hat carrying a tooth and a gold coin",
+                "cerca": "Ratoncito Pérez",
+                "alternative": [
+                  "Ratoncito Perez statue Madrid"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Cina ha il Re Scimmia, che salta sulle nuvole.",
+        "cosa_si_vede": "Cina",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Cina",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il Re Scimmia",
+                "disegno": "Sun Wukong the Monkey King with his golden staff riding a cloud",
+                "cerca": "Sun Wukong",
+                "alternative": [],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Norvegia ha i troll, che al sole diventano pietra.",
+        "cosa_si_vede": "Norvegia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Norvegia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "i troll",
+                "disegno": "a big friendly Norwegian troll with a long nose standing in a pine forest",
+                "cerca": "Troll Norway",
+                "alternative": [
+                  "Norwegian troll statue"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Regno Unito ha Alice nel Paese delle Meraviglie.",
+        "cosa_si_vede": "Regno Unito",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Regno Unito",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Alice",
+                "disegno": "Alice in Wonderland with the White Rabbit holding a pocket watch, classic storybook style",
+                "cerca": "Alice in Wonderland",
+                "alternative": [
+                  "Alice Liddell Tenniel illustration"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "E l'Italia ha Pinocchio. Qual è la tua fiaba preferita? Scrivilo nei commenti.",
+        "cosa_si_vede": "Italia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Italia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "Pinocchio",
+                "disegno": "Pinocchio the wooden puppet boy with a long nose and a red hat, Italian storybook style",
+                "cerca": "Pinocchio",
+                "alternative": [
+                  "Pinocchio puppet"
+                ],
+                "anim": "pop"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ricerca": {
+      "fatti": [
+        "La Sirenetta: fiaba di H.C. Andersen (Danimarca, 1837)",
+        "Baba Jaga: strega del folklore slavo, casa su zampe di gallina",
+        "Momotaro: fiaba giapponese, nato da una pesca",
+        "Leprecauno: folklore irlandese, pentola d'oro",
+        "Cappuccetto Rosso e il Gatto con gli stivali: Charles Perrault (Francia, 1697)",
+        "Ratoncito Pérez: Luis Coloma (Spagna, 1894), porta regali per i denti da latte",
+        "Troll del folklore norvegese che si pietrificano alla luce del sole",
+        "Alice (Lewis Carroll) e Peter Pan (J.M. Barrie), Regno Unito",
+        "Pinocchio di Carlo Collodi (1883)",
+        "Nasreddin Hoca: personaggio delle storie popolari turche, cavalca l'asino al contrario",
+        "Golem di Praga: leggenda ceca del gigante di argilla del rabbino Löw",
+        "La Llorona: leggenda messicana della donna che piange vicino ai fiumi",
+        "Sun Wukong, il Re Scimmia del Viaggio in Occidente (Cina), viaggia sulle nuvole"
+      ],
+      "fonti": [
+        "https://en.wikipedia.org/wiki/Ratoncito_P%C3%A9rez",
+        "https://en.wikipedia.org/wiki/Momotar%C5%8D",
+        "https://en.wikipedia.org/wiki/Baba_Yaga",
+        "https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
+        "https://en.wikipedia.org/wiki/Heidi",
+        "https://en.wikipedia.org/wiki/Leprechaun",
+        "https://en.wikipedia.org/wiki/Troll"
+      ]
+    }
   },
-  "scene": [
-   {
-    "testo": "La fiaba di ogni paese. La Danimarca ha la Sirenetta.",
-    "cosa_si_vede": "Danimarca",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Danimarca",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "la Sirenetta",
-        "disegno": "the Little Mermaid from Andersen's fairy tale, a mermaid with red hair sitting on a rock",
-        "cerca": "Little Mermaid statue Copenhagen",
-        "alternative": [
-         "The Little Mermaid statue"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Russia ha Baba Jaga, la strega con la casa sulle zampe di gallina.",
-    "cosa_si_vede": "Russia",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Russia",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Baba Jaga",
-        "disegno": "Baba Yaga the old Slavic witch flying in a mortar with a broom",
-        "cerca": "Baba Yaga",
-        "alternative": [
-         "Baba Yaga illustration"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Turchia ha Nasreddin, il saggio che cavalca l'asino al contrario.",
-    "cosa_si_vede": "Turchia",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Turchia",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Nasreddin",
-        "disegno": "Nasreddin Hodja, a smiling old Turkish wise man with a big turban riding a donkey backwards",
-        "cerca": "Nasreddin Hodja",
-        "alternative": [],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "Il Giappone ha Momotaro, il bambino nato da una pesca.",
-    "cosa_si_vede": "Giappone",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Giappone",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Momotaro",
-        "disegno": "Momotaro the Japanese peach boy hero with a samurai headband coming out of a giant peach",
-        "cerca": "Momotaro",
-        "alternative": [
-         "Momotaro statue Okayama"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "L'Irlanda ha il leprecauno, il folletto con la pentola d'oro.",
-    "cosa_si_vede": "Irlanda",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Irlanda",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "il leprecauno",
-        "disegno": "a leprechaun in a green suit and hat holding a pot of gold coins",
-        "cerca": "Leprechaun",
-        "alternative": [
-         "Leprechaun statue"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Repubblica Ceca ha il Golem di Praga, il gigante di argilla.",
-    "cosa_si_vede": "Repubblica Ceca",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Repubblica Ceca",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "il Golem",
-        "disegno": "the Golem of Prague, a giant friendly clay creature",
-        "cerca": "Golem of Prague",
-        "alternative": [],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Francia ha Cappuccetto Rosso.",
-    "cosa_si_vede": "Francia",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Francia",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Cappuccetto Rosso",
-        "disegno": "Little Red Riding Hood with her basket and the big bad wolf in the forest",
-        "cerca": "Little Red Riding Hood",
-        "alternative": [
-         "Red Riding Hood illustration"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "Il Messico ha la Llorona, il fantasma che piange.",
-    "cosa_si_vede": "Messico",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Messico",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "la Llorona",
-        "disegno": "La Llorona, a ghostly Mexican woman in a white dress near a river at night, not scary, storybook style",
-        "cerca": "La Llorona",
-        "alternative": [],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Spagna ha il topolino Pérez, che si prende i denti da latte.",
-    "cosa_si_vede": "Spagna",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Spagna",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "il topolino Pérez",
-        "disegno": "Ratoncito Perez, a cute little mouse with glasses and a red hat carrying a tooth and a gold coin",
-        "cerca": "Ratoncito Pérez",
-        "alternative": [
-         "Ratoncito Perez statue Madrid"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Cina ha il Re Scimmia, che salta sulle nuvole.",
-    "cosa_si_vede": "Cina",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Cina",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "il Re Scimmia",
-        "disegno": "Sun Wukong the Monkey King with his golden staff riding a cloud",
-        "cerca": "Sun Wukong",
-        "alternative": [],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "La Norvegia ha i troll, che al sole diventano pietra.",
-    "cosa_si_vede": "Norvegia",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Norvegia",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "i troll",
-        "disegno": "a big friendly Norwegian troll with a long nose standing in a pine forest",
-        "cerca": "Troll Norway",
-        "alternative": [
-         "Norwegian troll statue"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "Il Regno Unito ha Alice nel Paese delle Meraviglie.",
-    "cosa_si_vede": "Regno Unito",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Regno Unito",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Alice",
-        "disegno": "Alice in Wonderland with the White Rabbit holding a pocket watch, classic storybook style",
-        "cerca": "Alice in Wonderland",
-        "alternative": [
-         "Alice Liddell Tenniel illustration"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "testo": "E l'Italia ha Pinocchio. Qual è la tua fiaba preferita? Scrivilo nei commenti.",
-    "cosa_si_vede": "Italia",
-    "ricerca_video": "",
-    "ricerche_alternative": [],
-    "visuals": [
-     {
-      "tipo": "atlante",
-      "righe": [],
-      "sotto": "",
-      "cerca": "",
-      "didascalia": "",
-      "valore": 0,
-      "luogo2": {
-       "nome": "",
-       "lon": 0,
-       "lat": 0
-      },
-      "ora_da": "",
-      "ora_a": "",
-      "luogo1": {
-       "nome": "Italia",
-       "lon": 0,
-       "lat": 0
-      },
-      "elementi": [
-       {
-        "nome": "Pinocchio",
-        "disegno": "Pinocchio the wooden puppet boy with a long nose and a red hat, Italian storybook style",
-        "cerca": "Pinocchio",
-        "alternative": [
-         "Pinocchio puppet"
-        ],
-        "anim": "pop"
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "ricerca": {
-   "fatti": [
-    "La Sirenetta: fiaba di H.C. Andersen (Danimarca, 1837)",
-    "Baba Jaga: strega del folklore slavo, casa su zampe di gallina",
-    "Momotaro: fiaba giapponese, nato da una pesca",
-    "Leprecauno: folklore irlandese, pentola d'oro",
-    "Cappuccetto Rosso e il Gatto con gli stivali: Charles Perrault (Francia, 1697)",
-    "Ratoncito Pérez: Luis Coloma (Spagna, 1894), porta regali per i denti da latte",
-    "Troll del folklore norvegese che si pietrificano alla luce del sole",
-    "Alice (Lewis Carroll) e Peter Pan (J.M. Barrie), Regno Unito",
-    "Pinocchio di Carlo Collodi (1883)",
-    "Nasreddin Hoca: personaggio delle storie popolari turche, cavalca l'asino al contrario",
-    "Golem di Praga: leggenda ceca del gigante di argilla del rabbino Löw",
-    "La Llorona: leggenda messicana della donna che piange vicino ai fiumi",
-    "Sun Wukong, il Re Scimmia del Viaggio in Occidente (Cina), viaggia sulle nuvole"
-   ],
-   "fonti": [
-    "https://en.wikipedia.org/wiki/Ratoncito_P%C3%A9rez",
-    "https://en.wikipedia.org/wiki/Momotar%C5%8D",
-    "https://en.wikipedia.org/wiki/Baba_Yaga",
-    "https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
-    "https://en.wikipedia.org/wiki/Heidi",
-    "https://en.wikipedia.org/wiki/Leprechaun",
-    "https://en.wikipedia.org/wiki/Troll"
-   ]
-  }
- }
+  "controlli": true
 }

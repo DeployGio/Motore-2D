@@ -201,7 +201,7 @@ def _cutout(im):
     # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
     # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
     m = 3
-    if box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+    if CONTROLLI[0] and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
         print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
         return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
@@ -236,7 +236,7 @@ def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[st
     found = first
     if found:
         im = found[0].convert("RGB")
-        if max(im.size) / min(im.size) > 1.3:
+        if CONTROLLI[0] and max(im.size) / min(im.size) > 1.3:
             # CONTROLLO (Gio 19/12, immagini sempre intere): foto molto larga o alta -> non si taglia,
             # sta intera al centro e il resto del quadrato è la stessa foto ingrandita e sfocata
             from PIL import ImageFilter
@@ -280,6 +280,7 @@ NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o fal
 UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
 CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
+CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
 STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
@@ -299,14 +300,15 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             print(f"Adesivo '{el.get('nome')}' non riuscito: {e}")
         if st:
             credits.append(st[1])
-        wt = _word_time(words, el.get("nome", ""), s["start"], end) or _word_time(words, el.get("cerca", ""), s["start"], end)
+        wt = _word_time(words, el.get("nome", ""), s["start"], end) or (_word_time(words, el.get("cerca", ""), s["start"], end) if CONTROLLI[0] else None)
         t = wt or first + k * (end - first) / (n + 0.5)
         # CONTROLLO (Gio 19/12, errore ricorrente): un'immagine non esce MAI prima che la voce la nomini.
         # Prima la formula B anticipava la prima immagine a 1 s: ora succede solo se la parola non si trova nella voce.
-        if wt is None:
-            print(f"Controllo: '{el.get('nome')}' non trovato nella voce, uso un tempo stimato")
+        if not CONTROLLI[0] or wt is None:
+            if wt is None:
+                print(f"'{el.get('nome')}' non trovato nella voce, uso un tempo stimato")
             if FORMULA[0] == "B" and idx == 0 and k == 0 and not (CARTO[0] or UNO[0]):
-                t = min(t, s["start"] + 1.0)
+                t = min(t, s["start"] + 1.0)  # formula B senza controlli: la prima immagine arriva appena il globo atterra (1 s)
         # entrate a rotazione (Gio 14/12: "varia"): dal nulla, dal cielo, girando, dalla camera; il copione può sceglierla
         anim = el.get("anim") or ["pop", "drop", "grande", "spin", "zoom"][(idx * 3 + k) % 5]
         if FORMULA[0] == "B" and not el.get("anim"):
@@ -493,6 +495,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     from .config import tipo
     ATLANTE[0] = tipo(cfg) == "atlante"
     NOTA_DOPO[0] = bool((cfg.get("montaggio") or {}).get("nota_dopo_verdetto"))
+    CONTROLLI[0] = CONTROLLI[0] or bool((cfg.get("montaggio") or {}).get("controlli"))
     CENTRATO[0] = bool((cfg.get("montaggio") or {}).get("atlante_centrato")) or os.environ.get("MOTORE_CENTRATO") == "1"  # env: solo per le prove
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
