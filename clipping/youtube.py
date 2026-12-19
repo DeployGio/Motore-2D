@@ -63,8 +63,11 @@ def free_slots(cfg: dict, horizon_hours: float = 24) -> list[datetime]:
     now = datetime.now(tz)
     taken = set()
     # Gio 18/12 (Storia): "solo un video al giorno" -> con video.tetto_giornaliero: true un giorno già pieno
-    # (video_al_giorno) non prende altri video, contando anche quelli pubblicati "subito". Spento di default.
+    # (video_al_giorno) non prende altri video. Spento di default.
+    # Gio 19/12: i video EXTRA ("pubblica adesso", fuori dagli orari fissi) NON occupano il posto del giorno:
+    # il tetto conta solo i video usciti negli orari di video.orari_pubblicazione.
     tetto = bool(v.get("tetto_giornaliero"))
+    fissi = set(v["orari_pubblicazione"])
     per_day: dict[str, int] = {}
     try:
         for h in json.loads((DATA / "storico.json").read_text(encoding="utf-8")):
@@ -74,15 +77,18 @@ def free_slots(cfg: dict, horizon_hours: float = 24) -> list[datetime]:
                 taken.add(datetime.fromisoformat(h["pubblicazione"]).astimezone(tz).strftime("%Y-%m-%d %H:%M"))
             when_s = h.get("pubblicazione") or h.get("creato")
             if tetto and when_s:
-                d = datetime.fromisoformat(when_s).astimezone(tz).strftime("%Y-%m-%d")
-                per_day[d] = per_day.get(d, 0) + 1
+                quando = datetime.fromisoformat(when_s).astimezone(tz)
+                if quando.strftime("%H:%M") in fissi:
+                    d = quando.strftime("%Y-%m-%d")
+                    per_day[d] = per_day.get(d, 0) + 1
     except Exception as e:
         print(f"Storico non leggibile: {e}")
     try:  # video già montati che aspettano il loro orario (pubblicazione diretta)
         from . import uscita
         for x in uscita.taken():
             taken.add(x)
-            per_day[x[:10]] = per_day.get(x[:10], 0) + 1
+            if x[11:16] in fissi:
+                per_day[x[:10]] = per_day.get(x[:10], 0) + 1
     except Exception as e:
         print(f"Video in uscita non leggibili: {e}")
     max_day = int(v.get("video_al_giorno", 3)) if tetto else 10**6
