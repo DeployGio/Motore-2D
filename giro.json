@@ -1,5 +1,5 @@
 {
  "ogni_giorni": 3,
- "ultimo_giro": null,
+ "ultimo_giro": "2026-12-19",
  "nota": "Giro di miglioramento (docs/giro-miglioramento.md). La notte unica lo fa quando sono passati almeno ogni_giorni giorni da ultimo_giro (null = la prima notte utile), poi scrive qui la data. Per cambiare ogni quanto: cambia ogni_giorni."
 }
