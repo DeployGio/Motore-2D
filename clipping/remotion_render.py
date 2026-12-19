@@ -281,7 +281,7 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
         if st:
             credits.append(st[1])
         t = _word_time(words, el.get("nome", ""), s["start"], end) or first + k * (end - first) / (n + 0.5)
-        if FORMULA[0] == "B" and idx == 0 and k == 0:
+        if FORMULA[0] == "B" and idx == 0 and k == 0 and not (CARTO[0] or UNO[0]):  # Gio 19/12: con le prove nuove la prima immagine esce solo quando la voce la nomina
             t = min(t, s["start"] + 1.0)  # formula B: la prima immagine arriva appena il globo atterra sul paese (1 s)
         # entrate a rotazione (Gio 14/12: "varia"): dal nulla, dal cielo, girando, dalla camera; il copione può sceglierla
         anim = el.get("anim") or ["pop", "drop", "grande", "spin", "zoom"][(idx * 3 + k) % 5]
