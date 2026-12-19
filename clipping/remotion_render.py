@@ -283,6 +283,7 @@ UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta,
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
 CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
+DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
 STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
@@ -403,6 +404,18 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
             plain.append({"start": seg["start"], "end": seg["end"], "duration": part, "stops": seg.get("stops"), "stage": seg.get("stage"), "spec": seg.get("spec"),
                           "testo": f"[{raw.get('tipo')}] {s['testo']}" if j == 0 else f"[{raw.get('tipo')}]"})
             print(f"Scena {i + 1}.{j + 1}: {raw.get('tipo')} -> {seg['type']} {cred}")
+    # Gio 20/12: domanda finale a tema ("Qual è la tua fiaba preferita?"): scritta animata sullo schermo mentre il
+    # mappamondo si allontana nello spazio. Solo se il copione ha "domanda_finale"; parte quando la voce la dice.
+    if DOMANDA[0] and segs and segs[-1].get("type") == "atlas" and words:
+        a = segs[-1]
+        norm = lambda x: re.sub(r"[^a-zà-ÿ0-9]", "", x.lower())
+        primo = norm(DOMANDA[0].split()[0])
+        last0 = timed[-1]["start"]
+        tq = next((w["start"] for w in words if w["start"] >= last0 - 0.05 and norm(w["word"]) == primo), None)
+        if tq is not None:
+            a["domanda"] = {"testo": DOMANDA[0], "t": round(tq - a["start"], 3)}
+        else:
+            print(f"Domanda finale: '{DOMANDA[0]}' non trovata nella voce, niente scritta")
     return segs, list(dict.fromkeys(credits)), issues, plain
 
 

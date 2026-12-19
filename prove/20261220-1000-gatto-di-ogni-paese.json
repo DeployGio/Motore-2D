@@ -1,0 +1,504 @@
+{
+  "argomento": "Il gatto di ogni paese",
+  "angolo": "la razza di gatto di ogni paese con il dettaglio che non sai, stile Cartografo con disegni AI, gatti che arrivano correndo e miagolano, finale Italia con i gatti di Torre Argentina",
+  "formato": "atlante mondo",
+  "scala": "mondo",
+  "presentazione": "elenco",
+  "ordine": "fisso",
+  "formula": "B",
+  "stile": "ritaglio",
+  "famiglia": "animali",
+  "soggetto": "animali",
+  "cartografo": true,
+  "una_alla_volta": true,
+  "foto": "ai",
+  "stile_immagini": "colorful 3D cartoon illustration, full body, centered, soft studio lighting, plain white background, no text",
+  "scritto_da": "claude_qui",
+  "data": "2026-12-20",
+  "voce": "",
+  "copione": {
+    "filo_narrativo": "la razza di gatto di ogni paese con il dettaglio che non sai, stile Cartografo con disegni AI, gatti che arrivano correndo e miagolano, finale Italia con i gatti di Torre Argentina",
+    "titolo": "Il gatto di ogni paese 🐈🌍",
+    "descrizione": "Il gatto di ogni paese: lo sphynx è canadese, il van turco ama nuotare, il Maine Coon supera il metro... e in Italia i gatti vivono dove fu ucciso Giulio Cesare! E il tuo gatto? Scrivilo nei commenti!\n\n#shorts #gatti #razzedigatti #mondo #mappa #curiosità",
+    "tag": [
+      "gatti",
+      "razze di gatti",
+      "sphynx",
+      "siamese",
+      "maine coon",
+      "animali",
+      "mondo",
+      "mappa",
+      "curiosità",
+      "shorts"
+    ],
+    "musica": "Energica-03",
+    "copertina": [
+      "I GATTI",
+      "DEL MONDO"
+    ],
+    "durata_max": 70,
+    "pronuncia": {
+      "sphynx": "sfinx",
+      "Maine Coon": "mèin cùn",
+      "bobtail": "bòbteil",
+      "mau": "màu",
+      "British": "brìtish"
+    },
+    "scene": [
+      {
+        "testo": "Il gatto di ogni paese. Il Canada ha lo sphynx, il gatto senza pelo.",
+        "cosa_si_vede": "Canada",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Canada",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "lo sphynx",
+                "disegno": "a hairless Sphynx cat with big ears",
+                "cerca": "Sphynx cat",
+                "alternative": [
+                  "Sphynx cat photo"
+                ],
+                "anim": "corre",
+                "verso": "cat meow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Thailandia ha il siamese, con gli occhi azzurri.",
+        "cosa_si_vede": "Thailandia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Thailandia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il siamese",
+                "disegno": "a Siamese cat with bright blue eyes",
+                "cerca": "Siamese cat",
+                "alternative": [
+                  "Siamese cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Gli Stati Uniti hanno il Maine Coon, un gigante che supera il metro.",
+        "cosa_si_vede": "Stati Uniti",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Stati Uniti",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il Maine Coon",
+                "disegno": "a huge fluffy Maine Coon cat",
+                "cerca": "Maine Coon cat",
+                "alternative": [
+                  "Maine Coon cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Turchia ha il van turco, il gatto che ama nuotare.",
+        "cosa_si_vede": "Turchia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Turchia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il van turco",
+                "disegno": "a white Turkish Van cat swimming happily in water",
+                "cerca": "Turkish Van cat",
+                "alternative": [
+                  "Turkish Van cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "L'Iran ha il persiano, il gatto col muso schiacciato.",
+        "cosa_si_vede": "Iran",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Iran",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il persiano",
+                "disegno": "a fluffy white Persian cat with a flat face",
+                "cerca": "Persian cat",
+                "alternative": [
+                  "Persian cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Russia ha il blu di Russia, grigio argento con gli occhi verdi.",
+        "cosa_si_vede": "Russia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Russia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il blu di Russia",
+                "disegno": "a silver grey Russian Blue cat with green eyes",
+                "cerca": "Russian Blue cat",
+                "alternative": [
+                  "Russian Blue cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "La Norvegia ha il gatto delle foreste, fatto per la neve.",
+        "cosa_si_vede": "Norvegia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Norvegia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il gatto delle foreste",
+                "disegno": "a fluffy Norwegian Forest cat sitting in the snow",
+                "cerca": "Norwegian Forest cat",
+                "alternative": [
+                  "Norwegian Forest cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Regno Unito ha il British, il gatto che sorride.",
+        "cosa_si_vede": "Regno Unito",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Regno Unito",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il British",
+                "disegno": "a round grey British Shorthair cat smiling",
+                "cerca": "British Shorthair cat",
+                "alternative": [
+                  "British Shorthair cat photo"
+                ],
+                "anim": "corre",
+                "verso": "cat purr"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "Il Giappone ha il bobtail, con la coda a pon pon.",
+        "cosa_si_vede": "Giappone",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Giappone",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il bobtail",
+                "disegno": "a Japanese Bobtail cat with a short pom-pom tail raising one paw like a lucky cat",
+                "cerca": "Japanese Bobtail cat",
+                "alternative": [
+                  "Japanese Bobtail cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "L'Egitto ha il mau egiziano, l'unico gatto nato con le macchie.",
+        "cosa_si_vede": "Egitto",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Egitto",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "il mau egiziano",
+                "disegno": "a spotted Egyptian Mau cat",
+                "cerca": "Egyptian Mau cat",
+                "alternative": [
+                  "Egyptian Mau cat photo"
+                ],
+                "anim": "corre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "testo": "E l'Italia ha i gatti di Roma, che vivono dove fu ucciso Giulio Cesare. Qual è il gatto più bello? Scrivilo nei commenti.",
+        "cosa_si_vede": "Italia",
+        "ricerca_video": "",
+        "ricerche_alternative": [],
+        "visuals": [
+          {
+            "tipo": "atlante",
+            "righe": [],
+            "sotto": "",
+            "cerca": "",
+            "didascalia": "",
+            "valore": 0,
+            "luogo2": {
+              "nome": "",
+              "lon": 0,
+              "lat": 0
+            },
+            "ora_da": "",
+            "ora_a": "",
+            "luogo1": {
+              "nome": "Italia",
+              "lon": 0,
+              "lat": 0
+            },
+            "elementi": [
+              {
+                "nome": "i gatti di Roma",
+                "disegno": "two cute tabby cats sitting on ancient Roman column ruins",
+                "cerca": "Torre Argentina cats",
+                "alternative": [
+                  "Torre Argentina cats photo"
+                ],
+                "anim": "corre",
+                "verso": "cat meow"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ricerca": {
+      "fatti": [
+        "Lo sphynx è nato in Canada nel 1966 da una mutazione naturale",
+        "Il siamese viene dalla Thailandia (antico Siam)",
+        "Il Maine Coon è una delle razze più grandi: alcuni esemplari superano 1 metro di lunghezza",
+        "Il van turco è noto perché ama l'acqua",
+        "Il persiano ha il muso piatto (brachicefalo)",
+        "Il mau egiziano è l'unica razza domestica con macchie naturali",
+        "Il Largo di Torre Argentina a Roma ospita una colonia di gatti, vicino al luogo dove fu ucciso Giulio Cesare"
+      ],
+      "fonti": [
+        "https://en.wikipedia.org/wiki/Sphynx_cat",
+        "https://en.wikipedia.org/wiki/Maine_Coon",
+        "https://en.wikipedia.org/wiki/Turkish_Van",
+        "https://en.wikipedia.org/wiki/Egyptian_Mau",
+        "https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina"
+      ]
+    }
+  },
+  "controlli": true,
+  "rifacimento": true,
+  "domanda_finale": "Qual è il gatto più bello?"
+}
