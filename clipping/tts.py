@@ -19,8 +19,10 @@ def _senza_timer(text: str) -> str:
     return re.sub(r"\s*" + QUIZ + r"\s*", " ", text).strip()
 
 
-def _inserisci_pause(audio: np.ndarray, words: list[dict], cuts: list[int]) -> tuple[np.ndarray, list[list[float]]]:
-    """Silenzio di QUIZ_PAUSA s prima delle parole di indice in cuts; sposta i tempi delle parole dopo."""
+def _inserisci_pause(audio: np.ndarray, words: list[dict], cuts: list[int],
+                     pausa: float = QUIZ_PAUSA) -> tuple[np.ndarray, list[list[float]]]:
+    """Silenzio di `pausa` s prima delle parole di indice in cuts; sposta i tempi delle parole dopo."""
+    QUIZ_PAUSA = pausa  # noqa: N806 (Gio 19/12: durata per canale, voce.pausa_quiz)
     pauses, parts, last, shift = [], [], 0, 0.0
     ks = sorted(set(c for c in cuts if 0 < c < len(words)))
     at = [(words[k - 1]["end"] + words[k]["start"]) / 2 if words[k]["start"] > words[k - 1]["end"] else words[k]["start"] for k in ks]
@@ -179,7 +181,8 @@ def _synthesize_continuous(cfg: dict, scenes: list[dict], out: Path) -> tuple[Pa
     words = _fill_gaps(script, times, 0.0, total)
     pauses = []
     if cuts:
-        audio, pauses = _inserisci_pause(audio, words, cuts)
+        # Gio 19/12 (Mappamondo): "dai il tempo di indovinare" -> voce.pausa_quiz nel config del canale (assente = 1.6 s)
+        audio, pauses = _inserisci_pause(audio, words, cuts, float(cfg["voce"].get("pausa_quiz") or QUIZ_PAUSA))
         sf.write(path, audio, SR)
         total = len(audio) / SR
         print(f"Pause quiz col timer: {pauses}")
