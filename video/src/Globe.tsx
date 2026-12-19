@@ -198,9 +198,11 @@ const NoPhoto: React.FC<{label: string; size: number}> = ({label, size}) => {
 // 1) dentro una tappa le distanze tra gli adesivi si allargano finché gli ingombri (foto + etichetta) non si toccano;
 // 2) il gruppo intero si rimpicciolisce (foto e distanze insieme) se non sta nella zona sicura, poi si sposta dentro;
 // 3) quando la camera va al paese successivo gli adesivi vecchi spariscono (niente collage che si accumula).
-const SAFE = {x0: 50, x1: 900, y0: 200, y1: 1450};
+const SAFE_N = {x0: 50, x1: 900, y0: 200, y1: 1450};
 const GAP = 26;
-export const layoutNoOverlap = (offs: [number, number][], size: number, ax: number, ay: number, forma: string) => {
+// Gio 19/12 (atlante_centrato): zona più stretta, sopra i sottotitoli e lontana dai bordi, così si vede tutto
+const SAFE_C = {x0: 70, x1: 890, y0: 330, y1: 1170};
+export const layoutNoOverlap = (offs: [number, number][], size: number, ax: number, ay: number, forma: string, SAFE = SAFE_N) => {
   const fwOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.3 : 1.06) + GAP;
   const fhOf = (sz: number) => sz * (forma === 'ritaglio' ? 1.32 : forma === 'cartolina' ? 1.2 : 1.16) + GAP;
   let fw = fwOf(size), fh = fhOf(size);
@@ -367,6 +369,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   if (!features || !stops.length) return null;
   const t = frame / fps;
   const B = seg.formula === 'B';
+  // Gio 19/12 Mappamondo: "centra le cose, che si vede tutto, non andare di fretta" (interruttore montaggio.atlante_centrato)
+  const C = !!seg.centrato;
   let i = 0;
   const LEAD = 0.18; // Gio 14/12 "più fluido": la camera parte un attimo PRIMA che la voce dica il paese
   while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
@@ -375,7 +379,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(14, s * 1.35));  // formula B: camera più vicina
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
-  const flyOf = (j: number) => (j === 0 ? Math.min(1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide
+  const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
   const holdOf = (j: number, tt: number) => Math.max(0, tt - t0cOf(j) - flyOf(j));
   // mai ferma: nella pausa sul paese la camera scivola piano (il globo gira) e si avvicina un po'
   // Gio 16/12: "deve sembrare casuale, si deve muovere": ogni video e ogni tappa hanno direzioni diverse
@@ -413,7 +417,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const bump = Math.sin(Math.PI * e);
   const span = (base + (out - Math.max(base, 0)) * bump * (i === 0 ? 0 : 1)) * (rest.span / cur.span);
   const R = Math.min(2600000, W / (Math.max(span, 1) * DEG) * 0.95);
-  const cy = 760;
+  const cy = C ? 600 : 760; // centrato: il paese sta più in alto, le foto al centro sotto di lui
   const proj = geoOrthographic().rotate([-lon, -lat]).scale(R).translate([W / 2, cy]).clipAngle(90).precision(0.3);
   const path = geoPath(proj);
   const center: [number, number] = [lon, lat];
@@ -507,14 +511,16 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         })() : null}
       </svg>
       {stops.flatMap((s, j) => {
-        if (t < s.t0 || !visible(s.anchor)) return [];
+        if (t < s.t0 || (!C && !visible(s.anchor))) return [];
         // 15/12 notte: al ritorno sullo stesso paese (loop) l'adesivo vecchio sparisce quando esce quello nuovo, niente doppioni
         const again = stops.slice(j + 1).find((p) => p.name === s.name);
         if (again && t >= (again.items[0]?.t ?? again.t0) - 0.1) return [];
         let [ax, ay] = proj(s.anchor) as [number, number];
         // paese piccolo (Corea, Bhutan...): l'adesivo non lo copre, sta sopra con una linea che lo indica
         let pin: [number, number] | null = null;
-        if (s.f) {
+        if (C) {
+          ax = 480; ay = 860; // tutte le foto della tappa al centro dello schermo, sempre intere
+        } else if (s.f) {
           const bb = path.bounds(mainPart(s.f) as any);
           const bw = bb[1][0] - bb[0][0], bh = bb[1][1] - bb[0][1];
           if (s === st && bw < 300 && bh < 420) {
@@ -523,8 +529,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           }
         }
         // gli adesivi seguono lo zoom (più piccoli quando la camera si allontana) e si inclinano verso il bordo del globo
-        const k = Math.max(0.35, Math.min(1.2, spanOf(s.cam.span) / span));
-        const depth = Math.cos(geoDistance(s.anchor, center));
+        const k = C ? 1 : Math.max(0.35, Math.min(1.2, spanOf(s.cam.span) / span));
+        const depth = C ? 1 : Math.cos(geoDistance(s.anchor, center));
         const OF = B ? OFFS_B : OFFS;
         const nIt = Math.min(B ? 5 : 4, s.items.length);
         const offs = OF[Math.min(OF.length - 1, nIt - 1)] || [];
@@ -537,8 +543,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nxt = stops[j + 1];
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
-        const big = (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
-        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio');
+        const big = C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, ax, ay, seg.stile || 'cerchio', C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
         return [...lines, ...s.items.slice(0, nIt).map((it, q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
