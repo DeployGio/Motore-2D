@@ -522,7 +522,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
     hl.set(s.f.properties.n, {
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
-        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
+        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : K ? 0 : s.cam.span > 25 ? 0.22 : 0.45), // cartografo: resta colorato solo il paese di cui si parla
       nameP: s === st && !seen && (!B || K) && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
@@ -547,6 +547,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.55" />
           </filter>
         </defs>
+        {K ? <rect x={0} y={0} width={W} height={H} fill="#050814" fillOpacity={0.38} /> /* cartografo: il resto del mondo si abbassa, il paese spicca */ : null}
         <path d={grat} fill="none" stroke="white" strokeOpacity={0.12 + 0.1 * zoomedOut} strokeWidth={1.2} />
         {features.map((f, k) => (hl.has(f.properties.n) ? null :
           <path key={`b${k}`} d={path(f) || ''} fill="none" stroke="white" strokeOpacity={0.35} strokeWidth={1.4} strokeLinejoin="round" />))}
@@ -599,7 +600,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           const x = Math.max(size * name.length * 0.24 + 50, Math.min(900 - size * name.length * 0.24, p[0]));
           const y = Math.max(250, Math.min(H * 0.6, p[1]));
           return (
-            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}>
+            <g key={`n${k}`} transform={`translate(${x},${y}) scale(${K ? 1.7 - 0.7 * Math.min(1.05, h.nameP) : 0.5 + 0.5 * h.nameP})`} opacity={Math.min(1, h.nameP * 1.5)}
+              style={K ? {filter: `drop-shadow(0 10px 18px rgba(0,0,0,0.6))`} : undefined}>
               <text textAnchor="middle" dominantBaseline="central" fontFamily="Anton, Montserrat" fontSize={size} fill="white"
                 stroke="rgba(0,0,0,0.75)" strokeWidth={size * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={size * 0.03}>{name}</text>
             </g>
@@ -662,8 +664,14 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         return [...lines, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
           const [px, py] = lay.pos[q];
+          // cartografo: dietro al disegno un alone del colore del paese e un'ombra morbida a terra che segue il galleggiare
+          const ga = K ? Math.min(1, Math.max(0, (t - it.t) / 0.3)) : 0;
           return <div key={`${j}-${qq}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
             transform: `scale(${1 - 0.6 * ex})`, transformOrigin: `${px}px ${py}px`}}>
+            {ga > 0 ? <div style={{position: 'absolute', left: px - lay.size * 0.75, top: py - lay.size * 0.75, width: lay.size * 1.5, height: lay.size * 1.5, borderRadius: '50%',
+              background: `radial-gradient(circle, ${color}AA 0%, ${color}44 38%, rgba(0,0,0,0) 68%)`, opacity: ga, transform: `scale(${0.7 + 0.3 * ga})`}} /> : null}
+            {ga > 0 ? <div style={{position: 'absolute', left: px - lay.size * 0.34, top: py + lay.size * 0.56, width: lay.size * 0.68, height: lay.size * 0.1, borderRadius: '50%',
+              background: 'rgba(0,0,0,0.55)', filter: 'blur(12px)', opacity: ga * (1 - bob / 30), transform: `scaleX(${1 - bob / 40})`}} /> : null}
             <PopSticker x={px} y={py + bob}
               it={it} age={t - it.t} size={lay.size} tilt={(q % 2 ? 4 : -4) * (seg.stile === 'cartolina' ? 2 : 1)} color={color} fps={fps}
               forma={seg.stile || 'cerchio'} sx0={W / 2} sy0={H * 0.42} />
