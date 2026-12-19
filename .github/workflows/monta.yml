@@ -24,6 +24,9 @@ on:
       centrato:
         description: "Prova: 1 = accende atlante_centrato anche se il config del canale non lo dice (Gio 19/12)"
         default: ""
+      regioni:
+        description: "Prova: 1 = accende regioni_delineate anche se il config del canale non lo dice (Gio 19/12)"
+        default: ""
 
 permissions:
   contents: read
@@ -141,6 +144,7 @@ jobs:
           for p in "${P[@]}"; do
             p=$(echo "$p" | xargs)
             [ -f "$p" ] && { cp "$p" /tmp/prova/; continue; }
+            [ -f "$GITHUB_WORKSPACE/$p" ] && { cp "$GITHUB_WORKSPACE/$p" /tmp/prova/; echo "Dal motore: $p"; continue; }  # copioni di prova salvati nel motore (prove/)
             h=$(git log --diff-filter=D -1 --format=%H -- "$p" || true)
             [ -n "$h" ] && git show "$h^:$p" > "/tmp/prova/$(basename "$p")" && echo "Recuperato $p" || echo "Non trovato: $p"
           done
@@ -159,6 +163,7 @@ jobs:
           QUANTI: ${{ inputs.quanti }}
           COPIONE: ${{ inputs.copione }}
           MOTORE_CENTRATO: ${{ inputs.prova != '' && inputs.centrato || '' }}
+          MOTORE_REGIONI: ${{ inputs.prova != '' && inputs.regioni || '' }}
         run: |
           if [ -n "$PROVA" ]; then
             # prova: ogni copione montato da solo, nessun caricamento, nessun dato del canale salvato

@@ -165,7 +165,7 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
     ready = topics.next_ready(cfg.get("_solo_copione", ""), fascia, voluto, atlante=tipo(cfg) == "atlante") if cfg.get("claude_qui", {}).get("copioni", True) else None
     if ready:
         ready_path, ready_doc = ready
-        if cfg.get("claude_qui", {}).get("solo_omini") and not ready_doc.get("copione", {}).get("omini"):
+        if cfg.get("claude_qui", {}).get("solo_omini") and not ready_doc.get("copione", {}).get("omini") and not ready_doc.get("copione", {}).get("su_misura"):
             # Gio 15/12: i 3 video al giorno sono solo storie con gli omini; un copione vecchio stile resta da parte
             print(f"Copione senza omini, messo da parte: {ready_path.name}")
             dest = ready_path.parent.parent / "copioni_vecchio_stile"
@@ -246,6 +246,8 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
             cfg["voce"].update(edge_voce=sc["voce"]["voce"], edge_velocita=sc["voce"].get("velocita", "+0%"),
                                edge_tono=sc["voce"].get("tono", "+0Hz"))
             voce = cfg["voce"]["edge_voce"]
+            if sc["voce"].get("controllo_pronuncia"):  # Gio 19/12: la voce si riascolta e corregge le parole dette male
+                cfg["voce"]["controllo_pronuncia"] = True
         run.set(voce_edge=voce)
         print(f"Voce: {voce}")
         with run.step("voce"):
@@ -262,7 +264,7 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
             if remotion_render.available():
                 try:
                     with run.step("remotion"):
-                        video, segs, crediti, problemi_visual = remotion_render.render(cfg, timed, words, voice, out, cover_lines=sc.get("copertina") or sc["titolo"].upper().split(":")[0].split()[:4], omini=sc.get("omini"), fascia=topics.fascia_of(ready_doc) if ready_path else "storia")
+                        video, segs, crediti, problemi_visual = remotion_render.render(cfg, timed, words, voice, out, cover_lines=sc.get("copertina") or sc["titolo"].upper().split(":")[0].split()[:4], omini=sc.get("omini"), fascia=topics.fascia_of(ready_doc) if ready_path else "storia", su_misura=sc.get("su_misura"))
                     run.set(tema=remotion_render.animate.CURRENT_THEME, motore="remotion")
                     if crediti:
                         sc["credits"] = crediti

@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains} from 'd3-geo';
+import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains, geoBounds} from 'd3-geo';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Segment, Theme} from './Short';
 import {useCountries, shortName, mainPart, frameOf, OFFS, BRIGHT} from './MapScene';
@@ -346,6 +346,13 @@ const PopSticker: React.FC<{x: number; y: number; it: GItem; age: number; size: 
   );
 };
 
+// Gio 19/12 "devi delineare la regione": inquadratura che fa stare tutta la regione nello schermo
+const regionFrame = (f: any): {lon: number; lat: number; span: number} => {
+  const [[w, s], [e, n]] = geoBounds(f);
+  const dlon = e >= w ? e - w : 360 - w + e;
+  return {lon: w + dlon / 2, lat: (s + n) / 2, span: Math.max(2.2, Math.min(30, Math.max(dlon * 1.5, (n - s) * 1.15)))};
+};
+
 export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string}> = ({seg, theme, countries}) => {
   const features = useCountries(countries);
   const tex = useTex();
@@ -363,7 +370,13 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       if (st.span) cam.span = st.span;
       const anchor = (f && !local ? geoCentroid(mainPart(f) as any) : [cam.lon, cam.lat]) as [number, number];
       cam.lon = anchor[0]; cam.lat = anchor[1];
-      return {...st, f, cam, anchor, local};
+      // regioni delineate (interruttore montaggio.regioni_delineate): la camera inquadra tutta la regione
+      const rf = local && (st as any).regione ? ((seg.regioni || []) as any[]).find((x) => x.properties.n === (st as any).regione) : undefined;
+      if (rf) {
+        const fr = regionFrame(rf);
+        cam.lon = fr.lon; cam.lat = fr.lat; cam.span = fr.span;
+      }
+      return {...st, f, cam, anchor, local, rf};
     });
   }, [features, seg.stops]);
   if (!features || !stops.length) return null;
@@ -376,7 +389,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
-  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(14, s * 1.35));  // formula B: camera più vicina
+  const spanOf = (s: number) => B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : stops[j].t0);
   const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
@@ -434,8 +447,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
     hl.set(s.f.properties.n, {
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
-        (s.local ? 0.3 : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
-      nameP: s === st && !seen && !B ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
+        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : s.cam.span > 25 ? 0.22 : 0.45),
+      nameP: s === st && !seen && !B && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
   const grat = path(geoGraticule10()) || '';
@@ -475,6 +488,26 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill={h.color} fillOpacity={0.72 * h.amount} stroke="white" strokeOpacity={h.amount}
               strokeWidth={4.5} strokeLinejoin="round" />
             <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill="url(#gShine)" fillOpacity={h.amount} stroke="none" />
+          </g>;
+        })}
+        {/* Gio 19/12: regioni delineate. Tutti i confini delle regioni del paese, e la regione di cui si parla colorata e sollevata */}
+        {seg.regioni ? (seg.regioni as any[]).map((rf, k) =>
+          <path key={`rb${k}`} d={path(rf) || ''} fill="none" stroke="white" strokeOpacity={0.6} strokeWidth={2.2} strokeLinejoin="round" />) : null}
+        {stops.map((s, j) => {
+          if (!s.rf || t < s.t0) return null;
+          const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
+          const lt = (t - s.t0 - fly * 0.7) * fps;
+          const amount = interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (s === st ? 1 : 0.35);
+          if (amount <= 0) return null;
+          const d = path(s.rf) || '';
+          const lift = 12 * amount * (s === st ? 1 : 0.3);
+          return <g key={`rh${j}`}>
+            <path d={d} transform={`translate(0, ${lift * 0.6})`} fill="#000" fillOpacity={0.35 * amount} style={{filter: 'blur(8px)'}} />
+            <path d={d} transform={`translate(0, ${lift * 0.25})`} fill={color} fillOpacity={amount} stroke={color} strokeWidth={6} strokeLinejoin="round"
+              style={{filter: 'brightness(0.55)'}} />
+            <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill={color} fillOpacity={0.72 * amount} stroke="white" strokeOpacity={amount}
+              strokeWidth={4.5} strokeLinejoin="round" />
+            <path d={d} transform={`translate(0, ${-lift * 0.25})`} fill="url(#gShine)" fillOpacity={amount} stroke="none" />
           </g>;
         })}
         {features.filter((f) => hl.has(f.properties.n)).map((f, k) => {
