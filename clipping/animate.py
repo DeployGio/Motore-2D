@@ -416,7 +416,7 @@ def commons_sound(query: str, out: Path, max_s: float = 2.6) -> Path | None:
                 continue
             # niente registrazioni di pronuncia (Lingua Libre "LL-Q...", una persona che legge la parola) né brani musicali
             tit = pg.get("title", "")
-            if tit.startswith("File:LL-Q") or " by " in tit or "pronunciation" in tit.lower() or re.search(r"\(\d{4}\)", tit):
+            if tit.startswith("File:LL-Q") or " by " in tit or " - " in tit or "pronunciation" in tit.lower() or re.search(r"\(\d{4}\)", tit):
                 continue
             raw = out.with_suffix(".src")
             raw.write_bytes(_wm_get(ii["url"], timeout=60).content)

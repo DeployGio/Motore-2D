@@ -201,7 +201,7 @@ def _cutout(im, bordo: bool = True):
     # CONTROLLO (Gio 19/12, mai immagini tagliate): se il soggetto tocca il bordo in alto o entrambi i lati,
     # nella foto originale era già tagliato -> si scarta e si prova la ricerca successiva
     m = 3
-    if CONTROLLI[0] and bordo and box[1] <= m or (box[0] <= m and box[2] >= cut.width - m):
+    if CONTROLLI[0] and bordo and (box[1] <= m or (box[0] <= m and box[2] >= cut.width - m)):
         print("Controllo: soggetto tagliato dal bordo della foto, cerco un'altra immagine")
         return None
     filled = sum(1 for v in a.getdata() if v > 128) / (cut.width * cut.height)
