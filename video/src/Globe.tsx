@@ -515,7 +515,10 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const ip = geoInterpolate([prev.lon, prev.lat], [cur.lon, cur.lat]);
   const hold = holdOf(i, t);
   const rest = restOf(i, t);
-  const [lon0, lat0] = ip(e);
+  // Gio 20/12: nell'intro il globo non sta fermo, gira piano finché la voce non dice il primo paese
+  const spinIntro = i === 0 && (K || seg.controlli) && t < t0c ? (t0c - t) * 24 : 0;
+  const [lon0a, lat0] = ip(e);
+  const lon0 = lon0a - spinIntro;
   const dist = geoDistance([prev.lon, prev.lat], [cur.lon, cur.lat]) / DEG; // gradi di arco
   // il volo non è una linea dritta: curva un po' a destra o a sinistra (a caso), come un aereo che vira
   const curva = Math.sin(Math.PI * e) * (rnd(i + 200) < 0.5 ? -1 : 1) * Math.min(14, dist * 0.18) * (i === 0 ? 0.5 : 1);
@@ -705,6 +708,11 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </div>;
         })];
       })}
+      {(seg as any).intro && t < (seg as any).intro.t1 + 0.35 ? (() => {  // Gio 20/12: il titolo dell'intro scritto animato sullo schermo
+        const IN = (seg as any).intro as {testo: string; t1: number};
+        const out = Math.max(0, Math.min(1, (t - IN.t1) / 0.35));
+        return <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `scale(${1 + 0.25 * out})`}}><DomandaFinale testo={IN.testo} age={t + 0.45} fps={fps} /></div>;
+      })() : null}
       {DQ && t >= DQ.t ? <DomandaFinale testo={DQ.testo} age={t - DQ.t} fps={fps} /> : null}
       {stops.flatMap((s, j) => (s.timer || []).filter(([a, b]) => t >= a && t <= b + 0.3).map(([a, b, ver], q) =>
         <QuizClock key={`clk${j}-${q}`} a={a} b={b} t={t} fps={fps} color="#22C55E" ver={ver} />))}

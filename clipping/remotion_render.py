@@ -404,6 +404,15 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
             plain.append({"start": seg["start"], "end": seg["end"], "duration": part, "stops": seg.get("stops"), "stage": seg.get("stage"), "spec": seg.get("spec"),
                           "testo": f"[{raw.get('tipo')}] {s['testo']}" if j == 0 else f"[{raw.get('tipo')}]"})
             print(f"Scena {i + 1}.{j + 1}: {raw.get('tipo')} -> {seg['type']} {cred}")
+    # Gio 20/12: titolo dell'intro scritto animato sullo schermo (cartografo/controlli), fino a quando la voce dice il primo paese
+    if (CARTO[0] or CONTROLLI[0]) and segs and segs[0].get("type") == "atlas" and segs[0]["stops"]:
+        a0, s0 = segs[0], segs[0]["stops"][0]
+        testo0 = timed[0].get("testo", "")
+        k0 = testo0.lower().find((s0.get("name") or "~").lower().split()[0]) if s0.get("name") else -1
+        intro = re.sub(r"^(?:e\s+)?(?:il|lo|la|l'|i|gli|le)\s*$", "", testo0[:k0].strip(" .,:!?"), flags=re.I) if k0 > 0 else ""
+        intro = re.sub(r"[\s.,:!?]+(il|lo|la|l'|i|gli|le|in)$", "", intro, flags=re.I).strip(" .,:!?")
+        if intro and s0.get("tv") is not None:
+            a0["intro"] = {"testo": intro, "t1": s0["tv"]}
     # Gio 20/12: domanda finale a tema ("Qual è la tua fiaba preferita?"): scritta animata sullo schermo mentre il
     # mappamondo si allontana nello spazio. Solo se il copione ha "domanda_finale"; parte quando la voce la dice.
     if DOMANDA[0] and segs and segs[-1].get("type") == "atlas" and words:
