@@ -32,7 +32,10 @@ def _save(items: list[dict]) -> None:
     FILE.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-_TOK = {"t": 0.0}
+# 20/12: l'orologio parte quando il modulo viene caricato (inizio del montaggio, il token è stato creato
+# dal workflow pochi minuti prima). Prima partiva alla prima chiamata a gh, che può arrivare solo a fine
+# montaggio: così il rinnovo non scattava mai e il salvataggio falliva con 401.
+_TOK = {"t": __import__("time").time()}
 
 
 def _rinnova_token() -> None:
@@ -41,9 +44,6 @@ def _rinnova_token() -> None:
     import base64, time
     key, repo = os.environ.get("APP_PRIVATE_KEY", ""), os.environ.get("GH_REPO", "")
     if not key or not repo:
-        return
-    if not _TOK["t"]:
-        _TOK["t"] = time.time()  # il token di partenza è appena stato creato dal workflow
         return
     if time.time() - _TOK["t"] < 45 * 60:
         return
