@@ -6,5 +6,4 @@
   https://github.com/Jakeschincariol/youtube-agent-skill (MIT, commit a2feb21).
 - `retention-script-writer`, `retention-playbook`:
   https://github.com/farzankhanx/retention-skills (MIT, commit 7204adc).
-- `idee-giro-del-mondo`: nostra, con i dati del canale Mappamondo.
-- `animazioni-giro-del-mondo`: nostra, catalogo dai video di riferimento mandati da Gio.
+- Le skill dei canali (es. Mappamondo: `video-mappamondo`, `idee-giro-del-mondo`, `animazioni-giro-del-mondo`) stanno nel repo del canale (Gio 20/12: il motore resta senza regole di canale).
