@@ -1,31 +1,5 @@
 [
  {
-  "nome": "storia",
-  "repo": "DeployGio/clipping",
-  "repo_nome": "clipping",
-  "motore": "omini",
-  "notte": false,
-  "nota_pausa": "Gio 19/12: Storia in pausa, niente copioni/idee/studio automatici finché Gio non chiede un video. Per riaccendere togliere notte e nota_pausa.",
-  "studio": {
-   "ricerche": [
-    "mafia storia vera #shorts",
-    "narcos storia vera #shorts",
-    "pablo escobar #shorts",
-    "cosa nostra #shorts",
-    "rapina del secolo #shorts",
-    "colpo milionario storia vera #shorts",
-    "true crime italiano #shorts",
-    "storie criminali vere #shorts",
-    "truffa incredibile storia vera #shorts",
-    "cartel history #shorts",
-    "mafia history #shorts",
-    "famous heist #shorts",
-    "true crime story #shorts",
-    "how they got caught criminal #shorts"
-   ]
-  }
- },
- {
   "nome": "mappamondo",
   "repo": "DeployGio/Mappamondo",
   "repo_nome": "Mappamondo",
