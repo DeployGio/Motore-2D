@@ -516,7 +516,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const hold = holdOf(i, t);
   const rest = restOf(i, t);
   // Gio 20/12: nell'intro il globo non sta fermo, gira piano finché la voce non dice il primo paese
-  const spinIntro = i === 0 && (K || seg.controlli) && t < t0c ? (t0c - t) * 24 : 0;
+  const spinIntro = i === 0 && (K || seg.controlli) && t < t0c ? (t0c - t) * 60 : 0;  // Gio 21/12: gira più veloce (era 24 gradi/s)
   const [lon0a, lat0] = ip(e);
   const lon0 = lon0a - spinIntro;
   const dist = geoDistance([prev.lon, prev.lat], [cur.lon, cur.lat]) / DEG; // gradi di arco
@@ -687,7 +687,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const leave = s === st || !nxt ? 0 : Math.max(0, Math.min(1, (t - (nxt.t0 - LEAD - 0.1)) / 0.3));
         if (s !== st && (leave >= 1 || stops.indexOf(st) < j)) return lines;
         if (DQ && t >= DQ.t + 0.6) return lines;  // domanda finale: le immagini lasciano il posto alla scritta
-        const big = K ? 760 : C ? (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
+        const big = K ? (nIt <= 1 ? 760 : nIt === 2 ? 540 : nIt === 3 ? 440 : 380) : C ?  // Gio 21/12: più elementi insieme = più piccoli, tutti interi
+          (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
         const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
         const ex = Easing.in(Easing.cubic)(leave);
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
