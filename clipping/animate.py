@@ -445,15 +445,15 @@ def ai_image(query: str, stile: str = "", seed: int = 1, check: str = "") -> tup
     import time
     for attempt in range(5):
         try:
-            # il servizio gratuito accetta una richiesta ogni ~15 s: si aspetta il turno (prima: 9 disegni su 13 rifiutati con 402)
-            wait = _AI_LAST[0] + 16 - time.time()
+            # il servizio gratuito rifiuta (402) le richieste ravvicinate: con 16 s ogni disegno prendeva 2 rifiuti (+75 s), con 32 s si evitano
+            wait = _AI_LAST[0] + 32 - time.time()
             if wait > 0:
                 time.sleep(wait)
             _AI_LAST[0] = time.time()
             r = requests.get(url, timeout=150)
             if r.status_code in (402, 429, 503):
                 print(f"AI '{query}': risposta {r.status_code}, aspetto e riprovo")
-                time.sleep(25 * (attempt + 1))
+                time.sleep(20 * (attempt + 1))
                 continue
             if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                 pic = Image.open(io.BytesIO(r.content)).convert("RGB")

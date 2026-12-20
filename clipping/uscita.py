@@ -32,7 +32,43 @@ def _save(items: list[dict]) -> None:
     FILE.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+_TOK = {"t": 0.0}
+
+
+def _rinnova_token() -> None:
+    """20/12: il token della GitHub App dura 1 ora; un montaggio con i disegni AI può durare di più.
+    Se il workflow passa APP_PRIVATE_KEY, dopo 45 minuti se ne crea uno nuovo per il repo del canale (GH_REPO)."""
+    import base64, time
+    key, repo = os.environ.get("APP_PRIVATE_KEY", ""), os.environ.get("GH_REPO", "")
+    if not key or not repo:
+        return
+    if not _TOK["t"]:
+        _TOK["t"] = time.time()  # il token di partenza è appena stato creato dal workflow
+        return
+    if time.time() - _TOK["t"] < 45 * 60:
+        return
+    try:
+        import requests
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+        b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=")
+        now = int(time.time())
+        head = b64(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
+        body = b64(json.dumps({"iat": now - 60, "exp": now + 540, "iss": os.environ.get("APP_ID", "6273695")}).encode())
+        pk = serialization.load_pem_private_key(key.encode(), password=None)
+        jwt = (head + b"." + body + b"." + b64(pk.sign(head + b"." + body, padding.PKCS1v15(), hashes.SHA256()))).decode()
+        h = {"Authorization": f"Bearer {jwt}", "Accept": "application/vnd.github+json"}
+        inst = requests.get(f"https://api.github.com/repos/{repo}/installation", headers=h, timeout=30).json()["id"]
+        tok = requests.post(f"https://api.github.com/app/installations/{inst}/access_tokens", headers=h, timeout=30).json()["token"]
+        os.environ["GH_TOKEN"] = tok
+        _TOK["t"] = time.time()
+        print("Token del repo del canale rinnovato")
+    except Exception as e:
+        print(f"Rinnovo del token non riuscito: {e}")
+
+
 def _gh(*args: str) -> subprocess.CompletedProcess:
+    _rinnova_token()
     return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=600, env=os.environ.copy())
 
 
