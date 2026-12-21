@@ -706,17 +706,26 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         if (DQ && t >= DQ.t + 0.6) return lines;  // domanda finale: le immagini lasciano il posto alla scritta
         const big = K ? (nIt <= 1 ? 760 : nIt === 2 ? 540 : nIt === 3 ? 440 : 380) : C ?  // Gio 21/12: più elementi insieme = più piccoli, tutti interi
           (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
-        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
+        let lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
+        // Gio 21/12 (regia, elementi con "dove"): ogni adesivo sta vicino al suo posto vero (spillo tratteggiato),
+        // senza sovrapporsi agli altri; la camera intanto va da un elemento all'altro (focusOf)
+        const dv = FL && !UNO && !K && !C && s.items.slice(0, nIt).filter((x) => x.dove).length >= 2 && s.items.slice(0, nIt).every((x) => !x.dove || visible(x.dove));
+        const pts = dv ? s.items.slice(0, nIt).map((x) => (x.dove ? proj(x.dove) as [number, number] : [ax, ay] as [number, number])) : [];
+        if (dv) {
+          const mx = pts.reduce((m, p) => m + p[0], 0) / pts.length, my = pts.reduce((m, p) => m + p[1], 0) / pts.length;
+          lay = layoutNoOverlap(pts.map(([x, y]) => [x - mx, y - my] as [number, number]), big, mx, my - big * 0.75, seg.stile || 'cerchio', SAFE_N);
+        }
+        const spilli = dv ? [<svg key={`dv${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+          {s.items.slice(0, nIt).map((x, q) => t >= x.t && x.dove ? <g key={q} opacity={Math.min(1, (t - x.t) / 0.25) * (1 - Math.min(1, leave * 3))}>
+            <line x1={pts[q][0]} y1={pts[q][1]} x2={lay.pos[q][0]} y2={lay.pos[q][1] + lay.size * 0.5} stroke="white" strokeWidth={5} strokeDasharray="12 9" strokeLinecap="round" />
+            <circle cx={pts[q][0]} cy={pts[q][1]} r={12} fill={color} stroke="white" strokeWidth={5} />
+          </g> : null)}
+        </svg>] : [];
         const ex = Easing.in(Easing.cubic)(leave);
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
-        return [...lines, ...shown.map(([it, qq], q) => {
+        return [...lines, ...spilli, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
-          let [px, py] = lay.pos[q];
-          if (FL && it.dove && s.items.filter((x) => x.dove).length >= 2 && visible(it.dove)) {  // Gio 21/12: l'adesivo sta sul suo posto vero, con uno spillo
-            const [dx, dy] = proj(it.dove) as [number, number];
-            px = Math.max(SAFE_N.x0 + lay.size / 2, Math.min(SAFE_N.x1 - lay.size / 2, dx));
-            py = Math.max(SAFE_N.y0 + lay.size / 2, Math.min(SAFE_N.y1 - lay.size / 2, dy - lay.size * 0.72));
-          }
+          const [px, py] = lay.pos[q];
           // cartografo: dietro al disegno un alone del colore del paese e un'ombra morbida a terra che segue il galleggiare
           const ga = K ? Math.min(1, Math.max(0, (t - it.t) / 0.3)) : 0;
           return <div key={`${j}-${qq}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
