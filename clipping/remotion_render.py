@@ -281,6 +281,7 @@ REGIONI = [False]  # Gio 19/12: montaggio.regioni_delineate -> nelle tappe per r
 NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o falso/quiz l'etichetta gialla esce solo dopo la risposta
 UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
+INSIEME = [False]  # Gio 21/12: copione con "una_alla_volta": false -> nel cartografo gli elementi della tappa si vedono tutti insieme
 CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
 DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
@@ -352,7 +353,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or CARTO[0], "carto": CARTO[0], "controlli": CONTROLLI[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or (CARTO[0] and not INSIEME[0]), "carto": CARTO[0], "controlli": CONTROLLI[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
