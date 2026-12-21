@@ -1,0 +1,6659 @@
+{
+"fonte": "SFX Kit by Wyzowl (https://github.com/wyzowl/sfx-kit), CC0 1.0, via npm @fastmotion/sfx 0.7.0",
+"effetti": {
+"whoosh-fast-hard": {
+"categoria": "whooshes",
+"durata": 0.25,
+"sincro": 0.092,
+"sincro_su": "move-peak",
+"lufs": -17,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A fast, crisp whip of air with a bright edge and a little push behind it.",
+"usa_per": [
+"Whip pans",
+"Fast cuts between scenes",
+"Quick zooms",
+"Energetic social edits"
+],
+"evita_per": [
+"Calm or corporate pieces",
+"Small UI details",
+"On top of speech: use a softer one"
+]
+},
+"whoosh-fast-medium": {
+"categoria": "whooshes",
+"durata": 0.25,
+"sincro": 0.096,
+"sincro_su": "move-peak",
+"lufs": -20.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick, clean swish of air with a defined middle.",
+"usa_per": [
+"Cards flicking in or out",
+"Carousel and tab swipes",
+"Menus and drawers opening",
+"Quick text slides"
+],
+"evita_per": [
+"Very subtle micro-interactions (use soft)",
+"Slow, calm moves"
+]
+},
+"whoosh-fast-soft": {
+"categoria": "whooshes",
+"durata": 0.25,
+"sincro": 0.099,
+"sincro_su": "move-peak",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick, gentle puff of air with a soft edge and no weight.",
+"usa_per": [
+"Small icons or text sliding in",
+"A line of text changing",
+"Tooltips, chips and small UI panels moving",
+"List items arriving one after another (at a lower gain)"
+],
+"evita_per": [
+"Heavy objects",
+"Big scene changes"
+]
+},
+"whoosh-medium-hard": {
+"categoria": "whooshes",
+"durata": 0.55,
+"sincro": 0.201,
+"sincro_su": "move-peak",
+"lufs": -17,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A strong rush of air with a bright crack at its peak and weight behind it.",
+"usa_per": [
+"Big transitions between sections",
+"Objects flying across the frame",
+"Bold title moves",
+"A product spinning into view"
+],
+"evita_per": [
+"Calm or understated films",
+"Small elements",
+"On top of speech: use a softer one"
+]
+},
+"whoosh-medium-medium": {
+"categoria": "whooshes",
+"durata": 0.52,
+"sincro": 0.209,
+"sincro_su": "move-peak",
+"lufs": -20.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A balanced swish of air: a clear rise, a defined peak and a smooth fade.",
+"usa_per": [
+"Standard scene transitions",
+"Cards and screens sliding across",
+"A device moving into frame",
+"Titles moving into place"
+],
+"evita_per": [
+"Tiny UI details",
+"Very slow moves"
+]
+},
+"whoosh-medium-soft": {
+"categoria": "whooshes",
+"durata": 0.54,
+"sincro": 0.229,
+"sincro_su": "move-peak",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A smooth, gentle sweep of air that rises and fades without an edge.",
+"usa_per": [
+"Panels sliding in",
+"Gentle card reveals",
+"Backgrounds shifting",
+"Calm transitions between explainer scenes"
+],
+"evita_per": [
+"Snappy, quick moves",
+"Energetic edits"
+]
+},
+"whoosh-slow-hard": {
+"categoria": "whooshes",
+"durata": 1.02,
+"sincro": 0.403,
+"sincro_su": "move-peak",
+"lufs": -17,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A big, slow rush of air: a deep swell, a bright peak and a long tail.",
+"usa_per": [
+"Large, dramatic moves",
+"A big object passing slowly",
+"Section openers",
+"The move before a logo reveal"
+],
+"evita_per": [
+"Small elements",
+"Calm films"
+]
+},
+"whoosh-slow-medium": {
+"categoria": "whooshes",
+"durata": 1.0,
+"sincro": 0.438,
+"sincro_su": "move-peak",
+"lufs": -20.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A slow, full sweep of air with a gentle swell and a long, settled tail.",
+"usa_per": [
+"Large panels or maps sliding",
+"Slow pans across a scene",
+"Deliberate reveals"
+],
+"evita_per": [
+"Fast cuts",
+"Small UI elements"
+]
+},
+"whoosh-slow-soft": {
+"categoria": "whooshes",
+"durata": 1.05,
+"sincro": 0.452,
+"sincro_su": "move-peak",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A long, soft breath of air drifting past.",
+"usa_per": [
+"Slow camera drifts",
+"Large shapes moving gently",
+"Soft moves between calm scenes"
+],
+"evita_per": [
+"Quick moves",
+"Anything that needs energy"
+]
+},
+"swish-hard": {
+"categoria": "swishes-and-zips",
+"durata": 0.17,
+"sincro": 0.054,
+"sincro_su": "move-peak",
+"lufs": -18,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A fast, sharp swish: a thin rod cutting the air.",
+"usa_per": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"evita_per": [
+"Calm or understated films"
+]
+},
+"swish-medium": {
+"categoria": "swishes-and-zips",
+"durata": 0.2,
+"sincro": 0.076,
+"sincro_su": "move-peak",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick, clean swish through the air, with a little whistle.",
+"usa_per": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"evita_per": [
+"Slow, calm moves (use a whoosh)"
+]
+},
+"swish-soft": {
+"categoria": "swishes-and-zips",
+"durata": 0.22,
+"sincro": 0.085,
+"sincro_su": "move-peak",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A soft, thin swish: something light flicked past.",
+"usa_per": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"evita_per": [
+"Big, heavy moves (use a whoosh)"
+]
+},
+"zip-in-hard": {
+"categoria": "swishes-and-zips",
+"durata": 0.28,
+"sincro": 0.188,
+"sincro_su": "arrival",
+"lufs": -18,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A fast, bright zip that lands with a snap.",
+"usa_per": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"evita_per": [
+"Calm or understated films",
+"Things leaving (use zip out)"
+]
+},
+"zip-in-medium": {
+"categoria": "swishes-and-zips",
+"durata": 0.35,
+"sincro": 0.233,
+"sincro_su": "arrival",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick zip in: rising to a stop.",
+"usa_per": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"evita_per": [
+"Slow, calm moves (use a whoosh)",
+"Things leaving (use zip out)"
+]
+},
+"zip-in-soft": {
+"categoria": "swishes-and-zips",
+"durata": 0.41,
+"sincro": 0.294,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something small zipping gently into place.",
+"usa_per": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"evita_per": [
+"Big, heavy moves (use a whoosh)",
+"Things leaving (use zip out)"
+]
+},
+"zip-out-hard": {
+"categoria": "swishes-and-zips",
+"durata": 0.2,
+"sincro": 0.011,
+"sincro_su": "release",
+"lufs": -18,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A fast, bright zip launched away.",
+"usa_per": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"evita_per": [
+"Calm or understated films",
+"Things arriving (use zip in)"
+]
+},
+"zip-out-medium": {
+"categoria": "swishes-and-zips",
+"durata": 0.26,
+"sincro": 0.023,
+"sincro_su": "release",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick zip out: off it goes, falling away.",
+"usa_per": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"evita_per": [
+"Slow, calm moves (use a whoosh)",
+"Things arriving (use zip in)"
+]
+},
+"zip-out-soft": {
+"categoria": "swishes-and-zips",
+"durata": 0.31,
+"sincro": 0.032,
+"sincro_su": "release",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something zipping softly away.",
+"usa_per": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"evita_per": [
+"Big, heavy moves (use a whoosh)",
+"Things arriving (use zip in)"
+]
+},
+"swipe-fast-firm": {
+"categoria": "swipes",
+"durata": 0.2,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick, definite swipe: a fingertip pressed and flicked across glass.",
+"usa_per": [
+"Swiping between screens or photos",
+"Dismissing a card or notification",
+"Flicking through a carousel"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+]
+},
+"swipe-fast-soft": {
+"categoria": "swipes",
+"durata": 0.21,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A light, quick flick of a fingertip across a screen.",
+"usa_per": [
+"Swiping between screens or photos",
+"Dismissing a card or notification",
+"Flicking through a carousel"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+]
+},
+"swipe-medium-firm": {
+"categoria": "swipes",
+"durata": 0.28,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A clear swipe across glass, with a crisp touch.",
+"usa_per": [
+"Swiping a card across in an app demo",
+"Moving between tabs or pages",
+"Swipe-to-unlock and swipe-to-confirm"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+]
+},
+"swipe-medium-soft": {
+"categoria": "swipes",
+"durata": 0.29,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A soft fingertip swipe across a screen.",
+"usa_per": [
+"Swiping a card across in an app demo",
+"Moving between tabs or pages",
+"Swipe-to-unlock and swipe-to-confirm"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+]
+},
+"swipe-slow-firm": {
+"categoria": "swipes",
+"durata": 0.41,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24.5,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A slow, pressed drag across glass.",
+"usa_per": [
+"Dragging an item to a new place",
+"Scrubbing a slider or timeline",
+"Slow pans of a map or image under a finger"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+]
+},
+"swipe-slow-soft": {
+"categoria": "swipes",
+"durata": 0.43,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A slow, light drag of a fingertip across a screen.",
+"usa_per": [
+"Dragging an item to a new place",
+"Scrubbing a slider or timeline",
+"Slow pans of a map or image under a finger"
+],
+"evita_per": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+]
+},
+"reverse-whoosh-long-soft": {
+"categoria": "reverse-whooshes",
+"durata": 1.35,
+"sincro": 1.192,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A long soft reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A slow pull before a big moment"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+]
+},
+"reverse-whoosh-long-strong": {
+"categoria": "reverse-whooshes",
+"durata": 1.36,
+"sincro": 1.165,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A long strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A slow pull before a big moment"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+]
+},
+"reverse-whoosh-medium-soft": {
+"categoria": "reverse-whooshes",
+"durata": 0.86,
+"sincro": 0.679,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A soft reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+]
+},
+"reverse-whoosh-medium-strong": {
+"categoria": "reverse-whooshes",
+"durata": 0.84,
+"sincro": 0.682,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+]
+},
+"reverse-whoosh-short-soft": {
+"categoria": "reverse-whooshes",
+"durata": 0.51,
+"sincro": 0.336,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A short soft reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+]
+},
+"reverse-whoosh-short-strong": {
+"categoria": "reverse-whooshes",
+"durata": 0.5,
+"sincro": 0.34,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A short strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"usa_per": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"evita_per": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+]
+},
+"faller-1s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 0.86,
+"sincro": 0.01,
+"sincro_su": "release",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 1-second soft, airy fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+]
+},
+"faller-1s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 0.88,
+"sincro": 0.015,
+"sincro_su": "release",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 1-second strong, bright fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+]
+},
+"faller-2s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 1.83,
+"sincro": 0.011,
+"sincro_su": "release",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 2-second soft, airy fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+]
+},
+"faller-2s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 1.88,
+"sincro": 0.034,
+"sincro_su": "release",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 2-second strong, bright fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+]
+},
+"faller-4s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 3.86,
+"sincro": 0.07,
+"sincro_su": "release",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 4-second soft, airy fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+]
+},
+"faller-4s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 3.87,
+"sincro": 0.01,
+"sincro_su": "release",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 4-second strong, bright fall from its peak, descending and settling.",
+"usa_per": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"evita_per": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+]
+},
+"riser-1s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 1.19,
+"sincro": 0.982,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 1-second soft, airy rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+]
+},
+"riser-1s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 1.22,
+"sincro": 0.984,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 1-second strong, bright rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+]
+},
+"riser-2s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 2.19,
+"sincro": 1.994,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 2-second soft, airy rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+]
+},
+"riser-2s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 2.19,
+"sincro": 1.978,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 2-second strong, bright rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+]
+},
+"riser-4s-soft": {
+"categoria": "risers-and-fallers",
+"durata": 4.18,
+"sincro": 3.945,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 4-second soft, airy rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A long build under a title sequence"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+]
+},
+"riser-4s-strong": {
+"categoria": "risers-and-fallers",
+"durata": 4.19,
+"sincro": 3.977,
+"sincro_su": "arrival",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A 4-second strong, bright rise that builds to its peak at the end.",
+"usa_per": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A long build under a title sequence"
+],
+"evita_per": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+]
+},
+"move-bounce": {
+"categoria": "bounce-spin-zoom",
+"durata": 0.93,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A rubber ball bouncing to rest: bonk, bonk, bonk-bonk-bonk.",
+"usa_per": [
+"Elements bouncing into place",
+"Playful, springy animation",
+"A ball, a dot or a character bouncing"
+],
+"evita_per": [
+"Serious or corporate scenes"
+]
+},
+"move-spin": {
+"categoria": "bounce-spin-zoom",
+"durata": 1.14,
+"sincro": 0.007,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something spinning fast, whirring up and winding down.",
+"usa_per": [
+"A logo, icon or wheel spinning",
+"Loading and refreshing",
+"A coin or a globe turning"
+],
+"evita_per": [
+"Small, subtle moves (use a soft whoosh)"
+]
+},
+"move-spring": {
+"categoria": "bounce-spin-zoom",
+"durata": 0.9,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A coiled spring flicked: a wobbling boing.",
+"usa_per": [
+"Something springing up or popping out",
+"Playful, cartoon moments",
+"A jack-in-the-box reveal"
+],
+"evita_per": [
+"Serious or corporate scenes"
+]
+},
+"move-zoom-in": {
+"categoria": "bounce-spin-zoom",
+"durata": 0.57,
+"sincro": 0.489,
+"sincro_su": "arrival",
+"lufs": -22,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Zooming in: air rushing nearer and rising to the moment it arrives.",
+"usa_per": [
+"Zooming into a detail or a screen",
+"Pushing in on a scene",
+"Focusing on one thing"
+],
+"evita_per": [
+"Small, subtle moves (use a soft whoosh)"
+]
+},
+"move-zoom-out": {
+"categoria": "bounce-spin-zoom",
+"durata": 0.55,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -22,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Zooming out: air falling away as it recedes.",
+"usa_per": [
+"Zooming out to the bigger picture",
+"Pulling back from a scene",
+"Revealing the whole"
+],
+"evita_per": [
+"Small, subtle moves (use a soft whoosh)"
+]
+},
+"impact-deep-firm": {
+"categoria": "impacts",
+"durata": 1.15,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A deep, booming knock: a big object landing on a wooden stage.",
+"usa_per": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Natural, everyday landings"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Small elements"
+]
+},
+"impact-deep-hard": {
+"categoria": "impacts",
+"durata": 1.21,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A deep, hard hit: a crisp crack over a heavy, rumbling low end.",
+"usa_per": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Crisp, confident landings"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Small elements",
+"Calm, softly spoken films"
+]
+},
+"impact-deep-soft": {
+"categoria": "impacts",
+"durata": 1.28,
+"sincro": 0.045,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A deep, bass-heavy thud: something big landing on something soft.",
+"usa_per": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Gentle, friendly landings"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Small elements",
+"Moments that need a crisp edge"
+]
+},
+"impact-heavy-firm": {
+"categoria": "impacts",
+"durata": 0.3,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A deep, weighty knock: a heavy object landing on a wooden floor.",
+"usa_per": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Natural, everyday landings"
+],
+"evita_per": [
+"Small elements"
+]
+},
+"impact-heavy-hard": {
+"categoria": "impacts",
+"durata": 0.3,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A big, solid hit: crisp on top and deep underneath.",
+"usa_per": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Crisp, confident landings"
+],
+"evita_per": [
+"Small elements",
+"Calm, softly spoken films"
+]
+},
+"impact-heavy-soft": {
+"categoria": "impacts",
+"durata": 0.32,
+"sincro": 0.018,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A heavy, muffled thump: weight landing on something soft.",
+"usa_per": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Gentle, friendly landings"
+],
+"evita_per": [
+"Small elements",
+"Moments that need a crisp edge"
+]
+},
+"impact-light-firm": {
+"categoria": "impacts",
+"durata": 0.1,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A light wooden tap: a small object set down on a table.",
+"usa_per": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Natural, everyday landings"
+],
+"evita_per": [
+"Big, heavy moves"
+]
+},
+"impact-light-hard": {
+"categoria": "impacts",
+"durata": 0.09,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A light, crisp tick: a small, hard object landing on stone.",
+"usa_per": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Crisp, confident landings"
+],
+"evita_per": [
+"Big, heavy moves",
+"Calm, softly spoken films"
+]
+},
+"impact-light-soft": {
+"categoria": "impacts",
+"durata": 0.17,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A light, muffled landing: something small dropping onto a cushion.",
+"usa_per": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Gentle, friendly landings"
+],
+"evita_per": [
+"Big, heavy moves",
+"Moments that need a crisp edge"
+]
+},
+"impact-medium-firm": {
+"categoria": "impacts",
+"durata": 0.17,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A solid knock: a medium-sized object landing on wood.",
+"usa_per": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Natural, everyday landings"
+],
+"evita_per": [
+"Tiny details"
+]
+},
+"impact-medium-hard": {
+"categoria": "impacts",
+"durata": 0.16,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A crisp, solid hit with a short, bright edge.",
+"usa_per": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Crisp, confident landings"
+],
+"evita_per": [
+"Tiny details",
+"Calm, softly spoken films"
+]
+},
+"impact-medium-soft": {
+"categoria": "impacts",
+"durata": 0.21,
+"sincro": 0.013,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.92,
+1.1
+],
+"cosa": "A soft, padded thud: something landing on fabric.",
+"usa_per": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Gentle, friendly landings"
+],
+"evita_per": [
+"Tiny details",
+"Moments that need a crisp edge"
+]
+},
+"cinematic-drum-big": {
+"categoria": "cinematic-hits",
+"durata": 2.18,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A giant drum struck hard: the crack of the stick and a big, deep boom.",
+"usa_per": [
+"Title slams and trailer beats",
+"A logo or product landing with force",
+"Dramatic reveals",
+"Big moments: a title, a reveal, a turning point"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-drum-massive": {
+"categoria": "cinematic-hits",
+"durata": 3.33,
+"sincro": 0.034,
+"sincro_su": "instant",
+"lufs": -17.5,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A colossal drum hit: a crack, then a huge boom sinking into a vast hall.",
+"usa_per": [
+"Title slams and trailer beats",
+"A logo or product landing with force",
+"Dramatic reveals",
+"The biggest moments: a climax or a final reveal"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-metal-big": {
+"categoria": "cinematic-hits",
+"durata": 2.12,
+"sincro": 0.03,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A big metal hit: a deep clang of steel ringing on.",
+"usa_per": [
+"Industrial, engineering and tech reveals",
+"A heavy, hard statement",
+"Strength, machines and steel",
+"Big moments: a title, a reveal, a turning point"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-metal-massive": {
+"categoria": "cinematic-hits",
+"durata": 3.22,
+"sincro": 0.015,
+"sincro_su": "instant",
+"lufs": -17.5,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A massive metal hit: a great steel beam struck, its clang ringing into a vast hall.",
+"usa_per": [
+"Industrial, engineering and tech reveals",
+"A heavy, hard statement",
+"Strength, machines and steel",
+"The biggest moments: a climax or a final reveal"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-slam-big": {
+"categoria": "cinematic-hits",
+"durata": 2.23,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A big slam: a heavy wooden door crashing shut in a hall.",
+"usa_per": [
+"A door closing on a scene, or an ending",
+"Something final: done, locked, decided",
+"A hard cut to black",
+"Big moments: a title, a reveal, a turning point"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-slam-massive": {
+"categoria": "cinematic-hits",
+"durata": 3.14,
+"sincro": 0.084,
+"sincro_su": "instant",
+"lufs": -17.5,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A massive slam: a huge door crashing shut, its frame rattling, the hall booming.",
+"usa_per": [
+"A door closing on a scene, or an ending",
+"Something final: done, locked, decided",
+"A hard cut to black",
+"The biggest moments: a climax or a final reveal"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-thunder-big": {
+"categoria": "cinematic-hits",
+"durata": 3.81,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A thunderclap: a sharp crack and a rolling rumble.",
+"usa_per": [
+"A shock or a big turn in the story",
+"A dramatic warning or reveal",
+"Power, scale and storms",
+"Big moments: a title, a reveal, a turning point"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"cinematic-thunder-massive": {
+"categoria": "cinematic-hits",
+"durata": 4.94,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -17.5,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A massive thunderclap overhead: a crack tearing into a long, deep roll.",
+"usa_per": [
+"A shock or a big turn in the story",
+"A dramatic warning or reveal",
+"Power, scale and storms",
+"The biggest moments: a climax or a final reveal"
+],
+"evita_per": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+]
+},
+"bass-808-long": {
+"categoria": "booms-and-bass",
+"durata": 2.55,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+1,
+1
+],
+"cosa": "A long 808-style bass that slides down to F at the end.",
+"usa_per": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-808-medium": {
+"categoria": "booms-and-bass",
+"durata": 1.47,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+1,
+1
+],
+"cosa": "An 808-style bass that rings on: a tuned bass kick on C.",
+"usa_per": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-808-short": {
+"categoria": "booms-and-bass",
+"durata": 0.68,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -19,
+"velocita": [
+1,
+1
+],
+"cosa": "A short, punchy 808-style bass: a tuned bass kick on C.",
+"usa_per": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-rumble-long": {
+"categoria": "booms-and-bass",
+"durata": 4.68,
+"sincro": 0.052,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A long, deep rumble: a quake building and settling.",
+"usa_per": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-rumble-medium": {
+"categoria": "booms-and-bass",
+"durata": 2.81,
+"sincro": 0.017,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A low rumble of about three seconds: distant thunder, the ground shaking.",
+"usa_per": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-rumble-short": {
+"categoria": "booms-and-bass",
+"durata": 1.53,
+"sincro": 0.003,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick low rumble, rolling in and away.",
+"usa_per": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-sub-drop-long": {
+"categoria": "booms-and-bass",
+"durata": 3.91,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A long sub drop of about four seconds, sinking slowly away.",
+"usa_per": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-sub-drop-medium": {
+"categoria": "booms-and-bass",
+"durata": 2.15,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A sub drop of about two seconds: deep and falling, felt more than heard.",
+"usa_per": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"bass-sub-drop-short": {
+"categoria": "booms-and-bass",
+"durata": 1.18,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A short sub drop: a deep tone dropping away, about a second.",
+"usa_per": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"boom-drop-medium": {
+"categoria": "booms-and-bass",
+"durata": 3.44,
+"sincro": 0.052,
+"sincro_su": "instant",
+"lufs": -24.5,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A deep drop: a boom sinking, with a low roll under it.",
+"usa_per": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"boom-drop-soft": {
+"categoria": "booms-and-bass",
+"durata": 2.9,
+"sincro": 0.019,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A soft boom that sinks away.",
+"usa_per": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"boom-drop-strong": {
+"categoria": "booms-and-bass",
+"durata": 4.29,
+"sincro": 0.095,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A huge, sinking drop with a rolling rumble: the biggest moment.",
+"usa_per": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI",
+"Calm or understated films"
+]
+},
+"boom-hit-medium": {
+"categoria": "booms-and-bass",
+"durata": 1.3,
+"sincro": 0.038,
+"sincro_su": "instant",
+"lufs": -24.5,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A deep, rounded boom with a warm hall.",
+"usa_per": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"boom-hit-soft": {
+"categoria": "booms-and-bass",
+"durata": 1.02,
+"sincro": 0.031,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A soft, deep boom: a big drum struck gently in a hall.",
+"usa_per": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+]
+},
+"boom-hit-strong": {
+"categoria": "booms-and-bass",
+"durata": 1.69,
+"sincro": 0.047,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A big, deep boom that fills the room.",
+"usa_per": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"evita_per": [
+"On top of speech: its low end masks it",
+"Small elements and UI",
+"Calm or understated films"
+]
+},
+"pop-large-bubble": {
+"categoria": "pops",
+"durata": 0.21,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A deep, round bubble bloop.",
+"usa_per": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Big shapes and panels"
+],
+"evita_per": [
+"Serious or corporate moments",
+"Tiny details"
+]
+},
+"pop-large-in": {
+"categoria": "pops",
+"durata": 0.11,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A full, round pop with a little puff of air.",
+"usa_per": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Big shapes and panels"
+],
+"evita_per": [
+"Things leaving the screen (use pop out)",
+"Tiny details"
+]
+},
+"pop-large-out": {
+"categoria": "pops",
+"durata": 0.11,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A low, soft pop that sinks away.",
+"usa_per": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Big shapes and panels"
+],
+"evita_per": [
+"Things arriving (use pop in)",
+"Tiny details"
+]
+},
+"pop-medium-bubble": {
+"categoria": "pops",
+"durata": 0.13,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A clean bubble plip with a small one after it.",
+"usa_per": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Cards, buttons and labels"
+],
+"evita_per": [
+"Serious or corporate moments"
+]
+},
+"pop-medium-in": {
+"categoria": "pops",
+"durata": 0.06,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A round, friendly pop that lifts into place.",
+"usa_per": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Cards, buttons and labels"
+],
+"evita_per": [
+"Things leaving the screen (use pop out)"
+]
+},
+"pop-medium-out": {
+"categoria": "pops",
+"durata": 0.07,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A soft pop that falls away as something disappears.",
+"usa_per": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Cards, buttons and labels"
+],
+"evita_per": [
+"Things arriving (use pop in)"
+]
+},
+"pop-small-bubble": {
+"categoria": "pops",
+"durata": 0.08,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A tiny water-bubble blip, light and quick.",
+"usa_per": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Small elements: dots, icons, badges"
+],
+"evita_per": [
+"Serious or corporate moments",
+"Big shapes"
+]
+},
+"pop-small-in": {
+"categoria": "pops",
+"durata": 0.04,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A tiny, bright pop that lifts as it appears.",
+"usa_per": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Small elements: dots, icons, badges"
+],
+"evita_per": [
+"Things leaving the screen (use pop out)",
+"Big shapes"
+]
+},
+"pop-small-out": {
+"categoria": "pops",
+"durata": 0.05,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.25
+],
+"cosa": "A tiny, soft pop that drops away.",
+"usa_per": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Small elements: dots, icons, badges"
+],
+"evita_per": [
+"Things arriving (use pop in)",
+"Big shapes"
+]
+},
+"appear-burst": {
+"categoria": "appear-and-vanish",
+"durata": 1.0,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something bursting apart: a pop, a thump and pieces scattering.",
+"usa_per": [
+"A bubble or shape bursting",
+"Breaking free, breaking through",
+"An explosion of ideas or confetti"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"appear-dissolve": {
+"categoria": "appear-and-vanish",
+"durata": 1.15,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something dissolving into fine particles that drift away.",
+"usa_per": [
+"An element dissolving or breaking into particles",
+"Problems or data fading away",
+"Soft exits"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"appear-flip-quick": {
+"categoria": "appear-and-vanish",
+"durata": 0.18,
+"sincro": 0.155,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A card flipping over quickly, landing with a light tap.",
+"usa_per": [
+"A card flipping to reveal its back",
+"Tiles turning over",
+"Quick reveals"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"appear-flip-slow": {
+"categoria": "appear-and-vanish",
+"durata": 0.44,
+"sincro": 0.407,
+"sincro_su": "arrival",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A panel turning over slowly, landing softly.",
+"usa_per": [
+"A big panel or page turning over",
+"Before and after reveals",
+"Considered reveals"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"appear-materialise": {
+"categoria": "appear-and-vanish",
+"durata": 1.21,
+"sincro": 0.026,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Something materialising: particles gathering in and settling.",
+"usa_per": [
+"An element appearing out of particles",
+"A product or idea taking shape",
+"Soft, magical entrances"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"appear-poof": {
+"categoria": "appear-and-vanish",
+"durata": 0.62,
+"sincro": 0.026,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A poof: something vanishing in a puff of smoke, a few glints as it clears.",
+"usa_per": [
+"Something vanishing, magically",
+"An icon or problem disappearing",
+"A quick change of scene"
+],
+"evita_per": [
+"Things that simply slide or fade (a whoosh suits those)"
+]
+},
+"transform-deflate": {
+"categoria": "shape-changes",
+"durata": 0.89,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Air going out of a balloon, its note falling, the neck fluttering.",
+"usa_per": [
+"A shape or balloon going flat",
+"Deflated hopes, a let-down",
+"Something losing air or value"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-empty": {
+"categoria": "shape-changes",
+"durata": 0.95,
+"sincro": 0.003,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Water draining away with a gurgle.",
+"usa_per": [
+"Something running out or draining",
+"Losing resources or time",
+"Emptying a container"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-fill": {
+"categoria": "shape-changes",
+"durata": 1.22,
+"sincro": 0.003,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Water filling a glass, its note rising as it fills.",
+"usa_per": [
+"A container or bar filling up",
+"Progress, capacity, a goal filling",
+"Pouring a drink"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-grow": {
+"categoria": "shape-changes",
+"durata": 0.69,
+"sincro": 0.003,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Something growing: a swell of air rising, with a stretching creak.",
+"usa_per": [
+"A shape, icon or chart growing",
+"Growth, progress, scaling up",
+"A plant or an idea growing"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-inflate": {
+"categoria": "shape-changes",
+"durata": 0.89,
+"sincro": 0.001,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "A balloon inflating: air rushing in, its note rising.",
+"usa_per": [
+"A shape or balloon growing",
+"Prices or numbers inflating",
+"Something pumping up"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-morph": {
+"categoria": "shape-changes",
+"durata": 0.8,
+"sincro": 0.002,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "A soft, liquid morph: a shape reshaping itself.",
+"usa_per": [
+"A shape morphing into another",
+"Icons transforming",
+"Liquid, playful transitions"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-shrink": {
+"categoria": "shape-changes",
+"durata": 0.6,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Something shrinking: air falling away, tucking in at the end.",
+"usa_per": [
+"A shape or icon shrinking away",
+"Reducing costs, size or effort",
+"Something tucking into a smaller space"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"transform-stretch": {
+"categoria": "shape-changes",
+"durata": 0.6,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.8,
+1.25
+],
+"cosa": "Rubber stretching, squeaking higher as it tightens.",
+"usa_per": [
+"A shape stretching or pulling",
+"Elastic, bouncy animation",
+"Stretching a budget or a resource"
+],
+"evita_per": [
+"Hard, mechanical movements (use whooshes or impacts)"
+]
+},
+"click-button-firm": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm, bright button click with a little snap.",
+"usa_per": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-button-medium": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A clean, crisp button click.",
+"usa_per": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-button-soft": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A gentle, soft press of a small button.",
+"usa_per": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-clap-firm": {
+"categoria": "interface",
+"durata": 0.15,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A sharp, bright hand clap.",
+"usa_per": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-clap-medium": {
+"categoria": "interface",
+"durata": 0.17,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -24.5,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A single hand clap.",
+"usa_per": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-clap-soft": {
+"categoria": "interface",
+"durata": 0.18,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft, cupped hand clap.",
+"usa_per": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-clip-firm": {
+"categoria": "interface",
+"durata": 0.06,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm metal clip snapping shut with a ring.",
+"usa_per": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-clip-medium": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A spring clip snapping shut on paper.",
+"usa_per": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-clip-soft": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A small clip closing gently on paper.",
+"usa_per": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-hover-firm": {
+"categoria": "interface",
+"durata": 0.01,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -28,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A small, crisp tick: a hover that wants to be noticed.",
+"usa_per": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)",
+"Clicks and presses (use button, tap or mouse)"
+]
+},
+"click-hover-medium": {
+"categoria": "interface",
+"durata": 0.01,
+"sincro": 0.008,
+"sincro_su": "instant",
+"lufs": -30,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A tiny, light tick for a hover or a highlight moving.",
+"usa_per": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)",
+"Clicks and presses (use button, tap or mouse)"
+]
+},
+"click-hover-soft": {
+"categoria": "interface",
+"durata": 0.01,
+"sincro": 0.007,
+"sincro_su": "instant",
+"lufs": -32,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "The faintest tick: a cursor gliding over something.",
+"usa_per": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"evita_per": [
+"Moments that need to be noticed over music",
+"Clicks and presses (use button, tap or mouse)"
+]
+},
+"click-latch-firm": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm latch: a sharp, definite click with a metal tick.",
+"usa_per": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-latch-medium": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A push button catching: the spring, then a crisp click home.",
+"usa_per": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-latch-soft": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft push button latching, like a pen clicking.",
+"usa_per": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-mouse-firm": {
+"categoria": "interface",
+"durata": 0.09,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm, crisp mouse click with a clear release.",
+"usa_per": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)",
+"Touchscreen taps (use tap)"
+]
+},
+"click-mouse-medium": {
+"categoria": "interface",
+"durata": 0.09,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A natural mouse click: the press and its release.",
+"usa_per": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)",
+"Touchscreen taps (use tap)"
+]
+},
+"click-mouse-soft": {
+"categoria": "interface",
+"durata": 0.1,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A quiet mouse click, down and up.",
+"usa_per": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"evita_per": [
+"Moments that need to be noticed over music",
+"Touchscreen taps (use tap)"
+]
+},
+"click-rocker-firm": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm rocker switch: a solid, chunky clunk, like a power switch.",
+"usa_per": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-rocker-medium": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A rocker switch: it tips over and lands with a chunky clunk.",
+"usa_per": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-rocker-soft": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft rocker switch: a tip and a gentle clunk.",
+"usa_per": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-snap-firm": {
+"categoria": "interface",
+"durata": 0.12,
+"sincro": 0.015,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A sharp, bright finger snap.",
+"usa_per": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-snap-medium": {
+"categoria": "interface",
+"durata": 0.13,
+"sincro": 0.015,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A clean finger snap.",
+"usa_per": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-snap-soft": {
+"categoria": "interface",
+"durata": 0.15,
+"sincro": 0.015,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft finger snap.",
+"usa_per": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-tap-firm": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm, definite tap with a crisp tick.",
+"usa_per": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)",
+"Mouse clicks (use mouse)"
+]
+},
+"click-tap-medium": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A clear tap on a screen, with a faint glassy tick.",
+"usa_per": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)",
+"Mouse clicks (use mouse)"
+]
+},
+"click-tap-soft": {
+"categoria": "interface",
+"durata": 0.02,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft fingertip tap on glass.",
+"usa_per": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"evita_per": [
+"Moments that need to be noticed over music",
+"Mouse clicks (use mouse)"
+]
+},
+"click-toggle-firm": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.031,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm, definite switch: a crisp tick and snap.",
+"usa_per": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-toggle-medium": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.031,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A neat toggle: tick, then a clear snap into place.",
+"usa_per": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-toggle-off-firm": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.035,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm switch off: a crisp tick and a low, solid snap.",
+"usa_per": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-toggle-off-medium": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.035,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A switch flipping off: tick, then a lower, duller snap.",
+"usa_per": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-toggle-off-soft": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.04,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft switch flipping off: a tick falling into a dull snap.",
+"usa_per": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-toggle-on-firm": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.025,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A firm switch on: a crisp tick and a bright, definite snap.",
+"usa_per": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"evita_per": [
+"Rapid repeated clicks (use soft or medium)"
+]
+},
+"click-toggle-on-medium": {
+"categoria": "interface",
+"durata": 0.03,
+"sincro": 0.025,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A switch flipping on: tick, then a bright snap above it.",
+"usa_per": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"evita_per": [
+"Very quiet, delicate moments (use soft)"
+]
+},
+"click-toggle-on-soft": {
+"categoria": "interface",
+"durata": 0.04,
+"sincro": 0.03,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft switch flipping on: a light tick rising into a snap.",
+"usa_per": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"click-toggle-soft": {
+"categoria": "interface",
+"durata": 0.05,
+"sincro": 0.037,
+"sincro_su": "instant",
+"lufs": -29,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft switch flip: a light tick, then a gentle snap.",
+"usa_per": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"evita_per": [
+"Moments that need to be noticed over music"
+]
+},
+"keyboard-letter-firm": {
+"categoria": "keyboard",
+"durata": 0.08,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A firm, crisp keypress.",
+"usa_per": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+]
+},
+"keyboard-letter-medium": {
+"categoria": "keyboard",
+"durata": 0.08,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27.5,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A natural keypress: the key going down and coming back up.",
+"usa_per": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-letter-soft": {
+"categoria": "keyboard",
+"durata": 0.09,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -30,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A soft keypress and its quiet release.",
+"usa_per": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-return-firm": {
+"categoria": "keyboard",
+"durata": 0.09,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A firm, decisive Return: send, submit, done.",
+"usa_per": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+]
+},
+"keyboard-return-medium": {
+"categoria": "keyboard",
+"durata": 0.1,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27.5,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A Return key press: a fuller knock with a hint of rattle.",
+"usa_per": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-return-soft": {
+"categoria": "keyboard",
+"durata": 0.11,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -30,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A soft press of the Return key, a little fuller than a letter.",
+"usa_per": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-space-firm": {
+"categoria": "keyboard",
+"durata": 0.12,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A firm space bar: a deeper knock and a clear release.",
+"usa_per": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+]
+},
+"keyboard-space-medium": {
+"categoria": "keyboard",
+"durata": 0.1,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -27.5,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A space bar press with a hint of stabiliser rattle.",
+"usa_per": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-space-soft": {
+"categoria": "keyboard",
+"durata": 0.12,
+"sincro": 0.009,
+"sincro_su": "instant",
+"lufs": -30,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A soft space bar press, a little lower and wider than a key.",
+"usa_per": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"evita_per": [
+"Long runs of typing (use a typing run)"
+]
+},
+"keyboard-typing-quick-long": {
+"categoria": "keyboard",
+"durata": 3.15,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "Quick typing for a full line of text.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 3.1 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"keyboard-typing-quick-medium": {
+"categoria": "keyboard",
+"durata": 1.66,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "Quick, fluent typing, about a short phrase.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 1.6 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"keyboard-typing-quick-short": {
+"categoria": "keyboard",
+"durata": 0.73,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A quick burst of typing: a word or two.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 0.75 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"keyboard-typing-steady-long": {
+"categoria": "keyboard",
+"durata": 3.08,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "Steady typing for a full line of text.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 3.1 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"keyboard-typing-steady-medium": {
+"categoria": "keyboard",
+"durata": 1.53,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "Steady typing, about a short phrase.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 1.6 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"keyboard-typing-steady-short": {
+"categoria": "keyboard",
+"durata": 0.79,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A short burst of steady typing: a word or two.",
+"usa_per": [
+"Text being typed into a field or document",
+"Typing that lasts about 0.75 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"evita_per": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+]
+},
+"writing-chalk-draw": {
+"categoria": "writing-and-drawing",
+"durata": 1.01,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Chalk on a blackboard, drawing a few long strokes.",
+"usa_per": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-chalk-tick": {
+"categoria": "writing-and-drawing",
+"durata": 0.24,
+"sincro": 0.165,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Chalk on a blackboard, ticking a box.",
+"usa_per": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-chalk-write": {
+"categoria": "writing-and-drawing",
+"durata": 1.37,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Chalk on a blackboard, writing a word or two.",
+"usa_per": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-eraser": {
+"categoria": "writing-and-drawing",
+"durata": 0.76,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A rubber eraser rubbing out pencil on paper.",
+"usa_per": [
+"Mistakes being rubbed out",
+"Changing a plan or a sketch"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-highlighter": {
+"categoria": "writing-and-drawing",
+"durata": 0.38,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A highlighter swept across a line of text.",
+"usa_per": [
+"Highlighting a key line or number",
+"Marking what matters"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-marker-draw": {
+"categoria": "writing-and-drawing",
+"durata": 1.06,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A marker on a whiteboard, drawing a few long strokes.",
+"usa_per": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-marker-tick": {
+"categoria": "writing-and-drawing",
+"durata": 0.24,
+"sincro": 0.15,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A marker on a whiteboard, ticking a box.",
+"usa_per": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-marker-write": {
+"categoria": "writing-and-drawing",
+"durata": 1.34,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A marker on a whiteboard, writing a word or two.",
+"usa_per": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pen-draw": {
+"categoria": "writing-and-drawing",
+"durata": 1.27,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pen on paper, drawing a few long strokes.",
+"usa_per": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pen-tick": {
+"categoria": "writing-and-drawing",
+"durata": 0.24,
+"sincro": 0.155,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pen on paper, ticking a box.",
+"usa_per": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pen-write": {
+"categoria": "writing-and-drawing",
+"durata": 1.33,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pen on paper, writing a word or two.",
+"usa_per": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pencil-draw": {
+"categoria": "writing-and-drawing",
+"durata": 1.45,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -26,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pencil on paper, drawing a few long strokes.",
+"usa_per": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pencil-tick": {
+"categoria": "writing-and-drawing",
+"durata": 0.24,
+"sincro": 0.157,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pencil on paper, ticking a box.",
+"usa_per": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-pencil-write": {
+"categoria": "writing-and-drawing",
+"durata": 1.19,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -26,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A pencil on paper, writing a word or two.",
+"usa_per": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-scribble": {
+"categoria": "writing-and-drawing",
+"durata": 1.0,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick, busy pencil scribble.",
+"usa_per": [
+"Scribbling out a mistake",
+"Busy brainstorming"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"writing-wipe": {
+"categoria": "writing-and-drawing",
+"durata": 0.74,
+"sincro": 0.001,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A whiteboard eraser wiping the board clean.",
+"usa_per": [
+"Clearing a whiteboard between scenes",
+"A fresh start"
+],
+"evita_per": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+]
+},
+"phone-keypad": {
+"categoria": "phone",
+"durata": 1.12,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+1,
+1
+],
+"cosa": "Six keys dialled, each with its keypad tone.",
+"usa_per": [
+"Dialling a number",
+"Calling support or sales",
+"Entering a code"
+],
+"evita_per": [
+"On top of speech: its tones sit in the voice's range"
+]
+},
+"phone-ring-classic": {
+"categoria": "phone",
+"durata": 2.91,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A classic telephone ring: bells rattling, twice.",
+"usa_per": [
+"A call in a classic or retro scene",
+"Phones ringing off the hook: demand",
+"Old ways of doing things"
+],
+"evita_per": [
+"On top of speech: its tones sit in the voice's range"
+]
+},
+"phone-ring-modern": {
+"categoria": "phone",
+"durata": 2.08,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A modern ringtone: a short kalimba figure, played twice.",
+"usa_per": [
+"An incoming call on a smartphone",
+"Customers calling, sales and support",
+"Answering, connecting"
+],
+"evita_per": [
+"On top of speech: its tones sit in the voice's range"
+]
+},
+"phone-vibrate-hand": {
+"categoria": "phone",
+"durata": 0.34,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A phone buzzing once in the hand.",
+"usa_per": [
+"A quick alert on a phone in hand",
+"Haptic feedback in an app demo",
+"A reminder"
+],
+"evita_per": [
+"Scenes with no phone in them: a buzz reads as a phone"
+]
+},
+"phone-vibrate-table": {
+"categoria": "phone",
+"durata": 1.12,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.92,
+1.08
+],
+"cosa": "A phone vibrating on a table, twice: a buzzing rattle.",
+"usa_per": [
+"A message or call arriving on a phone",
+"Notifications piling up",
+"A phone on a desk in a scene"
+],
+"evita_per": [
+"Scenes with no phone in them: a buzz reads as a phone"
+]
+},
+"mechanical-latch-heavy": {
+"categoria": "mechanical",
+"durata": 0.19,
+"sincro": 0.078,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A door latch catching: a slide and a solid click home.",
+"usa_per": [
+"A door, lid or panel closing",
+"Something clicking securely into place",
+"Locking a card or module in"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-latch-light": {
+"categoria": "mechanical",
+"durata": 0.11,
+"sincro": 0.052,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A small latch clicking shut, like a cabinet door.",
+"usa_per": [
+"A door, lid or panel closing",
+"Something clicking securely into place",
+"Locking a card or module in"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"mechanical-lock-heavy": {
+"categoria": "mechanical",
+"durata": 0.46,
+"sincro": 0.331,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A deadbolt locking: pins turning, then a heavy clunk.",
+"usa_per": [
+"Security and privacy moments: data locked, account secured",
+"Unlocking a feature",
+"A padlock icon closing"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-lock-light": {
+"categoria": "mechanical",
+"durata": 0.29,
+"sincro": 0.21,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A small lock turning: pin clicks and a light bolt.",
+"usa_per": [
+"Security and privacy moments: data locked, account secured",
+"Unlocking a feature",
+"A padlock icon closing"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"mechanical-ratchet-heavy": {
+"categoria": "mechanical",
+"durata": 0.53,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A heavier ratchet, slower and deeper clicks.",
+"usa_per": [
+"A dial or knob being turned",
+"Values stepping up or down",
+"Tightening or adjusting something"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-ratchet-light": {
+"categoria": "mechanical",
+"durata": 0.4,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A small dial or ratchet turning, quick clicks.",
+"usa_per": [
+"A dial or knob being turned",
+"Values stepping up or down",
+"Tightening or adjusting something"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"mechanical-shutter-heavy": {
+"categoria": "mechanical",
+"durata": 0.18,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A camera's mirror and shutter: a fuller, slower ka-chunk.",
+"usa_per": [
+"A screenshot or photo being taken",
+"Capturing a moment, snapshot transitions",
+"Camera icons"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-shutter-light": {
+"categoria": "mechanical",
+"durata": 0.11,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A compact camera shutter: a quick ka-chik.",
+"usa_per": [
+"A screenshot or photo being taken",
+"Capturing a moment, snapshot transitions",
+"Camera icons"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"mechanical-slider-heavy": {
+"categoria": "mechanical",
+"durata": 0.73,
+"sincro": 0.615,
+"sincro_su": "arrival",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A wooden drawer sliding shut.",
+"usa_per": [
+"A drawer or panel sliding shut",
+"A slider control moving to its end",
+"Sliding a tray or card into place"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-slider-light": {
+"categoria": "mechanical",
+"durata": 0.44,
+"sincro": 0.424,
+"sincro_su": "arrival",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A small slider gliding to its stop.",
+"usa_per": [
+"A drawer or panel sliding shut",
+"A slider control moving to its end",
+"Sliding a tray or card into place"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"mechanical-switch-heavy": {
+"categoria": "mechanical",
+"durata": 0.1,
+"sincro": 0.021,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A heavy switch thrown: a deep, solid clack.",
+"usa_per": [
+"A setting switched on",
+"Lights or power coming on",
+"A physical-feeling toggle"
+],
+"evita_per": [
+"Small, delicate UI (use light)"
+]
+},
+"mechanical-switch-light": {
+"categoria": "mechanical",
+"durata": 0.03,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A light switch flicked: a crisp snap.",
+"usa_per": [
+"A setting switched on",
+"Lights or power coming on",
+"A physical-feeling toggle"
+],
+"evita_per": [
+"Big, heavy objects (use heavy)"
+]
+},
+"foley-card-slide": {
+"categoria": "foley",
+"durata": 0.36,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A card slid across a table: a smooth little zip.",
+"usa_per": [
+"Cards dealt or placed",
+"Business or credit cards",
+"Tickets and labels",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-card-touch": {
+"categoria": "foley",
+"durata": 0.05,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A stiff card set down: a short, crisp tack.",
+"usa_per": [
+"Cards dealt or placed",
+"Business or credit cards",
+"Tickets and labels",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)"
+]
+},
+"foley-fabric-slide": {
+"categoria": "foley",
+"durata": 0.44,
+"sincro": 0.006,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A cloth swish, soft and airy.",
+"usa_per": [
+"Clothing, bags and soft products",
+"Gentle, human touches",
+"Covers lifting",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-fabric-touch": {
+"categoria": "foley",
+"durata": 0.27,
+"sincro": 0.022,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A soft pat and rustle of fabric.",
+"usa_per": [
+"Clothing, bags and soft products",
+"Gentle, human touches",
+"Covers lifting",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)"
+]
+},
+"foley-glass-slide": {
+"categoria": "foley",
+"durata": 0.65,
+"sincro": 0.002,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Glass gliding on a surface, faintly singing.",
+"usa_per": [
+"Glasses and bottles",
+"Glass screens and panels",
+"A toast or a clink of success",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-glass-touch": {
+"categoria": "foley",
+"durata": 0.47,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A glass clink that rings out.",
+"usa_per": [
+"Glasses and bottles",
+"Glass screens and panels",
+"A toast or a clink of success",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)",
+"Rapid repeats: it rings"
+]
+},
+"foley-paper-slide": {
+"categoria": "foley",
+"durata": 0.49,
+"sincro": 0.006,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Paper sliding across a desk: a soft, dry hiss.",
+"usa_per": [
+"Documents, letters and invoices appearing",
+"Pages turning or notes being handled",
+"Paperwork and forms",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-paper-touch": {
+"categoria": "foley",
+"durata": 0.31,
+"sincro": 0.022,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A sheet of paper handled: a quick crinkle and rustle.",
+"usa_per": [
+"Documents, letters and invoices appearing",
+"Pages turning or notes being handled",
+"Paperwork and forms",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)"
+]
+},
+"foley-plastic-slide": {
+"categoria": "foley",
+"durata": 0.41,
+"sincro": 0.006,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Plastic sliding: a bright, light scrape.",
+"usa_per": [
+"Plastic products and packaging",
+"Devices and cases",
+"Containers opening or being set down",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-plastic-touch": {
+"categoria": "foley",
+"durata": 0.08,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A hollow tap on plastic.",
+"usa_per": [
+"Plastic products and packaging",
+"Devices and cases",
+"Containers opening or being set down",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)"
+]
+},
+"foley-wood-slide": {
+"categoria": "foley",
+"durata": 0.58,
+"sincro": 0.01,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Wood sliding on wood: a grainy rub.",
+"usa_per": [
+"Wooden objects and furniture",
+"Knocking on a surface",
+"Natural, crafted products",
+"Something sliding into or across the frame"
+],
+"evita_per": [
+"Single taps (use touch)"
+]
+},
+"foley-wood-touch": {
+"categoria": "foley",
+"durata": 0.13,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A knuckle knock on wood.",
+"usa_per": [
+"Wooden objects and furniture",
+"Knocking on a surface",
+"Natural, crafted products",
+"Something being touched, tapped or set down"
+],
+"evita_per": [
+"Long movements (use slide)"
+]
+},
+"props-book-close": {
+"categoria": "everyday-props",
+"durata": 0.2,
+"sincro": 0.052,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A book closing: a puff of air and a thud of its cover.",
+"usa_per": [
+"Closing a chapter or a case",
+"Finished: done reading or learning",
+"Education and books"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-box-open": {
+"categoria": "everyday-props",
+"durata": 0.69,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A cardboard box opening: two flaps scraping and thumping open.",
+"usa_per": [
+"Unboxing a product",
+"A delivery arriving",
+"Opening something new"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-doorbell": {
+"categoria": "everyday-props",
+"durata": 1.71,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A doorbell: two chime bars, ding and dong.",
+"usa_per": [
+"Someone at the door: a visitor, a delivery",
+"Opportunity knocking",
+"Home and deliveries"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-drip": {
+"categoria": "everyday-props",
+"durata": 1.42,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "Water dripping into a basin: plink, plink.",
+"usa_per": [
+"A leak, a drip, waste",
+"Water, plumbing and saving water",
+"Time passing slowly"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-page-turn": {
+"categoria": "everyday-props",
+"durata": 0.54,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -26,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A page turning: lifted at the corner, swung over and falling flat.",
+"usa_per": [
+"Turning to the next page or chapter",
+"Reports, documents and guides",
+"Moving on to the next step"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-scissors": {
+"categoria": "everyday-props",
+"durata": 0.19,
+"sincro": 0.158,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "Scissors sliding and snipping through paper.",
+"usa_per": [
+"Cutting costs, prices or red tape",
+"Cutting something out or to size",
+"Crafts and making"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-shop-bell": {
+"categoria": "everyday-props",
+"durata": 1.42,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A shop door bell: a small brass bell jingling on its spring.",
+"usa_per": [
+"A customer walking into a shop",
+"Retail, small businesses and cafés",
+"A new arrival"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-splash": {
+"categoria": "everyday-props",
+"durata": 0.67,
+"sincro": 0.013,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "Something dropping into water: a plop, a splash and drops falling back.",
+"usa_per": [
+"Something dropping into water",
+"Diving in, taking the plunge",
+"Drinks, water and cleaning"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-tape": {
+"categoria": "everyday-props",
+"durata": 0.61,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "Sticky tape peeled off its roll in a quick, rising rip.",
+"usa_per": [
+"Packing and sealing a parcel",
+"Fixing or sticking something together",
+"Shipping and e-commerce"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"props-zip": {
+"categoria": "everyday-props",
+"durata": 0.61,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.15
+],
+"cosa": "A zip pulled: its teeth clicking by, faster and faster.",
+"usa_per": [
+"Packing a bag, zipping up",
+"Closing or securing something",
+"Travel and clothing"
+],
+"evita_per": [
+"Abstract ideas better shown with a UI or motion sound"
+]
+},
+"notification-alert-clear": {
+"categoria": "notifications",
+"durata": 0.66,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A bright double ding: an alert.",
+"usa_per": [
+"A new alert or warning",
+"A badge or banner calling attention",
+"Reminders"
+],
+"evita_per": [
+"Calm, reassuring moments",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-alert-soft": {
+"categoria": "notifications",
+"durata": 0.46,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A warm double note: something needs a look.",
+"usa_per": [
+"A new alert or warning",
+"A badge or banner calling attention",
+"Reminders"
+],
+"evita_per": [
+"Calm, reassuring moments",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-attention-clear": {
+"categoria": "notifications",
+"durata": 0.55,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A single ringing chime.",
+"usa_per": [
+"Asking the viewer to look",
+"A gentle prompt or tip",
+"Knocking: someone's here, something new"
+],
+"evita_per": [
+"Under busy music: it's gentle",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-attention-soft": {
+"categoria": "notifications",
+"durata": 0.33,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A knock-knock on wood.",
+"usa_per": [
+"Asking the viewer to look",
+"A gentle prompt or tip",
+"Knocking: someone's here, something new"
+],
+"evita_per": [
+"Under busy music: it's gentle",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-error-clear": {
+"categoria": "notifications",
+"durata": 0.91,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A clear, falling two-note chime: an error, without alarm.",
+"usa_per": [
+"A failed action or a wrong input",
+"A cross or warning icon",
+"Something that needs fixing"
+],
+"evita_per": [
+"Positive moments",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-error-soft": {
+"categoria": "notifications",
+"durata": 0.57,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A soft, falling two-note marimba: something's not right, gently.",
+"usa_per": [
+"A failed action or a wrong input",
+"A cross or warning icon",
+"Something that needs fixing"
+],
+"evita_per": [
+"Positive moments",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-failure-deflate": {
+"categoria": "notifications",
+"durata": 0.54,
+"sincro": 0.002,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "Air whistling down, like a balloon letting go: a playful fail.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-fall": {
+"categoria": "notifications",
+"durata": 1.32,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "Two bells falling a minor third: not quite.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-knock": {
+"categoria": "notifications",
+"durata": 0.32,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "Two wooden knocks, the second lower: nope.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-low": {
+"categoria": "notifications",
+"durata": 0.7,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A single low, soft note: a quiet no.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-minor": {
+"categoria": "notifications",
+"durata": 0.75,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A soft marimba chord falling in a minor key: a gentle letdown.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-pluck": {
+"categoria": "notifications",
+"durata": 0.32,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A muted pluck falling a fourth: a dud.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-thud": {
+"categoria": "notifications",
+"durata": 0.98,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A dull, low bonk: that didn't work.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-failure-wobble": {
+"categoria": "notifications",
+"durata": 0.54,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A kalimba note bending down as it rings: womp.",
+"usa_per": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"evita_per": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+]
+},
+"notification-message-in-clear": {
+"categoria": "notifications",
+"durata": 0.61,
+"sincro": 0.041,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A bubble and a bright ping: a message arrives.",
+"usa_per": [
+"A message or email arriving",
+"A chat bubble appearing",
+"A new notification on a phone"
+],
+"evita_per": [
+"Sending (use message out)",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-message-in-soft": {
+"categoria": "notifications",
+"durata": 0.42,
+"sincro": 0.046,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A little bubble and a warm note: a new message.",
+"usa_per": [
+"A message or email arriving",
+"A chat bubble appearing",
+"A new notification on a phone"
+],
+"evita_per": [
+"Sending (use message out)",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-message-out-clear": {
+"categoria": "notifications",
+"durata": 0.57,
+"sincro": 0.052,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A quick airy send with a bright little ping.",
+"usa_per": [
+"A message or email being sent",
+"Sharing or posting",
+"Something flying off to someone"
+],
+"evita_per": [
+"Receiving (use message in)",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-message-out-soft": {
+"categoria": "notifications",
+"durata": 0.28,
+"sincro": 0.061,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A soft puff of air with a small note: sent.",
+"usa_per": [
+"A message or email being sent",
+"Sharing or posting",
+"Something flying off to someone"
+],
+"evita_per": [
+"Receiving (use message in)",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-success-bubble": {
+"categoria": "notifications",
+"durata": 0.64,
+"sincro": 0.045,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A bubble and two bright notes: a playful success.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-chime": {
+"categoria": "notifications",
+"durata": 0.96,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "Two bells rising a fifth: a clear, bright success.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-clear": {
+"categoria": "notifications",
+"durata": 0.61,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+1,
+1
+],
+"cosa": "A bright, rising three-note chime: success.",
+"usa_per": [
+"A task completed or a form submitted",
+"A tick or checkmark appearing",
+"Goals reached, positive results"
+],
+"evita_per": [
+"Errors or warnings",
+"Quiet, delicate scenes (use soft)"
+]
+},
+"notification-success-ding-ding": {
+"categoria": "notifications",
+"durata": 0.99,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "Two quick bell dings: correct!",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-fanfare": {
+"categoria": "notifications",
+"durata": 0.52,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A little marimba ta-da: two quick chords, resolving.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-flourish": {
+"categoria": "notifications",
+"durata": 0.54,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A fast marimba run up to a high, ringing note: achieved.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-pluck": {
+"categoria": "notifications",
+"durata": 1.16,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A plucked string rising a fourth: a warm, simple yes.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-soft": {
+"categoria": "notifications",
+"durata": 0.53,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A warm, rising three-note marimba arpeggio: done.",
+"usa_per": [
+"A task completed or a form submitted",
+"A tick or checkmark appearing",
+"Goals reached, positive results"
+],
+"evita_per": [
+"Errors or warnings",
+"Moments that must cut through loud music (use clear)"
+]
+},
+"notification-success-sparkle": {
+"categoria": "notifications",
+"durata": 0.63,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A quick kalimba arpeggio up an octave, with a few glints: delight.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"notification-success-warm": {
+"categoria": "notifications",
+"durata": 0.68,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A soft, rolled marimba chord: quietly done.",
+"usa_per": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"evita_per": [
+"Errors and warnings"
+]
+},
+"tone-ding-high": {
+"categoria": "tones",
+"durata": 0.81,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A small bell's clear ding (E, high).",
+"usa_per": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"evita_per": [
+"Errors or warnings"
+]
+},
+"tone-ding-low": {
+"categoria": "tones",
+"durata": 1.14,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A small bell's clear ding (G, low).",
+"usa_per": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"evita_per": [
+"Errors or warnings"
+]
+},
+"tone-ding-mid": {
+"categoria": "tones",
+"durata": 1.06,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A small bell's clear ding (C, middle).",
+"usa_per": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"evita_per": [
+"Errors or warnings"
+]
+},
+"tone-step-1": {
+"categoria": "tones",
+"durata": 0.51,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+1,
+1
+],
+"cosa": "Step 1 of 5: a soft marimba note (C), each one higher.",
+"usa_per": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"evita_per": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+]
+},
+"tone-step-2": {
+"categoria": "tones",
+"durata": 0.45,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+1,
+1
+],
+"cosa": "Step 2 of 5: a soft marimba note (E), each one higher.",
+"usa_per": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"evita_per": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+]
+},
+"tone-step-3": {
+"categoria": "tones",
+"durata": 0.4,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+1,
+1
+],
+"cosa": "Step 3 of 5: a soft marimba note (G), each one higher.",
+"usa_per": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"evita_per": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+]
+},
+"tone-step-4": {
+"categoria": "tones",
+"durata": 0.37,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+1,
+1
+],
+"cosa": "Step 4 of 5: a soft marimba note (A), each one higher.",
+"usa_per": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"evita_per": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+]
+},
+"tone-step-5": {
+"categoria": "tones",
+"durata": 0.35,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+1,
+1
+],
+"cosa": "Step 5 of 5: a soft marimba note (C), each one higher.",
+"usa_per": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"evita_per": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+]
+},
+"shimmer-long-bright": {
+"categoria": "shimmers",
+"durata": 2.07,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A long shimmer: a bright cloud of glassy glints.",
+"usa_per": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"evita_per": [
+"Negative or serious moments",
+"Fast edits"
+]
+},
+"shimmer-long-soft": {
+"categoria": "shimmers",
+"durata": 1.92,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+1,
+1
+],
+"cosa": "A long shimmer: a few soft, glassy glints that ring out gently.",
+"usa_per": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"evita_per": [
+"Negative or serious moments",
+"Fast edits"
+]
+},
+"shimmer-long-sparkle": {
+"categoria": "shimmers",
+"durata": 1.85,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A long shimmer: a dense, tinkling sparkle, high and light.",
+"usa_per": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"evita_per": [
+"Negative or serious moments",
+"Fast edits"
+]
+},
+"shimmer-medium-bright": {
+"categoria": "shimmers",
+"durata": 1.11,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A shimmer: a bright cloud of glassy glints.",
+"usa_per": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"shimmer-medium-soft": {
+"categoria": "shimmers",
+"durata": 1.13,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+1,
+1
+],
+"cosa": "A shimmer: a few soft, glassy glints that ring out gently.",
+"usa_per": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"shimmer-medium-sparkle": {
+"categoria": "shimmers",
+"durata": 1.1,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A shimmer: a dense, tinkling sparkle, high and light.",
+"usa_per": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"shimmer-short-bright": {
+"categoria": "shimmers",
+"durata": 0.51,
+"sincro": 0.013,
+"sincro_su": "instant",
+"lufs": -23.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A short shimmer: a bright cloud of glassy glints.",
+"usa_per": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"shimmer-short-soft": {
+"categoria": "shimmers",
+"durata": 0.48,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+1,
+1
+],
+"cosa": "A short shimmer: a few soft, glassy glints that ring out gently.",
+"usa_per": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"shimmer-short-sparkle": {
+"categoria": "shimmers",
+"durata": 0.53,
+"sincro": 0.012,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A short shimmer: a dense, tinkling sparkle, high and light.",
+"usa_per": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"evita_per": [
+"Negative or serious moments"
+]
+},
+"sting-airy-long": {
+"categoria": "logo-stings",
+"durata": 4.65,
+"sincro": 0.861,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "An airy sting: air swelling slowly into a soft bell and glass tones that hang in a big room.",
+"usa_per": [
+"Calm, caring brands: health, wellbeing, finance",
+"Soft, elegant end cards",
+"Reflective or hopeful endings",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-airy-short": {
+"categoria": "logo-stings",
+"durata": 3.14,
+"sincro": 0.148,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "An airy sting: a breath into a soft bell over hanging glass tones.",
+"usa_per": [
+"Calm, caring brands: health, wellbeing, finance",
+"Soft, elegant end cards",
+"Reflective or hopeful endings",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-bold-long": {
+"categoria": "logo-stings",
+"durata": 2.63,
+"sincro": 1.041,
+"sincro_su": "instant",
+"lufs": -20.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A bold sting: air building into a deep drum hit and a struck chord in a big hall.",
+"usa_per": [
+"Energetic, confident brands",
+"Big openings and launch films",
+"A title card that should land hard",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice",
+"Calm, softly spoken films"
+]
+},
+"sting-bold-short": {
+"categoria": "logo-stings",
+"durata": 1.71,
+"sincro": 0.304,
+"sincro_su": "instant",
+"lufs": -20.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A bold sting: a quick pull of air into a deep drum, a knock and a struck chord.",
+"usa_per": [
+"Energetic, confident brands",
+"Big openings and launch films",
+"A title card that should land hard",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice",
+"Calm, softly spoken films"
+]
+},
+"sting-bright-long": {
+"categoria": "logo-stings",
+"durata": 3.21,
+"sincro": 0.919,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A bright sting: glints climbing into a bell chord and a long, glittering shimmer.",
+"usa_per": [
+"Premium or tech brands",
+"A logo or product reveal that should sparkle",
+"Launches and announcements",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-bright-short": {
+"categoria": "logo-stings",
+"durata": 1.53,
+"sincro": 0.139,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A bright sting: glass glints into a bell chord, with a shimmer trailing off.",
+"usa_per": [
+"Premium or tech brands",
+"A logo or product reveal that should sparkle",
+"Launches and announcements",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-minimal-long": {
+"categoria": "logo-stings",
+"durata": 2.22,
+"sincro": 0.797,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A minimal sting: a breath of air into a single bell over a soft low note.",
+"usa_per": [
+"Understated, elegant brands",
+"A quiet end card",
+"Calm films where a big sting would jar",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-minimal-short": {
+"categoria": "logo-stings",
+"durata": 1.26,
+"sincro": 0.1,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+1,
+1
+],
+"cosa": "A minimal sting: two kalimba notes, rising.",
+"usa_per": [
+"Understated, elegant brands",
+"A quiet end card",
+"Calm films where a big sting would jar",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-playful-long": {
+"categoria": "logo-stings",
+"durata": 2.03,
+"sincro": 0.871,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A playful sting: plucked strings bouncing in like a ball, landing on a bright chord with a pop.",
+"usa_per": [
+"Fun, consumer and family brands",
+"Apps, games and playful products",
+"Light-hearted endings",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-playful-short": {
+"categoria": "logo-stings",
+"durata": 1.24,
+"sincro": 0.131,
+"sincro_su": "instant",
+"lufs": -22.5,
+"velocita": [
+1,
+1
+],
+"cosa": "A playful sting: two plucks bounce into a bright pluck chord with a wood block and a bubble.",
+"usa_per": [
+"Fun, consumer and family brands",
+"Apps, games and playful products",
+"Light-hearted endings",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-tech-long": {
+"categoria": "logo-stings",
+"durata": 4.36,
+"sincro": 0.926,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A tech sting: a scan sweeping up through data pips into a clean digital chord and a sparkle.",
+"usa_per": [
+"Software, SaaS and tech brands",
+"Product and feature launches",
+"Data, AI and digital services",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-tech-short": {
+"categoria": "logo-stings",
+"durata": 3.14,
+"sincro": 0.155,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A tech sting: a few data pips and a flick of glitch into a clean digital chord.",
+"usa_per": [
+"Software, SaaS and tech brands",
+"Product and feature launches",
+"Data, AI and digital services",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-warm-long": {
+"categoria": "logo-stings",
+"durata": 2.48,
+"sincro": 0.782,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A warm marimba sting: a gentle run up into a rich chord that rings and settles.",
+"usa_per": [
+"Friendly, human brands",
+"A logo at the end of an explainer",
+"Warm, reassuring endings",
+"A logo that builds in over about a second"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"sting-warm-short": {
+"categoria": "logo-stings",
+"durata": 1.67,
+"sincro": 0.107,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+1,
+1
+],
+"cosa": "A warm marimba sting: a quick roll up into a rich, rounded chord.",
+"usa_per": [
+"Friendly, human brands",
+"A logo at the end of an explainer",
+"Warm, reassuring endings",
+"A logo that appears at once"
+],
+"evita_per": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+]
+},
+"celebration-applause-big": {
+"categoria": "celebration",
+"durata": 4.58,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -22,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A crowd applauding in a hall.",
+"usa_per": [
+"A big achievement or launch",
+"An award, an event, a stage",
+"Celebrating with customers or a community"
+],
+"evita_per": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+]
+},
+"celebration-applause-small": {
+"categoria": "celebration",
+"durata": 2.94,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A few people applauding warmly.",
+"usa_per": [
+"Praise for a person or a team",
+"A small win or a milestone",
+"A presentation or a demo ending"
+],
+"evita_per": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+]
+},
+"celebration-confetti": {
+"categoria": "celebration",
+"durata": 2.05,
+"sincro": 0.166,
+"sincro_su": "instant",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A burst of confetti: a soft puff, then tiny paper flakes falling.",
+"usa_per": [
+"Confetti falling on screen",
+"A success moment lingering",
+"Celebrations and parties"
+],
+"evita_per": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+]
+},
+"celebration-fireworks": {
+"categoria": "celebration",
+"durata": 3.33,
+"sincro": 0.989,
+"sincro_su": "instant",
+"lufs": -20,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A firework: a rocket whistling up, a boom and a crackling shower.",
+"usa_per": [
+"Big launches and grand openings",
+"New year, festivals and records",
+"A grand finale"
+],
+"evita_per": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+]
+},
+"celebration-popper": {
+"categoria": "celebration",
+"durata": 0.95,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -21,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A party popper: a sharp pop and streamers rustling out.",
+"usa_per": [
+"Congratulations, birthdays, anniversaries",
+"A celebration starting",
+"A new feature or milestone unveiled"
+],
+"evita_per": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+]
+},
+"time-alarm": {
+"categoria": "time",
+"durata": 2.31,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -21,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "An alarm clock ringing: a hammer rattling between two bells.",
+"usa_per": [
+"Wake-up calls, reminders",
+"A problem demanding attention",
+"Starting the day"
+],
+"evita_per": [
+"Calm scenes",
+"On top of speech: it's loud and long"
+]
+},
+"time-clock": {
+"categoria": "time",
+"durata": 3.04,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -27,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A clock ticking: tick, tock, once a second.",
+"usa_per": [
+"Time passing, waiting",
+"Saving time, deadlines, schedules",
+"Loop it under a scene"
+],
+"evita_per": [
+"Moments that need no sense of time"
+]
+},
+"time-clock-fast": {
+"categoria": "time",
+"durata": 2.53,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "Fast, urgent ticking: twice a second.",
+"usa_per": [
+"Time running out, urgency",
+"A deadline approaching",
+"Tension before a reveal"
+],
+"evita_per": [
+"Moments that need no sense of time"
+]
+},
+"time-countdown": {
+"categoria": "time",
+"durata": 3.6,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+1,
+1
+],
+"cosa": "A countdown: three beeps a second apart, then a higher beep on go.",
+"usa_per": [
+"3, 2, 1, go: launches and starts",
+"Counting down to a reveal",
+"Races and challenges"
+],
+"evita_per": [
+"Moments that need no sense of time"
+]
+},
+"time-stopwatch": {
+"categoria": "time",
+"durata": 1.63,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A stopwatch: a click to start, fine ticking, a click to stop.",
+"usa_per": [
+"Timing something: speed, records, races",
+"How long something takes",
+"Quick results"
+],
+"evita_per": [
+"Moments that need no sense of time"
+]
+},
+"time-timer": {
+"categoria": "time",
+"durata": 1.1,
+"sincro": 0.139,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.1
+],
+"cosa": "A timer finishing: a click and a bright ting-ting.",
+"usa_per": [
+"Time's up, done, ready",
+"Cooking and processes finishing",
+"A task complete"
+],
+"evita_per": [
+"Moments that need no sense of time"
+]
+},
+"money-card-tap": {
+"categoria": "money",
+"durata": 0.27,
+"sincro": 0.113,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A contactless card tapped on a reader, and its beep.",
+"usa_per": [
+"Paying by card or phone",
+"Checkout and payments",
+"A transaction approved"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-coin-drop": {
+"categoria": "money",
+"durata": 0.68,
+"sincro": 0.01,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A coin dropped on a table: it rings, bounces and rattles flat.",
+"usa_per": [
+"A saving or a small payment",
+"Tips, change, a coin of the realm",
+"One coin landing on a graph or pile"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-coin-spin": {
+"categoria": "money",
+"durata": 2.06,
+"sincro": 1.672,
+"sincro_su": "arrival",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A coin spinning on a table, rattling faster until it lies still.",
+"usa_per": [
+"A decision hanging: a coin toss",
+"Money in motion",
+"Waiting for a result"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-coin-stack": {
+"categoria": "money",
+"durata": 0.86,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Coins set down on a stack, one by one: short, dry chinks.",
+"usa_per": [
+"Savings growing step by step",
+"Counting coins, adding up",
+"A stack chart rising"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-coins-pour": {
+"categoria": "money",
+"durata": 1.12,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -23,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A handful of coins poured onto a pile: a dense, short clatter.",
+"usa_per": [
+"Savings, revenue or rewards piling up",
+"A jackpot or a big win",
+"Money flowing in"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-notes": {
+"categoria": "money",
+"durata": 0.81,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "Banknotes being counted, flicked through one by one.",
+"usa_per": [
+"Counting money, cash payments",
+"Wages, budgets and costs",
+"Saving up"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"money-register": {
+"categoria": "money",
+"durata": 0.91,
+"sincro": 0.093,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.12
+],
+"cosa": "A cash register: a key, the bell's ching and the drawer sliding open.",
+"usa_per": [
+"A sale made, revenue in",
+"Ka-ching: profit, pricing and offers",
+"Shops and retail"
+],
+"evita_per": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+]
+},
+"digital-blip-clear": {
+"categoria": "digital",
+"durata": 0.16,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A clean, bright blip.",
+"usa_per": [
+"Small digital events: a data point, a selection",
+"A cursor or highlight moving between items",
+"Status changes"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+]
+},
+"digital-blip-subtle": {
+"categoria": "digital",
+"durata": 0.14,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft, low digital blip.",
+"usa_per": [
+"Small digital events: a data point, a selection",
+"A cursor or highlight moving between items",
+"Status changes"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+]
+},
+"digital-breach": {
+"categoria": "digital",
+"durata": 0.92,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A security breach: an urgent two-tone alarm, three times.",
+"usa_per": [
+"A security breach or threat detected",
+"A system alert or alarm",
+"Something urgent going wrong"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-corrupt": {
+"categoria": "digital",
+"durata": 0.65,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Data corrupting: a slice of data stuttering, crushed and smeared.",
+"usa_per": [
+"A data error or a corrupted file",
+"A screen or text breaking up",
+"Glitch transitions"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"digital-decrypt": {
+"categoria": "digital",
+"durata": 1.26,
+"sincro": 0.659,
+"sincro_su": "instant",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Decrypted: a scramble slowing and resolving into a clean, rising chime.",
+"usa_per": [
+"Decrypted, unlocked, access granted",
+"A password cracked or a code solved",
+"Data made safe"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-denied": {
+"categoria": "digital",
+"durata": 0.35,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Access denied: two short, low buzzes.",
+"usa_per": [
+"Access denied, a wrong password, a blocked action",
+"A security block or firewall",
+"A rejected payment or login"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-glitch-clear": {
+"categoria": "digital",
+"durata": 0.24,
+"sincro": 0.018,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A crisp little glitch, stepping in pitch.",
+"usa_per": [
+"A digital error or interference",
+"A screen or text glitching",
+"Switching between digital states"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+]
+},
+"digital-glitch-subtle": {
+"categoria": "digital",
+"durata": 0.16,
+"sincro": 0.02,
+"sincro_su": "instant",
+"lufs": -26,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A gentle, clean stutter.",
+"usa_per": [
+"A digital error or interference",
+"A screen or text glitching",
+"Switching between digital states"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+]
+},
+"digital-hacker": {
+"categoria": "digital",
+"durata": 1.57,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Hacker chatter: a terminal pouring out data in tiny ticks and blips.",
+"usa_per": [
+"Hacking, code running, a terminal at work",
+"Data being extracted or analysed",
+"Cyber security scenes"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"digital-interference": {
+"categoria": "digital",
+"durata": 0.87,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Electrical interference: a buzz stuttering on and off with crackle.",
+"usa_per": [
+"A signal being disrupted or hacked",
+"Faulty electronics or a power problem",
+"Tension in a tech scene"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"digital-power-down": {
+"categoria": "digital",
+"durata": 0.88,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A device powering down: a click, then its hum sinking away.",
+"usa_per": [
+"A device or screen switching off",
+"Shutting down, ending a session",
+"Losing power, running out"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-power-up": {
+"categoria": "digital",
+"durata": 1.13,
+"sincro": 0,
+"sincro_su": "instant",
+"lufs": -23,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A device powering up: a click, its hum rising, a ping when it's ready.",
+"usa_per": [
+"A device or screen switching on",
+"A system starting up, going live",
+"Energy, launch, getting going"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-process-clear": {
+"categoria": "digital",
+"durata": 1.1,
+"sincro": 0.071,
+"sincro_su": "action-start",
+"lufs": -22,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "Busy processing: a bright, steady run of pips.",
+"usa_per": [
+"Something loading or computing",
+"Data being processed",
+"AI or automation at work"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+]
+},
+"digital-process-subtle": {
+"categoria": "digital",
+"durata": 1.12,
+"sincro": 0.093,
+"sincro_su": "action-start",
+"lufs": -26,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "Quiet processing: a soft run of tiny pips.",
+"usa_per": [
+"Something loading or computing",
+"Data being processed",
+"AI or automation at work"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+]
+},
+"digital-radio": {
+"categoria": "digital",
+"durata": 1.62,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A radio being tuned: static, whistles sweeping past, snatches of stations.",
+"usa_per": [
+"Searching for a signal, scanning channels",
+"Retro or broadcast moments",
+"Something tuning in to the right answer"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"digital-scan-clear": {
+"categoria": "digital",
+"durata": 0.84,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -22,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A clean scan: a defined tone gliding up, pulsing.",
+"usa_per": [
+"Scanning a document, face or code",
+"A progress sweep or a search",
+"Analysing or reading data"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+]
+},
+"digital-scan-subtle": {
+"categoria": "digital",
+"durata": 0.84,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -26,
+"velocita": [
+0.9,
+1.15
+],
+"cosa": "A soft scan: a gentle tone gliding up with slow pulses.",
+"usa_per": [
+"Scanning a document, face or code",
+"A progress sweep or a search",
+"Analysing or reading data"
+],
+"evita_per": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+]
+},
+"digital-scramble": {
+"categoria": "digital",
+"durata": 0.95,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Scrambling: rapid random pips, like text decoding.",
+"usa_per": [
+"Text or code decoding or scrambling",
+"Passwords and encryption",
+"Data being shuffled"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"digital-signal-drop": {
+"categoria": "digital",
+"durata": 0.79,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A signal failing: a tone stuttering, sagging and cutting out.",
+"usa_per": [
+"A connection lost: a call, a stream, a network",
+"Something switching off or failing",
+"The moment before a cut to black"
+],
+"evita_per": [
+"Calm, natural or friendly scenes"
+]
+},
+"digital-static": {
+"categoria": "digital",
+"durata": 0.65,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -24,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A burst of TV static: bright snow with a faint buzz in it.",
+"usa_per": [
+"A screen fuzzing or switching channel",
+"A glitchy transition between scenes",
+"Lost signal or old technology"
+],
+"evita_per": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+]
+},
+"data-bar-grow": {
+"categoria": "data",
+"durata": 0.35,
+"sincro": 0.328,
+"sincro_su": "arrival",
+"lufs": -23,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A quick upward swish that lands on a tick: a bar growing to its value.",
+"usa_per": [
+"A bar in a chart growing",
+"A level meter rising",
+"A value being set"
+],
+"evita_per": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+]
+},
+"data-chart-reveal": {
+"categoria": "data",
+"durata": 0.83,
+"sincro": 0.007,
+"sincro_su": "action-start",
+"lufs": -23,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A soft swell with a few glints: a chart appearing.",
+"usa_per": [
+"A chart or graph appearing",
+"A dashboard revealing",
+"A set of results arriving"
+],
+"evita_per": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+]
+},
+"data-countup-long": {
+"categoria": "data",
+"durata": 2.22,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A long count-up of about 2.2 seconds.",
+"usa_per": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-countup-medium": {
+"categoria": "data",
+"durata": 1.22,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A count-up of about 1.2 seconds: ticks that speed up and settle.",
+"usa_per": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-countup-short": {
+"categoria": "data",
+"durata": 0.62,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A short count-up: ticks that speed up and settle, about 0.6 seconds.",
+"usa_per": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-decrease-long": {
+"categoria": "data",
+"durata": 2.22,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A long count-down of about 2.2 seconds.",
+"usa_per": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-decrease-medium": {
+"categoria": "data",
+"durata": 1.22,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A count-down of about 1.2 seconds: a value easing down.",
+"usa_per": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-decrease-short": {
+"categoria": "data",
+"durata": 0.62,
+"sincro": 0,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A short count-down: ticks that speed up and settle, falling a little, about 0.6 seconds.",
+"usa_per": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"evita_per": [
+"Counts much longer than the run: use the next length or a count tick per step"
+]
+},
+"data-number-land": {
+"categoria": "data",
+"durata": 0.23,
+"sincro": 0.011,
+"sincro_su": "instant",
+"lufs": -22,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A woody knock with a small, bright ping: a number landing.",
+"usa_per": [
+"The final number of a count-up landing",
+"A key figure appearing",
+"A result confirmed"
+],
+"evita_per": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+]
+},
+"data-progress-long": {
+"categoria": "data",
+"durata": 1.98,
+"sincro": 0.008,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A two-second progress fill.",
+"usa_per": [
+"A progress bar filling",
+"Loading or uploading",
+"A goal being reached"
+],
+"evita_per": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+]
+},
+"data-progress-short": {
+"categoria": "data",
+"durata": 0.99,
+"sincro": 0.007,
+"sincro_su": "action-start",
+"lufs": -25,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A one-second progress fill: rising air with soft ticks filling in.",
+"usa_per": [
+"A progress bar filling",
+"Loading or uploading",
+"A goal being reached"
+],
+"evita_per": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+]
+},
+"data-tick": {
+"categoria": "data",
+"durata": 0.02,
+"sincro": 0.008,
+"sincro_su": "instant",
+"lufs": -28,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "A single soft, woody tick: one step of a number changing.",
+"usa_per": [
+"A number stepping up or down",
+"Each value of a counter (repeat it, a little varied)",
+"Chart points appearing one by one"
+],
+"evita_per": [
+"Long counts (use a count-up run)"
+]
+}
+}
+}

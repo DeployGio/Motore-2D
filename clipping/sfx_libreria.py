@@ -1,0 +1,72 @@
+"""Effetti dell'atlante presi dalla libreria (suoni/), al posto di quelli sintetici di sfx.py.
+Attrezzo spento di default: si accende con montaggio.effetti_sonori: "libreria" nel config del canale.
+I tempi sono quelli di Globe.tsx: il soffio cade nel momento piu veloce del volo, il pop quando la foto esce."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from .config import CODE
+
+sys.path.insert(0, str(CODE / "suoni"))
+import suoni  # noqa: E402
+
+VOLI = ("whoosh-medium-soft", "whoosh-slow-soft", "whoosh-medium-medium")
+ARRIVI = ("impact-light-soft", "impact-medium-soft")
+FORZA = 1.8  # il mix finale abbassa gli effetti a 0.55: cosi i pop stanno ~13 dB sotto la voce, i soffi ~14
+FOTO = ("pop-medium-in", "pop-medium-bubble", "pop-small-in", "pop-large-in")
+
+
+def _volo(st: dict, fluida: bool, centrato: bool) -> tuple[float, float]:
+    """(partenza, durata) del volo verso la tappa: stessi conti di t0cOf e flyOf in Globe.tsx."""
+    d = st["t1"] - st["t0"]
+    if fluida:
+        return st["t0"] - 0.45, min(1.05, max(0.7, d * 0.4))
+    return st["t0"] - 0.18, min(0.95 if centrato else 0.55, d * 0.35)
+
+
+def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = None) -> Path | None:
+    """None se il video non e un atlante: in quel caso restano i suoni di sfx.py."""
+    atlanti = [s for s in segs if s.get("atlas")]
+    if not atlanti or len(atlanti) != len(segs):
+        return None
+    tr = suoni.Traccia(totale)
+    foto = 0
+    for s in atlanti:
+        a, base = s["atlas"], s["start"]
+        for j, st in enumerate(a.get("stops", [])):
+            if j:
+                da, dur = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                tr.metti(VOLI[j % 3], base + da + dur / 2)
+                tr.metti(ARRIVI[j % 2], base + da + dur, db=-2)
+            for tm in st.get("timer", []):  # quiz: orologio, poi la risposta
+                tr.metti("time-clock", base + tm[0], max_s=tm[1] - tm[0])
+                ver = tm[2] if len(tm) > 2 else ""
+                tr.metti("notification-error-clear" if ver == "falso" else "notification-success-clear", base + tm[1])
+            for it in st.get("items", []):
+                t = base + it["t"]
+                tr.metti(FOTO[foto % len(FOTO)], t)
+                foto += 1
+                if it.get("suono"):  # suono a tema scelto dal copione, un attimo dopo il pop
+                    tr.metti(it["suono"], t + 0.12 + suoni.catalogo().get(it["suono"], {}).get("sincro", 0), db=3, max_s=2.0)
+                if it.get("verso"):
+                    v, vsr = sf.read(it["verso"], dtype="float64", always_2d=True)
+                    if vsr == suoni.SR:
+                        i = int((t + 0.15) * vsr)
+                        v = v.mean(axis=1)[: max(0, len(tr.x) - i)] * 0.55
+                        tr.x[i:i + len(v)] += v
+        if a.get("domanda"):  # finale: il globo si allontana e compare la domanda
+            tr.metti("shimmer-medium-soft", base + a["domanda"]["t"])
+    v = None
+    if voce:
+        v, vsr = sf.read(str(voce), dtype="float64", always_2d=True)
+        v = v.mean(axis=1)
+        if vsr != suoni.SR:
+            v = np.interp(np.arange(0, len(v), vsr / suoni.SR), np.arange(len(v)), v)
+    path = out / "sfx.wav"
+    sf.write(str(path), (tr.audio(v) * FORZA).clip(-1, 1).astype(np.float32), suoni.SR)
+    print(f"Effetti dalla libreria: {len(tr.eventi)} suoni, {len(tr.usi)} diversi")
+    return path
