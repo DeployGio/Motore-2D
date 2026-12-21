@@ -55,6 +55,7 @@ Se non è chiaro, si sceglie l'intensità più bassa che rende bene l'idea. Megl
 ## 5. Audio della regia
 
 - Ogni effetto e ogni transizione ha un suono (whoosh, impatto, ding, riser, glitch…), messo al fotogramma esatto.
+- **Quale suono e quale canzone: skill `suoni-video`** (libreria `suoni/`, 320 effetti con il punto di sincronia).
 - **La voce è sempre la più alta.** Gli effetti si abbassano (ducking) quando si parla. Pochi bassi (passa-alto ~150 Hz).
 - Suoni ambiente (passi, folla, vento, pioggia) bassi e continui: il mondo non deve essere muto.
 - Reazioni vocali del personaggio ("What?!", "Nope.") nelle pause della narrazione, se il canale le usa.

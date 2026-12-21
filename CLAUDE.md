@@ -7,3 +7,7 @@ Per la regia dei video (inquadrature, movimenti di camera, effetti, ritmo dei ta
 - regia-video tocca solo la regia: non cambia storia, copione, voci, personaggi, musica, pubblicazione o workflow.
 - Niente iniziative fuori dal compito (nuovi video, regole, file di configurazione) senza richiesta di Gio.
 - Intensità regia: scegliere in base al canale del video (vedi canali.json). retention-playbook e le skill remotion-* restano valide: regia-video aggiunge inquadrature, effetti e controllo prima del render.
+
+## Suoni e canzoni (skill suoni-video)
+Ogni volta che si scrive un copione, si monta o si corregge un video si legge e si applica anche `.claude/skills/suoni-video`:
+dice quale effetto (libreria `suoni/`) e quale canzone usare e a che secondo.

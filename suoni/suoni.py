@@ -88,6 +88,24 @@ class Traccia:
         return np.clip(x, -1, 1)
 
 
+def da_cues(cues: list[dict], durata: float, altri: dict | None = None) -> np.ndarray:
+    """Traccia dagli elenchi [{"t": 3.2, "fx": "pop-medium-in", "g": 0.6, "d": 0.5}] del motore 3D (effetti.json).
+    altri = il dizionario FX dello script (suoni fatti col codice, 48 kHz): quelli partono al tempo t come sempre;
+    i nomi della libreria cadono con il punto di sincronia su t. "d" taglia solo i suoni lunghi della libreria."""
+    tr, altri = Traccia(durata), altri or {}
+    for c in cues:
+        g = float(c.get("g", 1.0))
+        if c["fx"] in altri:
+            x = altri[c["fx"]](c.get("d", 0.5)) * g
+            i = max(0, int(c["t"] * SR))
+            j = min(len(tr.x), i + len(x))
+            if j > i:
+                tr.x[i:j] += x[: j - i]
+        elif g > 0:
+            tr.metti(c["fx"], c["t"], db=20 * np.log10(g), max_s=c.get("d"))
+    return tr.x
+
+
 def cerca(parole: list[str]) -> list[str]:
     ris = []
     for nome, c in catalogo().items():
