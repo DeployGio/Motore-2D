@@ -305,6 +305,11 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             print(f"Adesivo '{el.get('nome')}' non riuscito: {e}")
         if st:
             credits.append(st[1])
+        elif CONTROLLI[0]:
+            # CONTROLLO (Gio 21/12, errore ricorrente): mai un riquadro vuoto col nome al posto della foto.
+            # L'elemento si toglie; chi scrive il copione legge "FOTO MANCANTE" nel log della prova e cambia paese.
+            print(f"CONTROLLO FOTO MANCANTE: '{el.get('nome')}' ({l1.get('nome', '')}) -> elemento tolto, cambia paese nel copione")
+            continue
         wt = _word_time(words, el.get("nome", ""), s["start"], end) or (_word_time(words, el.get("cerca", ""), s["start"], end) if CONTROLLI[0] else None)
         t = wt or first + k * (end - first) / (n + 0.5)
         # CONTROLLO (Gio 19/12, errore ricorrente): un'immagine non esce MAI prima che la voce la nomini.
