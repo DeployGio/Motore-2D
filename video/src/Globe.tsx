@@ -479,16 +479,17 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const C = !!seg.centrato;
   let i = 0;
   const LEAD = 0.18; // Gio 14/12 "più fluido": la camera parte un attimo PRIMA che la voce dica il paese
-  while (i + 1 < stops.length && t >= stops[i + 1].t0 - LEAD) i++;
+  while (i + 1 < stops.length && t >= stops[i + 1].t0 - ((seg as any).fluida ? 0.45 : LEAD)) i++;
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
   const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
   const spanOf = (s: number) => K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
+  const FL = !!(seg as any).fluida;  // Gio 21/12: camera più fluida, voli morbidi e camera FERMA sul paese mentre escono gli elementi
   const tvOf = (j: number) => ((K || seg.controlli) && (stops[j] as any).tv != null ? (stops[j] as any).tv as number : null);
-  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - LEAD : tvOf(0) != null ? Math.max(stops[0].t0, tvOf(0)! - 0.6) : stops[j].t0);
-  const flyOf = (j: number) => (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
+  const t0cOf = (j: number) => (j > 0 ? stops[j].t0 - (FL ? 0.45 : LEAD) : tvOf(0) != null ? Math.max(stops[0].t0, tvOf(0)! - 0.6) : stops[j].t0);
+  const flyOf = (j: number) => FL ? (j === 0 ? Math.min(1.1, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(1.05, Math.max(0.7, (stops[j].t1 - stops[j].t0) * 0.4))) : (j === 0 ? Math.min(C ? 1.3 : 1.0, (stops[j].t1 - stops[j].t0) * 0.4) : Math.min(C ? 0.95 : 0.55, (stops[j].t1 - stops[j].t0) * 0.35)); // transizioni rapide (più calme se centrato)
   const holdOf = (j: number, tt: number) => Math.max(0, tt - t0cOf(j) - flyOf(j));
   // mai ferma: nella pausa sul paese la camera scivola piano (il globo gira) e si avvicina un po'
   // Gio 16/12: "deve sembrare casuale, si deve muovere": ogni video e ogni tappa hanno direzioni diverse
@@ -498,10 +499,10 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const restOf = (j: number, tt: number) => {
     const h = holdOf(j, tt);
     const sp = spanOf(stops[j].cam.span);
-    const d = Math.min(1, h / 0.6) * h * sp * 0.035;
+    const d = FL ? 0 : Math.min(1, h / 0.6) * h * sp * 0.035;  // fluida: niente scivolata, la camera si ferma sul paese
     const a = rnd(j) * 2 * Math.PI;  // direzione della scivolata, diversa a ogni tappa
-    const zin = 0.06 + rnd(j + 50) * 0.1;  // quanto si avvicina, diverso a ogni tappa
-    return {lon: stops[j].cam.lon + d * Math.cos(a), lat: stops[j].cam.lat + d * 0.6 * Math.sin(a), span: sp * (1 - Math.min(zin, h * 0.05))};
+    const zin = FL ? 0.04 : 0.06 + rnd(j + 50) * 0.1;  // quanto si avvicina, diverso a ogni tappa
+    return {lon: stops[j].cam.lon + d * Math.cos(a), lat: stops[j].cam.lat + d * 0.6 * Math.sin(a), span: sp * (1 - Math.min(zin, FL ? Easing.out(Easing.cubic)(Math.min(1, h / 0.8)) * zin : h * 0.05))};
   };
   const cur = {lon: st.cam.lon, lat: st.cam.lat, span: spanOf(st.cam.span)};
   // si parte dal globo intero, che gira piano verso la prima tappa; il volo parte da dove la camera era davvero
@@ -510,7 +511,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const fly = flyOf(i);
   const t0c = t0cOf(i);
   const u = Math.max(0, Math.min(1, (t - t0c) / fly));
-  const e = Easing.inOut(Easing.cubic)(u);
+  const e = FL ? Easing.bezier(0.45, 0, 0.2, 1)(u) : Easing.inOut(Easing.cubic)(u);  // fluida: partenza morbida, arrivo che rallenta piano
   const speed = i > 0 ? Math.sin(Math.PI * u) * (u < 1 ? 1 : 0) : 0; // mosso nel momento più veloce del volo
   const ip = geoInterpolate([prev.lon, prev.lat], [cur.lon, cur.lat]);
   const hold = holdOf(i, t);
@@ -564,7 +565,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       {/* alone dell'atmosfera */}
       <div style={{position: 'absolute', left: W / 2 - R * 1.08, top: cy - R * 1.08, width: R * 2.16, height: R * 2.16, borderRadius: '50%',
         background: 'radial-gradient(circle, rgba(120,190,255,0) 88%, rgba(120,190,255,0.45) 92.5%, rgba(120,190,255,0) 100%)'}} />
-      <div style={{position: 'absolute', inset: 0, filter: speed > 0.35 ? `blur(${(speed - 0.35) * 5}px)` : undefined}}>{tex ? <GlobeRaster tex={tex} lon={lon} lat={lat} R={R} cy={cy} /> : null}</div>
+      <div style={{position: 'absolute', inset: 0, filter: speed > 0.35 && !FL ? `blur(${(speed - 0.35) * 5}px)` : undefined}}>{tex ? <GlobeRaster tex={tex} lon={lon} lat={lat} R={R} cy={cy} /> : null}</div>
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <defs>
           <linearGradient id="gShine" x1="0" y1="0" x2="0.4" y2="1">

@@ -234,6 +234,7 @@ def make_one(cfg: dict, slot: int, upload: bool, publish_now: bool = False, at=N
             remotion_render.INSIEME[0] = sc.get("una_alla_volta") is False or bool(ready_path and ready_doc.get("una_alla_volta") is False)
             remotion_render.DOMANDA[0] = str(sc.get("domanda_finale") or (ready_doc.get("domanda_finale") if ready_path else "") or "")
             remotion_render.CONTROLLI[0] = bool(sc.get("controlli") or (ready_doc.get("controlli") if ready_path else False))
+            remotion_render.FLUIDA[0] = bool(sc.get("camera_fluida") or (ready_doc.get("camera_fluida") if ready_path else False))
             remotion_render.CARTO[0] = bool(sc.get("cartografo") or (ready_doc.get("cartografo") if ready_path else False))
             remotion_render.STILE_AI[0] = str(sc.get("stile_immagini") or (ready_doc.get("stile_immagini") if ready_path else "") or "")
             remotion_render.FOTO[0] = str(sc.get("foto") or (ready_doc.get("foto") if ready_path else "") or "")

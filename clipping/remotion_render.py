@@ -282,6 +282,7 @@ NOTA_DOPO = [False]  # Gio 19/12: montaggio.nota_dopo_verdetto -> nel vero o fal
 UNO = [False]  # Gio 19/12: copione "una_alla_volta" -> una sola foto per volta, grande e al centro
 FOTO = [""]  # Gio 19/12: copione "foto": "pixabay" -> prima Pixabay (foto professionali), poi Commons
 INSIEME = [False]  # Gio 21/12: copione con "una_alla_volta": false -> nel cartografo gli elementi della tappa si vedono tutti insieme
+FLUIDA = [False]  # Gio 21/12: copione "camera_fluida" -> voli più lunghi e morbidi, camera ferma sul paese mentre escono gli elementi
 CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome gigante, una immagine grande, sottotitoli parola per parola
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
 DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
@@ -304,6 +305,11 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             print(f"Adesivo '{el.get('nome')}' non riuscito: {e}")
         if st:
             credits.append(st[1])
+        elif CONTROLLI[0]:
+            # CONTROLLO (Gio 21/12, errore ricorrente): mai un riquadro vuoto col nome al posto della foto.
+            # L'elemento si toglie; chi scrive il copione legge "FOTO MANCANTE" nel log della prova e cambia paese.
+            print(f"CONTROLLO FOTO MANCANTE: '{el.get('nome')}' ({l1.get('nome', '')}) -> elemento tolto, cambia paese nel copione")
+            continue
         wt = _word_time(words, el.get("nome", ""), s["start"], end) or (_word_time(words, el.get("cerca", ""), s["start"], end) if CONTROLLI[0] else None)
         t = wt or first + k * (end - first) / (n + 0.5)
         # CONTROLLO (Gio 19/12, errore ricorrente): un'immagine non esce MAI prima che la voce la nomini.
@@ -353,7 +359,7 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 # Gio 15/12: la forma degli adesivi cambia da video a video (il copione può sceglierla con "stile")
                 stile = STILE_VIDEO[0]
                 a = {"type": "atlas", "stops": [], "seed": i + random.randint(0, 50), "start": round(s["start"], 3), "end": round(s["start"], 3),
-                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or (CARTO[0] and not INSIEME[0]), "carto": CARTO[0], "controlli": CONTROLLI[0]}
+                     "stile": stile, "formula": FORMULA[0], "centrato": CENTRATO[0], "uno": UNO[0] or (CARTO[0] and not INSIEME[0]), "carto": CARTO[0], "controlli": CONTROLLI[0], "fluida": FLUIDA[0]}
                 print(f"Stile adesivi: {stile}")
                 segs.append(a)
                 plain.append({"start": a["start"], "end": a["end"], "duration": 0, "testo": f"[atlante] {s['testo']}", "atlas": a})
