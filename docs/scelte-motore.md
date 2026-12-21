@@ -38,3 +38,9 @@ le cose che Mappamondo non ha, e si accendono solo per i canali "omini".
   poi un campo `"regia"` nel copione e un controllo che dà solo avvisi.
 - Interruttore: `regia_testo` nel `config.yaml` del canale: "su_misura" (Storia, canali nuovi), "fisso" (Mappamondo: il motore impara il suo modo e lo tiene), senza riga = spento.
   Non tocca montaggio né validatori: i video degli altri canali restano identici.
+
+## Attrezzo: libreria suoni e musica presente (Gio 21/12, spenti di default)
+- `montaggio.effetti_sonori: "libreria"`: nell'atlante voli, arrivi, foto e domanda finale usano i suoni di `suoni/` (`clipping/sfx_libreria.py`).
+  Elementi del copione: `"suono": "<nome del catalogo>"`. Se la libreria non si carica restano i suoni di `sfx.py`.
+- `montaggio.musica_presente: true`: sotto la voce la musica resta a circa -29 LUFS (con il mix di prima scendeva a -46, cioè non si sentiva).
+- Prova: input `suoni=1` di "Monta i video". Lo usa: nessuno finché il canale non lo accende.

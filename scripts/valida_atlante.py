@@ -15,6 +15,7 @@ import yaml
 ROOT = Path(__import__("os").environ.get("CANALE_DIR") or Path(__file__).resolve().parents[1])  # repo del canale
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # codice del motore
 from clipping import varieta  # noqa: E402
+EFFETTI = json.loads((Path(__file__).resolve().parents[1] / "suoni" / "catalogo.json").read_text(encoding="utf-8"))["effetti"]
 TYPES = {"atlante", "video", "titolo", "mappa", "mappa_immagine", "rotta", "orologio", "contatore", "telegramma", "corona",
          "dipinto", "navi", "fuoco", "bandiera", "linea_tempo", "confronto", "pergamena", "pannello", "dettaglio", "vetrina", "falena", "giro", "statua", "elmo", "schieramento", "ingranaggi", "macchina_analitica", "calendario", "archibugio"}
 VISUAL_KEYS = ["tipo", "righe", "sotto", "cerca", "didascalia", "valore", "luogo1", "luogo2", "ora_da", "ora_a"]
@@ -138,6 +139,9 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
                 if nome.lower() not in noti and not (l1.get("lon") or l1.get("lat")):
                     err.append(f"{where}: atlante, paese sconosciuto '{nome}' (nome italiano di uno stato di oggi) e senza coordinate")
                 els = v.get("elementi") or []
+                for e in els:  # effetti a tema: devono esistere nella libreria del motore
+                    if e.get("suono") and e["suono"] not in EFFETTI:
+                        err.append(f"{where}: suono '{e['suono']}' non esiste (python3 suoni/suoni.py cerca <parola inglese>)")
                 maxe = 5 if str(d.get("formula", "")).upper() == "B" else 4  # formula B (Gio 15/12 sera): fino a 5 cose per paese
                 if not 1 <= len(els) <= maxe:
                     err.append(f"{where}: atlante vuole da 1 a {maxe} 'elementi' ({{nome, cerca}})")
@@ -231,6 +235,10 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
         for i, s in enumerate(sc["scene"][1:-1], 2):
             if rif.match(s["testo"].strip()):
                 warn.append(f"scena {i}: comincia con '{s['testo'].split()[0]}', ma l'ordine dei paesi viene mescolato: ogni tappa deve stare in piedi da sola")
+    if (cfg.get("montaggio") or {}).get("effetti_sonori") == "libreria" and "atlante" in c:
+        n = sum(bool(e.get("suono") or e.get("verso")) for s in sc["scene"] for v in s.get("visuals", []) for e in v.get("elementi") or [])
+        if not 3 <= n <= 7:
+            warn.append(f"{n} suoni a tema ('suono' o 'verso' negli elementi): meglio da 3 a 7 (skill suoni-video)")
     if len(c) < 5 and "atlante" not in c:
         warn.append(f"solo {len(c)} tipi diversi (minimo 5)")
     for a, b in zip(tipi, tipi[1:]):

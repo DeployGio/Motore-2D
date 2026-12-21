@@ -128,12 +128,14 @@ def mix_audio(cfg: dict, voice: Path, out: Path, sfx: Path | None = None, coda: 
     total = sf.info(str(voice)).duration + 0.6 + coda
     music = _pick_music()
     vol = cfg["montaggio"]["volume_musica"]
+    # musica_presente (attrezzo, spento di default): sotto la voce la musica scende piano e resta sentibile, invece di sparire
+    duck = "threshold=0.05:ratio=1.6:attack=40:release=500" if cfg["montaggio"].get("musica_presente") else "threshold=0.015:ratio=12:attack=15:release=350"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice)]
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(music)]
         af = (f"[0:a]aresample=48000,loudnorm=I=-15:TP=-1.5:LRA=7,apad[voice];[voice]asplit=2[vmix][vkey];"
               f"[1:a]aresample=48000,loudnorm=I=-20,volume={vol * 4:.2f},afade=t=in:d=0.8[mus];"
-              f"[mus][vkey]sidechaincompress=threshold=0.015:ratio=12:attack=15:release=350:makeup=1[duck];"
+              f"[mus][vkey]sidechaincompress={duck}:makeup=1[duck];"
               f"[vmix][duck]amix=inputs=2:duration=first:normalize=0,afade=t=out:st={total - 0.6:.2f}:d=0.6[a]")
     else:
         af = "[0:a]aresample=48000,loudnorm=I=-15:TP=-1.5:LRA=7,apad[a]"
