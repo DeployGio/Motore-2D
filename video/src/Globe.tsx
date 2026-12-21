@@ -98,7 +98,7 @@ const STARS = Array.from({length: 160}, (_, i) => {
   return {x: (a - Math.floor(a)) * W, y: (b - Math.floor(b)) * H, r: 1 + ((i * 7) % 3), o: 0.3 + ((i * 13) % 7) / 10};
 });
 
-type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean};
+type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean; dove?: [number, number]};
 type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]};
 
 // Gio 15/12: nei quiz un orologio lascia il tempo di rispondere prima che compaia la risposta
@@ -496,9 +496,25 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   // (numeri pseudo-casuali ma fissi per video, così ogni fotogramma del render è coerente)
   const seed = stops.reduce((a, s2) => a + [...(s2.name || '')].reduce((b, ch) => (b * 31 + ch.charCodeAt(0)) % 9973, 7), 0);
   const rnd = (k: number) => {const x = Math.sin((k + 1) * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x);};
+  // Gio 21/12 (regia, copione con "dove" negli elementi): nei paesi grandi la camera va da un elemento all'altro,
+  // sul punto vero dove si trova, con un carrello morbido che parte un attimo prima che la voce lo nomini
+  const focusOf = (j: number, tt: number) => {
+    const its = (stops[j].items || []).filter((it) => it.dove);
+    if (!FL || its.length < 2) return null;
+    const tg = [{lon: stops[j].cam.lon, lat: stops[j].cam.lat}, ...its.map((it) => ({lon: it.dove![0], lat: it.dove![1]}))];
+    let q = 0;
+    its.forEach((it, n) => { if (tt >= it.t - 0.35) q = n + 1; });
+    const from = tg[Math.max(0, q - 1)], to = tg[q];
+    const k = q === 0 ? 1 : Math.min(1, (tt - (its[q - 1].t - 0.35)) / 0.75);
+    const e = Easing.bezier(0.45, 0, 0.2, 1)(k);
+    return {lon: from.lon + (to.lon - from.lon) * e, lat: from.lat + (to.lat - from.lat) * e, on: q === 0 ? 0 : q === 1 ? e : 1};
+  };
   const restOf = (j: number, tt: number) => {
     const h = holdOf(j, tt);
-    const sp = spanOf(stops[j].cam.span);
+    const sp0 = spanOf(stops[j].cam.span);
+    const fo = focusOf(j, tt);
+    const sp = fo ? sp0 * (1 - 0.38 * fo.on) : sp0;  // sul singolo elemento la camera si avvicina
+    if (fo) return {lon: fo.lon, lat: fo.lat, span: sp * (1 - 0.04 * Easing.out(Easing.cubic)(Math.min(1, h / 0.8)))};
     const d = FL ? 0 : Math.min(1, h / 0.6) * h * sp * 0.035;  // fluida: niente scivolata, la camera si ferma sul paese
     const a = rnd(j) * 2 * Math.PI;  // direzione della scivolata, diversa a ogni tappa
     const zin = FL ? 0.04 : 0.06 + rnd(j + 50) * 0.1;  // quanto si avvicina, diverso a ogni tappa
@@ -695,7 +711,12 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
         return [...lines, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
-          const [px, py] = lay.pos[q];
+          let [px, py] = lay.pos[q];
+          if (FL && it.dove && s.items.filter((x) => x.dove).length >= 2 && visible(it.dove)) {  // Gio 21/12: l'adesivo sta sul suo posto vero, con uno spillo
+            const [dx, dy] = proj(it.dove) as [number, number];
+            px = Math.max(SAFE_N.x0 + lay.size / 2, Math.min(SAFE_N.x1 - lay.size / 2, dx));
+            py = Math.max(SAFE_N.y0 + lay.size / 2, Math.min(SAFE_N.y1 - lay.size / 2, dy - lay.size * 0.72));
+          }
           // cartografo: dietro al disegno un alone del colore del paese e un'ombra morbida a terra che segue il galleggiare
           const ga = K ? Math.min(1, Math.max(0, (t - it.t) / 0.3)) : 0;
           return <div key={`${j}-${qq}`} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - ex,
