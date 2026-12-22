@@ -178,21 +178,39 @@ def _visual(raw: dict, scene: dict, run: Path, name: str, dur: float, seed: int,
     return _title_from(raw, scene), ""
 
 
-_REMBG = [None]
+_REMBG: dict = {}
 TRASPARENTE = [False]  # Gio 22/12: montaggio.foto_trasparenti -> foto sempre scontornate, si provano più foto finché una viene bene
 HD = [False]  # Gio 22/12: montaggio.foto_hd -> foto grandi e nitide, fotogrammi con meno compressione
 PERSONE = [False]  # il video parla di persone (cantanti, sportivi, personaggi): le foto di persone sono giuste
 
 
-def _cutout(im, bordo: bool = True):
-    """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, modello u2net, gratis).
-    Restituisce un'immagine RGBA rifilata, o None se il ritaglio non è venuto bene."""
+def _scontorna(im, modello: str):
+    if _REMBG.get(modello) is None:
+        from rembg import new_session
+        _REMBG[modello] = new_session(modello)
+    from rembg import remove
+    return remove(im.convert("RGB"), session=_REMBG[modello])
+
+
+def _sfumato(cut) -> float:
+    """Quanta parte del soggetto e mezza trasparente (0-1): tanta = il ritaglio ha sbagliato (piatti bianchi, vetro)."""
+    h = cut.getchannel("A").histogram()
+    return sum(h[40:215]) / max(1, sum(h[40:]))
+
+
+def _cutout(im, bordo: bool = True, severo: bool = True):
+    """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, gratis).
+    Restituisce un'immagine RGBA rifilata, o None se il ritaglio non e venuto bene."""
     try:
-        if _REMBG[0] is None:
-            from rembg import new_session
-            _REMBG[0] = new_session("isnet-general-use" if TRASPARENTE[0] else "u2net")  # isnet: bordi più netti
-        from rembg import remove
-        cut = remove(im.convert("RGB"), session=_REMBG[0])
+        if TRASPARENTE[0]:
+            # Gio 22/12: due modelli, si tiene il ritaglio piu netto; se restano veli mezzi trasparenti la foto si scarta
+            cut = min((_scontorna(im, m) for m in ("isnet-general-use", "u2net")), key=_sfumato)
+            if severo and _sfumato(cut) > 0.14:
+                print(f"Controllo: ritaglio sfumato ({_sfumato(cut):.2f}), cerco un'altra immagine")
+                return None
+            cut.putalpha(cut.getchannel("A").point(lambda v: max(0, min(255, (v - 90) * 4))))  # bordi netti, niente aloni
+        else:
+            cut = _scontorna(im, "u2net")
     except Exception as e:
         print(f"Ritaglio non disponibile: {e}")
         return None
@@ -220,16 +238,16 @@ def _trasparente(el: dict, run: Path, name: str) -> tuple[str, str, bool] | None
     intera; se sono tutte tagliate dal bordo, scontorna comunque la migliore. None = nessuna foto scontornabile."""
     prime = []
     for q in [q for q in [el.get("cerca", "")] + list(el.get("alternative", [])) if q]:
-        for im, cred in animate.commons_image(q, max_year=0, check=el.get("nome") or q, persone=PERSONE[0] or bool(el.get("persona")), tutte=True) or []:
+        for im, cred in animate.commons_image(q, max_year=0, check=el.get("cerca") or q, persone=PERSONE[0] or bool(el.get("persona")), tutte=True) or []:  # in inglese CLIP sceglie meglio
             prime.append((im, cred))
-            cut = _cutout(im)
+            cut = _cutout(im, bordo=el.get("bordo", True) is not False)  # copione "bordo": false = va bene anche se tocca il bordo della foto
             if cut is not None:
                 print(f"Ritaglio '{el.get('nome')}': {cred} {cut.size}")
                 return _salva_ritaglio(cut, cred, run, name)
     for im, cred in prime:
-        cut = _cutout(im, bordo=False)
+        cut = _cutout(im, bordo=False, severo=False)
         if cut is not None:
-            print(f"Ritaglio '{el.get('nome')}': {cred} {cut.size}, soggetto che tocca il bordo della foto")
+            print(f"Ritaglio '{el.get('nome')}': {cred} {cut.size}, ripiego: guarda il fotogramma")
             return _salva_ritaglio(cut, cred, run, name)
     return None
 
@@ -577,7 +595,7 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     mont = cfg.get("montaggio") or {}
     HD[0], TRASPARENTE[0] = bool(mont.get("foto_hd")), bool(mont.get("foto_trasparenti"))
-    animate.MIN_W[0] = 1000 if HD[0] else 700
+    animate.MIN_W[0] = 900 if HD[0] else 700
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)
