@@ -98,7 +98,7 @@ const STARS = Array.from({length: 160}, (_, i) => {
   return {x: (a - Math.floor(a)) * W, y: (b - Math.floor(b)) * H, r: 1 + ((i * 7) % 3), o: 0.3 + ((i * 13) % 7) / 10};
 });
 
-type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean};
+type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean; dove?: [number, number]};
 type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]};
 
 // Gio 15/12: nei quiz un orologio lascia il tempo di rispondere prima che compaia la risposta
@@ -496,9 +496,25 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   // (numeri pseudo-casuali ma fissi per video, così ogni fotogramma del render è coerente)
   const seed = stops.reduce((a, s2) => a + [...(s2.name || '')].reduce((b, ch) => (b * 31 + ch.charCodeAt(0)) % 9973, 7), 0);
   const rnd = (k: number) => {const x = Math.sin((k + 1) * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x);};
+  // Gio 21/12 (regia, copione con "dove" negli elementi): nei paesi grandi la camera va da un elemento all'altro,
+  // sul punto vero dove si trova, con un carrello morbido che parte un attimo prima che la voce lo nomini
+  const focusOf = (j: number, tt: number) => {
+    const its = (stops[j].items || []).filter((it) => it.dove);
+    if (!FL || its.length < 2) return null;
+    const tg = [{lon: stops[j].cam.lon, lat: stops[j].cam.lat}, ...its.map((it) => ({lon: it.dove![0], lat: it.dove![1]}))];
+    let q = 0;
+    its.forEach((it, n) => { if (tt >= it.t - 0.35) q = n + 1; });
+    const from = tg[Math.max(0, q - 1)], to = tg[q];
+    const k = q === 0 ? 1 : Math.min(1, (tt - (its[q - 1].t - 0.35)) / 0.75);
+    const e = Easing.bezier(0.45, 0, 0.2, 1)(k);
+    return {lon: from.lon + (to.lon - from.lon) * e, lat: from.lat + (to.lat - from.lat) * e, on: q === 0 ? 0 : q === 1 ? e : 1};
+  };
   const restOf = (j: number, tt: number) => {
     const h = holdOf(j, tt);
-    const sp = spanOf(stops[j].cam.span);
+    const sp0 = spanOf(stops[j].cam.span);
+    const fo = focusOf(j, tt);
+    const sp = fo ? sp0 * (1 - 0.38 * fo.on) : sp0;  // sul singolo elemento la camera si avvicina
+    if (fo) return {lon: fo.lon, lat: fo.lat, span: sp * (1 - 0.04 * Easing.out(Easing.cubic)(Math.min(1, h / 0.8)))};
     const d = FL ? 0 : Math.min(1, h / 0.6) * h * sp * 0.035;  // fluida: niente scivolata, la camera si ferma sul paese
     const a = rnd(j) * 2 * Math.PI;  // direzione della scivolata, diversa a ogni tappa
     const zin = FL ? 0.04 : 0.06 + rnd(j + 50) * 0.1;  // quanto si avvicina, diverso a ogni tappa
@@ -690,10 +706,27 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         if (DQ && t >= DQ.t + 0.6) return lines;  // domanda finale: le immagini lasciano il posto alla scritta
         const big = K ? (nIt <= 1 ? 760 : nIt === 2 ? 540 : nIt === 3 ? 440 : 380) : C ?  // Gio 21/12: più elementi insieme = più piccoli, tutti interi
           (nIt <= 1 ? 520 : nIt === 2 ? 430 : nIt === 3 ? 380 : 340) : (B ? (nIt <= 2 ? 480 : nIt === 3 ? 420 : nIt === 4 ? 360 : 320) : 340) * k * (0.6 + 0.4 * depth);
-        const lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
+        let lay = layoutNoOverlap(offs.slice(0, nIt).map(([x, y]) => [x * k, y * k] as [number, number]), big, K ? W / 2 : ax, K ? 820 : ay, seg.stile || 'cerchio', K ? SAFE_K : C ? SAFE_C : SAFE_N);
+        // Gio 21/12 (regia, elementi con "dove"): ogni adesivo sta vicino al suo posto vero (spillo tratteggiato),
+        // senza sovrapporsi agli altri; la camera intanto va da un elemento all'altro (focusOf)
+        const dv = FL && !UNO && !K && !C && s.items.slice(0, nIt).filter((x) => x.dove).length >= 2 && s.items.slice(0, nIt).every((x) => !x.dove || visible(x.dove));
+        const pts = dv ? s.items.slice(0, nIt).map((x) => (x.dove ? proj(x.dove) as [number, number] : [ax, ay] as [number, number])) : [];
+        if (dv) {
+          // in fila sopra i punti (ordinati da ovest a est), mai sotto: sotto ci sono i sottotitoli
+          const ord = pts.map((p, q) => [p[0], q] as [number, number]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
+          const rank = pts.map((_, q) => ord.indexOf(q));
+          const mx = pts.reduce((m, p) => m + p[0], 0) / pts.length, top = Math.min(...pts.map((p) => p[1]));
+          lay = layoutNoOverlap(rank.map((r) => [(r - (pts.length - 1) / 2) * big * 1.2, 0] as [number, number]), big, mx, top - big * 0.85, seg.stile || 'cerchio', {x0: 95, x1: 950, y0: 230, y1: 1180});
+        }
+        const spilli = dv ? [<svg key={`dv${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+          {s.items.slice(0, nIt).map((x, q) => t >= x.t && x.dove ? <g key={q} opacity={Math.min(1, (t - x.t) / 0.25) * (1 - Math.min(1, leave * 3))}>
+            <line x1={pts[q][0]} y1={pts[q][1]} x2={lay.pos[q][0]} y2={lay.pos[q][1] + lay.size * 0.5} stroke="white" strokeWidth={5} strokeDasharray="12 9" strokeLinecap="round" />
+            <circle cx={pts[q][0]} cy={pts[q][1]} r={12} fill={color} stroke="white" strokeWidth={5} />
+          </g> : null)}
+        </svg>] : [];
         const ex = Easing.in(Easing.cubic)(leave);
         const shown = UNO ? [[s.items[curQ], curQ] as [GItem, number]] : s.items.slice(0, nIt).map((it, q) => [it, q] as [GItem, number]);
-        return [...lines, ...shown.map(([it, qq], q) => {
+        return [...lines, ...spilli, ...shown.map(([it, qq], q) => {
           const bob = Math.sin(t * 2.2 + q * 1.7 + j) * 6;
           const [px, py] = lay.pos[q];
           // cartografo: dietro al disegno un alone del colore del paese e un'ombra morbida a terra che segue il galleggiare

@@ -325,6 +325,8 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             anim = "grande" if (idx == 0 and k == 0) else ["pop", "drop", "spin"][(idx + k) % 3]  # entrate rapide, il ritmo non si ferma
         items.append({"label": el.get("nome", ""), "src": st[0] if st else "", "cut": bool(st and st[2]), "t": round(t - s["start"], 3), "anim": anim,
                       "nota": (el.get("nota") or "")[:18]})
+        if FLUIDA[0] and isinstance(el.get("dove"), (list, tuple)) and len(el["dove"]) == 2:  # Gio 21/12: punto vero [lon, lat] dell'elemento
+            items[-1]["dove"] = [float(el["dove"][0]), float(el["dove"][1])]
         if el.get("suono"):  # effetto a tema dalla libreria (suoni/catalogo.json), solo con effetti_sonori: "libreria"
             items[-1]["suono"] = str(el["suono"])
         if el.get("verso"):  # Gio 19/12: il verso vero dell'elemento (solo se il copione lo chiede)
