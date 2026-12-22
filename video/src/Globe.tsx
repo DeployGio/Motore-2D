@@ -716,7 +716,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           const ord = pts.map((p, q) => [p[0], q] as [number, number]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
           const rank = pts.map((_, q) => ord.indexOf(q));
           const mx = pts.reduce((m, p) => m + p[0], 0) / pts.length, top = Math.min(...pts.map((p) => p[1]));
-          lay = layoutNoOverlap(rank.map((r) => [(r - (pts.length - 1) / 2) * big * 1.2, 0] as [number, number]), big, mx, top - big * 0.85, seg.stile || 'cerchio', {x0: 50, x1: 1030, y0: 230, y1: 1180});
+          lay = layoutNoOverlap(rank.map((r) => [(r - (pts.length - 1) / 2) * big * 1.2, 0] as [number, number]), big, mx, top - big * 0.85, seg.stile || 'cerchio', {x0: 95, x1: 950, y0: 230, y1: 1180});
         }
         const spilli = dv ? [<svg key={`dv${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           {s.items.slice(0, nIt).map((x, q) => t >= x.t && x.dove ? <g key={q} opacity={Math.min(1, (t - x.t) / 0.25) * (1 - Math.min(1, leave * 3))}>
