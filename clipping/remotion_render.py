@@ -327,6 +327,8 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
                       "nota": (el.get("nota") or "")[:18]})
         if FLUIDA[0] and isinstance(el.get("dove"), (list, tuple)) and len(el["dove"]) == 2:  # Gio 21/12: punto vero [lon, lat] dell'elemento
             items[-1]["dove"] = [float(el["dove"][0]), float(el["dove"][1])]
+        if el.get("suono"):  # effetto a tema dalla libreria (suoni/catalogo.json), solo con effetti_sonori: "libreria"
+            items[-1]["suono"] = str(el["suono"])
         if el.get("verso"):  # Gio 19/12: il verso vero dell'elemento (solo se il copione lo chiede)
             v = animate.commons_sound(el["verso"], run / f"a{idx:02d}_{k}_verso.wav")
             if v:
@@ -537,6 +539,8 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     NOTA_DOPO[0] = bool((cfg.get("montaggio") or {}).get("nota_dopo_verdetto"))
     CONTROLLI[0] = CONTROLLI[0] or bool((cfg.get("montaggio") or {}).get("controlli"))
     CENTRATO[0] = bool((cfg.get("montaggio") or {}).get("atlante_centrato")) or os.environ.get("MOTORE_CENTRATO") == "1"  # env: solo per le prove
+    if os.environ.get("MOTORE_SUONI") == "1":  # env: solo prove
+        cfg.setdefault("montaggio", {}).update(effetti_sonori="libreria", musica_presente=True)
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
@@ -557,7 +561,10 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
             from . import sfx
             # Gio 18/12 (attrezzo, da Storia): "omini": {"entrata": false} = niente volo dal globo, si parte dalla prima scena
             entrata = (omini or {}).get("entrata", True) is not False
-            fx = sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None, entrata=entrata)
+            if (cfg.get("montaggio") or {}).get("effetti_sonori") == "libreria" and not rew:
+                from . import sfx_libreria
+                fx = sfx_libreria.costruisci(plain, timed[-1]["end"] + 0.6, out, voice)
+            fx = fx or sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None, entrata=entrata)
         except Exception as e:
             print(f"Effetti sonori non creati: {e}")
         from . import render as ff
@@ -602,6 +609,7 @@ def _suoni_su_misura(lista: list[dict], timed: list[dict], words: list[dict], to
     import numpy as np
     import soundfile as sf
     from . import sfx
+    from .sfx_libreria import suoni
     rng = np.random.default_rng(7)
     track = np.zeros(int(sfx.SR * (total + 1)))
     fab = {"pop": lambda: sfx._pop(), "whoosh": lambda: sfx._whoosh(rng), "boom": lambda: sfx._boom(), "tick": lambda: sfx._tick(),
@@ -611,8 +619,9 @@ def _suoni_su_misura(lista: list[dict], timed: list[dict], words: list[dict], to
     norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
     for el in lista:
         nome = el.get("suono", "pop")
-        if nome not in fab:
-            print(f"Suono sconosciuto: {nome} (validi: {', '.join(SUONI_OK)})")
+        lib = nome not in fab and nome in suoni.catalogo()  # anche gli effetti della libreria (suoni/catalogo.json)
+        if nome not in fab and not lib:
+            print(f"Suono sconosciuto: {nome} (validi: {', '.join(SUONI_OK)} e quelli di suoni/catalogo.json)")
             continue
         if "t" in el:
             at = float(el["t"])
@@ -624,7 +633,11 @@ def _suoni_su_misura(lista: list[dict], timed: list[dict], words: list[dict], to
                 w = next((w for w in words if f["start"] - 0.05 <= w["start"] <= f["end"] + 0.05 and norm(w["word"]).startswith(k)), None)
                 at = w["start"] if w else at
         at += float(el.get("ritardo", 0))
-        snd = fab[nome]()
+        if lib:
+            snd, sincro = suoni.carica(nome)
+            snd, at = snd * 2.5, max(0.0, at - sincro)  # la libreria e piu bassa dei suoni generati: stesso "volume" = stessa forza
+        else:
+            snd = fab[nome]()
         i = int(at * sfx.SR)
         j = min(len(track), i + len(snd))
         if 0 <= i < len(track):

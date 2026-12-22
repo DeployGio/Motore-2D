@@ -28,6 +28,10 @@ on:
         description: "Prova: 1 = accende regioni_delineate anche se il config del canale non lo dice (Gio 19/12)"
         default: ""
 
+      suoni:
+        description: "Prova: 1 = effetti dalla libreria (suoni/) e musica presente anche se il config del canale non lo dice"
+        default: ""
+
 permissions:
   contents: read
 
@@ -164,6 +168,7 @@ jobs:
           QUANTI: ${{ inputs.quanti }}
           COPIONE: ${{ inputs.copione }}
           MOTORE_CENTRATO: ${{ inputs.prova != '' && inputs.centrato || '' }}
+          MOTORE_SUONI: ${{ inputs.prova != '' && inputs.suoni || '' }}
           MOTORE_REGIONI: ${{ inputs.prova != '' && inputs.regioni || '' }}
         run: |
           if [ -n "$PROVA" ]; then

@@ -1,0 +1,464 @@
+{
+ "argomento": "Il posto abbandonato di ogni paese",
+ "angolo": "giro del mondo dei luoghi abbandonati più inquietanti, senza intro, camera fluida, 1-2 elementi per paese, finale Italia Craco e Consonno",
+ "formato": "atlante mondo",
+ "scala": "mondo",
+ "presentazione": "elenco",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "cartolina",
+ "famiglia": "luoghi misteriosi",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-21",
+ "voce": "",
+ "controlli": true,
+ "domanda_finale": "Quale visiteresti?",
+ "copione": {
+  "filo_narrativo": "luoghi abbandonati di ogni paese, finale Italia",
+  "titolo": "Il posto abbandonato di ogni paese 🏚️🌍",
+  "descrizione": "Il posto abbandonato di ogni paese: l'isola di Hashima, Pripyat, Kolmanskop piena di sabbia, Centralia che brucia sottoterra... e in Italia Craco e Consonno! Quale visiteresti? Scrivilo nei commenti!\n\n#shorts #luoghiabbandonati #cittafantasma #mistero #mondo #curiosità",
+  "tag": [
+   "luoghi abbandonati",
+   "città fantasma",
+   "Hashima",
+   "Pripyat",
+   "Craco",
+   "Consonno",
+   "mistero",
+   "mondo",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-06",
+  "copertina": [
+   "POSTI",
+   "ABBANDONATI"
+  ],
+  "durata_max": 70,
+  "pronuncia": {
+   "Hashima": "hascìma",
+   "Kuldhara": "kuldàra",
+   "Pripyat": "prìpiat",
+   "Beelitz": "bèelitz",
+   "Spreepark": "sprìpark",
+   "Varosha": "varòscia",
+   "Kolmanskop": "kòlmanskop",
+   "Fordlândia": "fordlàndia",
+   "Bodie": "bòdi",
+   "Centralia": "sentràlia",
+   "Craco": "cràco",
+   "Consonno": "consònno"
+  },
+  "ricerca": {
+   "fatti": [
+    "Hashima (Gunkanjima): isola mineraria, chiusa e abbandonata nel 1974",
+    "Houtouwan, isola Shengshan (Cina), villaggio di pescatori abbandonato e coperto di vegetazione",
+    "Kuldhara (Rajasthan): secondo la leggenda i Paliwal lo abbandonarono in una notte nel XIX secolo",
+    "Ruota panoramica di Pripyat: il luna park doveva aprire il 1 maggio 1986, mai inaugurato ufficialmente",
+    "Beelitz-Heilstätten: complesso ospedaliero abbandonato; Spreepark: luna park di Berlino chiuso nel 2002",
+    "Varosha: quartiere di hotel di Famagosta recintato e abbandonato dal 1974",
+    "Kolmanskop: città dei diamanti abbandonata negli anni '50, case invase dalla sabbia",
+    "Fordlândia: fondata da Henry Ford nel 1928 in Amazzonia",
+    "Bodie: città fantasma della corsa all'oro in California; Centralia: incendio della miniera sotterraneo dal 1962",
+    "Craco: paese abbandonato dopo la frana del 1963; Consonno: borgo trasformato negli anni '60 nella 'Las Vegas della Brianza', poi abbandonato"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Hashima_Island",
+    "https://en.wikipedia.org/wiki/Houtouwan",
+    "https://en.wikipedia.org/wiki/Kuldhara",
+    "https://en.wikipedia.org/wiki/Pripyat_amusement_park",
+    "https://en.wikipedia.org/wiki/Beelitz-Heilst%C3%A4tten",
+    "https://en.wikipedia.org/wiki/Spreepark",
+    "https://en.wikipedia.org/wiki/Varosha,_Famagusta",
+    "https://en.wikipedia.org/wiki/Kolmanskop",
+    "https://en.wikipedia.org/wiki/Fordl%C3%A2ndia",
+    "https://en.wikipedia.org/wiki/Centralia,_Pennsylvania",
+    "https://en.wikipedia.org/wiki/Craco",
+    "https://en.wikipedia.org/wiki/Consonno"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Il Giappone ha Hashima, un'isola-città abbandonata in mezzo al mare.",
+    "cosa_si_vede": "Giappone",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Giappone",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Hashima",
+        "cerca": "Hashima Island Gunkanjima",
+        "alternative": [
+         "Gunkanjima abandoned buildings"
+        ],
+        "anim": "pop",
+        "nota": "VUOTA DAL 1974",
+        "suono": "props-splash"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "L'India ha Kuldhara, il villaggio che secondo la leggenda si svuotò in una notte.",
+    "cosa_si_vede": "India",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "India",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Kuldhara",
+        "cerca": "Kuldhara abandoned village Rajasthan",
+        "alternative": [
+         "Kuldhara Jaisalmer ruins"
+        ],
+        "anim": "pop",
+        "nota": "MALEDETTO?",
+        "suono": "bass-sub-drop-medium"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "L'Ucraina ha Pripyat, con la ruota panoramica mai inaugurata.",
+    "cosa_si_vede": "Ucraina",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Ucraina",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "ruota panoramica",
+        "cerca": "Pripyat Ferris wheel",
+        "alternative": [
+         "Pripyats Ferris Wheel"
+        ],
+        "anim": "pop",
+        "nota": "MAI USATA",
+        "suono": "mechanical-ratchet-heavy"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "La Germania ha l'ospedale di Beelitz e Spreepark, un luna park abbandonato.",
+    "cosa_si_vede": "Germania",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Germania",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "ospedale di Beelitz",
+        "cerca": "Beelitz-Heilstätten abandoned hospital",
+        "alternative": [
+         "Beelitz Heilstätten ruins"
+        ],
+        "anim": "pop"
+       },
+       {
+        "nome": "Spreepark",
+        "cerca": "Spreepark Berlin abandoned",
+        "alternative": [
+         "Spreepark Plänterwald Ferris wheel"
+        ],
+        "anim": "pop"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Cipro ha Varosha, una città di hotel vuota dal 1974.",
+    "cosa_si_vede": "Cipro",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Cipro",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Varosha",
+        "cerca": "Varosha Famagusta abandoned hotels",
+        "alternative": [
+         "Varosha ghost town"
+        ],
+        "anim": "pop",
+        "suono": "props-drip"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "La Namibia ha Kolmanskop, le case piene di sabbia.",
+    "cosa_si_vede": "Namibia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Namibia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Kolmanskop",
+        "cerca": "Kolmanskop sand house interior",
+        "alternative": [
+         "Kolmanskop ghost town"
+        ],
+        "anim": "pop",
+        "nota": "PIENE DI SABBIA"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Il Brasile ha Fordlândia, la città di Henry Ford nella giungla.",
+    "cosa_si_vede": "Brasile",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Brasile",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Fordlândia",
+        "cerca": "Fordlândia Brazil",
+        "alternative": [
+         "Fordlandia water tower"
+        ],
+        "anim": "pop"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Gli Stati Uniti hanno Bodie e Centralia, che brucia sottoterra dal 1962.",
+    "cosa_si_vede": "Stati Uniti",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Stati Uniti",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Bodie",
+        "cerca": "Bodie ghost town California",
+        "alternative": [
+         "Bodie State Historic Park houses"
+        ],
+        "anim": "pop"
+       },
+       {
+        "nome": "Centralia",
+        "cerca": "Centralia Pennsylvania smoke ground",
+        "alternative": [
+         "Centralia Pennsylvania Graffiti Highway"
+        ],
+        "anim": "pop",
+        "nota": "BRUCIA DAL 1962",
+        "suono": "bass-rumble-medium"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "E l'Italia ha Craco, il paese sulla collina, e Consonno, la Las Vegas della Brianza. Quale visiteresti? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Italia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [
+       {
+        "nome": "Craco",
+        "cerca": "Craco ghost town Basilicata",
+        "alternative": [
+         "Craco abandoned village"
+        ],
+        "anim": "pop"
+       },
+       {
+        "nome": "Consonno",
+        "cerca": "Consonno minareto",
+        "alternative": [
+         "Consonno minaret",
+         "Consonno Brianza"
+        ],
+        "anim": "pop",
+        "suono": "money-coins-pour"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "camera_fluida": true,
+ "una_alla_volta": false
+}
