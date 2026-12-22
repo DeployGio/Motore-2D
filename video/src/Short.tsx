@@ -18,6 +18,7 @@ export type Theme = {ink: string; gold: string; red: string; sea: string; land: 
 export type Segment = {type: string; start: number; end: number; [k: string]: any};
 
 export type ShortProps = {
+  fps?: number;  // fotogrammi al secondo (30 se manca)
   duration: number;
   audio: string;
   theme: Theme;

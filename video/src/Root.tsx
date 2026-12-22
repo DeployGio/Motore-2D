@@ -14,9 +14,10 @@ export const Root: React.FC = () => (
     fps={30}
     durationInFrames={300}
     defaultProps={defaultProps}
-    calculateMetadata={({props}) => ({
-      durationInFrames: Math.max(30, Math.round((props as ShortProps).duration * 30)),
-    })}
+    calculateMetadata={({props}) => {
+      const fps = (props as ShortProps).fps || 30;  // Gio 22/12: montaggio.fps nel config del canale (60 = più fluido)
+      return {fps, durationInFrames: Math.max(fps, Math.round((props as ShortProps).duration * fps))};
+    }}
   />
   </>
 );

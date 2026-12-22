@@ -178,19 +178,39 @@ def _visual(raw: dict, scene: dict, run: Path, name: str, dur: float, seed: int,
     return _title_from(raw, scene), ""
 
 
-_REMBG = [None]
+_REMBG: dict = {}
+TRASPARENTE = [False]  # Gio 22/12: montaggio.foto_trasparenti -> foto sempre scontornate, si provano più foto finché una viene bene
+HD = [False]  # Gio 22/12: montaggio.foto_hd -> foto grandi e nitide, fotogrammi con meno compressione
 PERSONE = [False]  # il video parla di persone (cantanti, sportivi, personaggi): le foto di persone sono giuste
 
 
-def _cutout(im, bordo: bool = True):
-    """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, modello u2net, gratis).
-    Restituisce un'immagine RGBA rifilata, o None se il ritaglio non è venuto bene."""
+def _scontorna(im, modello: str):
+    if _REMBG.get(modello) is None:
+        from rembg import new_session
+        _REMBG[modello] = new_session(modello)
+    from rembg import remove
+    return remove(im.convert("RGB"), session=_REMBG[modello])
+
+
+def _sfumato(cut) -> float:
+    """Quanta parte del soggetto e mezza trasparente (0-1): tanta = il ritaglio ha sbagliato (piatti bianchi, vetro)."""
+    h = cut.getchannel("A").histogram()
+    return sum(h[40:215]) / max(1, sum(h[40:]))
+
+
+def _cutout(im, bordo: bool = True, severo: bool = True):
+    """Gio 15/12: "a volte niente adesivo, solo la persona/l'oggetto": toglie lo sfondo (rembg, gratis).
+    Restituisce un'immagine RGBA rifilata, o None se il ritaglio non e venuto bene."""
     try:
-        if _REMBG[0] is None:
-            from rembg import new_session
-            _REMBG[0] = new_session("u2net")
-        from rembg import remove
-        cut = remove(im.convert("RGB"), session=_REMBG[0])
+        if TRASPARENTE[0]:
+            # Gio 22/12: due modelli, si tiene il ritaglio piu netto; se restano veli mezzi trasparenti la foto si scarta
+            cut = min((_scontorna(im, m) for m in ("isnet-general-use", "u2net")), key=_sfumato)
+            if severo and _sfumato(cut) > 0.14:
+                print(f"Controllo: ritaglio sfumato ({_sfumato(cut):.2f}), cerco un'altra immagine")
+                return None
+            cut.putalpha(cut.getchannel("A").point(lambda v: max(0, min(255, (v - 90) * 4))))  # bordi netti, niente aloni
+        else:
+            cut = _scontorna(im, "u2net")
     except Exception as e:
         print(f"Ritaglio non disponibile: {e}")
         return None
@@ -208,14 +228,45 @@ def _cutout(im, bordo: bool = True):
     if filled < 0.06 or filled > 0.9:  # quasi vuoto o sfondo non tolto: meglio la foto normale
         return None
     cut = cut.crop(box)
-    cut.thumbnail((640, 640))
+    lato = 1200 if HD[0] else 640
+    cut.thumbnail((lato, lato))
     return cut
+
+
+def _trasparente(el: dict, run: Path, name: str) -> tuple[str, str, bool] | None:
+    """Gio 22/12 (attrezzo montaggio.foto_trasparenti): prova tutte le foto giuste di ogni ricerca finché una si scontorna
+    intera; se sono tutte tagliate dal bordo, scontorna comunque la migliore. None = nessuna foto scontornabile."""
+    prime = []
+    for q in [q for q in [el.get("cerca", "")] + list(el.get("alternative", [])) if q]:
+        for im, cred in animate.commons_image(q, max_year=0, check=el.get("cerca") or q, persone=PERSONE[0] or bool(el.get("persona")), tutte=True) or []:  # in inglese CLIP sceglie meglio
+            prime.append((im, cred))
+            cut = _cutout(im, bordo=el.get("bordo", True) is not False)  # copione "bordo": false = va bene anche se tocca il bordo della foto
+            if cut is not None:
+                print(f"Ritaglio '{el.get('nome')}': {cred} {cut.size}")
+                return _salva_ritaglio(cut, cred, run, name)
+    for im, cred in prime:
+        cut = _cutout(im, bordo=False, severo=False)
+        if cut is not None:
+            print(f"Ritaglio '{el.get('nome')}': {cred} {cut.size}, ripiego: guarda il fotogramma")
+            return _salva_ritaglio(cut, cred, run, name)
+    return None
+
+
+def _salva_ritaglio(cut, cred: str, run: Path, name: str) -> tuple[str, str, bool]:
+    p = run / f"{name}.png"
+    cut.save(p)
+    return f"run/{run.name}/{p.name}", f"Immagine: Wikimedia Commons, {cred}", True
 
 
 def _sticker(el: dict, run: Path, name: str, ritaglio: bool = False) -> tuple[str, str, bool] | None:
     """Mappamondo: foto libera (anche moderna) di un elemento, ritagliata quadrata per l'adesivo
     (o scontornata, senza sfondo, se lo stile del video è "ritaglio")."""
     tried_ai = False
+    if ritaglio and TRASPARENTE[0]:
+        st = _trasparente(el, run, name)
+        if st:
+            return st
+        print(f"CONTROLLO SENZA RITAGLIO: '{el.get('nome')}' -> foto nel riquadro, cambia 'cerca' nel copione")
     first = None  # 15/12 sera: se nessuna foto si scontorna bene, meglio la prima foto giusta in riquadro che una lettera
     # formula B: niente ricerca col nome italiano ("casetta" trovava un paesino), solo le ricerche scritte nel copione
     for q in [el.get("cerca", "")] + list(el.get("alternative", [])) + ([] if FORMULA[0] == "B" else [el.get("nome", "")]):
@@ -483,7 +534,7 @@ def _cover_frame(segs: list[dict], out: Path, browser: str | None) -> str:
     pf = out / "cover_bg_props.json"
     pf.write_text(json.dumps(props, ensure_ascii=False))
     cmd = ["npx", "remotion", "still", "src/index.ts", "Short", str((VIDEO / "public" / rel).resolve()),
-           f"--props={pf.resolve()}", f"--frame={int(t * 30)}", "--jpeg-quality=90", "--log=warn"]
+           f"--props={pf.resolve()}", f"--frame={int(t * (props.get('fps') or 30))}", "--jpeg-quality=90", "--log=warn"]
     if browser:
         cmd.append(f"--browser-executable={browser}")
     try:
@@ -542,6 +593,9 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
     if os.environ.get("MOTORE_SUONI") == "1":  # env: solo prove
         cfg.setdefault("montaggio", {}).update(effetti_sonori="libreria", musica_presente=True)
     REGIONI[0] = bool((cfg.get("montaggio") or {}).get("regioni_delineate")) or os.environ.get("MOTORE_REGIONI") == "1"  # env: solo prove
+    mont = cfg.get("montaggio") or {}
+    HD[0], TRASPARENTE[0] = bool(mont.get("foto_hd")), bool(mont.get("foto_trasparenti"))
+    animate.MIN_W[0] = 900 if HD[0] else 700
     run = VIDEO / "public" / "run" / out.name
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True)
@@ -563,14 +617,15 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
             entrata = (omini or {}).get("entrata", True) is not False
             if (cfg.get("montaggio") or {}).get("effetti_sonori") == "libreria" and not rew:
                 from . import sfx_libreria
-                fx = sfx_libreria.costruisci(plain, timed[-1]["end"] + 0.6, out, voice)
+                fx = sfx_libreria.costruisci(plain, timed[-1]["end"] + 0.6, out, voice, mont)
             fx = fx or sfx.build(plain, timed[-1]["end"] + 0.6 + rew, out, riavvolgi=(timed[-1]["end"] + 0.45) if rew else None, entrata=entrata)
         except Exception as e:
             print(f"Effetti sonori non creati: {e}")
         from . import render as ff
         audio, total = ff.mix_audio(cfg, voice, out, fx, coda=rew)
         shutil.copy(audio, run / "audio.wav")
-        props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
+        fps = 60 if int(mont.get("fps") or 30) == 60 else 30  # Gio 22/12: 60 = movimenti più fluidi (montaggio circa il doppio più lungo)
+        props = {"fps": fps, "duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(),
                  "countries": "countries.json", "segments": segs, "captions": caption_groups(words, max_words=1 if CARTO[0] else 3)}
         if (omini or {}).get("entrata", True) is False:
             props["senzaEntrata"] = True
@@ -587,7 +642,9 @@ def render(cfg: dict, timed: list[dict], words: list[dict], voice: Path, out: Pa
             cmd.append(f"--concurrency={conc}")
         if browser:
             cmd.append(f"--browser-executable={browser}")
-        subprocess.run(cmd, cwd=VIDEO, check=True, timeout=60 * 40)
+        if HD[0]:
+            cmd.append("--jpeg-quality=95")
+        subprocess.run(cmd, cwd=VIDEO, check=True, timeout=60 * (80 if fps == 60 else 40))
         try:
             cover(segs, cover_lines or [], out, browser, fascia)
         except Exception as e:  # la copertina non deve mai bloccare il video
