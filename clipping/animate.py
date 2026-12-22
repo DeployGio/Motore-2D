@@ -321,10 +321,14 @@ def titolo_fuori_tema(title: str, query: str) -> str:
     return ""
 
 
-def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bool = False) -> tuple[Image.Image, str] | None:
+MIN_W = [700]  # larghezza minima delle foto di Commons (montaggio.foto_hd la alza)
+
+
+def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bool = False, tutte: bool = False):
     """Cerca su Wikimedia Commons un'immagine D'EPOCA (dipinto, incisione, foto storica):
     scarta le foto moderne guardando la data dell'opera e, tra i candidati, sceglie con CLIP
-    quello che somiglia di più a ciò che si deve vedere (scarta quelli fuori tema)."""
+    quello che somiglia di più a ciò che si deve vedere (scarta quelli fuori tema).
+    Restituisce (immagine, crediti) o None; con tutte=True la lista di quelle buone, dalla migliore."""
     try:
         import time
         for attempt in range(5):
@@ -343,7 +347,7 @@ def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bo
         cands = []
         for pg in pages:
             ii = (pg.get("imageinfo") or [{}])[0]
-            if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 700:
+            if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < MIN_W[0]:
                 continue
             ft = titolo_fuori_tema(pg.get("title", ""), f"{query} {check}")
             if ft:
@@ -394,9 +398,13 @@ def commons_image(query: str, max_year: int = 1950, check: str = "", persone: bo
         if any(sc is not None for sc, _ in scored):
             scored = [(sc or 0, c) for sc, c in scored]
             best_sc, best = max(scored, key=lambda x: x[0])
+            if tutte:
+                buone = sorted((x for x in scored if x[0] >= (0.21 if max_year else 0.215)), key=lambda x: -x[0])
+                print(f"Commons '{query}': " + (", ".join(f"{c[1]} (CLIP {sc:.3f})" for sc, c in buone) or "nessuna abbastanza giusta"))
+                return [c for _, c in buone] or None
             print(f"Commons '{query}': migliore {best[1]} (CLIP {best_sc:.3f})")
             return best if best_sc >= (0.21 if max_year else 0.215) else None  # il filtro 'sembra altro' fa già il lavoro duro
-        return cands[0]
+        return cands if tutte else cands[0]
     except Exception as e:
         print(f"Wikimedia Commons: ricerca '{query}' fallita: {e}")
     return None

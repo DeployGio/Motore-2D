@@ -28,8 +28,22 @@ def _volo(st: dict, fluida: bool, centrato: bool) -> tuple[float, float]:
     return st["t0"] - 0.18, min(0.95 if centrato else 0.55, d * 0.35)
 
 
-def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = None) -> Path | None:
-    """None se il video non e un atlante: in quel caso restano i suoni di sfx.py."""
+def _scorri(tr, globo: str, base: float, st: dict, j: int, a: dict) -> None:
+    """Il globo che scorre: soffio + giro, lunghi quanto il volo. Nel giro iniziale dura finche la camera non e arrivata."""
+    if j:
+        da, dur = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+    else:
+        da, dur = st["t0"], max(0.9, (st.get("tv") or st["t0"]) - 0.6 + 1.1 - st["t0"])
+    lungo = suoni.catalogo().get(globo, {}).get("durata") or 1.0
+    tr.metti("whoosh-slow-medium", base + da + dur / 2, velocita=1.0)
+    tr.metti(globo, base + da - 0.05, db=1, velocita=min(1.4, max(0.8, lungo / (dur + 0.2))))
+
+
+def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = None, mont: dict | None = None) -> Path | None:
+    """None se il video non e un atlante: in quel caso restano i suoni di sfx.py.
+    Dal config del canale (montaggio, tutti facoltativi, nomi della libreria): "suono_globo" = il globo che scorre a ogni volo
+    e nel giro iniziale; "suono_popup" = lo stesso pop, sempre uguale, per ogni foto."""
+    globo, popup = (mont or {}).get("suono_globo"), (mont or {}).get("suono_popup")
     atlanti = [s for s in segs if s.get("atlas")]
     if not atlanti or len(atlanti) != len(segs):
         return None
@@ -38,7 +52,9 @@ def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = N
     for s in atlanti:
         a, base = s["atlas"], s["start"]
         for j, st in enumerate(a.get("stops", [])):
-            if j:
+            if globo:
+                _scorri(tr, globo, base, st, j, a)
+            elif j:
                 da, dur = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
                 tr.metti(VOLI[j % 3], base + da + dur / 2)
                 tr.metti(ARRIVI[j % 2], base + da + dur, db=-2)
@@ -48,7 +64,10 @@ def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = N
                 tr.metti("notification-error-clear" if ver == "falso" else "notification-success-clear", base + tm[1])
             for it in st.get("items", []):
                 t = base + it["t"]
-                tr.metti(FOTO[foto % len(FOTO)], t)
+                if popup:
+                    tr.metti(popup, t, db=2, velocita=1.0)
+                else:
+                    tr.metti(FOTO[foto % len(FOTO)], t)
                 foto += 1
                 if it.get("suono"):  # suono a tema scelto dal copione, un attimo dopo il pop
                     tr.metti(it["suono"], t + 0.12 + suoni.catalogo().get(it["suono"], {}).get("sincro", 0), db=3, max_s=2.0)
