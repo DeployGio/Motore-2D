@@ -1,6 +1,6 @@
 """Pubblicazione diretta all'ora esatta (Gio 14/12): niente programmazione su YouTube.
 
-La mattina i video vengono montati e messi da parte nella release privata "in-uscita" del repo, ognuno con il suo
+La mattina i video vengono montati e messi da parte nella release in bozza "in-uscita-nascosti" del repo, ognuno con il suo
 orario (data/in_uscita.json). All'orario, il workflow "Pubblica all'orario" li carica su YouTube già PUBBLICI.
 Così nessuno vede il video prima dell'uscita, e su YouTube esce davvero a quell'ora (utile per TikTok in parallelo).
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 from .config import DATA
 
 FILE = DATA / "in_uscita.json"
-TAG = "in-uscita"
+TAG = "in-uscita-nascosti"  # release in BOZZA (Gio 24/12): la vede solo chi può scrivere nel repo
 ANTICIPO_MIN = 6  # un video si può caricare fino a 6 minuti prima del suo orario (il caricamento dura 2-4 minuti)
 
 
@@ -81,7 +81,7 @@ def hold(video: Path, item: dict, sc: dict, when: datetime) -> bool:
     """Mette da parte un video montato per il suo orario. False se non riesce a salvarlo."""
     name = f"{video.parent.name}.mp4"
     if _gh("release", "view", TAG).returncode != 0:
-        _gh("release", "create", TAG, "--title", "Video in uscita", "--prerelease",
+        _gh("release", "create", TAG, "--title", "Video in uscita", "--draft",
             "--notes", "Video montati che aspettano il loro orario: escono su YouTube già pubblici all'ora giusta.")
     files = []
     tmp = Path(tempfile.gettempdir()) / name
@@ -129,8 +129,8 @@ def publish_due(cfg: dict) -> int:
                 continue
             cov = Path(d) / it["file"].replace(".mp4", ".jpg")
             _gh("release", "download", TAG, "-p", cov.name, "-D", d, "--clobber")
-            if not cov.exists():  # copertina sempre (Gio 15/12): riserva dalla release "anteprime"
-                _gh("release", "download", "anteprime", "-p", cov.name, "-D", d, "--clobber")
+            if not cov.exists():  # copertina sempre (Gio 15/12): riserva dalla release "anteprime-nascoste"
+                _gh("release", "download", "anteprime-nascoste", "-p", cov.name, "-D", d, "--clobber")
             try:
                 vid = youtube.upload(cfg, path, it["copione"], None, cov if cov.exists() else None)
             except Exception as e:

@@ -1,4 +1,4 @@
-"""Trascrive con Whisper gli ultimi video della release "anteprime" (16/12).
+"""Trascrive con Whisper gli ultimi video della release "anteprime-nascoste" (16/12).
 
 La sessione notturna non può scaricare Whisper (huggingface.co bloccato), GitHub Actions sì.
 Per ogni video salva data/trascrizioni/<nome>.txt con: il testo del copione, quello che Whisper ha capito,
@@ -33,7 +33,9 @@ def main() -> int:
     quanti = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     repo, tok = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
-    rel = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/anteprime", headers=h, timeout=60).json()
+    # release in bozza: /releases/tags/ non la trova, va cercata nell'elenco
+    rels = requests.get(f"https://api.github.com/repos/{repo}/releases?per_page=100", headers=h, timeout=60).json()
+    rel = next((r for r in rels if r["tag_name"] == "anteprime-nascoste"), {})
     mp4 = sorted((a for a in rel.get("assets", []) if a["name"].endswith(".mp4")), key=lambda a: a["created_at"])[-quanti:]
     esec = json.loads((ROOT / "data/esecuzioni.json").read_text(encoding="utf-8"))
     pron = {k: v for k, v in json.loads((ROOT / "data/pronuncia.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}

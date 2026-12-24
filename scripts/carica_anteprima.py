@@ -11,7 +11,7 @@ from clipping import youtube  # noqa: E402
 meta = json.loads(Path(sys.argv[1]).read_text())
 tmp = Path("/tmp/carica"); tmp.mkdir(exist_ok=True)
 for ext in ("mp4", "jpg"):
-    subprocess.run(["gh", "release", "download", "anteprime", "-p", f"{meta['asset']}.{ext}", "-D", str(tmp), "--clobber"], check=ext == "mp4")
+    subprocess.run(["gh", "release", "download", "anteprime-nascoste", "-p", f"{meta['asset']}.{ext}", "-D", str(tmp), "--clobber"], check=ext == "mp4")
 video = tmp / f"{meta['asset']}.mp4"
 cover = tmp / f"{meta['asset']}.jpg"
 cfg = load_config()

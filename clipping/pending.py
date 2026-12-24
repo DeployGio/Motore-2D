@@ -14,7 +14,7 @@ from pathlib import Path
 from .config import DATA
 
 FILE = DATA / "da_caricare.json"
-TAG = "da-caricare"
+TAG = "da-caricare-nascosti"  # release in BOZZA: la vede solo chi può scrivere nel repo
 MAX = 9  # oltre questo numero non si montano altri video finché la coda non si svuota
 
 
@@ -39,7 +39,7 @@ def add(video: Path, item: dict, sc: dict) -> bool:
     """Mette da parte un video montato. Restituisce False se non è riuscito a salvarlo."""
     name = f"{video.parent.name}.mp4"
     if _gh("release", "view", TAG).returncode != 0:
-        _gh("release", "create", TAG, "--title", "Video da caricare", "--prerelease",
+        _gh("release", "create", TAG, "--title", "Video da caricare", "--draft",
             "--notes", "Video montati che YouTube non ha ancora accettato: partono alla prossima occasione.")
     tmp = Path(tempfile.gettempdir()) / name
     tmp.write_bytes(video.read_bytes())
@@ -85,7 +85,7 @@ def upload_pending(cfg: dict, slots: list) -> tuple[list, bool]:
             cov = Path(d) / it["file"].replace(".mp4", ".jpg")
             _gh("release", "download", TAG, "-p", cov.name, "-D", d, "--clobber")
             if not cov.exists():  # copertina sempre (Gio 15/12): riserva dalla release "anteprime"
-                _gh("release", "download", "anteprime", "-p", cov.name, "-D", d, "--clobber")
+                _gh("release", "download", "anteprime-nascoste", "-p", cov.name, "-D", d, "--clobber")
             try:
                 vid = youtube.upload(cfg, path, it["copione"], when, cov if cov.exists() else None)
             except Exception as e:
