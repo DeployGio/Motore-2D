@@ -1,7 +1,7 @@
 name: Monta i video
 
 # Motore unico (Gio 17/12). Per ogni canale in canali.json: legge config e copioni dal repo del canale, monta i video
-# e li mette nella release privata "in-uscita" DEL CANALE. Qui non si carica mai niente su YouTube o TikTok:
+# e li mette nella release in bozza "in-uscita-nascosti" DEL CANALE. Qui non si carica mai niente su YouTube o TikTok:
 # lo fa il workflow "Pubblica all'orario" del repo del canale, con i suoi token, come prima.
 # Un canale viene montato qui solo se nel suo config.yaml c'è  dove_montare: "motore"  (prima del passaggio lo monta il
 # suo repo). Ogni canale è un lavoro separato: se uno si rompe, gli altri vanno avanti.
@@ -213,7 +213,7 @@ jobs:
           done
           exit 1
 
-      - name: Anteprime (release privata "anteprime" del canale)
+      - name: Anteprime (release in bozza "anteprime-nascoste" del canale, invisibile agli altri)
         if: always() && steps.switch.outputs.on == 'true'
         env:
           GH_TOKEN: ${{ steps.token2.outputs.token }}
@@ -233,6 +233,6 @@ jobs:
             fi
           done
           [ ${#files[@]} -eq 0 ] && exit 0
-          gh release view anteprime >/dev/null 2>&1 || gh release create anteprime --title "Anteprime video" --notes "Video montati (anche quelli non caricati)." --prerelease
-          gh release upload anteprime "${files[@]}" --clobber
-          gh release view anteprime --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[60:] | .[].name' | while read -r n; do gh release delete-asset anteprime "$n" -y; done
+          gh release view anteprime-nascoste >/dev/null 2>&1 || gh release create anteprime-nascoste --title "Anteprime video" --notes "Video montati (anche quelli non caricati)." --draft
+          gh release upload anteprime-nascoste "${files[@]}" --clobber
+          gh release view anteprime-nascoste --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[60:] | .[].name' | while read -r n; do gh release delete-asset anteprime-nascoste "$n" -y; done
