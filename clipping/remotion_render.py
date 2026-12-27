@@ -430,6 +430,16 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             else:
                 print(f"Parola '{r['parola_fine']}' non trovata nella voce: il contatore parte all'arrivo della camera")
         stop["riempi"] = rr
+    if isinstance(raw.get("colora"), list):  # Gio 28/12 mappa a colori: [{"nome": "VIETATO", "colore": "#EF4444", "paesi": [...], "parola": "..."}]
+        stop["colora"] = []
+        for g in raw["colora"]:
+            if not (isinstance(g, dict) and g.get("paesi")):
+                continue
+            gg = {"nome": str(g.get("nome", "")).upper()[:16], "colore": str(g.get("colore") or "#EF4444"), "paesi": [str(x) for x in g["paesi"]]}
+            tq = _quando(g)
+            if tq is not None:
+                gg["t"] = tq
+            stop["colora"].append(gg)
     if isinstance(raw.get("porta"), list):
         stop["porta"] = []
         for p in raw["porta"]:
@@ -479,6 +489,9 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 stop["tv"] = round(off + stop["tv"], 3)
             if stop.get("riempi", {}).get("t") is not None:
                 stop["riempi"]["t"] = round(off + stop["riempi"]["t"], 3)
+            for gg in stop.get("colora", []):
+                if gg.get("t") is not None:
+                    gg["t"] = round(off + gg["t"], 3)
             for pp in stop.get("porta", []):
                 if pp.get("t") is not None:
                     pp["t"] = round(off + pp["t"], 3)

@@ -101,7 +101,10 @@ const STARS = Array.from({length: 160}, (_, i) => {
 type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean; dove?: [number, number]};
 // Gio 27/12 format "Grande davvero": la sagoma vera di un paese portata sopra un altro sul globo (dimensioni vere)
 type GPorta = {paese: string; a: [number, number]; t?: number; dur?: number; rot?: number; nome?: string; colore?: string};
-type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]; porta?: GPorta[]; riempi?: GRiempi};
+type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]; porta?: GPorta[]; riempi?: GRiempi; colora?: GColora[]};
+// Gio 28/12 format "mappa a colori" (es. "Dove è vietato X?"): gruppi di paesi colorati insieme, con legenda.
+// I colori restano accesi fino alla fine del video (si sommano tappa dopo tappa); la legenda conta i paesi.
+type GColora = {nome: string; colore: string; paesi: string[]; t?: number};
 // Gio 27/12 format "Quante Italie ci stanno?": tante sagome vere di un paese che riempiono il paese della tappa, col contatore
 type GRiempi = {paese: string; t?: number; dur?: number; n?: number; scritta?: string; colore?: string};
 const tileCache = new Map<string, [number, number][]>();
@@ -628,6 +631,21 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       nameP: s === st && !seen && (!B || K) && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
+  // mappa a colori: paese -> colore e momento in cui si accende
+  const colori = new Map<string, {col: string; t: number}>();
+  const legenda: {nome: string; colore: string; n: number; t: number}[] = [];
+  stops.forEach((s, j) => (s.colora || []).forEach((g) => {
+    const ts = g.t != null ? g.t : t0cOf(j) + flyOf(j);
+    let L = legenda.find((x) => x.nome === g.nome);
+    if (!L) { L = {nome: g.nome, colore: g.colore, n: 0, t: ts}; legenda.push(L); }
+    g.paesi.forEach((nm, q) => {
+      const f = features.find((x) => x.properties.n.toLowerCase() === nm.toLowerCase() || shortName(x.properties.n).toLowerCase() === nm.toLowerCase());
+      if (!f || colori.has(f.properties.n)) return;
+      const tq = ts + q * Math.min(0.18, 1.6 / Math.max(1, g.paesi.length));  // uno dopo l'altro, a raffica
+      colori.set(f.properties.n, {col: g.colore, t: tq});
+      if (t >= tq) L!.n++;
+    });
+  }));
   const grat = path(geoGraticule10()) || '';
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #13233F 0%, #070B16 70%)'}}>
@@ -709,6 +727,18 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             </g>
           );
         })}
+        {colori.size ? features.filter((f) => colori.has(f.properties.n) && t >= colori.get(f.properties.n)!.t).map((f, k) => {
+          const c = colori.get(f.properties.n)!;
+          const a = Math.min(1, (t - c.t) / 0.25);
+          const d = path(f) || '';
+          if (!d) return null;
+          const lift = 10 * a;
+          return <g key={`co${k}`}>
+            <path d={d} transform={`translate(0, ${lift * 0.6})`} fill="#000" fillOpacity={0.3 * a} />
+            <path d={d} transform={`translate(0, ${-lift * 0.3})`} fill={c.col} fillOpacity={0.88 * a} stroke="white" strokeOpacity={a} strokeWidth={2.5} strokeLinejoin="round" />
+            <path d={d} transform={`translate(0, ${-lift * 0.3})`} fill="url(#gShine)" fillOpacity={a} stroke="none" />
+          </g>;
+        }) : null}
         {stops.map((s, j) => {
           const R1 = s.riempi;
           if (!R1 || !s.f) return null;
@@ -784,6 +814,17 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </g>;
         })() : null}
       </svg>
+      {legenda.length && !(DQ && t > DQ.t + 0.3) ? <div style={{position: 'absolute', left: 0, right: 0, top: 200, display: 'flex', justifyContent: 'center', gap: 22, flexWrap: 'wrap', padding: '0 60px'}}>
+        {legenda.filter((L) => t >= L.t - 0.2).map((L, k) => {
+          const p = spring({frame: (t - L.t + 0.2) * fps, fps, config: {damping: 12, stiffness: 170}});
+          return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 14, padding: '10px 24px', borderRadius: 22, background: 'rgba(5,10,25,0.72)',
+            border: `4px solid ${L.colore}`, transform: `scale(${0.5 + 0.5 * p})`, opacity: Math.min(1, p * 1.5), fontFamily: 'Anton, Montserrat', color: 'white'}}>
+            <div style={{width: 34, height: 34, borderRadius: 8, background: L.colore, border: '3px solid white'}} />
+            <div style={{fontSize: 50, letterSpacing: 2}}>{L.nome}</div>
+            <div style={{fontSize: 58, color: '#FFD84D', minWidth: 40, textAlign: 'right'}}>{L.n}</div>
+          </div>;
+        })}
+      </div> : null}
       {stops.map((s, j) => {
         const R1 = s.riempi;
         if (!R1 || !s.f) return null;

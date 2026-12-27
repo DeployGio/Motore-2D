@@ -75,6 +75,17 @@ def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = N
                         tr.metti(popup or FOTO[q % len(FOTO)], tq, db=-5, velocita=1.0 + 0.4 * q / n)
                         ult = tq
                 tr.metti("notification-success-clear", ts + du, db=1)
+            for g in st.get("colora", []):  # Gio 28/12 mappa a colori: un pop per ogni paese che si accende
+                da, dv = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                ts = base + (g["t"] if g.get("t") is not None else da + dv)
+                n = len(g.get("paesi", []))
+                passo = min(0.18, 1.6 / max(1, n))
+                ult = -1.0
+                for q in range(n):
+                    tq = ts + q * passo
+                    if tq - ult >= 0.08:
+                        tr.metti(popup or FOTO[q % len(FOTO)], tq, db=-4, velocita=1.0 + 0.3 * q / max(1, n))
+                        ult = tq
             for it in st.get("items", []):
                 t = base + it["t"]
                 if popup:
