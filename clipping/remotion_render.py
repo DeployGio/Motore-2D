@@ -422,7 +422,11 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
         elif r.get("parola_fine"):  # il contatore arriva al numero quando la voce dice questa parola
             wt = _word_time(words, str(r["parola_fine"]), s["start"], end)
             if wt is not None:
-                rr["t"] = round(max(min(1.0, (end - s["start"]) * 0.3), wt - s["start"] - rr.get("dur", 2.6)), 3)
+                # il contatore deve arrivare al numero PROPRIO sulla parola: se la voce lo dice presto, conta più in fretta
+                # (prova 27/12: sulla Russia la voce diceva 57 e il contatore era a 13)
+                t0 = min(1.0, (end - s["start"]) * 0.3)
+                rr["dur"] = round(max(0.9, min(rr.get("dur", 2.6), wt - s["start"] - t0)), 3)
+                rr["t"] = round(wt - s["start"] - rr["dur"], 3)
             else:
                 print(f"Parola '{r['parola_fine']}' non trovata nella voce: il contatore parte all'arrivo della camera")
         stop["riempi"] = rr
