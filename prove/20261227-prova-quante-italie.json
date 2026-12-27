@@ -42,7 +42,10 @@
    "fatti": [
     "Italia 301.340 km2",
     "Groenlandia 2.166.086 (7,2)",
+    "Mongolia 1.564.116 (5,2)",
+    "Libia 1.759.540 (5,8)",
     "Algeria 2.381.741 (7,9)",
+    "Antartide 14.200.000 (47,1)",
     "Kazakistan 2.724.900 (9,0)",
     "Australia 7.688.287 (25,5)",
     "Brasile 8.515.767 (28,3)",
@@ -87,6 +90,80 @@
        "paese": "Italia",
        "n": 7,
        "dur": 2.2,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nella Mongolia ci stanno 5 Italie.",
+    "cosa_si_vede": "Mongolia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Mongolia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 5,
+       "dur": 1.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nella Libia quasi 6 Italie.",
+    "cosa_si_vede": "Libia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Libia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 6,
+       "dur": 1.8,
        "scritta": "ITALIE",
        "colore": "#22C55E",
        "parola_fine": "Italie"
@@ -346,6 +423,43 @@
        "paese": "Italia",
        "n": 33,
        "dur": 2.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "L'Antartide, tutta di ghiaccio, 47 Italie.",
+    "cosa_si_vede": "Antartide",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Antartide",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 47,
+       "dur": 3.0,
        "scritta": "ITALIE",
        "colore": "#22C55E",
        "parola_fine": "Italie"

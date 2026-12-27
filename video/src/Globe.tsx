@@ -615,7 +615,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const hl = new Map<string, {color: string; amount: number; nameP: number}>();
   stops.forEach((s, j) => {
     if (!s.f || t < s.t0) return;
-    const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
+    const color = s.riempi ? '#CBD5E1' : BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];  // riempi: paese grigio chiaro, le sagome colorate spiccano
     const tvj = tvOf(j);
     const lt = (tvj != null ? t - tvj : t - s.t0 - fly * 0.7) * fps;
     const firstItem = s.items.length ? Math.max(s.t0 + fly, s.items[0].t) : s.t1;
@@ -793,7 +793,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const du = R1.dur || 2.6;
         const nx = stops[j + 1];
         const fine = nx ? t0cOf(j + 1) + 0.1 : 1e9;
-        if (t < ts - 0.1 || t > fine + 0.3) return null;
+        if (t < ts - 0.1 || t > fine + 0.3 || (DQ && t > DQ.t + 0.3)) return null;  // alla domanda finale il contatore lascia il posto
         const tot = R1.n != null ? R1.n : Math.round(geoArea(mainPart(s.f) as any) / geoArea(sagomaDi(src) as any));
         const k = Math.min(1, Math.max(0, (t - ts) / du));
         const val = Math.round(tot * Math.pow(k, 1 / 0.6));  // stesso ritmo delle sagome che arrivano
@@ -837,7 +837,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const nIt = UNO ? 1 : nAll;
         const offs = OF[Math.min(OF.length - 1, nIt - 1)] || [];
         const color = BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];
-        const lines = pin && t >= (s.items[0]?.t ?? 0) - 0.4 ? [<svg key={`pin${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        const lines = pin && s.items.length && t >= s.items[0].t - 0.4 ? [<svg key={`pin${j}`} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           <line x1={pin[0]} y1={pin[1]} x2={ax} y2={ay} stroke="white" strokeWidth={6} strokeDasharray="14 10" strokeLinecap="round" />
           <circle cx={pin[0]} cy={pin[1]} r={14} fill={color} stroke="white" strokeWidth={5} />
         </svg>] : [];
