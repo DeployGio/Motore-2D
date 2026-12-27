@@ -1,0 +1,546 @@
+{
+ "argomento": "Quante Italie ci stanno in ogni paese",
+ "angolo": "format nuovo 27/12 (Gio): sagome vere dell'Italia che riempiono ogni paese col contatore, dal più piccolo al più grande, finale Svizzere nell'Italia",
+ "formato": "atlante mondo",
+ "scala": "mondo",
+ "presentazione": "classifica",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "cerchio",
+ "famiglia": "geografia",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-27",
+ "voce": "",
+ "controlli": true,
+ "camera_fluida": true,
+ "una_alla_volta": false,
+ "domanda_finale": "Quante Italie nel tuo paese?",
+ "copione": {
+  "filo_narrativo": "quante Italie ci stanno nei paesi più grandi, in crescendo fino alla Russia, finale Svizzere nell'Italia",
+  "titolo": "Quante Italie ci stanno in ogni paese? 🇮🇹🌍",
+  "descrizione": "Quante Italie ci stanno in ogni paese? Groenlandia, Australia, Stati Uniti, Cina... e la Russia batte tutti! Nel tuo paese quante ce ne stanno? Scrivilo nei commenti!\n\n#shorts #geografia #mappe #italia #mondo #curiosità",
+  "tag": [
+   "quante italie",
+   "geografia",
+   "mappe",
+   "dimensioni vere",
+   "russia",
+   "italia",
+   "mondo",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-06",
+  "copertina": [
+   "QUANTE",
+   "ITALIE?"
+  ],
+  "durata_max": 70,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Italia 301.340 km2",
+    "Groenlandia 2.166.086 (7,2)",
+    "Mongolia 1.564.116 (5,2)",
+    "Libia 1.759.540 (5,8)",
+    "Algeria 2.381.741 (7,9)",
+    "Antartide 14.200.000 (47,1)",
+    "Kazakistan 2.724.900 (9,0)",
+    "Australia 7.688.287 (25,5)",
+    "Brasile 8.515.767 (28,3)",
+    "Stati Uniti 9.833.520 (32,6)",
+    "Cina 9.596.961 (31,8)",
+    "Canada 9.984.670 (33,1)",
+    "Russia 17.098.246 (56,7)",
+    "Svizzera 41.285 (Italia = 7,3 Svizzere)"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Sulle mappe la Groenlandia sembra gigante, ma ci stanno solo 7 Italie.",
+    "cosa_si_vede": "Groenlandia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Groenlandia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 7,
+       "dur": 2.2,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nella Mongolia ci stanno 5 Italie.",
+    "cosa_si_vede": "Mongolia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Mongolia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 5,
+       "dur": 1.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nella Libia quasi 6 Italie.",
+    "cosa_si_vede": "Libia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Libia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 6,
+       "dur": 1.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nell'Algeria ci stanno quasi 8 Italie.",
+    "cosa_si_vede": "Algeria",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Algeria",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 8,
+       "dur": 2.0,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nel Kazakistan, 9 Italie.",
+    "cosa_si_vede": "Kazakistan",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Kazakistan",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 9,
+       "dur": 2.0,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "L'Australia sembra un'isola, ma ci entrano 25 Italie.",
+    "cosa_si_vede": "Australia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Australia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 25,
+       "dur": 2.6,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Nel Brasile, 28 Italie.",
+    "cosa_si_vede": "Brasile",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Brasile",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 28,
+       "dur": 2.6,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Negli Stati Uniti, più di 32 Italie.",
+    "cosa_si_vede": "Stati Uniti d'America",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Stati Uniti d'America",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 32,
+       "dur": 2.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "La Cina è quasi uguale, 32 Italie.",
+    "cosa_si_vede": "Cina",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Cina",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 32,
+       "dur": 2.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Il Canada è ancora più grande, 33 Italie.",
+    "cosa_si_vede": "Canada",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Canada",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 33,
+       "dur": 2.8,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "L'Antartide, tutta di ghiaccio, 47 Italie.",
+    "cosa_si_vede": "Antartide",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Antartide",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 47,
+       "dur": 3.0,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "Ma la Russia batte tutti, quasi 57 Italie!",
+    "cosa_si_vede": "Russia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Russia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Italia",
+       "n": 57,
+       "dur": 3.4,
+       "scritta": "ITALIE",
+       "colore": "#22C55E",
+       "parola_fine": "Italie"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "E nell'Italia? Ci stanno 7 Svizzere. E nel tuo paese, quante Italie ci stanno? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italia",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 0,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Italia",
+       "lon": 0,
+       "lat": 0
+      },
+      "elementi": [],
+      "riempi": {
+       "paese": "Svizzera",
+       "n": 7,
+       "dur": 2.2,
+       "scritta": "SVIZZERE",
+       "colore": "#EF4444",
+       "parola_fine": "Svizzere"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

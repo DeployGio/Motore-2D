@@ -11,3 +11,7 @@ Per la regia dei video (inquadrature, movimenti di camera, effetti, ritmo dei ta
 ## Suoni e canzoni (skill suoni-video)
 Ogni volta che si scrive un copione, si monta o si corregge un video si legge e si applica anche `.claude/skills/suoni-video`:
 dice quale effetto (libreria `suoni/`) e quale canzone usare e a che secondo.
+
+## Skill in più dal Motore 3D (Gio 27/12)
+`.claude/skills/storia-vettoriale` e `.claude/skills/personaggi-toon` sono copiate dal Motore 3D: attrezzi in più
+(disegni, personaggi, regia), da usare solo se servono al video. Non portano regole ai canali del Motore 2D.

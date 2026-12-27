@@ -338,6 +338,8 @@ CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome 
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
 DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
 STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
+COPERTINA_TAG = [None]  # Gio 27/12: copione "copertina_etichetta" -> scritta del bollino in alto ("" = niente bollino)
+COPERTINA_T = [None]  # Gio 27/12: copione "copertina_secondo" -> fotogramma della copertina a quel secondo (se no 75%)
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -394,6 +396,52 @@ def _atlas_stop(s: dict, end: float, raw: dict, run: Path, idx: int, words: list
             stop["tv"] = round(tv - s["start"], 3)
     if raw.get("valore"):
         stop["span"] = float(raw["valore"])  # zoom manuale (gradi visibili), per regioni o paesi piccoli
+    # Gio 27/12 attrezzi del globo (format nuovi, li sceglie il copione del canale):
+    # "riempi": tante sagome vere di un paese dentro quello della tappa, col contatore ("Quante Italie ci stanno?")
+    # "porta": la sagoma vera di un paese trascinata sopra un altro posto ("Grande davvero")
+    # "parola" = la parola della voce da cui parte l'animazione (se no parte quando la camera arriva)
+    def _quando(d):
+        if not d.get("parola"):
+            return None
+        wt = _word_time(words, str(d["parola"]), s["start"], end)
+        if wt is None:
+            print(f"Parola '{d['parola']}' non trovata nella voce: l'animazione parte all'arrivo della camera")
+        return None if wt is None else round(wt - s["start"], 3)
+    if isinstance(raw.get("riempi"), dict) and raw["riempi"].get("paese"):
+        r = raw["riempi"]
+        rr = {"paese": str(r["paese"])}
+        for k in ("n", "dur"):
+            if r.get(k) is not None:
+                rr[k] = float(r[k])
+        for k in ("scritta", "colore"):
+            if r.get(k):
+                rr[k] = str(r[k])
+        tq = _quando(r)
+        if tq is not None:
+            rr["t"] = tq
+        elif r.get("parola_fine"):  # il contatore arriva al numero quando la voce dice questa parola
+            wt = _word_time(words, str(r["parola_fine"]), s["start"], end)
+            if wt is not None:
+                rr["t"] = round(max(min(1.0, (end - s["start"]) * 0.3), wt - s["start"] - rr.get("dur", 2.6)), 3)
+            else:
+                print(f"Parola '{r['parola_fine']}' non trovata nella voce: il contatore parte all'arrivo della camera")
+        stop["riempi"] = rr
+    if isinstance(raw.get("porta"), list):
+        stop["porta"] = []
+        for p in raw["porta"]:
+            if not (isinstance(p, dict) and p.get("paese") and isinstance(p.get("a"), (list, tuple)) and len(p["a"]) == 2):
+                continue
+            pp = {"paese": str(p["paese"]), "a": [float(p["a"][0]), float(p["a"][1])]}
+            for k in ("dur", "rot"):
+                if p.get(k) is not None:
+                    pp[k] = float(p[k])
+            for k in ("nome", "colore"):
+                if p.get(k):
+                    pp[k] = str(p[k])
+            tq = _quando(p)
+            if tq is not None:
+                pp["t"] = tq
+            stop["porta"].append(pp)
     return stop
 
 
@@ -425,6 +473,11 @@ def build_segments(timed: list[dict], run: Path, words: list[dict] | None = None
                 it["t"] = round(off + it["t"], 3)
             if "tv" in stop:
                 stop["tv"] = round(off + stop["tv"], 3)
+            if stop.get("riempi", {}).get("t") is not None:
+                stop["riempi"]["t"] = round(off + stop["riempi"]["t"], 3)
+            for pp in stop.get("porta", []):
+                if pp.get("t") is not None:
+                    pp["t"] = round(off + pp["t"], 3)
             if s.get("timer"):  # quiz: orologio durante la pausa prima della risposta
                 stop["timer"] = [[round(p[0] - a["start"], 3), round(p[1] - a["start"], 3)] + list(p[2:3]) for p in s["timer"]]
                 if NOTA_DOPO[0] and stop["timer"]:
@@ -528,6 +581,8 @@ def _cover_frame(segs: list[dict], out: Path, browser: str | None) -> str:
     if want is not None:
         seg = next((s for s in segs if s["type"] == "omini" and s.get("stage") == want), seg)
     t = seg["start"] + 0.75 * (seg["end"] - seg["start"])
+    if COPERTINA_T[0] is not None:  # il copione sceglie il momento più bello (es. il contatore arrivato al numero)
+        t = max(0.0, min(float(COPERTINA_T[0]), segs[-1]["end"] - 0.1))
     rel = f"run/{out.name}/cover_bg.jpg"  # dentro public/, così Cover la legge con staticFile
     props = json.loads((out / "props.json").read_text())
     props["captions"] = []
@@ -559,7 +614,7 @@ def cover(segs: list[dict], lines: list[str], out: Path, browser: str | None = N
         lines = [" ".join(lines[:h]), " ".join(lines[h:])]
     if ATLANTE[0]:  # Mappamondo: copertina per format
         fmt = {"vero o falso": "vero_falso", "quiz": "indovina", "indovina": "indovina"}.get(PRESENTAZIONE[0], "classico")
-        props = {"image": img, "lines": lines, "tag": "GIRO DEL MONDO", "theme": _theme(), "format": fmt}  # Gio 16/12: copertina per format
+        props = {"image": img, "lines": lines, "tag": "GIRO DEL MONDO" if COPERTINA_TAG[0] is None else COPERTINA_TAG[0], "theme": _theme(), "format": fmt}  # Gio 16/12: copertina per format
     else:  # storia: una copertina diversa per ogni fascia
         stile = stile if stile in COVER_TAG else "storia"  # Gio 15/12 notte: una copertina diversa per ogni fascia
         props = {"image": img, "lines": lines, "tag": COVER_TAG[stile], "theme": _theme(), "stile": stile}
