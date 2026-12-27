@@ -338,6 +338,8 @@ CARTO = [False]  # Gio 19/12: copione "cartografo": paese a tutto schermo, nome 
 CONTROLLI = [False]  # Gio 19/12: controlli di qualità (attrezzo, li accende il canale con montaggio.controlli o il copione con "controlli")
 DOMANDA = [""]  # Gio 20/12: copione "domanda_finale" -> scritta finale a tema con il mappamondo che si allontana
 STILE_AI = [""]  # stile delle illustrazioni AI (copione "stile_immagini")
+COPERTINA_TAG = [None]  # Gio 27/12: copione "copertina_etichetta" -> scritta del bollino in alto ("" = niente bollino)
+COPERTINA_T = [None]  # Gio 27/12: copione "copertina_secondo" -> fotogramma della copertina a quel secondo (se no 75%)
 ATLANTE = [False]  # True per i canali "atlante" (Mappamondo): impostato da render() dal config
 
 
@@ -579,6 +581,8 @@ def _cover_frame(segs: list[dict], out: Path, browser: str | None) -> str:
     if want is not None:
         seg = next((s for s in segs if s["type"] == "omini" and s.get("stage") == want), seg)
     t = seg["start"] + 0.75 * (seg["end"] - seg["start"])
+    if COPERTINA_T[0] is not None:  # il copione sceglie il momento più bello (es. il contatore arrivato al numero)
+        t = max(0.0, min(float(COPERTINA_T[0]), segs[-1]["end"] - 0.1))
     rel = f"run/{out.name}/cover_bg.jpg"  # dentro public/, così Cover la legge con staticFile
     props = json.loads((out / "props.json").read_text())
     props["captions"] = []
@@ -610,7 +614,7 @@ def cover(segs: list[dict], lines: list[str], out: Path, browser: str | None = N
         lines = [" ".join(lines[:h]), " ".join(lines[h:])]
     if ATLANTE[0]:  # Mappamondo: copertina per format
         fmt = {"vero o falso": "vero_falso", "quiz": "indovina", "indovina": "indovina"}.get(PRESENTAZIONE[0], "classico")
-        props = {"image": img, "lines": lines, "tag": "GIRO DEL MONDO", "theme": _theme(), "format": fmt}  # Gio 16/12: copertina per format
+        props = {"image": img, "lines": lines, "tag": "GIRO DEL MONDO" if COPERTINA_TAG[0] is None else COPERTINA_TAG[0], "theme": _theme(), "format": fmt}  # Gio 16/12: copertina per format
     else:  # storia: una copertina diversa per ogni fascia
         stile = stile if stile in COVER_TAG else "storia"  # Gio 15/12 notte: una copertina diversa per ogni fascia
         props = {"image": img, "lines": lines, "tag": COVER_TAG[stile], "theme": _theme(), "stile": stile}
