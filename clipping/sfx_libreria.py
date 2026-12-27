@@ -62,6 +62,19 @@ def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = N
                 tr.metti("time-clock", base + tm[0], max_s=tm[1] - tm[0])
                 ver = tm[2] if len(tm) > 2 else ""
                 tr.metti("notification-error-clear" if ver == "falso" else "notification-success-clear", base + tm[1])
+            ri = st.get("riempi")
+            if ri:  # Gio 27/12 "Quante Italie": un pop per ogni sagoma che arriva (sempre più fitti), poi il numero finale
+                da, dv = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                ts = base + (ri["t"] if ri.get("t") is not None else da + dv)
+                du = ri.get("dur", 2.6)
+                n = max(1, min(60, int(ri.get("n") or 20)))
+                ult = -1.0
+                for q in range(n):
+                    tq = ts + du * (q / n) ** 0.6
+                    if tq - ult >= 0.07:  # niente raffiche troppo fitte
+                        tr.metti(popup or FOTO[q % len(FOTO)], tq, db=-5, velocita=1.0 + 0.4 * q / n)
+                        ult = tq
+                tr.metti("notification-success-clear", ts + du, db=1)
             for it in st.get("items", []):
                 t = base + it["t"]
                 if popup:

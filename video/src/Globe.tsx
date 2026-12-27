@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains, geoBounds} from 'd3-geo';
+import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains, geoBounds, geoArea} from 'd3-geo';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Segment, Theme} from './Short';
 import {useCountries, shortName, mainPart, frameOf, OFFS, BRIGHT} from './MapScene';
@@ -99,7 +99,61 @@ const STARS = Array.from({length: 160}, (_, i) => {
 });
 
 type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean; dove?: [number, number]};
-type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]};
+// Gio 27/12 format "Grande davvero": la sagoma vera di un paese portata sopra un altro sul globo (dimensioni vere)
+type GPorta = {paese: string; a: [number, number]; t?: number; dur?: number; rot?: number; nome?: string; colore?: string};
+type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]; porta?: GPorta[]; riempi?: GRiempi};
+// Gio 27/12 format "Quante Italie ci stanno?": tante sagome vere di un paese che riempiono il paese della tappa, col contatore
+type GRiempi = {paese: string; t?: number; dur?: number; n?: number; scritta?: string; colore?: string};
+const tileCache = new Map<string, [number, number][]>();
+// la sagoma da ripetere: il paese intero con le sue isole vicine (l'Italia con Sicilia e Sardegna), solo il pezzo grande se è sparso nel mondo
+const sagomaDi = (f: any) => {
+  const [[w], [e]] = geoBounds(f);
+  return (e >= w ? e - w : 360 - w + e) < 30 ? f : mainPart(f);
+};
+// griglia di celle grandi quanto il paese piccolo (area vera sulla sfera): i centri che cadono dentro il paese grande,
+// dal centro verso fuori. Così il numero di sagome è circa il rapporto vero delle aree.
+const tilesFor = (big: any, small: any, key: string) => {
+  const hit = tileCache.get(key);
+  if (hit) return hit;
+  const side = Math.sqrt(geoArea(small)) / DEG;  // lato della cella in gradi (all'equatore)
+  const [[w, so], [e, no]] = geoBounds(big);
+  const c = geoCentroid(big) as [number, number];
+  const pts: [number, number][] = [];
+  const e2 = e >= w ? e : e + 360;
+  for (let la = so + side / 2, r = 0; la < no; la += side, r++) {
+    const dlo = side / Math.max(0.15, Math.cos(la * DEG));
+    for (let lo = w + dlo / 2 + (r % 2 ? dlo / 2 : 0); lo < e2; lo += dlo) {
+      const p: [number, number] = [lo > 180 ? lo - 360 : lo, la];
+      if (geoContains(big, p)) pts.push(p);
+    }
+  }
+  pts.sort((a, b) => geoDistance(a, c) - geoDistance(b, c));
+  const out = pts.slice(0, 140);
+  tileCache.set(key, out);
+  return out;
+};
+
+// rotazione sulla sfera: la sagoma si sposta lungo il cerchio massimo senza deformarsi (come prenderla e trascinarla sul mappamondo)
+const v3 = ([lo, la]: number[]) => [Math.cos(la * DEG) * Math.cos(lo * DEG), Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG)];
+const ll = (v: number[]) => [Math.atan2(v[1], v[0]) / DEG, Math.asin(Math.max(-1, Math.min(1, v[2]))) / DEG];
+const rodr = (v: number[], k: number[], th: number) => {
+  const c = Math.cos(th), s = Math.sin(th), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+  const x = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+  return [0, 1, 2].map((q) => v[q] * c + x[q] * s + k[q] * d * (1 - c));
+};
+export const portaSagoma = (geom: any, from: [number, number], to: [number, number], e: number, rot = 0) => {
+  const A = v3(from), Bv = v3(to);
+  let ax = [A[1] * Bv[2] - A[2] * Bv[1], A[2] * Bv[0] - A[0] * Bv[2], A[0] * Bv[1] - A[1] * Bv[0]];
+  const n = Math.hypot(ax[0], ax[1], ax[2]);
+  const ang = Math.acos(Math.max(-1, Math.min(1, A[0] * Bv[0] + A[1] * Bv[1] + A[2] * Bv[2])));
+  ax = n < 1e-9 ? [0, 0, 1] : ax.map((x) => x / n);
+  const C = rodr(A, ax, ang * e);
+  const tr = (p: number[]) => ll(rot ? rodr(rodr(v3(p), ax, ang * e), C, rot * e * DEG) : rodr(v3(p), ax, ang * e));
+  const ring = (r: number[][]) => r.map(tr);
+  const g = geom.type === 'Polygon' ? {type: 'Polygon', coordinates: geom.coordinates.map(ring)}
+    : {type: 'MultiPolygon', coordinates: geom.coordinates.map((pl: number[][][]) => pl.map(ring))};
+  return {type: 'Feature', properties: {}, geometry: g, centro: ll(C) as [number, number]};
+};
 
 // Gio 15/12: nei quiz un orologio lascia il tempo di rispondere prima che compaia la risposta
 // Gio 15/12: nel vero o falso, alla risposta un velo verde (vero) o rosso (falso) che lascia vedere il video
@@ -483,7 +537,9 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const st = stops[i];
   // 15/12 notte: tetto a 75 gradi, se no i paesi enormi (Russia, Canada) fanno rimpicciolire il globo a una pallina
   const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
-  const spanOf = (s: number) => K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
+  // Gio 27/12 riempi/porta: il paese intero deve stare tra il contatore in alto e i sottotitoli in basso (camera più lontana)
+  const ATT = stops.some((s2) => s2.riempi || s2.porta);
+  const spanOf = (s: number) => ATT ? Math.min(85, Math.max(12, s * 1.45)) : K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
   const FL = !!(seg as any).fluida;  // Gio 21/12: camera più fluida, voli morbidi e camera FERMA sul paese mentre escono gli elementi
@@ -568,7 +624,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
     hl.set(s.f.properties.n, {
       color, amount: interpolate(lt, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) *
         // 15/12 notte: i paesi già visitati si spengono (quelli enormi di più), così il colore resta sul paese di cui si parla
-        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? 1 : K ? 0 : s.cam.span > 25 ? 0.22 : 0.45), // cartografo: resta colorato solo il paese di cui si parla
+        (s.local ? (s.rf ? 0.12 : 0.3) : 1) * (s === st ? (s.riempi ? 0.5 : 1) : K ? 0 : s.cam.span > 25 ? 0.22 : 0.45) * (s.riempi && s !== st ? 0 : 1),  // riempi: il paese si vede appena, le sagome spiccano // cartografo: resta colorato solo il paese di cui si parla
       nameP: s === st && !seen && (!B || K) && !s.rf ? spring({frame: lt, fps, config: {damping: 11, stiffness: 160}}) * fade : 0,
     });
   });
@@ -653,6 +709,68 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             </g>
           );
         })}
+        {stops.map((s, j) => {
+          const R1 = s.riempi;
+          if (!R1 || !s.f) return null;
+          const src = features.find((x) => x.properties.n.toLowerCase() === R1.paese.toLowerCase() || shortName(x.properties.n).toLowerCase() === R1.paese.toLowerCase());
+          if (!src) return null;
+          const small = sagomaDi(src) as any, big = mainPart(s.f) as any;
+          const home = geoCentroid(small) as [number, number];
+          const tiles = tilesFor(big, small, `${s.f.properties.n}|${src.properties.n}`);
+          const ts = R1.t != null ? R1.t : t0cOf(j) + flyOf(j);
+          const du = R1.dur || 2.6;
+          const nx = stops[j + 1];
+          const fine = nx ? t0cOf(j + 1) + 0.1 : 1e9;
+          const op = 1 - Math.min(1, Math.max(0, (t - fine) / 0.3));
+          if (t < ts || op <= 0) return null;
+          const col = R1.colore || '#FF3B5C';
+          return <g key={`ri${j}`} opacity={op}>
+            {tiles.map((p, q) => {
+              // le prime arrivano piano, poi sempre più veloci (accelera come un contatore)
+              const tq = ts + du * Math.pow(q / Math.max(1, tiles.length), 0.6);
+              const a = Math.min(1, Math.max(0, (t - tq) / 0.22));
+              if (a <= 0) return null;
+              const g = portaSagoma(small.geometry, home, p, 1);
+              const d = path(g as any) || '';
+              const up = (1 - Easing.out(Easing.back(2))(a)) * 40;
+              return <path key={q} d={d} transform={`translate(0, ${up})`} fill={col} fillOpacity={0.85 * a} stroke="white" strokeOpacity={a} strokeWidth={2.5} strokeLinejoin="round" />;
+            })}
+          </g>;
+        })}
+        {stops.flatMap((s, j) => (s.porta || []).map((p, q) => {
+          // Gio 27/12 "Grande davvero": la sagoma parte da casa sua e vola sopra il posto della tappa, con le misure vere
+          const src = features.find((x) => x.properties.n.toLowerCase() === p.paese.toLowerCase() || shortName(x.properties.n).toLowerCase() === p.paese.toLowerCase());
+          if (!src) return null;
+          const main = mainPart(src) as any;
+          const home = geoCentroid(main) as [number, number];
+          const ts = p.t != null ? p.t : t0cOf(j);
+          const du = p.dur || (p.t != null ? 1.3 : flyOf(j));
+          const nx = stops[j + 1];
+          const fine = nx ? t0cOf(j + 1) + 0.15 : 1e9;
+          const op = Math.min(1, Math.max(0, (t - (ts - 0.45)) / 0.3)) * (1 - Math.min(1, Math.max(0, (t - fine) / 0.35)));
+          if (op <= 0) return null;
+          const e = Easing.bezier(0.45, 0, 0.2, 1)(Math.max(0, Math.min(1, (t - ts) / du)));
+          const g = portaSagoma(main.geometry, home, p.a, e, p.rot || 0);
+          const d = path(g as any) || '';
+          if (!d) return null;
+          const col = p.colore || '#FF3B5C';
+          const volo = Math.sin(Math.PI * e);  // mentre vola si alza di più (ombra più lontana)
+          const lift = 16 + 26 * volo;
+          const c = visible(g.centro) ? (proj(g.centro) as [number, number]) : null;
+          const bb = path.bounds(g as any);
+          const nome = (p.nome || shortName(src.properties.n)).toUpperCase();
+          const fs = Math.max(48, Math.min(120, (bb[1][0] - bb[0][0]) * 0.9 / (nome.length * 0.5)));
+          const lp = spring({frame: (t - ts - du * 0.85) * fps, fps, config: {damping: 11, stiffness: 160}});
+          return <g key={`po${j}-${q}`} opacity={op}>
+            <path d={d} transform={`translate(0, ${lift * 0.7})`} fill="#000" fillOpacity={0.4} style={{filter: 'blur(10px)'}} />
+            <path d={d} transform={`translate(0, ${-lift * 0.15})`} fill={col} stroke={col} strokeWidth={7} strokeLinejoin="round" style={{filter: 'brightness(0.5)'}} />
+            <path d={d} transform={`translate(0, ${-lift * 0.5})`} fill={col} fillOpacity={0.82} stroke="white" strokeWidth={5} strokeLinejoin="round" />
+            <path d={d} transform={`translate(0, ${-lift * 0.5})`} fill="url(#gShine)" stroke="none" />
+            {c && lp > 0.01 ? <text x={Math.max(80, Math.min(1000, c[0]))} y={Math.max(260, Math.min(1250, c[1] - lift * 0.5))} textAnchor="middle" dominantBaseline="central"
+              fontFamily="Anton, Montserrat" fontSize={fs * (0.6 + 0.4 * lp)} opacity={Math.min(1, lp * 1.5)} fill="white" stroke="rgba(0,0,0,0.75)"
+              strokeWidth={fs * 0.09} paintOrder="stroke" strokeLinejoin="round" letterSpacing={fs * 0.03}>{nome}</text> : null}
+          </g>;
+        }))}
         {/* 15/12 notte: scala "paese" -> il nome della regione/città in alto e un punto sul posto (prima non si vedeva) */}
         {st.local && t >= st.t0 ? (() => {
           const lp = spring({frame: (t - st.t0 - fly * 0.6) * fps, fps, config: {damping: 12, stiffness: 150}});
@@ -666,6 +784,30 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </g>;
         })() : null}
       </svg>
+      {stops.map((s, j) => {
+        const R1 = s.riempi;
+        if (!R1 || !s.f) return null;
+        const src = features.find((x) => x.properties.n.toLowerCase() === R1.paese.toLowerCase() || shortName(x.properties.n).toLowerCase() === R1.paese.toLowerCase());
+        if (!src) return null;
+        const ts = R1.t != null ? R1.t : t0cOf(j) + flyOf(j);
+        const du = R1.dur || 2.6;
+        const nx = stops[j + 1];
+        const fine = nx ? t0cOf(j + 1) + 0.1 : 1e9;
+        if (t < ts - 0.1 || t > fine + 0.3) return null;
+        const tot = R1.n != null ? R1.n : Math.round(geoArea(mainPart(s.f) as any) / geoArea(sagomaDi(src) as any));
+        const k = Math.min(1, Math.max(0, (t - ts) / du));
+        const val = Math.round(tot * Math.pow(k, 1 / 0.6));  // stesso ritmo delle sagome che arrivano
+        const done = t - (ts + du);
+        const pop = done > 0 ? 1 + 0.25 * Math.exp(-done * 6) * Math.cos(done * 20) : 1;
+        const out = Math.min(1, Math.max(0, (t - fine) / 0.3));
+        const scr = (R1.scritta || shortName(src.properties.n)).toUpperCase();
+        return <div key={`cnt${j}`} style={{position: 'absolute', left: 0, right: 0, top: 215, textAlign: 'center', opacity: 1 - out,
+          transform: `scale(${pop})`, fontFamily: 'Anton, Montserrat', color: 'white', WebkitTextStroke: '7px rgba(0,0,0,0.8)', paintOrder: 'stroke fill',
+          textShadow: '0 10px 24px rgba(0,0,0,0.6)', lineHeight: 1}}>
+          <div style={{fontSize: 170, color: done > 0 ? '#FFD84D' : 'white'}}>{val}</div>
+          <div style={{fontSize: 64, letterSpacing: 3}}>{scr}</div>
+        </div>;
+      })}
       {stops.flatMap((s, j) => {
         if (t < s.t0 || (!C && !visible(s.anchor))) return [];
         // 15/12 notte: al ritorno sullo stesso paese (loop) l'adesivo vecchio sparisce quando esce quello nuovo, niente doppioni
