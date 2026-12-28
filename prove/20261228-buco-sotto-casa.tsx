@@ -5,6 +5,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate} from 'remotion';
 import {SuMisuraProps, W, H, useT, tra, molla, quando} from './kit';
 import {caso} from './scena';
+import {CopertinaProps, Titolone} from './copertina';
 import {Omino} from './omino';
 
 const INK = '#2B1B17';
@@ -252,4 +253,26 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
     <Scritta p={molla(t, T.nz - 0.1) * (1 - tra(t, T.s9 - 0.2, T.s9 + 0.1))} y={310} a="OCEANO PACIFICO" b="← Nuova Zelanda" />
     <Scritta p={molla(t, T.s9 + 0.05)} y={150} a="TU DOVE" size={120} /><Scritta p={molla(t, T.uscire - 0.2)} y={285} a="VORRESTI USCIRE?" col="#FFE54C" size={120} />
   </AbsoluteFill>;
+};
+
+// copertina disegnata: casa in cima, pozzo e trivella giganti, nucleo che brilla in fondo
+export const Copertina: React.FC<CopertinaProps> = ({lines}) => {
+  const cy = 1690, R = 960, onda = (r: number, n: number, col: string, w: number) => Array.from({length: n}).map((_, i) => { const a = (i + 0.5) / n * Math.PI * 2; return <path key={`${r}${i}`} transform={`translate(${540 + Math.cos(a) * r},${cy + Math.sin(a) * r}) rotate(${a * 57.3 + 90})`} d="M-66,0 q33,-40 66,0 t66,0" stroke={col} strokeWidth={w} fill="none" strokeLinecap="round" />; });
+  return <AbsoluteFill style={{background: 'linear-gradient(180deg, #1E8BE0 0%, #A9E2FF 40%)', overflow: 'hidden'}}><svg width={W} height={H}>
+    <defs><radialGradient id="cop-n"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.45" stopColor="#FFF3A0" /><stop offset="1" stopColor="#FFB020" /></radialGradient><radialGradient id="cop-l"><stop offset="0" stopColor="#FFF6C0" stopOpacity="0.85" /><stop offset="1" stopColor="#FFF6C0" stopOpacity="0" /></radialGradient></defs>
+    {[[130, 560, 0.9], [960, 600, 1]].map(([x, y, k], i) => <g key={i} transform={`translate(${x},${y}) scale(${k})`} fill="#fff"><ellipse rx={110} ry={34} /><circle cx={-40} cy={-22} r={42} /><circle cx={26} cy={-34} r={54} /></g>)}
+    <circle cx={540} cy={cy} r={R} fill="#5FB548" stroke={INK} strokeWidth={14} /><circle cx={540} cy={cy} r={R - 48} fill="#8A5530" stroke={INK} strokeWidth={9} />
+    <circle cx={540} cy={cy} r={R - 210} fill="#C93A2A" stroke={INK} strokeWidth={10} /><circle cx={540} cy={cy} r={R - 460} fill="#FF8A1F" stroke={INK} strokeWidth={10} /><circle cx={540} cy={cy} r={270} fill="url(#cop-n)" stroke={INK} strokeWidth={10} />
+    {onda(R - 330, 22, '#FF7A4A', 17)}{onda(R - 580, 13, '#FFE27A', 17)}
+    {[[190, 960, 0], [860, 930, 20], [300, 880, 50], [780, 870, 10], [90, 1060, 30], [985, 1050, 0]].map(([x, y, r], i) => <path key={i} transform={`translate(${x},${y}) rotate(${r}) scale(1.3)`} d="M-26,8 L-14,-18 L14,-20 L28,4 L10,22 L-14,20 Z" fill="#C9BDB2" stroke={INK} strokeWidth={5} />)}
+    <g transform="translate(250,1010) rotate(-24) scale(0.8)"><path d="M-70,0 H70" stroke={INK} strokeWidth={36} strokeLinecap="round" /><path d="M-70,0 H70" stroke="#FFF3DC" strokeWidth={24} />{[[-76, -16], [-76, 16], [76, -16], [76, 16]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={20} fill="#FFF3DC" stroke={INK} strokeWidth={6} />)}</g>
+    <path d="M362,734 H718 V1320 H362 Z" fill="#1B0F0D" stroke={INK} strokeWidth={13} />
+    <circle cx={540} cy={1010} r={430} fill="url(#cop-l)" />
+    {/* casa sul bordo del buco */}
+    <g transform="translate(195,795) rotate(-9) scale(0.84)"><rect x={-150} y={-280} width={300} height={290} fill="#FFD9A0" stroke={INK} strokeWidth={11} /><path d="M-196,-272 L0,-430 L196,-272 Z" fill="#D9482B" stroke={INK} strokeWidth={11} strokeLinejoin="round" /><rect x={-40} y={-140} width={80} height={150} fill="#3F7D6E" stroke={INK} strokeWidth={9} />{[-94, 94].map((x) => <g key={x} transform={`translate(${x},-190)`}><rect x={-36} y={-38} width={72} height={76} fill="#9ADCF5" stroke={INK} strokeWidth={8} /><path d="M0,-38 V38 M-36,0 H36" stroke={INK} strokeWidth={6} /></g>)}</g>
+    <g transform="translate(900,790) rotate(10)"><path d="M-18,0 L-12,-150 H14 L20,0 Z" fill="#8A5A34" stroke={INK} strokeWidth={9} /><circle cx={0} cy={-215} r={112} fill="#4F9A46" stroke={INK} strokeWidth={10} /><circle cx={-34} cy={-250} r={42} fill="#7CC25C" /></g>
+    <g transform="translate(540,955) scale(1.2)"><Trivella t={0.2} giu={1} /></g>
+    <Titolone y={425} testo={lines[0]} largo={840} alto={195} />
+    <Titolone y={1530} testo={lines[1]} largo={880} alto={190} fondo="#FFC928" col={INK} rot={-3} />
+  </svg></AbsoluteFill>;
 };

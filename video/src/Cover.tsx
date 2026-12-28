@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
 import type {Theme} from './Short';
+import * as SuMisura from './su_misura/Attuale';
 
 // stile = fascia del video (Gio 15/12 notte: 3 copertine diverse, canale storia) · format = copertina per format (Gio 16/12, Mappamondo)
 export type CoverProps = {image: string; lines: string[]; tag: string; theme: Theme; stile?: string; format?: 'classico' | 'vero_falso' | 'indovina' | string};
@@ -12,6 +13,8 @@ export const defaultCover: CoverProps = {
 
 // Copertina 9:16: immagine d'epoca a tutto schermo, 2 righe enormi (l'ultima evidenziata), etichetta in alto.
 export const Cover: React.FC<CoverProps> = (props) => {
+  const Disegnata = props.format === 'su_misura' ? (SuMisura as any).Copertina : null;  // copertina disegnata apposta nel file del copione
+  if (Disegnata) return <CoverDisegnata {...props} C={Disegnata} />;
   if (props.format) return <CoverAtlante {...props} />;  // Mappamondo: copertina per format
   if (props.stile === 'crimine') return <CoverCrimine {...props} />;
   if (props.stile === 'relax') return <CoverRelax {...props} />;
@@ -24,6 +27,17 @@ const useFont = () => {
     new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat-ExtraBold.ttf')})`, {weight: '800'}).load()
       .then((f) => {(document.fonts as any).add(f); continueRender(handle);}).catch(() => continueRender(handle));
   }, [handle]);
+};
+
+// Video su misura: il file del copione esporta `Copertina`; qui si aspettano solo i caratteri.
+const CoverDisegnata: React.FC<CoverProps & {C: React.FC<{lines: string[]; tag: string}>}> = ({C, lines, tag}) => {
+  const [pronto, setPronto] = useState(false);
+  const [handle] = useState(() => delayRender('font-copertina'));
+  useEffect(() => {
+    Promise.all([new FontFace('Anton', `url(${staticFile('fonts/Anton.ttf')})`, {weight: '400'}).load(), new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat-ExtraBold.ttf')})`, {weight: '800'}).load()])
+      .then((f) => f.forEach((x) => (document.fonts as any).add(x))).catch(() => {}).finally(() => {setPronto(true); continueRender(handle);});
+  }, [handle]);
+  return pronto ? <C lines={lines} tag={tag} /> : null;
 };
 
 // 18:30 crimine: "fascicolo" scuro, nastro giallo della polizia, timbro rosso, ultima riga rossa.

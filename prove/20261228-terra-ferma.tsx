@@ -6,6 +6,7 @@ import {AbsoluteFill, Easing, continueRender, delayRender, interpolate, staticFi
 import {geoOrthographic, geoPath} from 'd3-geo';
 import {SuMisuraProps, W, H, useT, tra, molla, quando} from './kit';
 import {caso} from './scena';
+import {CopertinaProps, Titolone} from './copertina';
 import {Omino} from './omino';
 
 const CW = 810, CH = 1440, DEG = Math.PI / 180, CX = 540;
@@ -303,5 +304,33 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
     {t > T.milano && t < T.sicilia ? <Etichetta x={pMi[0]} y={pMi[1] - 210} p={molla(t, T.milano)} testo="MILANO" size={84} sotto="1 km sott'acqua" col="#9FE6FF" /> : null}
     <Etichetta x={540} y={120} p={molla(t, T.africa - 0.1) * (1 - tra(t, T.s8, T.s8 + 0.3))} testo="IN AFRICA A PIEDI" size={96} />
     <Etichetta x={540} y={150} p={molla(t, T.s8 + 0.35)} testo="TU DOVE" size={130} col="#fff" /><Etichetta x={540} y={290} p={molla(t, T.dove + 0.15)} testo="SCAPPERESTI?" size={150} />
+  </AbsoluteFill>;
+};
+
+// ------------------------------------------------------------------------------------------------ copertina disegnata
+export const Copertina: React.FC<CopertinaProps> = ({lines}) => {
+  const [d, setD] = useState<Dati | null>(null);
+  const [h] = useState(() => delayRender('dati copertina', {timeoutInMilliseconds: 120000}));
+  useEffect(() => { carica().then((x) => { setD(x); continueRender(h); }); }, [h]);
+  if (!d) return null;
+  const cam: Cam = {lon: 16, lat: 30, R: 490, cy: 880}, via = (x: number, y: number, r: number, k: number, el: React.ReactNode) => <g transform={`translate(${x},${y}) rotate(${r}) scale(${k})`}>{el}</g>;
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 46%, #2B62C4 0%, #102654 48%, #050A1C 100%)', overflow: 'hidden'}}>
+    <svg width={W} height={H} style={{position: 'absolute'}}>
+      <defs><radialGradient id="cop-al"><stop offset="0.84" stopColor="#8AD0FF" stopOpacity="0.95" /><stop offset="1" stopColor="#3B8BFF" stopOpacity="0" /></radialGradient></defs>
+      {Array.from({length: 150}).map((_, i) => <circle key={i} cx={caso(i) * W} cy={caso(i + 300) * H} r={1 + caso(i + 600) * 3} fill="#fff" opacity={0.7} />)}
+      <circle cx={CX} cy={cam.cy} r={cam.R * 1.17} fill="url(#cop-al)" />
+    </svg>
+    <Globo d={d} cam={cam} s={0} sole={[-0.3, 0.4, 0.87]} notte={0} onda={0} />
+    <svg width={W} height={H} style={{position: 'absolute'}}>
+      {/* scia del lancio verso l'alto a destra */}
+      {Array.from({length: 16}).map((_, i) => { const x = 40 + caso(i) * 640, y = 700 + caso(i + 20) * 640, l = 130 + caso(i + 40) * 210; return <path key={i} d={`M${x},${y} l${l},${-l * 0.42}`} stroke="#fff" strokeWidth={9 + caso(i + 60) * 7} strokeLinecap="round" opacity={0.8} />; })}
+      {via(235, 830, -24, 0.95, <Casa c="#F0A868" w={250} h={330} tetto="#B5482E" />)}
+      {via(170, 1190, -38, 0.85, <Pino k={1} />)}
+      {via(905, 690, 26, 0.5, <Colosseo />)}
+      {via(935, 1130, 34, 0.8, <Casa c="#F6D9A2" w={200} h={250} tetto="#C65A3A" />)}
+      <g transform="translate(545,1190) rotate(20) scale(2.05)"><g><Omino t={0.35} posa="vola" umore="spavento" aspetto={{maglia: '#E5533D', capelli: '#3A2318'}} /></g></g>
+      <Titolone y={440} testo={lines[0]} largo={880} alto={205} />
+      <Titolone y={1490} testo={lines[1] + '!'} largo={860} alto={205} fondo="#E5301F" rot={-3} />
+    </svg>
   </AbsoluteFill>;
 };

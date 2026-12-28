@@ -6,6 +6,7 @@ import {AbsoluteFill, Easing, continueRender, delayRender, interpolate, staticFi
 import {geoMercator, geoPath, geoDistance, geoInterpolate} from 'd3-geo';
 import {SuMisuraProps, W, H, useT, tra, molla, quando} from './kit';
 import {caso} from './scena';
+import {CopertinaProps, Titolone} from './copertina';
 import {Omino, AspettoOmino} from './omino';
 
 const INK = '#2B1B17', G = 1120; // linea di terra
@@ -135,7 +136,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
   let n = -1; tappe.forEach(([, a], i) => { if (t >= a) n = i; });
   const pr = n >= 0 ? tra(t, tappe[n][1], tappe[n][1] + 0.55) : 1;
   // mappa: grande all'inizio, piccola in alto durante il viaggio, grande alla fine
-  const gr = K(t, [[T.capo - 0.35, 1], [T.capo + 0.35, 0], [T.fi - 0.1, 0], [T.fi + 0.6, 1]]);
+  const gr = K(t, [[T.capo - 0.35, 1], [T.capo + 0.35, 0], [T.fi - 0.1, 0], [T.fi + 0.6, 0.12]]), nomiFine = tra(t, T.fi, T.fi + 0.4);
   const m = useMemo(() => geoMercator().rotate([-66, 0]).fitExtent([[24, 24], [976, 776]], {type: 'MultiPoint', coordinates: [[-14, -36], [150, -36], [-14, 68], [156, 68]]} as any), []);
   const path = useMemo(() => geoPath(m), [m]);
   const terre = useMemo(() => (paesi || []).map((f, i) => <path key={i} d={path(f) || ''} fill={['#E9CF9C', '#DDBB82', '#F0DBAE', '#E3C48C'][i % 4]} stroke="#A67F4E" strokeWidth={1.6} />), [paesi, path]);
@@ -165,8 +166,8 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
       <defs><pattern id="tavolo" width="1080" height="240" patternUnits="userSpaceOnUse"><rect width="1080" height="240" fill="#9A673F" /><path d="M0,40 C300,20 700,70 1080,40 M0,110 C260,130 760,80 1080,112 M0,180 C340,160 700,206 1080,182" stroke="#7E5130" strokeWidth={6} fill="none" opacity={0.6} /><rect y={234} width={1080} height={6} fill="#5E3A20" /></pattern></defs>
       <rect width={W} height={H} fill="url(#tavolo)" />
       {n > 0 && pr < 1 ? <Paesaggio q={tappe[n - 1][0]} t={t} u={t - tappe[n - 1][1]} T={T} /> : null}
-      {n >= 0 ? <g transform={`translate(${(1 - pr) * 1130},${K(t, [[T.fi, 0], [T.fi + 0.6, 260]])})`}><path d={`M-24,-40 ${Array.from({length: 40}).map((_, i) => `L${-24 - (i % 2) * 16},${i * 50}`).join(' ')} L60,2000 L60,-40 Z`} fill="#FFF6E2" opacity={pr < 1 ? 1 : 0} /><Paesaggio q={nome} t={t} u={t - tappe[n][1]} T={T} /></g> : null}
-      {n >= 0 ? <g transform={`translate(${ox},${G + 44 + K(t, [[T.fi, 0], [T.fi + 0.6, 260]])})`}><ellipse cx={4} cy={8} rx={86} ry={15} fill="#1B0F0A" opacity={0.3} /><g transform="scale(1.06)"><Omino t={t} posa={fermo ? 'fermo' : 'cammina'} umore={nome === 'leoni' && t > T.leoni - 0.3 ? 'spavento' : nome === 'siberia' ? 'freddo' : nome === 'sahara' ? 'stanco' : 'felice'} aspetto={vest[nome]} /></g></g> : null}
+      {n >= 0 ? <g transform={`translate(${(1 - pr) * 1130},${0})`}><path d={`M-24,-40 ${Array.from({length: 40}).map((_, i) => `L${-24 - (i % 2) * 16},${i * 50}`).join(' ')} L60,2000 L60,-40 Z`} fill="#FFF6E2" opacity={pr < 1 ? 1 : 0} /><Paesaggio q={nome} t={t} u={t - tappe[n][1]} T={T} /></g> : null}
+      {n >= 0 ? <g transform={`translate(${ox},${G + 44 + 0})`}><ellipse cx={4} cy={8} rx={86} ry={15} fill="#1B0F0A" opacity={0.3} /><g transform="scale(1.06)"><Omino t={t} posa={fermo ? 'fermo' : 'cammina'} umore={nome === 'leoni' && t > T.leoni - 0.3 ? 'spavento' : nome === 'siberia' ? 'freddo' : nome === 'sahara' ? 'stanco' : 'felice'} aspetto={vest[nome]} /></g></g> : null}
       {nome === 'siberia' && n >= 0 ? <g opacity={tra(t, T.si, T.si + 0.6)}><Neve t={t} /></g> : null}
       {nome === 'magadan' ? <g opacity={0.8}><Neve t={t} n={40} v={90} /></g> : null}
       {nome === 'magadan' && t > T.magadan ? Array.from({length: 60}).map((_, i) => { const u = t - T.magadan, x = 540 + (caso(i) - 0.5) * 1500 * Math.min(1, u * 1.2) , y = 760 - 300 * Math.sin(Math.min(1, u) * 1.6) * caso(i + 4) + u * u * 90 + u * 120 * caso(i + 8); return <rect key={i} x={x} y={y} width={20} height={12} fill={['#E5533D', '#FFC928', '#3FA0E6', '#5FA84C'][i % 4]} transform={`rotate(${u * 300 + i * 30} ${x} ${y})`} opacity={1 - tra(u, 2, 3.2)} />; }) : null}
@@ -182,7 +183,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
           {fRo > 0 ? (() => { const a = 0.24, k1 = Math.min(1, fRo / a), k2 = Math.max(0, (fRo - a) / (1 - a)); const d1 = linea(ROMA, cum(ROMA), k1); const r2 = ROTTA.slice(26), d2 = k2 > 0 ? linea(r2, cum(r2), k2) : ''; return <>{[d1, d2].map((d, i) => d ? <g key={i}><path d={d} fill="none" stroke="#FFF6E2" strokeWidth={19} strokeLinejoin="round" strokeLinecap="round" /><path d={d} fill="none" stroke="#1F6FD0" strokeWidth={11} strokeLinejoin="round" strokeLinecap="round" /></g> : null)}</>; })() : null}
         </g>
         <rect width={1000} height={782 + 18 * gr} y={8 * (1 - gr)} rx={18} fill="none" stroke="#FFF6E2" strokeWidth={14} />
-        {[[ROTTA[0], 'CITTÀ DEL CAPO', 0.6, 150, -22], [ROTTA[35], 'MAGADAN', T.km, 30, 92]].map(([p, s, a, dx, dy], i) => { const [x, y] = m(p as P)!, z = molla(t, a as number); return <g key={i} transform={`translate(${x},${y})`}><circle r={13 * z} fill="#fff" stroke={INK} strokeWidth={7} /><text x={dx as number} y={dy as number} textAnchor={i ? 'end' : 'middle'} fontFamily="Anton" fontSize={46} fill="#fff" stroke={INK} strokeWidth={11} paintOrder="stroke" opacity={z * gr}>{s as string}</text></g>; })}
+        {[[ROTTA[0], 'CITTÀ DEL CAPO', 0.6, 150, -22], [ROTTA[35], 'MAGADAN', T.km, 30, 92]].map(([p, s, a, dx, dy], i) => { const [x, y] = m(p as P)!, z = molla(t, a as number); return <g key={i} transform={`translate(${x},${y})`}><circle r={13 * z} fill="#fff" stroke={INK} strokeWidth={7} /><text x={dx as number} y={dy as number} textAnchor={i ? 'end' : 'middle'} fontFamily="Anton" fontSize={46} fill="#fff" stroke={INK} strokeWidth={11} paintOrder="stroke" opacity={z * Math.max(gr > 0.12 ? gr : 0, nomiFine)}>{s as string}</text></g>; })}
         {fRo > 0 ? (() => { const [x, y] = m(ROMA[0])!; return <g transform={`translate(${x},${y})`}><circle r={13} fill="#fff" stroke={INK} strokeWidth={7} /><text x={-16} y={-22} textAnchor="middle" fontFamily="Anton" fontSize={50} fill="#fff" stroke={INK} strokeWidth={11} paintOrder="stroke">ROMA</text></g>; })() : null}
         {t < T.ro ? <g transform={`translate(${px},${py})`}><circle r={26 + 9 * Math.sin(t * 7)} fill="#D6301F" opacity={0.3} />{gr > 0.5 ? <g transform="scale(0.36)"><Omino t={t} posa="cammina" velocita={1.6} aspetto={vest.capo} /></g> : <><path d="M0,0 C-34,-40 -30,-74 0,-76 C30,-74 34,-40 0,0 Z" fill="#D6301F" stroke={INK} strokeWidth={6} /><circle cy={-46} r={12} fill="#fff" /></>}</g> : null}
         {/* mai una barca */}
@@ -201,4 +202,27 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
     <Tag p={molla(t, T.quasi - 0.1) * (1 - tra(t, T.fi - 0.2, T.fi))} y={104} a="QUASI UN ANNO" bg="#1F6FD0" size={96} />
     <Tag p={molla(t, T.fi + 0.2)} y={96} a="TU FIN DOVE ARRIVERESTI?" size={86} />
   </AbsoluteFill>;
+};
+
+// copertina disegnata: la rotta vera sulla mappa e il camminatore gigante davanti
+export const Copertina: React.FC<CopertinaProps> = ({lines}) => {
+  const [paesi, setP] = useState<any[] | null>(null);
+  const [h] = useState(() => delayRender('paesi copertina'));
+  useEffect(() => { fetch(staticFile('countries.json')).then((r) => r.json()).then((j) => { setP(j.features.filter((f: any) => f.properties.n !== 'Antartide')); continueRender(h); }); }, [h]);
+  const m = geoMercator().rotate([-66, 0]).fitExtent([[-30, 470], [1070, 1345]], {type: 'MultiPoint', coordinates: [[0, -36], [156, -36], [0, 68], [156, 68]]} as any), path = geoPath(m);
+  const d = 'M' + ROTTA.map((p) => { const [x, y] = m(p)!; return `${x.toFixed(1)},${y.toFixed(1)}`; }).join(' L'), [ax, ay] = m(ROTTA[0])!, [bx, by] = m(ROTTA[ROTTA.length - 1])!;
+  return <AbsoluteFill style={{background: '#57B7E0', overflow: 'hidden'}}><svg width={W} height={H}>
+    <defs><linearGradient id="cop-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1F86C9" /><stop offset="1" stopColor="#7CD0EA" /></linearGradient></defs>
+    <rect width={W} height={H} fill="url(#cop-m)" />
+    <g transform="translate(9,14)" opacity={0.35}>{(paesi || []).map((f, i) => <path key={i} d={path(f) || ''} fill="#0B2E4A" />)}</g>
+    {(paesi || []).map((f, i) => <path key={i} d={path(f) || ''} fill={['#FFE3A6', '#F6C873', '#FFEFC8', '#F2D38E'][i % 4]} stroke="#A67F4E" strokeWidth={2.4} />)}
+    <path d={d} fill="none" stroke="#fff" strokeWidth={38} strokeLinejoin="round" strokeLinecap="round" /><path d={d} fill="none" stroke="#E5301F" strokeWidth={23} strokeLinejoin="round" strokeLinecap="round" />
+    <circle cx={ax} cy={ay} r={25} fill="#fff" stroke={INK} strokeWidth={11} />
+    <g transform={`translate(${bx},${by}) scale(1.9)`}><path d="M0,0 C-34,-40 -30,-74 0,-76 C30,-74 34,-40 0,0 Z" fill="#E5301F" stroke={INK} strokeWidth={6} /><circle cy={-46} r={12} fill="#fff" /></g>
+    <path d="M-20,1500 C200,1440 420,1470 640,1450 C860,1436 980,1470 1100,1450 V1940 H-20 Z" fill="#6FAE4A" stroke={INK} strokeWidth={12} />
+    <ellipse cx={770} cy={1500} rx={190} ry={26} fill={INK} opacity={0.35} />
+    <g transform="translate(770,1490) scale(2.3)"><Omino t={0.12} posa="cammina" umore="felice" aspetto={{cappello: 'esploratore', maglia: '#E5533D', zaino: '#2F6FB0', bastone: true}} /></g>
+    <Titolone y={430} testo={lines[0]} largo={900} alto={200} />
+    <Titolone x={300} y={1545} testo={lines[1]} largo={430} alto={175} fondo="#E5301F" rot={-4} />
+  </svg></AbsoluteFill>;
 };
