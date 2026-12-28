@@ -75,6 +75,27 @@ def costruisci(segs: list[dict], totale: float, out: Path, voce: Path | None = N
                         tr.metti(popup or FOTO[q % len(FOTO)], tq, db=-5, velocita=1.0 + 0.4 * q / n)
                         ult = tq
                 tr.metti("notification-success-clear", ts + du, db=1)
+            im = st.get("impatto")
+            if im:  # asteroide: soffio che sale, poi boom e tuono lungo
+                da, dv = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                ti = base + (im["t"] if im.get("t") is not None else da + dv + 0.8)
+                tr.metti("riser-1s-strong", ti - 1.2, db=0)
+                tr.metti("boom-hit-strong", ti, db=4)
+                tr.metti("cinematic-thunder-massive", ti + 0.05, db=1, max_s=4.0)
+            for c in st.get("cerchi", []):  # ogni cerchio che si allarga: rombo basso
+                da, dv = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                tr.metti("bass-rumble-medium", base + (c["t"] if c.get("t") is not None else da + dv), db=-1, max_s=2.0)
+            for g in st.get("colora", []):  # Gio 28/12 mappa a colori: un pop per ogni paese che si accende
+                da, dv = _volo(st, bool(a.get("fluida")), bool(a.get("centrato")))
+                ts = base + (g["t"] if g.get("t") is not None else da + dv)
+                n = len(g.get("paesi", []))
+                passo = min(0.18, 1.6 / max(1, n))
+                ult = -1.0
+                for q in range(n):
+                    tq = ts + q * passo
+                    if tq - ult >= 0.08:
+                        tr.metti(popup or FOTO[q % len(FOTO)], tq, db=-4, velocita=1.0 + 0.3 * q / max(1, n))
+                        ult = tq
             for it in st.get("items", []):
                 t = base + it["t"]
                 if popup:
