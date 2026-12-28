@@ -856,11 +856,12 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </span>
         </div>;
       })}
-      {IMPA && dI > -1.3 && dI < 0 && visible(IMPA.a) ? (() => {
-        // l'asteroide arriva dall'alto a destra, con la scia di fuoco, sempre più grande
+      {IMPA && dI > -Math.min(4, IMPA.t) && dI < 0 && visible(IMPA.a) ? (() => {
+        // l'asteroide si vede da subito (aggancio): lontano e piccolo, poi sempre più grande e veloce fino all'impatto
         const [x, y] = proj(IMPA.a) as [number, number];
-        const k = 1 + dI / 1.3;  // 0 -> 1
-        const e = Easing.in(Easing.quad)(k);
+        const AP = Math.min(4, IMPA.t);
+        const k = 1 + dI / AP;  // 0 -> 1
+        const e = Easing.in(Easing.cubic)(k);
         const ax = x + (1 - e) * 900, ay = y - (1 - e) * 1300;
         const sz = 30 + 70 * e;
         return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>

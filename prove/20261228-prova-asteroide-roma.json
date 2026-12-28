@@ -126,8 +126,7 @@
        {
         "km": 90,
         "testo": "il cratere",
-        "colore": "#EF4444",
-        "parola": "cratere"
+        "colore": "#EF4444"
        }
       ]
      }
@@ -163,8 +162,7 @@
        {
         "km": 300,
         "testo": "tutto brucia",
-        "colore": "#F97316",
-        "parola": "fuoco"
+        "colore": "#F97316"
        }
       ]
      }
@@ -200,8 +198,7 @@
        {
         "km": 1200,
         "testo": "onda d'urto",
-        "colore": "#FACC15",
-        "parola": "onda"
+        "colore": "#FACC15"
        }
       ]
      }
@@ -237,8 +234,7 @@
        {
         "km": 2600,
         "testo": "tsunami",
-        "colore": "#38BDF8",
-        "parola": "tsunami"
+        "colore": "#38BDF8"
        }
       ]
      }
@@ -274,8 +270,7 @@
        {
         "km": 6000,
         "testo": "terremoto",
-        "colore": "#A855F7",
-        "parola": "terremoto"
+        "colore": "#A855F7"
        }
       ]
      }
@@ -311,8 +306,7 @@
        {
         "km": 20000,
         "testo": "buio per anni",
-        "colore": "#64748B",
-        "parola": "polvere"
+        "colore": "#64748B"
        }
       ]
      }
@@ -348,8 +342,7 @@
        {
         "km": 90,
         "testo": "Chicxulub",
-        "colore": "#EF4444",
-        "parola": "Messico"
+        "colore": "#EF4444"
        }
       ]
      }
