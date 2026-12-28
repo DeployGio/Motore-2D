@@ -50,7 +50,8 @@
     "Caduto 66 milioni di anni fa nella penisola dello Yucatán (Messico)",
     "Cratere largo circa 180 km",
     "Incendi su vasta scala, onda d'urto e tsunami giganteschi; la polvere e la fuliggine oscurarono il sole per anni (inverno da impatto)",
-    "Roma-Firenze 230 km, Roma-Napoli 190 km, Roma-Parigi 1.100 km (distanze in linea d'aria)",
+    "Roma-Firenze 230 km, Roma-Napoli 190 km, Roma-Parigi 1.100 km, Roma-India circa 5.500-6.000 km (in linea d'aria)",
+    "L'impatto di Chicxulub causò terremoti stimati oltre magnitudo 10",
     "I raggi di fuoco e onda d'urto sono stime indicative per un impatto di questa taglia"
    ],
    "fonti": [
@@ -61,7 +62,7 @@
   "scene": [
    {
     "testo": "Un asteroide largo 10 chilometri, come quello dei dinosauri, cade su Roma.",
-    "cosa_si_vede": "Impatto su Roma",
+    "cosa_si_vede": "Europa",
     "ricerca_video": "",
     "ricerche_alternative": [],
     "visuals": [
@@ -80,7 +81,7 @@
       "ora_da": "",
       "ora_a": "",
       "luogo1": {
-       "nome": "Impatto su Roma",
+       "nome": "Europa",
        "lon": 12.5,
        "lat": 41.9
       },
@@ -238,6 +239,43 @@
         "testo": "tsunami",
         "colore": "#38BDF8",
         "parola": "tsunami"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Il terremoto si sente fino in India.",
+    "cosa_si_vede": "Terremoto",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 85,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Terremoto",
+       "lon": 30,
+       "lat": 35
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 6000,
+        "testo": "terremoto",
+        "colore": "#A855F7",
+        "parola": "terremoto"
        }
       ]
      }

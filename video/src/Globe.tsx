@@ -525,7 +525,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       const anchor = (f && !local ? geoCentroid(mainPart(f) as any) : [cam.lon, cam.lat]) as [number, number];
       cam.lon = anchor[0]; cam.lat = anchor[1];
       // regioni delineate (interruttore montaggio.regioni_delineate): la camera inquadra tutta la regione
-      const rf = local && (st as any).regione ? ((seg.regioni || []) as any[]).find((x) => x.properties.n === (st as any).regione) : undefined;
+      const rf = local && (st as any).regione && !(seg.stops as GStop[]).some((x) => x.impatto || x.cerchi) ? ((seg.regioni || []) as any[]).find((x) => x.properties.n === (st as any).regione) : undefined;
       if (rf) {
         const fr = regionFrame(rf);
         cam.lon = fr.lon; cam.lat = fr.lat; cam.span = fr.span;
@@ -622,7 +622,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const zoomedOut = Math.max(dq, Math.max(0, Math.min(1, (span - 60) / 60)));
   const hl = new Map<string, {color: string; amount: number; nameP: number}>();
   stops.forEach((s, j) => {
-    if (!s.f || t < s.t0) return;
+    if (!s.f || t < s.t0 || IMP) return;  // impatto: nessun paese colorato, parlano i cerchi
     const color = s.riempi ? '#CBD5E1' : BRIGHT[((seg.seed || 0) + j) % BRIGHT.length];  // riempi: paese grigio chiaro, le sagome colorate spiccano
     const tvj = tvOf(j);
     const lt = (tvj != null ? t - tvj : t - s.t0 - fly * 0.7) * fps;
