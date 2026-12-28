@@ -85,6 +85,26 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
     cta = (cfg["canale"].get("cta_finale") or "").split()
     if cta and cta[0].lower() not in sc["scene"][-1]["testo"].lower():
         warn.append("l'ultima scena non contiene la frase finale del canale")
+    # notte 28/12: copione "su_misura" = animazione .tsx scritta apposta (repo del canale o prove/ del motore): niente visuals
+    sm = sc.get("su_misura") if isinstance(sc.get("su_misura"), dict) else None
+    if sm:
+        f = str(sm.get("file") or "")
+        src = next((p for p in (ROOT / f, Path(__file__).resolve().parents[1] / "prove" / Path(f).name) if f and p.is_file()), None)
+        if not src:
+            err.append(f'su_misura: file "{f}" non trovato (repo del canale o prove/ del motore)')
+        elif "export const Attuale" not in src.read_text(encoding="utf-8"):
+            err.append(f'su_misura: "{f}" deve esportare il componente `Attuale`')
+        generati = {"pop", "whoosh", "boom", "tick", "chime", "riser", "punch", "thud", "cheer", "siren", "key", "kick", "clang", "rewind"}
+        for e in sm.get("suoni") or []:
+            if e.get("suono") not in EFFETTI and e.get("suono") not in generati:
+                err.append(f"su_misura: suono '{e.get('suono')}' non esiste (python3 suoni/suoni.py cerca <parola inglese>)")
+            k, fr = re.sub(r"[^a-z0-9]", "", str(e.get("parola") or "").lower()), int(e.get("frase") or 0)
+            if k and not (0 <= fr < len(sc["scene"]) and any(re.sub(r"[^a-z0-9]", "", w.lower()).startswith(k) for w in sc["scene"][fr]["testo"].split())):
+                err.append(f"su_misura: la parola '{e['parola']}' non è nella frase {fr}: il suono cadrebbe fuori tempo")
+        for i, s in enumerate(sc["scene"], 1):
+            if not s.get("testo") or not s.get("cosa_si_vede"):
+                err.append(f"scena {i}: servono 'testo' e 'cosa_si_vede'")
+        return err, warn
     tipi = []
     for i, s in enumerate(sc["scene"], 1):
         for k in SCENE_KEYS:

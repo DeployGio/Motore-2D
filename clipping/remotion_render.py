@@ -817,23 +817,29 @@ def _render_su_misura(cfg, timed, words, voice, out, run, sm: dict, cover_lines,
         shutil.copy(audio, run / "audio.wav")
         frasi = [{"testo": s["testo"], "s": round(s["start"], 3), "e": round(s["end"], 3)} for s in timed]
         parole = [{"w": w["word"], "s": round(w["start"], 3), "e": round(w["end"], 3)} for w in words]
-        props = {"duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(), "countries": "countries.json",
+        mont = cfg.get("montaggio") or {}
+        fps = 60 if int(mont.get("fps") or 30) == 60 else 30  # notte 28/12: anche i video su misura seguono montaggio.fps
+        props = {"fps": fps, "duration": round(total, 2), "audio": f"run/{run.name}/audio.wav", "theme": _theme(), "countries": "countries.json",
                  "segments": [], "captions": caption_groups(words), "suMisura": {"parole": parole, "frasi": frasi}}
         pfile = out / "props.json"
         pfile.write_text(json.dumps(props, ensure_ascii=False))
         video = out / "video.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(video.resolve()), f"--props={pfile.resolve()}", "--log=warn"]
+        if mont.get("remotion_concorrenza"):
+            cmd.append(f"--concurrency={mont['remotion_concorrenza']}")
+        if HD[0]:
+            cmd.append("--jpeg-quality=95")
         if browser:
             cmd.append(f"--browser-executable={browser}")
-        subprocess.run(cmd, cwd=VIDEO, check=True, timeout=60 * 40)
+        subprocess.run(cmd, cwd=VIDEO, check=True, timeout=60 * (80 if fps == 60 else 40))
         try:  # copertina: un fotogramma dell'animazione (secondo scelto dal copione) + titolo
-            t = float(sm.get("copertina_secondo", total * 0.3))
+            t = float(sm.get("copertina_secondo") or COPERTINA_T[0] or total * 0.3)
             rel = f"run/{out.name}/cover_bg.jpg"
             p2 = dict(props, captions=[])
             pf = out / "cover_bg_props.json"
             pf.write_text(json.dumps(p2, ensure_ascii=False))
             c2 = ["npx", "remotion", "still", "src/index.ts", "Short", str((VIDEO / "public" / rel).resolve()), f"--props={pf.resolve()}",
-                  f"--frame={int(t * 30)}", "--jpeg-quality=90", "--log=warn"]
+                  f"--frame={int(t * fps)}", "--jpeg-quality=90", "--log=warn"]
             if browser:
                 c2.append(f"--browser-executable={browser}")
             subprocess.run(c2, cwd=VIDEO, check=True, timeout=300)
@@ -843,6 +849,8 @@ def _render_su_misura(cfg, timed, words, voice, out, run, sm: dict, cover_lines,
                 lines = [" ".join(lines[:h]), " ".join(lines[h:])]
             stile = fascia if fascia in COVER_TAG else "storia"
             cp = {"image": rel, "lines": lines, "tag": COVER_TAG[stile], "theme": _theme(), "stile": stile}
+            if ATLANTE[0]:  # notte 28/12: canali atlante = copertina per format, col bollino scelto dal copione
+                cp = {"image": rel, "lines": lines, "tag": COPERTINA_TAG[0] or "", "theme": _theme(), "format": "su_misura"}
             pfile2 = out / "cover_props.json"
             pfile2.write_text(json.dumps(cp, ensure_ascii=False))
             c3 = ["npx", "remotion", "still", "src/index.ts", "Cover", str((out / "copertina.jpg").resolve()), f"--props={pfile2.resolve()}",
