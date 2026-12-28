@@ -862,11 +862,13 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
         const AP = Math.min(4, IMPA.t);
         const k = 1 + dI / AP;  // 0 -> 1
         const e = Easing.in(Easing.cubic)(k);
-        const ax = x + (1 - e) * 900, ay = y - (1 - e) * 1300;
-        const sz = 30 + 70 * e;
+        // parte DENTRO lo schermo, in alto a destra (si vede da subito), e scende verso il punto d'impatto
+        const sx = W * 0.84, sy = 170;
+        const ax = sx + (x - sx) * e, ay = sy + (y - sy) * e;
+        const sz = 16 + 84 * e;
         return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           <defs><linearGradient id="scia" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FFD84D" stopOpacity="0.95" /><stop offset="1" stopColor="#FF4500" stopOpacity="0" /></linearGradient></defs>
-          <line x1={ax} y1={ay} x2={ax + 420} y2={ay - 600} stroke="url(#scia)" strokeWidth={sz * 1.3} strokeLinecap="round" style={{filter: 'blur(6px)'}} />
+          <line x1={ax} y1={ay} x2={ax + (sx - x) * 0.35 + 60} y2={ay + (sy - y) * 0.35 - 90} stroke="url(#scia)" strokeWidth={sz * 1.3} strokeLinecap="round" style={{filter: 'blur(6px)'}} />
           <circle cx={ax} cy={ay} r={sz * 1.6} fill="#FF7A1A" fillOpacity={0.45} style={{filter: 'blur(12px)'}} />
           <circle cx={ax} cy={ay} r={sz} fill="#5A4A42" stroke="#FFB347" strokeWidth={6} />
           <circle cx={ax - sz * 0.3} cy={ay + sz * 0.2} r={sz * 0.25} fill="#3B302B" />
