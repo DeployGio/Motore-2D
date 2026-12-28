@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains, geoBounds, geoArea} from 'd3-geo';
+import {geoOrthographic, geoPath, geoInterpolate, geoDistance, geoCentroid, geoGraticule10, geoContains, geoBounds, geoArea, geoCircle} from 'd3-geo';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Segment, Theme} from './Short';
 import {useCountries, shortName, mainPart, frameOf, OFFS, BRIGHT} from './MapScene';
@@ -101,7 +101,11 @@ const STARS = Array.from({length: 160}, (_, i) => {
 type GItem = {label: string; src?: string; t: number; anim?: string; nota?: string; nota_t?: number; cut?: boolean; dove?: [number, number]};
 // Gio 27/12 format "Grande davvero": la sagoma vera di un paese portata sopra un altro sul globo (dimensioni vere)
 type GPorta = {paese: string; a: [number, number]; t?: number; dur?: number; rot?: number; nome?: string; colore?: string};
-type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]; porta?: GPorta[]; riempi?: GRiempi; colora?: GColora[]};
+type GStop = {name: string; t0: number; t1: number; items: GItem[]; lon?: number; lat?: number; span?: number; timer?: any[][]; porta?: GPorta[]; riempi?: GRiempi; colora?: GColora[]; impatto?: GImpatto; cerchi?: GCerchio[]};
+// Gio 28/12 format "spettacolo" (es. "Un asteroide cade su Roma"): l'asteroide arriva dallo spazio, flash, scossa,
+// cratere che brucia; poi cerchi che si allargano dal punto d'impatto (cosa succede a ogni distanza, con scritta)
+type GImpatto = {a: [number, number]; t?: number};
+type GCerchio = {km: number; testo: string; colore: string; t?: number; centro?: [number, number]};
 // Gio 28/12 format "mappa a colori" (es. "Dove è vietato X?"): gruppi di paesi colorati insieme, con legenda.
 // I colori restano accesi fino alla fine del video (si sommano tappa dopo tappa); la legenda conta i paesi.
 type GColora = {nome: string; colore: string; paesi: string[]; t?: number};
@@ -542,7 +546,8 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
   const K = !!(seg as any).carto; // Gio 19/12 copione "cartografo": il paese riempie lo schermo, nome gigante, una immagine grande
   // Gio 27/12 riempi/porta: il paese intero deve stare tra il contatore in alto e i sottotitoli in basso (camera più lontana)
   const ATT = stops.some((s2) => s2.riempi || s2.porta);
-  const spanOf = (s: number) => ATT ? Math.min(85, Math.max(12, s * 1.45)) : K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
+  const IMP = stops.some((s2) => s2.impatto || s2.cerchi);  // impatto: dal cratere (pochi gradi) al pianeta intero
+  const spanOf = (s: number) => IMP ? Math.min(140, Math.max(2.5, s)) : ATT ? Math.min(85, Math.max(12, s * 1.45)) : K ? Math.min(75, Math.max(9, s * 1.15)) : B ? Math.min(42, Math.max(11, s * 0.95)) : Math.min(75, Math.max(seg.regioni ? 2.5 : 14, s * 1.35));  // formula B: camera più vicina; regioni delineate: si può stare vicini alla regione
   // tempi di ogni tappa: partenza del volo (un attimo prima della voce), durata del volo, pausa
   // cartografo/controlli: la prima tappa parte quando la voce dice il paese (prima si vede il globo che gira col titolo)
   const FL = !!(seg as any).fluida;  // Gio 21/12: camera più fluida, voli morbidi e camera FERMA sul paese mentre escono gli elementi
@@ -646,9 +651,15 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
       if (t >= tq) L!.n++;
     });
   }));
+  const IJ = stops.findIndex((s2) => s2.impatto);
+  const IMPA = IJ >= 0 ? {a: stops[IJ].impatto!.a, t: stops[IJ].impatto!.t != null ? stops[IJ].impatto!.t! : t0cOf(IJ) + flyOf(IJ) + 0.8} : null;
+  const cerchi: (GCerchio & {ts: number})[] = [];
+  stops.forEach((s2, j) => (s2.cerchi || []).forEach((c) => cerchi.push({...c, ts: c.t != null ? c.t : t0cOf(j) + flyOf(j), centro: c.centro || IMPA?.a})));
+  const dI = IMPA ? t - IMPA.t : -1;  // secondi dall'impatto
+  const scossa = IMPA && dI > 0 && dI < 0.9 ? (1 - dI / 0.9) * 26 : 0;
   const grat = path(geoGraticule10()) || '';
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #13233F 0%, #070B16 70%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #13233F 0%, #070B16 70%)', transform: scossa ? `translate(${Math.sin(t * 90) * scossa}px, ${Math.cos(t * 77) * scossa}px)` : undefined}}>
       <svg width={W} height={H} style={{position: 'absolute', opacity: 0.4 + 0.6 * zoomedOut}}>
         {STARS.map((s, k) => <circle key={k} cx={s.x} cy={s.y} r={s.r} fill="white" opacity={s.o} />)}
       </svg>
@@ -727,6 +738,24 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
             </g>
           );
         })}
+        {cerchi.filter((c) => c.centro && t >= c.ts).map((c, k) => {
+          const e = Easing.out(Easing.cubic)(Math.min(1, (t - c.ts) / 1.1));
+          const deg = (c.km / 6371) / DEG * e;
+          const g = geoCircle().center(c.centro!).radius(Math.max(0.01, Math.min(179, deg))).precision(2)();
+          const d = path(g as any) || '';
+          const pul = 0.5 + 0.5 * Math.sin((t - c.ts) * 4);
+          return <g key={`ce${k}`}>
+            <path d={d} fill={c.colore} fillOpacity={0.22 + 0.06 * pul} stroke={c.colore} strokeWidth={6} strokeOpacity={0.95} strokeDasharray={e < 1 ? undefined : '18 10'} />
+          </g>;
+        })}
+        {IMPA && dI > 0 && visible(IMPA.a) ? (() => {
+          const [x, y] = proj(IMPA.a) as [number, number];
+          const r = Math.max(14, 30 * Math.min(1, dI / 0.3)) * (1 + 0.15 * Math.sin(t * 9));
+          return <g>
+            <circle cx={x} cy={y} r={r * 3.2} fill="#FF7A1A" fillOpacity={0.25} style={{filter: 'blur(14px)'}} />
+            <circle cx={x} cy={y} r={r} fill="#FFD84D" stroke="#FF4500" strokeWidth={8} />
+          </g>;
+        })() : null}
         {colori.size ? features.filter((f) => colori.has(f.properties.n) && t >= colori.get(f.properties.n)!.t).map((f, k) => {
           const c = colori.get(f.properties.n)!;
           const a = Math.min(1, (t - c.t) / 0.25);
@@ -802,7 +831,7 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </g>;
         }))}
         {/* 15/12 notte: scala "paese" -> il nome della regione/città in alto e un punto sul posto (prima non si vedeva) */}
-        {st.local && t >= st.t0 ? (() => {
+        {st.local && !IMP && t >= st.t0 ? (() => {
           const lp = spring({frame: (t - st.t0 - fly * 0.6) * fps, fps, config: {damping: 12, stiffness: 150}});
           const p = visible(st.anchor) ? (proj(st.anchor) as [number, number]) : null;
           const name = st.name.toUpperCase();
@@ -814,6 +843,36 @@ export const GlobeScene: React.FC<{seg: Segment; theme: Theme; countries: string
           </g>;
         })() : null}
       </svg>
+      {cerchi.filter((c) => t >= c.ts && t < c.ts + 99).map((c, k) => {
+        // scritta del cerchio: in alto, una sotto l'altra, l'ultima più grande
+        const ult = cerchi.filter((x) => t >= x.ts).length - 1 === k;
+        const p = spring({frame: (t - c.ts - 0.3) * fps, fps, config: {damping: 12, stiffness: 160}});
+        if (DQ && t > DQ.t + 0.3) return null;
+        if (!ult) return null;
+        return <div key={`ct${k}`} style={{position: 'absolute', left: 0, right: 0, top: 205, textAlign: 'center', opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * p})`}}>
+          <span style={{display: 'inline-block', padding: '12px 34px', borderRadius: 26, background: 'rgba(5,10,25,0.75)', border: `5px solid ${c.colore}`,
+            fontFamily: 'Anton, Montserrat', color: 'white', fontSize: 62, letterSpacing: 2}}>
+            <span style={{color: '#FFD84D'}}>{Math.round(c.km).toLocaleString('it-IT')} KM</span>  {c.testo.toUpperCase()}
+          </span>
+        </div>;
+      })}
+      {IMPA && dI > -1.3 && dI < 0 && visible(IMPA.a) ? (() => {
+        // l'asteroide arriva dall'alto a destra, con la scia di fuoco, sempre più grande
+        const [x, y] = proj(IMPA.a) as [number, number];
+        const k = 1 + dI / 1.3;  // 0 -> 1
+        const e = Easing.in(Easing.quad)(k);
+        const ax = x + (1 - e) * 900, ay = y - (1 - e) * 1300;
+        const sz = 30 + 70 * e;
+        return <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+          <defs><linearGradient id="scia" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FFD84D" stopOpacity="0.95" /><stop offset="1" stopColor="#FF4500" stopOpacity="0" /></linearGradient></defs>
+          <line x1={ax} y1={ay} x2={ax + 420} y2={ay - 600} stroke="url(#scia)" strokeWidth={sz * 1.3} strokeLinecap="round" style={{filter: 'blur(6px)'}} />
+          <circle cx={ax} cy={ay} r={sz * 1.6} fill="#FF7A1A" fillOpacity={0.45} style={{filter: 'blur(12px)'}} />
+          <circle cx={ax} cy={ay} r={sz} fill="#5A4A42" stroke="#FFB347" strokeWidth={6} />
+          <circle cx={ax - sz * 0.3} cy={ay + sz * 0.2} r={sz * 0.25} fill="#3B302B" />
+          <circle cx={ax + sz * 0.25} cy={ay - sz * 0.3} r={sz * 0.18} fill="#3B302B" />
+        </svg>;
+      })() : null}
+      {IMPA && dI >= 0 && dI < 0.7 ? <AbsoluteFill style={{background: 'white', opacity: Math.max(0, 1 - dI / 0.7) * (dI < 0.06 ? dI / 0.06 : 1)}} /> : null}
       {legenda.length && !(DQ && t > DQ.t + 0.3) ? <div style={{position: 'absolute', left: 0, right: 0, top: 200, display: 'flex', justifyContent: 'center', gap: 22, flexWrap: 'wrap', padding: '0 60px'}}>
         {legenda.filter((L) => t >= L.t - 0.2).map((L, k) => {
           const p = spring({frame: (t - L.t + 0.2) * fps, fps, config: {damping: 12, stiffness: 170}});

@@ -1,0 +1,322 @@
+{
+ "argomento": "Un asteroide cade su Roma",
+ "angolo": "format nuovo 28/12 'spettacolo' (look B simulazione), idea nostra: l'asteroide dei dinosauri cade su Roma, flash e scossa, cerchi che si allargano con cosa succede a ogni distanza, finale: è già successo in Messico",
+ "format": "cosa succede se",
+ "look": "B simulazione",
+ "formato": "atlante mondo",
+ "scala": "continente",
+ "presentazione": "sorpresa",
+ "ordine": "fisso",
+ "formula": "B",
+ "stile": "cerchio",
+ "famiglia": "scienza",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-28",
+ "voce": "",
+ "controlli": true,
+ "camera_fluida": true,
+ "una_alla_volta": false,
+ "domanda_finale": "Dove ti saresti nascosto?",
+ "copertina_etichetta": "E SE SUCCEDESSE?",
+ "copione": {
+  "filo_narrativo": "impatto su Roma e conseguenze sempre più grandi, fino al pianeta intero; finale Chicxulub",
+  "titolo": "E se un asteroide cadesse su Roma? ☄️🌍",
+  "descrizione": "E se l'asteroide dei dinosauri cadesse su Roma? Il cratere, il fuoco, l'onda d'urto fino a Parigi, lo tsunami nel Mediterraneo... e il buio per anni. Tu dove ti saresti nascosto? Scrivilo nei commenti!\n\n#shorts #asteroide #spazio #scienza #italia #curiosità",
+  "tag": [
+   "asteroide",
+   "asteroide su roma",
+   "dinosauri",
+   "chicxulub",
+   "spazio",
+   "scienza",
+   "italia",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-06",
+  "copertina": [
+   "ASTEROIDE",
+   "SU ROMA"
+  ],
+  "durata_max": 70,
+  "pronuncia": {
+   "Chicxulub": "cicsulùb",
+   "tsunami": "tsunàmi"
+  },
+  "ricerca": {
+   "fatti": [
+    "Asteroide di Chicxulub: circa 10 km di diametro",
+    "Caduto 66 milioni di anni fa nella penisola dello Yucatán (Messico)",
+    "Cratere largo circa 180 km",
+    "Incendi su vasta scala, onda d'urto e tsunami giganteschi; la polvere e la fuliggine oscurarono il sole per anni (inverno da impatto)",
+    "Roma-Firenze 230 km, Roma-Napoli 190 km, Roma-Parigi 1.100 km (distanze in linea d'aria)",
+    "I raggi di fuoco e onda d'urto sono stime indicative per un impatto di questa taglia"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Chicxulub_impactor",
+    "https://en.wikipedia.org/wiki/Chicxulub_crater"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Un asteroide largo 10 chilometri, come quello dei dinosauri, cade su Roma.",
+    "cosa_si_vede": "Impatto su Roma",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 26,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Impatto su Roma",
+       "lon": 12.5,
+       "lat": 41.9
+      },
+      "elementi": [],
+      "impatto": {
+       "a": [
+        12.5,
+        41.9
+       ],
+       "parola": "Roma"
+      }
+     }
+    ]
+   },
+   {
+    "testo": "In un secondo Roma sparisce: il cratere è largo 180 chilometri.",
+    "cosa_si_vede": "Il cratere",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 5,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Il cratere",
+       "lon": 12.5,
+       "lat": 41.9
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 90,
+        "testo": "il cratere",
+        "colore": "#EF4444",
+        "parola": "cratere"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Firenze e Napoli prendono fuoco.",
+    "cosa_si_vede": "Il fuoco",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 9,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Il fuoco",
+       "lon": 12.8,
+       "lat": 41.9
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 300,
+        "testo": "tutto brucia",
+        "colore": "#F97316",
+        "parola": "fuoco"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "L'onda d'urto rade al suolo tutta l'Italia e arriva fino a Parigi.",
+    "cosa_si_vede": "Onda d'urto",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 30,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Onda d'urto",
+       "lon": 10,
+       "lat": 45
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 1200,
+        "testo": "onda d'urto",
+        "colore": "#FACC15",
+        "parola": "onda"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "Il Mediterraneo diventa uno tsunami alto centinaia di metri.",
+    "cosa_si_vede": "Tsunami",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 48,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Tsunami",
+       "lon": 15,
+       "lat": 38
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 2600,
+        "testo": "tsunami",
+        "colore": "#38BDF8",
+        "parola": "tsunami"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "E la polvere copre il sole su tutto il pianeta, per anni.",
+    "cosa_si_vede": "Inverno",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 130,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Inverno",
+       "lon": 12,
+       "lat": 30
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 20000,
+        "testo": "buio per anni",
+        "colore": "#64748B",
+        "parola": "polvere"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "testo": "È già successo, 66 milioni di anni fa, in Messico. Tu dove ti saresti nascosto? Scrivilo nei commenti.",
+    "cosa_si_vede": "Chicxulub",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": [
+     {
+      "tipo": "atlante",
+      "righe": [],
+      "sotto": "",
+      "cerca": "",
+      "didascalia": "",
+      "valore": 14,
+      "luogo2": {
+       "nome": "",
+       "lon": 0,
+       "lat": 0
+      },
+      "ora_da": "",
+      "ora_a": "",
+      "luogo1": {
+       "nome": "Chicxulub",
+       "lon": -89.5,
+       "lat": 21.3
+      },
+      "elementi": [],
+      "cerchi": [
+       {
+        "km": 90,
+        "testo": "Chicxulub",
+        "colore": "#EF4444",
+        "parola": "Messico"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

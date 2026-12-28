@@ -143,7 +143,7 @@ def check(path: Path, cfg: dict) -> tuple[list[str], list[str]]:
                     if e.get("suono") and e["suono"] not in EFFETTI:
                         err.append(f"{where}: suono '{e['suono']}' non esiste (python3 suoni/suoni.py cerca <parola inglese>)")
                 maxe = 5 if str(d.get("formula", "")).upper() == "B" else 4  # formula B (Gio 15/12 sera): fino a 5 cose per paese
-                attrezzo = any(x.get("riempi") or x.get("porta") or x.get("colora") for s2 in sc["scene"] for x in s2.get("visuals", []))  # Gio 27/12: riempi/porta bastano da soli, gli elementi sono facoltativi
+                attrezzo = any(x.get("riempi") or x.get("porta") or x.get("colora") or x.get("impatto") or x.get("cerchi") for s2 in sc["scene"] for x in s2.get("visuals", []))  # Gio 27/12: riempi/porta bastano da soli, gli elementi sono facoltativi
                 if not (0 if attrezzo else 1) <= len(els) <= maxe:
                     err.append(f"{where}: atlante vuole da 1 a {maxe} 'elementi' ({{nome, cerca}})")
                 for el in els:
