@@ -1,0 +1,412 @@
+{
+ "argomento": "Se l'Italia fosse un paese di 100 abitanti: chi sarebbero, e quanti ne restano nel 2080",
+ "angolo": "29/12 ore 18. Dall'Esploratore: 'E se l'Italia non fosse mai esistita?' 417 mila in 1 mese, 'E se in Italia sparisse la L?' 219 mila in 10 giorni, 'What if Italy actually kicked Sicily' 120 mila in 21 ore. Leva: identità (quale dei 100 sei?) + sorpresa (i vuoti del 2080). 10 idee: 1 Italia con 100 abitanti (SCELTA), 2 un minuto in Italia, 3 Italia fra 50 milioni di anni, 4 tutti gli italiani in un palazzo, 5 treno che non frena mai, 6 la Luna vicina come la stazione spaziale, 7 il punto Nemo, 8 viaggio di un pacco, 9 un giorno sulla Terra, 10 Bir Tawil.",
+ "formato": "atlante mondo",
+ "format": "Se fosse un paese di 100",
+ "look": "G",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "popolazione",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-29",
+ "voce": "it-IT-DiegoNeural",
+ "domanda_finale": "Quale dei 100 saresti?",
+ "copione": {
+  "filo_narrativo": "L'Italia ridotta a 100 persone vere: si dividono, si contano, si sfidano in piazza, poi il tempo corre e 22 posti restano vuoti",
+  "titolo": "E se l'Italia avesse solo 100 abitanti? 🇮🇹👥",
+  "descrizione": "L'Italia ridotta a 100 persone: ogni omino vale circa 589.000 italiani. Numeri arrotondati: popolazione, età, stranieri, chi vive solo e auto da ISTAT (2024-2026), previsioni ISTAT scenario mediano (2050 e 2080), ricchezza netta delle famiglie da Banca d'Italia (fine 2025), tifosi da StageUp e Ipsos (2025/26). E tu, quale dei 100 saresti? Scrivilo nei commenti!\n\n#shorts #italia #geografia #mappa #curiosità",
+  "tag": [
+   "italia",
+   "popolazione",
+   "100 abitanti",
+   "geografia",
+   "mappa",
+   "curiosità",
+   "istat",
+   "regioni",
+   "serie a",
+   "shorts"
+  ],
+  "musica": "Energica-03",
+  "copertina": [
+   "SOLO 100",
+   "ITALIANI?"
+  ],
+  "copertina_etichetta": "",
+  "copertina_secondo": 5,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "ISTAT 1/1/2026: 58,943 milioni; Nord 27,513 (46,7%), Centro 11,699 (19,8%), Mezzogiorno 19,731 (33,5%)",
+    "0-14 anni 11,6%; 65 e più 25,1%; stranieri 5,56 milioni = 9,4%; vive solo il 16,9%",
+    "2025: 355 mila nati (0,6 ogni 100), 652 mila morti (1,1 ogni 100)",
+    "ISTAT previsioni scenario mediano: 58,9 milioni 2025, 55,0 nel 2050 (93), 45,8 nel 2080 (78)",
+    "701 auto ogni 1.000 abitanti nel 2024 (ISTAT)",
+    "Banca d'Italia fine 2025: il 10% delle famiglie più ricche ha il 60,6% della ricchezza netta, la metà più povera il 7,2%",
+    "StageUp-Ipsos 2025/26: Juventus 7,74 milioni, Inter 4,28, Milan 3,98, Napoli 3,08"
+   ],
+   "fonti": [
+    "https://www.istat.it/comunicato-stampa/indicatori-demografici-anno-2025/",
+    "https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-delle-famiglie-e-delle-forze-di-lavoro-base-1-1-2025/",
+    "https://www.istat.it/comunicato-stampa/indicatori-del-parco-veicolare-anno-2024/",
+    "https://www.bancaditalia.it/media/notizia/conti-distributivi-sulla-ricchezza-delle-famiglie-italiane-statistiche-aggiornate-al-quarto-trimestre-del-2025/",
+    "https://www.lapresse.it/calcio/2026/08/19/serie-a-la-mappa-del-tifo-in-italia-ecco-la-classifica-delle-squadre-piu-amate/"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261229-italia-100-abitanti.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 0,
+     "parola": "avesse",
+     "suono": "data-decrease-short",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "100",
+     "suono": "impact-heavy-firm",
+     "volume": 0.4
+    },
+    {
+     "frase": 1,
+     "suono": "swish-medium",
+     "volume": 0.3
+    },
+    {
+     "frase": 1,
+     "parola": "47",
+     "suono": "pop-large-bubble",
+     "volume": 0.4
+    },
+    {
+     "frase": 1,
+     "parola": "20",
+     "suono": "pop-medium-bubble",
+     "volume": 0.4
+    },
+    {
+     "frase": 1,
+     "parola": "33",
+     "suono": "pop-large-in",
+     "volume": 0.4
+    },
+    {
+     "frase": 2,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 2,
+     "parola": "12",
+     "suono": "move-spring",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "25",
+     "suono": "impact-deep-firm",
+     "volume": 0.42
+    },
+    {
+     "frase": 2,
+     "parola": "25",
+     "suono": "move-bounce",
+     "volume": 0.38,
+     "ritardo": 0.35
+    },
+    {
+     "frase": 2,
+     "parola": "più",
+     "suono": "notification-attention-soft",
+     "volume": 0.3
+    },
+    {
+     "frase": 3,
+     "parola": "9",
+     "suono": "foley-fabric-slide",
+     "volume": 0.42,
+     "ritardo": -0.6
+    },
+    {
+     "frase": 3,
+     "parola": "9",
+     "suono": "appear-burst",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "17",
+     "suono": "digital-power-down",
+     "volume": 0.32,
+     "ritardo": -0.3
+    },
+    {
+     "frase": 3,
+     "parola": "17",
+     "suono": "click-toggle-on-firm",
+     "volume": 0.45,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 4,
+     "suono": "swish-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "13",
+     "suono": "celebration-applause-small",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "7",
+     "suono": "pop-medium-in",
+     "volume": 0.4
+    },
+    {
+     "frase": 4,
+     "parola": "Milan",
+     "suono": "pop-medium-out",
+     "volume": 0.4,
+     "ritardo": -0.25
+    },
+    {
+     "frase": 4,
+     "parola": "5",
+     "suono": "celebration-popper",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "suono": "whoosh-fast-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "70",
+     "suono": "mechanical-latch-heavy",
+     "volume": 0.4
+    },
+    {
+     "frase": 5,
+     "parola": "record",
+     "suono": "notification-success-fanfare",
+     "volume": 0.32
+    },
+    {
+     "frase": 6,
+     "suono": "swipe-medium-firm",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "10",
+     "suono": "money-coins-pour",
+     "volume": 0.42
+    },
+    {
+     "frase": 6,
+     "parola": "60",
+     "suono": "money-register",
+     "volume": 0.42
+    },
+    {
+     "frase": 7,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "50",
+     "suono": "notification-failure-minor",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "parola": "briciole",
+     "suono": "money-coin-drop",
+     "volume": 0.42
+    },
+    {
+     "frase": 8,
+     "parola": "adesso",
+     "suono": "reverse-whoosh-medium-soft",
+     "volume": 0.32,
+     "ritardo": -0.5
+    },
+    {
+     "frase": 8,
+     "parola": "anno",
+     "suono": "time-clock",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "muore",
+     "suono": "shimmer-short-soft",
+     "volume": 0.4
+    },
+    {
+     "frase": 8,
+     "parola": "nasce",
+     "suono": "tone-ding-high",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "suono": "time-clock-fast",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "parola": "93",
+     "suono": "shimmer-medium-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "suono": "riser-1s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 10,
+     "parola": "78",
+     "suono": "bass-sub-drop-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "parola": "22",
+     "suono": "cinematic-drum-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 12,
+     "suono": "appear-materialise",
+     "volume": 0.34
+    },
+    {
+     "frase": 12,
+     "parola": "tu",
+     "suono": "data-tick",
+     "volume": 0.4
+    },
+    {
+     "frase": 12,
+     "parola": "100",
+     "suono": "swish-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 12,
+     "parola": "scrivilo",
+     "suono": "notification-success-bubble",
+     "volume": 0.36
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "E se l'Italia avesse solo 100 abitanti?",
+    "cosa_si_vede": "crowd of people on map of Italy",
+    "ricerca_video": "crowd of people on map of Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "47 vivrebbero al Nord, 20 al Centro e 33 al Sud.",
+    "cosa_si_vede": "map of Italy divided in three",
+    "ricerca_video": "map of Italy divided in three",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Appena 12 bambini, e 25 persone sopra i 65 anni: più del doppio!",
+    "cosa_si_vede": "children and elderly people on a seesaw",
+    "ricerca_video": "children and elderly people on a seesaw",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "In 9 sono stranieri. E in 17 vivono da soli.",
+    "cosa_si_vede": "people with flags in a village square",
+    "ricerca_video": "people with flags in a village square",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "13 tifano Juve, 7 Inter, 7 Milan e 5 Napoli.",
+    "cosa_si_vede": "football fans with scarves",
+    "ricerca_video": "football fans with scarves",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Le auto sarebbero 70: il record dell'Unione Europea!",
+    "cosa_si_vede": "many cars in an italian square",
+    "ricerca_video": "many cars in an italian square",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E i soldi? In 10 hanno il 60 per cento di tutta la ricchezza.",
+    "cosa_si_vede": "mountain of gold coins",
+    "ricerca_video": "mountain of gold coins",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ai 50 più poveri restano le briciole: il 7 per cento.",
+    "cosa_si_vede": "small pile of coins",
+    "ricerca_video": "small pile of coins",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma adesso guarda bene. Ogni anno più di una persona muore, e nasce meno di un bambino.",
+    "cosa_si_vede": "map of Italy at sunset",
+    "ricerca_video": "map of Italy at sunset",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 2050 restano in 93.",
+    "cosa_si_vede": "map of Italy at dusk",
+    "ricerca_video": "map of Italy at dusk",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 2080, in 78.",
+    "cosa_si_vede": "map of Italy at night",
+    "ricerca_video": "map of Italy at night",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "22 posti vuoti.",
+    "cosa_si_vede": "empty silhouettes",
+    "ricerca_video": "empty silhouettes",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, quale dei 100 saresti? Scrivilo nei commenti.",
+    "cosa_si_vede": "crowd of italian people",
+    "ricerca_video": "crowd of italian people",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
