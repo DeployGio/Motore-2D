@@ -224,7 +224,7 @@ const Montagna: React.FC<{t: number; a: number; posto: number}> = ({t, a, posto}
 };
 
 const io = Easing.inOut(Easing.cubic);
-const K = (t: number, k: [number, number][], e = io) => interpolate(t, k.map((x) => x[0]), k.map((x) => x[1]), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+const K = (t: number, k: [number, number][], e = io) => interpolate(t, k.reduce((o: number[], x) => { o.push(o.length ? Math.max(x[0], o[o.length - 1] + 0.02) : x[0]); return o; }, []), k.map((x) => x[1]), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
 const Scritta: React.FC<{x?: number; y: number; t: number; da: number; a?: number; testo: string; size: number; col?: string; rot?: number}> = ({x = 540, y, t, da, a = 1e9, testo, size, col = '#fff', rot = 0}) => { if (t < da || t > a + 0.2) return null; const p = molla(t, da, 60, 11), e = 1 - tra(t, a, a + 0.18);
   return <div style={{position: 'absolute', left: x - 600, width: 1200, top: y, textAlign: 'center', fontFamily: 'Anton', fontSize: size, lineHeight: 1.12, color: col, whiteSpace: 'nowrap', transform: `rotate(${rot}deg) scale(${(1.9 - 0.9 * p) * (0.85 + 0.15 * e)})`, opacity: Math.min(1, (t - da) * 9) * e, WebkitTextStroke: `${size * 0.17}px ${INK}`, paintOrder: 'stroke fill', filter: 'drop-shadow(0 10px 8px rgba(0,0,0,.5))'}}>{testo}</div>; };
 
@@ -256,7 +256,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
   const T = useMemo(() => { const s = frasi.map((f) => f.s); return {s, italia: q(0, 'italia'), stanno: q(0, 'stanno'), manh: q(1, 'manhattan'), conf: q(1, 'entrerebbe'), eu: s[7], am: q(7, 'americhe') - 0.75, valle: q(8, 'valle'), posto: q(8, 'posto') - 0.15, spegne: q(9, 'spegne'), ny: q(9, 'new'), tk: q(9, 'tokyo'), pa: q(9, 'parigi'), nes: q(9, 'nessuno'), palco: q(10, 'palco'), basta: q(10, 'basterebbe'), roma: q(10, 'roma'), scrivi: q(11, 'scrivilo')}; }, [frasi, parole]);
   if (!d) return <AbsoluteFill style={{background: '#050914'}} />;
   const s = T.s, NAS = [s[2], s[3], s[4] + 0.35, s[5], s[6] + 0.2, T.eu, T.am, s[8]];
-  const c1 = s[1] - 0.12, cMon = T.valle - 0.42, cNot = s[9] - 0.14, cCon = s[10] - 0.12, cRom = T.basta - 0.1, cFin = s[11] - 0.12;
+  const c1 = s[1] - 0.12, cMon = T.valle - 0.42, cNot = s[9] - 0.14, cCon = s[10] - 0.12, cRom = T.basta - 0.1, cFin = Math.max(s[11] - 0.12, T.roma + 1);
   const tagli = [c1, cMon, cNot, cCon, cRom, cFin], tg = tagli.reduce((m, x) => Math.max(m, t >= x - 0.02 ? Math.exp(-(t - x) * 9) : 0), 0);
   const colpi = [T.italia, T.manh, ...NAS.slice(0, 7), T.roma], bot = colpi.reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 8) : 0), 0);
   const viaggi: [number, number, number, number, number][] = [ // secondo, lon, lat, R, inclinazione
