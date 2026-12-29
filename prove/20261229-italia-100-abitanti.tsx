@@ -232,7 +232,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
   return <AbsoluteFill style={{background: '#0B3C78', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${Math.sin(t * 83) * bot * 13}px,${Math.cos(t * 71) * bot * 13}px) scale(${1 + 0.15 * tg + 0.03 * Math.min(1, bot * 2)})`}}>
       {inP ? <Piazza t={t} T={T} cam={cQ} /> : <><Mappa d={d} cam={c0} t={t} sera={sera} /><Lastre cam={c0} m={m} gente={mondoGente(t, T, m, d, 0.86, inB && t >= SAL[0] ? GIRO[gi] : -1)} /></>}
-      {inB && t >= cF ? <svg width={W} height={H} style={{position: 'absolute'}}><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF3A0" stopOpacity="0" /><stop offset="1" stopColor="#FFF3A0" stopOpacity=".6" /></linearGradient></defs>
+      {inB && t >= cF ? <svg width={W} height={H} style={{position: 'absolute'}}><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF3A0" stopOpacity="0" /><stop offset="1" stopColor="#FFF3A0" stopOpacity=".28" /></linearGradient></defs>
         <path d={`M${rx - 14},-20 L${rx + 14},-20 L${rx + rs * 0.5},${ry} L${rx - rs * 0.5},${ry} Z`} fill="url(#fa)" /></svg> : null}
     </AbsoluteFill>
     {t < s[1] - 0.2 ? <><Scritta t={t + 0.4} da={0} a={T.cento} y={165} testo={punti(conta)} size={170} col="#FFE54C" /><Cartello t={t} da={T.cento} a={s[1] - 0.45} y={130} n="100" testo="ABITANTI" col="#FFE54C" k={1.15} /></> : null}
