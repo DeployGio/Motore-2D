@@ -1,0 +1,370 @@
+{
+ "argomento": "Tutta l'umanità trasferita in Italia: chi finirebbe in quale regione",
+ "angolo": "29/12 ore 12, dall'Esploratore: 'Perché l'Italia ha la forma di uno stivale' 723 mila in 4 giorni, 'Una A mangia l'Italia: si salva la tua provincia?' 321 mila, 'What if crowded countries were taller'. Leva: identità (la tua regione) + spettacolo. 10 idee: 1 tutta l'umanità in Italia (SCELTA), 2 l'Italia divisa come un condominio, 3 l'Italia isola, 4 la provincia più vuota, 5 un giorno sulla Terra, 6 Bir Tawil, 7 stretto di Hormuz, 8 il punto Nemo, 9 giro del mondo a velocità della luce, 10 la Luna coperta dai paesi.",
+ "formato": "atlante mondo",
+ "format": "Tutta l'umanità in...",
+ "look": "B",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "popolazione",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-29",
+ "voce": "it-IT-DiegoNeural",
+ "domanda_finale": "Nella tua regione chi finirebbe?",
+ "copione": {
+  "filo_narrativo": "8 miliardi di persone volano in Italia, riempiono le regioni gruppo per gruppo, il resto del mondo si spegne, alla fine basterebbe Roma",
+  "titolo": "8 miliardi di persone in Italia: ci stanno? 🇮🇹🌍",
+  "descrizione": "Con la densità di Manhattan (circa 27.500 persone per km²) tutta l'umanità entrerebbe in Italia. Le regioni sono scelte per superficie, numeri arrotondati (popolazione 2026). Nella tua regione chi finirebbe? Scrivilo nei commenti!\n\n#shorts #italia #geografia #mappa #curiosità",
+  "tag": [
+   "italia",
+   "regioni",
+   "geografia",
+   "popolazione mondiale",
+   "mappa",
+   "curiosità",
+   "manhattan",
+   "roma",
+   "mondo",
+   "shorts"
+  ],
+  "musica": "Mountain-King",
+  "copertina": [
+   "8 MILIARDI",
+   "IN ITALIA?"
+  ],
+  "copertina_etichetta": "",
+  "copertina_secondo": 58,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Popolazione 2026: mondo 8,30 miliardi; Asia 4.863 milioni, Africa 1.585, Americhe 1.062, Europa 743, Oceania 47 (Worldometer/ONU)",
+    "India 1.477 milioni, Cina 1.413, Stati Uniti 349 (2026)",
+    "Italia 302.068 km2: 8,30 miliardi / 302.068 = 27.480 per km2; Manhattan 1.660.664 abitanti (2024) su circa 59 km2 = 28.000 per km2",
+    "Superfici: Piemonte+Lombardia+Liguria 54.670 (India ne chiede 53.730); Sicilia+Sardegna 49.930 (Cina 51.400); Campania+Puglia+Basilicata+Calabria 58.500 (Africa+Oceania 59.400); Trentino-Alto Adige 13.600 (USA 12.700); Emilia-Romagna+Toscana+Umbria+Lazio 71.180 (resto Asia 71.800); Veneto+Friuli 26.270 (resto Europa 24.900); Marche+Abruzzo+Molise 24.700 (resto Americhe 25.900); Valle d'Aosta 3.260 (italiani 2.150). Scarti sotto il 5%",
+    "Comune di Roma 1.287 km2 (ISTAT): 8,30 miliardi / 1.287 km2 = 6,4 persone per m2"
+   ],
+   "fonti": [
+    "https://www.worldometers.info/world-population/population-by-region/",
+    "https://worldometers.info/population/most-populous-countries/",
+    "https://www.istat.it/storage/ASI/2025/capitoli/C01.pdf",
+    "https://www.citypopulation.de/en/usa/newyorkcity/36061__manhattan"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261229-umanita-in-italia.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 0,
+     "parola": "italia",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "stanno",
+     "suono": "riser-1s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 1,
+     "suono": "transform-grow",
+     "volume": 0.42
+    },
+    {
+     "frase": 1,
+     "parola": "manhattan",
+     "suono": "move-zoom-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "entrerebbe",
+     "suono": "data-countup-short",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "confini",
+     "suono": "notification-success-pluck",
+     "volume": 0.32
+    },
+    {
+     "frase": 2,
+     "suono": "swish-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 2,
+     "parola": "piemonte",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "lombardia",
+     "suono": "pop-medium-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "liguria",
+     "suono": "pop-small-bubble",
+     "volume": 0.4
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 3,
+     "parola": "sicilia",
+     "suono": "pop-large-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 3,
+     "parola": "sardegna",
+     "suono": "pop-medium-out",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "sud",
+     "suono": "impact-deep-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "suono": "zip-in-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 5,
+     "parola": "trentino",
+     "suono": "pop-large-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 6,
+     "suono": "whoosh-fast-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "bologna",
+     "suono": "pop-small-in",
+     "volume": 0.4
+    },
+    {
+     "frase": 6,
+     "parola": "roma",
+     "suono": "impact-light-firm",
+     "volume": 0.38
+    },
+    {
+     "frase": 7,
+     "suono": "swish-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "parola": "nord",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 7,
+     "parola": "americhe",
+     "suono": "whoosh-medium-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "sull",
+     "suono": "pop-large-out",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "suono": "move-zoom-in",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "valle",
+     "suono": "celebration-applause-small",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "posto",
+     "suono": "move-spring",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "suono": "faller-1s-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "parola": "spegne",
+     "suono": "digital-power-down",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "new",
+     "suono": "mechanical-switch-heavy",
+     "volume": 0.42
+    },
+    {
+     "frase": 9,
+     "parola": "tokyo",
+     "suono": "mechanical-switch-light",
+     "volume": 0.45
+    },
+    {
+     "frase": 9,
+     "parola": "parigi",
+     "suono": "click-toggle-off-firm",
+     "volume": 0.5
+    },
+    {
+     "frase": 9,
+     "parola": "nessuno",
+     "suono": "bass-sub-drop-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "suono": "celebration-applause-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "basterebbe",
+     "suono": "reverse-whoosh-medium-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 10,
+     "parola": "roma",
+     "suono": "boom-hit-medium",
+     "volume": 0.38
+    },
+    {
+     "frase": 11,
+     "suono": "shimmer-medium-bright",
+     "volume": 0.34
+    },
+    {
+     "frase": 11,
+     "parola": "scrivilo",
+     "suono": "pop-large-in",
+     "volume": 0.4
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Otto miliardi di persone, tutte in Italia. Ci stanno?",
+    "cosa_si_vede": "crowd of people flying to Italy, planet Earth",
+    "ricerca_video": "crowd of people flying to Italy, planet Earth",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Sì! Se vivessimo stretti come a Manhattan, l'umanità intera entrerebbe nei nostri confini.",
+    "cosa_si_vede": "map of Italy full of skyscrapers",
+    "ricerca_video": "map of Italy full of skyscrapers",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "L'India riempirebbe Piemonte, Lombardia e Liguria.",
+    "cosa_si_vede": "map of northern Italy",
+    "ricerca_video": "map of northern Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La Cina, Sicilia e Sardegna.",
+    "cosa_si_vede": "map of Sicily and Sardinia",
+    "ricerca_video": "map of Sicily and Sardinia",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "A tutta l'Africa, più l'Oceania, basterebbe il Sud.",
+    "cosa_si_vede": "map of southern Italy",
+    "ricerca_video": "map of southern Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Gli Stati Uniti? Ci stanno nel Trentino-Alto Adige.",
+    "cosa_si_vede": "map of Trentino Alto Adige",
+    "ricerca_video": "map of Trentino Alto Adige",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Il resto dell'Asia va da Bologna fino a Roma.",
+    "cosa_si_vede": "map of central Italy",
+    "ricerca_video": "map of central Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Europa a nord-est, e il resto delle Americhe sull'Adriatico.",
+    "cosa_si_vede": "map of the Adriatic coast",
+    "ricerca_video": "map of the Adriatic coast",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E noi italiani? Tutti in Valle d'Aosta. E avanza pure posto!",
+    "cosa_si_vede": "Aosta valley mountains with people",
+    "ricerca_video": "Aosta valley mountains with people",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Intanto il resto del mondo si spegne. New York, Tokyo, Parigi: nessuno.",
+    "cosa_si_vede": "planet Earth at night city lights",
+    "ricerca_video": "planet Earth at night city lights",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E se stessimo in piedi, stretti come sotto il palco di un concerto? Basterebbe una sola città: Roma.",
+    "cosa_si_vede": "concert crowd at the Colosseum in Rome",
+    "ricerca_video": "concert crowd at the Colosseum in Rome",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nella tua regione chi finirebbe? Scrivilo nei commenti.",
+    "cosa_si_vede": "map of Italy",
+    "ricerca_video": "map of Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
