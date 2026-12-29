@@ -1,0 +1,459 @@
+{
+ "argomento": "Che strada fa un messaggio da Roma a New York sotto il mare",
+ "angolo": "29/12 ore 15, dall'Esploratore: '5 piatti italiani rovinati' 606 mila in 1 giorno, 'Perché il Mediterraneo quasi sparì' 23 mila in 22 ore, 'Se quest'isola si ferma, si ferma il tuo telefono', 'L'Uzbekistan è molto più grande' 428 mila. Leva: una cosa che fai tutti i giorni + sorpresa (non è lo spazio, è il mare). 10 idee: 1 il viaggio di un messaggio sotto il mare (SCELTA), 2 Isola dei Fagiani, 3 giro del mondo in luce, 4 punto Nemo, 5 il Mediterraneo svuotato, 6 stretto di Hormuz, 7 Pangea sotto casa, 8 l'Italia più a nord, 9 il fiume sotto il mare, 10 l'isola Ferdinandea.",
+ "formato": "atlante mondo",
+ "format": "Il viaggio di...",
+ "look": "C",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "tecnologia",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-29",
+ "voce": "it-IT-DiegoNeural",
+ "domanda_finale": "Scrivi ciao nei commenti",
+ "copione": {
+  "filo_narrativo": "una sola camera insegue un messaggio di luce: non nello spazio ma sotto la strada, in spiaggia, nell'oceano tra squali e Titanic, fino a New York",
+  "titolo": "Il tuo messaggio passa in fondo al mare 🌊📱",
+  "descrizione": "Oltre il 99% dei dati tra un continente e l'altro viaggia nei cavi sottomarini: circa 1,5 milioni di km. Qui il viaggio di un messaggio da Roma a New York (percorso tipo, sul cavo che va dalla Francia alla Virginia; profondità e distanze arrotondate, mappa dei cavi schematica). Scrivi CIAO nei commenti: forse passerà anche lui in fondo al mare!\n\n#shorts #geografia #internet #oceano #curiosità",
+  "tag": [
+   "internet",
+   "cavi sottomarini",
+   "oceano",
+   "geografia",
+   "titanic",
+   "squali",
+   "new york",
+   "roma",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-06",
+  "copertina": [
+   "INTERNET",
+   "PASSA QUI!"
+  ],
+  "copertina_etichetta": "",
+  "copertina_secondo": 35,
+  "durata_max": 75,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "TeleGeography 2026: oltre 600 cavi attivi e previsti, oltre 1,5 milioni di km in servizio (circa 37 giri della Terra); spessi come un tubo da giardino in acque profonde, fibre come un capello; più corazza vicino a riva; circa 200 guasti l'anno, due terzi per pesca e ancore",
+    "Satelliti: 0,37% della capacità internazionale USA (FCC, citata da TeleGeography)",
+    "Dunant: 6.600 km, da Saint-Hilaire-de-Riez (Francia) a Virginia Beach (USA). Con i tratti a terra Roma-Francia e Virginia-New York: oltre 8.000 km",
+    "Luce nella fibra circa 200.000 km/s: 8.000 km = 0,04 s; un battito di ciglia dura 0,1-0,4 s",
+    "Morsi di squalo ai cavi in fibra documentati negli anni Ottanta; oggi non sono più una causa di guasti",
+    "Le navi recuperano il cavo con un grappino (gancio) in acque profonde",
+    "Relitto del Titanic: circa 3.800 m",
+    "28/3/2011: una donna di 75 anni in Georgia taglia un cavo con la vanga, giù il 90% del traffico internet dell'Armenia, fino a 12 ore"
+   ],
+   "fonti": [
+    "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+    "https://en.wikipedia.org/wiki/Dunant_(submarine_communications_cable)",
+    "https://spectrum.ieee.org/georgian-woman-accidentally-brings-down-armenias-internet",
+    "https://www.mentalfloss.com/culture/internet/10-facts-about-internets-undersea-cables"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261229-messaggio-sotto-il-mare.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "notification-message-out-clear",
+     "volume": 0.42,
+     "ritardo": 0.12
+    },
+    {
+     "frase": 0,
+     "parola": "new",
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 0,
+     "parola": "dove",
+     "suono": "riser-2s-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "suono": "shimmer-short-soft",
+     "volume": 0.3
+    },
+    {
+     "frase": 1,
+     "parola": "spazio",
+     "suono": "notification-error-clear",
+     "volume": 0.4
+    },
+    {
+     "frase": 1,
+     "parola": "quasi",
+     "suono": "faller-2s-strong",
+     "volume": 0.36,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 1,
+     "parola": "viaggiano",
+     "suono": "props-splash",
+     "volume": 0.42,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 1,
+     "parola": "fondo",
+     "suono": "bass-sub-drop-medium",
+     "volume": 0.4
+    },
+    {
+     "frase": 2,
+     "suono": "swish-medium",
+     "volume": 0.34,
+     "ritardo": -0.38
+    },
+    {
+     "frase": 2,
+     "parola": "salta",
+     "suono": "zip-out-medium",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "scende",
+     "suono": "digital-signal-drop",
+     "volume": 0.3,
+     "ritardo": -0.5
+    },
+    {
+     "frase": 2,
+     "parola": "scende",
+     "suono": "whoosh-medium-hard",
+     "volume": 0.34,
+     "ritardo": 0.1
+    },
+    {
+     "frase": 2,
+     "parola": "luce",
+     "suono": "digital-power-up",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "francia",
+     "suono": "whoosh-slow-hard",
+     "volume": 0.32,
+     "ritardo": -0.5
+    },
+    {
+     "frase": 3,
+     "parola": "spiaggia",
+     "suono": "move-zoom-in",
+     "volume": 0.32
+    },
+    {
+     "frase": 3,
+     "parola": "entra",
+     "suono": "props-splash",
+     "volume": 0.44,
+     "ritardo": 0.35
+    },
+    {
+     "frase": 4,
+     "parola": "corazza",
+     "suono": "mechanical-ratchet-heavy",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "parola": "ancore",
+     "suono": "cinematic-metal-big",
+     "volume": 0.42,
+     "ritardo": 0.05
+    },
+    {
+     "frase": 5,
+     "parola": "tubo",
+     "suono": "pop-medium-bubble",
+     "volume": 0.4
+    },
+    {
+     "frase": 5,
+     "parola": "fili",
+     "suono": "move-zoom-out",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "capello",
+     "suono": "shimmer-medium-sparkle",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "suono": "riser-1s-strong",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "mordevano",
+     "suono": "impact-heavy-hard",
+     "volume": 0.42
+    },
+    {
+     "frase": 6,
+     "parola": "cavi",
+     "suono": "digital-glitch-clear",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "buio",
+     "suono": "bass-rumble-long",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "titanic",
+     "suono": "impact-deep-soft",
+     "volume": 0.4
+    },
+    {
+     "frase": 7,
+     "parola": "montagne",
+     "suono": "whoosh-slow-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "rompe",
+     "suono": "digital-breach",
+     "volume": 0.4
+    },
+    {
+     "frase": 8,
+     "parola": "nave",
+     "suono": "reverse-whoosh-short-strong",
+     "volume": 0.36,
+     "ritardo": -0.1
+    },
+    {
+     "frase": 8,
+     "parola": "pesca",
+     "suono": "faller-1s-strong",
+     "volume": 0.36,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 8,
+     "parola": "gancio",
+     "suono": "mechanical-latch-heavy",
+     "volume": 0.44,
+     "ritardo": 0.08
+    },
+    {
+     "frase": 9,
+     "suono": "notification-success-sparkle",
+     "volume": 0.32,
+     "ritardo": -0.1
+    },
+    {
+     "frase": 9,
+     "parola": "ecco",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "parola": "york",
+     "suono": "notification-message-in-clear",
+     "volume": 0.44,
+     "ritardo": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "battito",
+     "suono": "time-stopwatch",
+     "volume": 0.3
+    },
+    {
+     "frase": 10,
+     "suono": "sting-airy-short",
+     "volume": 0.34
+    },
+    {
+     "frase": 10,
+     "parola": "trenta",
+     "suono": "data-countup-medium",
+     "volume": 0.34,
+     "ritardo": -0.5
+    },
+    {
+     "frase": 11,
+     "suono": "swipe-medium-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "parola": "signora",
+     "suono": "foley-wood-touch",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "parola": "75",
+     "suono": "move-zoom-in",
+     "volume": 0.32,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 11,
+     "parola": "georgia",
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 11,
+     "parola": "vanga",
+     "suono": "cinematic-slam-big",
+     "volume": 0.42,
+     "ritardo": 0.05
+    },
+    {
+     "frase": 11,
+     "parola": "larmenia",
+     "suono": "digital-power-down",
+     "volume": 0.42,
+     "ritardo": 0.4
+    },
+    {
+     "frase": 11,
+     "parola": "senza",
+     "suono": "notification-failure-fall",
+     "volume": 0.34,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 12,
+     "suono": "pop-large-bubble",
+     "volume": 0.42,
+     "ritardo": 0.1
+    },
+    {
+     "frase": 12,
+     "parola": "ciao",
+     "suono": "props-splash",
+     "volume": 0.44,
+     "ritardo": 0.6
+    },
+    {
+     "frase": 12,
+     "parola": "forse",
+     "suono": "whoosh-slow-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 12,
+     "parola": "fondo",
+     "suono": "shimmer-long-soft",
+     "volume": 0.34
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Mandi un messaggio da Roma a New York. Da dove passa?",
+    "cosa_si_vede": "phone message sent from Rome",
+    "ricerca_video": "phone message sent from Rome",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Non dallo spazio! Quasi tutti i dati tra i continenti viaggiano in fondo al mare.",
+    "cosa_si_vede": "satellite in space",
+    "ricerca_video": "satellite in space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dal telefono salta all'antenna, scende sotto terra e diventa luce.",
+    "cosa_si_vede": "cell tower and underground cable",
+    "ricerca_video": "cell tower and underground cable",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Attraversa la Francia, arriva in spiaggia ed entra nell'Atlantico.",
+    "cosa_si_vede": "France and Atlantic beach",
+    "ricerca_video": "France and Atlantic beach",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Vicino a riva il cavo ha una corazza d'acciaio, contro le ancore.",
+    "cosa_si_vede": "armored submarine cable",
+    "ricerca_video": "armored submarine cable",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Poi è grosso come un tubo da giardino, con fili sottili come un capello.",
+    "cosa_si_vede": "optical fiber cable",
+    "ricerca_video": "optical fiber cable",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Negli anni Ottanta gli squali mordevano i cavi!",
+    "cosa_si_vede": "shark biting a cable",
+    "ricerca_video": "shark biting a cable",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Poi il buio, più in fondo del Titanic, sopra montagne sommerse.",
+    "cosa_si_vede": "Titanic wreck on ocean floor",
+    "ricerca_video": "Titanic wreck on ocean floor",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Se si rompe, una nave lo pesca col gancio.",
+    "cosa_si_vede": "cable repair ship",
+    "ricerca_video": "cable repair ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Risale, ed ecco New York: oltre ottomila chilometri in meno di un battito di ciglia.",
+    "cosa_si_vede": "New York skyline",
+    "ricerca_video": "New York skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Coi cavi del mondo fai più di trenta giri della Terra.",
+    "cosa_si_vede": "globe with submarine cables",
+    "ricerca_video": "globe with submarine cables",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 2011 una signora di 75 anni, in Georgia, tagliò un cavo con la vanga: quasi tutta l'Armenia senza internet per ore.",
+    "cosa_si_vede": "elderly woman with shovel in Georgia",
+    "ricerca_video": "elderly woman with shovel in Georgia",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Scrivi ciao: forse passerà anche lui in fondo al mare.",
+    "cosa_si_vede": "message sinking in the sea",
+    "ricerca_video": "message sinking in the sea",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
