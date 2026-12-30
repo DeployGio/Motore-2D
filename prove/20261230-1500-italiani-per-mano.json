@@ -1,0 +1,457 @@
+{
+ "argomento": "Tutti gli italiani che si tengono per mano: quanti giri del mondo fanno?",
+ "angolo": "30/12 ore 15, dall'Esploratore: 'What if everyone held hands' 27-32 mila in 2-4 giorni, 'E se ogni Paese si tenesse per mano coi vicini' 119 mila in 1 giorno, 'E se tutti gli italiani guidassero una BMW' 67 mila in 1 giorno, più '8 miliardi in Italia' nostro. Leva: identità (regioni) + numero assurdo + domanda sì/no + risposta che sorprende. Taglio nostro: regione per regione, chiude la Basilicata, la stretta di mano che ci mette 170 giorni. 10 idee: 1 italiani per mano (SCELTA), 2 tutta l'Italia in una città sola, 3 tutti gli italiani saltano insieme, 4 tutta la pasta di un anno in fila, 5 tutte le auto d'Italia in coda, 6 stretto di Messina prosciugato, 7 il Vesuvio adesso, 8 l'Italia fra 50 milioni di anni, 9 tutti gli italiani in mare: quanto sale, 10 Pangea al contrario.",
+ "formato": "atlante mondo",
+ "format": "Tutti gli italiani in fila",
+ "look": "C/G (catena di persone attorno al globo, scene a terra)",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "persone",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-30",
+ "domanda_finale": "E tu, chi vorresti tenere per mano?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+6%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Una catena di italiani per mano parte dal Colosseo e fa il giro del mondo regione per regione; la chiude la Basilicata, poi secondo giro, piedi nell'acqua, una stretta che viaggia 170 giorni, il 1989 vero, e tu",
+  "titolo": "Tutti gli italiani per mano: fanno il giro del mondo? 🤝🌍",
+  "descrizione": "58,9 milioni di italiani (Istat, 1 gennaio 2026), circa 1,5 metri a testa: 88.000 km, più di due giri del mondo. La stretta di mano viaggia a circa 0,25 secondi a persona: 170 giorni. Nel 1989 la Via Baltica: circa 2 milioni di persone, 675 km, Estonia, Lettonia e Lituania. E tu, chi vorresti tenere per mano? Scrivilo nei commenti!\n\n#shorts #italia #girodelmondo #curiosità #geografia",
+  "tag": [
+   "italia",
+   "italiani",
+   "giro del mondo",
+   "regioni",
+   "lombardia",
+   "basilicata",
+   "curiosità",
+   "geografia",
+   "mondo",
+   "shorts"
+  ],
+  "musica": "Energica-02",
+  "copertina": [
+   "TUTTI PER MANO",
+   "GIRO DEL MONDO?"
+  ],
+  "copertina_etichetta": "59 MILIONI DI ITALIANI",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Istat 1/1/2026: Italia 58.907.354; Lombardia 10.056.347; Lazio 5.709.515; Campania 5.572.113; Veneto 4.854.610; Basilicata 525.052",
+    "Ipotesi: 1,5 m a persona per mano. Lombardia 15.085 km, +Lazio 23.649, +Campania 32.007, +Veneto 39.289, +Basilicata 40.077 km: giro (40.030 km) chiuso",
+    "Cerchio massimo da Roma verso est (azimut 96): India, Australia (12.800-16.400 km), Nuova Zelanda, Pacifico (18.600-30.600), Panama e Colombia (30.600-31.200), Atlantico (31.200-38.300), Portogallo, Spagna, Roma; 73% sul mare",
+    "58,9 milioni x 1,5 m = 88.361 km = due giri (80.060) + 8.300 km: oltre l'India (6.400-7.300 km). Avanzano 58,9 - 26,7 = 32,2 milioni dopo il primo giro",
+    "Stretta: circa 0,25 s di reazione a persona x 58,9 milioni = 170 giorni: dal 1 gennaio al 20 giugno",
+    "Via Baltica 23/8/1989: circa due milioni di persone, circa 675 km, Tallinn-Riga-Vilnius"
+   ],
+   "fonti": [
+    "https://www.tuttitalia.it/regioni/popolazione/",
+    "https://estonianworld.com/?p=42009"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261230-italiani-per-mano.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "italiani",
+     "suono": "pop-medium-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 0,
+     "parola": "danno",
+     "suono": "click-clap-medium",
+     "volume": 0.4
+    },
+    {
+     "frase": 0,
+     "parola": "mano",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "fanno",
+     "suono": "riser-1s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 0,
+     "parola": "giro",
+     "suono": "boom-hit-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "parte",
+     "suono": "pop-large-bubble",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "metro",
+     "suono": "click-snap-firm",
+     "volume": 0.4
+    },
+    {
+     "frase": 2,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "da",
+     "suono": "data-countup-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 2,
+     "parola": "australia",
+     "suono": "impact-deep-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "suono": "swish-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 3,
+     "parola": "pacifico",
+     "suono": "props-splash",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "suono": "whoosh-medium-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "sudamerica",
+     "suono": "impact-light-hard",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "attraversa",
+     "suono": "data-countup-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 5,
+     "parola": "l'atlantico",
+     "suono": "impact-heavy-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "suono": "bass-sub-drop-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "700",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "li",
+     "suono": "riser-1s-strong",
+     "volume": 0.32
+    },
+    {
+     "frase": 6,
+     "parola": "giusta",
+     "suono": "notification-success-fanfare",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "suono": "celebration-fireworks",
+     "volume": 0.38
+    },
+    {
+     "frase": 7,
+     "parola": "avanzano",
+     "suono": "celebration-applause-small",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "32",
+     "suono": "cinematic-slam-big",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "secondo",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 8,
+     "parola": "india",
+     "suono": "impact-medium-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "suono": "props-splash",
+     "volume": 0.42
+    },
+    {
+     "frase": 9,
+     "parola": "sette",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "nell'oceano",
+     "suono": "props-drip",
+     "volume": 0.4
+    },
+    {
+     "frase": 10,
+     "suono": "whoosh-medium-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 10,
+     "parola": "stringe",
+     "suono": "tone-ding-low",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "secondo",
+     "suono": "tone-ding-mid",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "terzo",
+     "suono": "tone-ding-high",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "così",
+     "suono": "riser-1s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 10,
+     "parola": "quando",
+     "suono": "time-clock-fast",
+     "volume": 0.38
+    },
+    {
+     "frase": 11,
+     "suono": "celebration-popper",
+     "volume": 0.38
+    },
+    {
+     "frase": 11,
+     "parola": "arriva",
+     "suono": "props-page-turn",
+     "volume": 0.42
+    },
+    {
+     "frase": 11,
+     "parola": "quando",
+     "suono": "foley-paper-slide",
+     "volume": 0.38
+    },
+    {
+     "frase": 11,
+     "parola": "l'estate",
+     "suono": "shimmer-medium-bright",
+     "volume": 0.34
+    },
+    {
+     "frase": 12,
+     "suono": "whoosh-slow-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 12,
+     "parola": "successo",
+     "suono": "pop-large-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 12,
+     "parola": "1989",
+     "suono": "impact-deep-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 12,
+     "parola": "due",
+     "suono": "sting-warm-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 12,
+     "parola": "attraverso",
+     "suono": "whoosh-fast-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 12,
+     "parola": "tre",
+     "suono": "pop-small-in",
+     "volume": 0.4
+    },
+    {
+     "frase": 13,
+     "suono": "sting-airy-short",
+     "volume": 0.34
+    },
+    {
+     "frase": 13,
+     "parola": "chi",
+     "suono": "pop-medium-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 13,
+     "parola": "mano",
+     "suono": "shimmer-short-soft",
+     "volume": 0.36
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tutti gli italiani si danno la mano. Fanno il giro del mondo?",
+    "cosa_si_vede": "people holding hands around the world",
+    "ricerca_video": "people holding hands around the world",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Si parte dal Colosseo: un metro e mezzo a testa.",
+    "cosa_si_vede": "Colosseum in Rome",
+    "ricerca_video": "Colosseum in Rome",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La Lombardia, da sola, arriva in Australia.",
+    "cosa_si_vede": "Australia from space",
+    "ricerca_video": "Australia from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Il Lazio si prende mezzo Pacifico.",
+    "cosa_si_vede": "Pacific Ocean from space",
+    "ricerca_video": "Pacific Ocean from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La Campania sbarca in Sudamerica.",
+    "cosa_si_vede": "South America from space",
+    "ricerca_video": "South America from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Il Veneto attraversa tutto l'Atlantico.",
+    "cosa_si_vede": "Atlantic Ocean from space",
+    "ricerca_video": "Atlantic Ocean from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Mancano 700 chilometri. E li chiude la Basilicata, giusta giusta!",
+    "cosa_si_vede": "Mediterranean sea map",
+    "ricerca_video": "Mediterranean sea map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Giro completo. E avanzano ancora 32 milioni di italiani!",
+    "cosa_si_vede": "Earth from space",
+    "ricerca_video": "Earth from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Allora si fa il secondo giro, e si arriva di nuovo fino in India.",
+    "cosa_si_vede": "India from space",
+    "ricerca_video": "India from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Piccolo problema: sette su dieci hanno i piedi nell'oceano.",
+    "cosa_si_vede": "people in the sea",
+    "ricerca_video": "people in the sea",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Adesso il primo stringe la mano al secondo, il secondo al terzo, e così via. Quando arriva all'ultimo?",
+    "cosa_si_vede": "people holding hands",
+    "ricerca_video": "people holding hands",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Se parte a Capodanno, arriva quando comincia l'estate.",
+    "cosa_si_vede": "new year fireworks",
+    "ricerca_video": "new year fireworks",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "In piccolo è successo davvero: nel 1989, due milioni di persone, per mano, attraverso tre Paesi.",
+    "cosa_si_vede": "Baltic Way human chain 1989",
+    "ricerca_video": "Baltic Way human chain 1989",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, chi vorresti tenere per mano?",
+    "cosa_si_vede": "two people holding hands",
+    "ricerca_video": "two people holding hands",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
