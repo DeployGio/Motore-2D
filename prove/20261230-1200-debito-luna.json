@@ -1,0 +1,393 @@
+{
+ "argomento": "Il debito pubblico italiano in monete da un euro impilate: arriva alla Luna?",
+ "angolo": "30/12 ore 12, dall'Esploratore: 'E se tutti gli italiani tirassero lo sciacquone' 139 mila, 'E se tutti vivessero in un unico edificio' 25 milioni, più '8 miliardi in Italia' nostro (216 mila TikTok). Leva: identità italiana + numero assurdo + domanda sì/no nel titolo + risposta che sorprende. 10 idee: 1 debito in monete fino alla Luna (SCELTA), 2 tutti gli italiani in un solo palazzo, 3 l'Italia senza mare, 4 tutta la pasta di un anno in fila, 5 il Vesuvio adesso, 6 l'Italia vista fra 50 milioni di anni, 7 tutte le auto d'Italia in coda, 8 Pangea al contrario, 9 l'ultima casa prima del deserto, 10 stretto di Messina prosciugato.",
+ "formato": "atlante mondo",
+ "format": "Una cosa enorme impilata",
+ "look": "I (scala verticale: zoom per potenze di dieci)",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "soldi",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-30",
+ "domanda_finale": "Secondo te, un giorno lo ripagheremo?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+6%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Una torre di monete da un euro cresce da Roma alla Luna, ci va e torna quasi dieci volte, copre quattro città, pesa 400 chili a testa e cresce mentre guardi",
+  "titolo": "Il debito dell'Italia in monete: arriva alla Luna? 🪙🌕",
+  "descrizione": "3.252,8 miliardi di euro (Banca d'Italia, ottobre 2026) in monete da 1 euro, alte 2,33 mm l'una: 7,6 milioni di km, quasi 20 volte la distanza Terra-Luna. Interessi 2026 stimati: 96,9 miliardi, circa 3.070 euro al secondo. Secondo te un giorno lo ripagheremo? Scrivilo nei commenti!\n\n#shorts #italia #debito #curiosità #luna",
+  "tag": [
+   "italia",
+   "debito pubblico",
+   "luna",
+   "monete",
+   "euro",
+   "curiosità",
+   "geografia",
+   "spazio",
+   "soldi",
+   "shorts"
+  ],
+  "musica": "Energica-08",
+  "copertina": [
+   "DEBITO ITALIA",
+   "SULLA LUNA?"
+  ],
+  "copertina_etichetta": "IN MONETE DA 1 EURO",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Debito pubblico italiano 3.252,8 miliardi a fine ottobre 2026 (Banca d'Italia, 15/12/2026)",
+    "Moneta da 1 euro: spessore 2,33 mm, diametro 23,25 mm, peso 7,5 g (BCE)",
+    "1.000 monete = 2,33 m; 23.000 = 53,6 m (Colosseo circa 50 m); 4 milioni = 9.320 m (Everest 8.849 m); 180 milioni = 419 km (ISS circa 400-420 km); 165 miliardi = 384.450 km (Terra-Luna 384.400 km)",
+    "3.252,8 miliardi x 2,33 mm = 7,58 milioni di km = 19,7 volte Terra-Luna = 9,9 viaggi andata e ritorno",
+    "Stese in griglia: 3.252,8 miliardi x 5,406 cm2 = 1.758 km2; comuni di Roma 1.287 + Milano 182 + Napoli 119 + Torino 130 = 1.718 km2",
+    "58,9 milioni di abitanti: 55.200 euro a testa = 414 kg di monete",
+    "Interessi 2026: 96,9 miliardi (Documento programmatico di finanza pubblica 2026) = 3.073 euro al secondo = 7,2 metri di monete al secondo; in 47 secondi 336 m, Torre Eiffel 330 m"
+   ],
+   "fonti": [
+    "https://www.teleborsa.it/News/2026/12/22/debito-pubblico-a-3-252-8-miliardi-a-ottobre-interessi-stimati-a-96-9-miliardi-per-il-2026-157.html",
+    "https://www.ansa.it/sito/notizie/economia/2026/12/15/bankitalia-a-ottobre-il-debito-pubblico-sale-di-412-miliardi-a-3.2528_0f98e0a0-292d-4cfc-a9ed-43c0ef6aff74.html",
+    "https://www.ecb.europa.eu/euro/coins/common/html/index.it.html"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261230-debito-luna.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "money-coins-pour",
+     "volume": 0.4
+    },
+    {
+     "frase": 0,
+     "parola": "tutto",
+     "suono": "money-coin-stack",
+     "volume": 0.38
+    },
+    {
+     "frase": 0,
+     "parola": "sopra",
+     "suono": "riser-1s-strong",
+     "volume": 0.34
+    },
+    {
+     "frase": 0,
+     "parola": "luna",
+     "suono": "impact-deep-firm",
+     "volume": 0.38
+    },
+    {
+     "frase": 1,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "alti",
+     "suono": "money-coin-drop",
+     "volume": 0.42
+    },
+    {
+     "frase": 2,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 2,
+     "parola": "colosseo",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 3,
+     "parola": "l'Everest",
+     "suono": "impact-heavy-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "suono": "riser-1s-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "saluti",
+     "suono": "digital-radio",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "stazione",
+     "suono": "pop-large-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "suono": "whoosh-medium-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 5,
+     "parola": "luna",
+     "suono": "reverse-whoosh-medium-strong",
+     "volume": 0.32
+    },
+    {
+     "frase": 5,
+     "parola": "bastano",
+     "suono": "cinematic-drum-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "165",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "suono": "bass-sub-drop-medium",
+     "volume": 0.38
+    },
+    {
+     "frase": 6,
+     "parola": "3250",
+     "suono": "cinematic-slam-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "suono": "zip-in-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "parola": "luna",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "torna",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "parola": "riparte",
+     "suono": "swish-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "quasi",
+     "suono": "data-countup-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "andata",
+     "suono": "notification-success-fanfare",
+     "volume": 0.3
+    },
+    {
+     "frase": 8,
+     "suono": "whoosh-medium-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "roma",
+     "suono": "money-coins-pour",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "parola": "milano",
+     "suono": "money-coin-stack",
+     "volume": 0.4
+    },
+    {
+     "frase": 8,
+     "parola": "napoli",
+     "suono": "money-coins-pour",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "parola": "torino",
+     "suono": "money-coin-stack",
+     "volume": 0.4
+    },
+    {
+     "frase": 8,
+     "parola": "tutte",
+     "suono": "shimmer-medium-sparkle",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "suono": "swish-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "parola": "55mila",
+     "suono": "money-register",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "nasce",
+     "suono": "pop-large-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "400",
+     "suono": "impact-heavy-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "suono": "whoosh-fast-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "sette",
+     "suono": "money-coin-spin",
+     "volume": 0.38
+    },
+    {
+     "frase": 10,
+     "parola": "da",
+     "suono": "riser-2s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 10,
+     "parola": "torre",
+     "suono": "boom-hit-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "suono": "money-coin-spin",
+     "volume": 0.42
+    },
+    {
+     "frase": 11,
+     "parola": "si",
+     "suono": "notification-success-ding-ding",
+     "volume": 0.3
+    },
+    {
+     "frase": 11,
+     "parola": "no",
+     "suono": "notification-failure-thud",
+     "volume": 0.34
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Il debito dell'Italia, tutto in monete da un euro. Una sopra l'altra: arrivano fino alla Luna?",
+    "cosa_si_vede": "stack of euro coins reaching the Moon",
+    "ricerca_video": "stack of euro coins reaching the Moon",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Mille euro sono già più alti di te.",
+    "cosa_si_vede": "stack of coins next to a man",
+    "ricerca_video": "stack of coins next to a man",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con 23mila superi il Colosseo.",
+    "cosa_si_vede": "Colosseum in Rome",
+    "ricerca_video": "Colosseum in Rome",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con quattro milioni, anche l'Everest.",
+    "cosa_si_vede": "Mount Everest",
+    "ricerca_video": "Mount Everest",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con 180 milioni saluti gli astronauti della Stazione Spaziale.",
+    "cosa_si_vede": "International Space Station",
+    "ricerca_video": "International Space Station",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E per toccare la Luna bastano 165 miliardi.",
+    "cosa_si_vede": "Moon surface",
+    "ricerca_video": "Moon surface",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma il nostro debito è di 3250 miliardi.",
+    "cosa_si_vede": "Italy from space",
+    "ricerca_video": "Italy from space",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La torre va sulla Luna, torna indietro e riparte. Quasi dieci volte, andata e ritorno.",
+    "cosa_si_vede": "Earth and Moon",
+    "ricerca_video": "Earth and Moon",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E stese per terra, coprono Roma, Milano, Napoli e Torino, tutte intere.",
+    "cosa_si_vede": "map of Italian cities",
+    "ricerca_video": "map of Italian cities",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Divise tra noi, sono 55mila euro a testa. Anche per chi nasce oggi: 400 chili di monete.",
+    "cosa_si_vede": "newborn baby on coins",
+    "ricerca_video": "newborn baby on coins",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E solo di interessi, paghiamo sette metri di monete al secondo. Da quando guardi questo video, più della Torre Eiffel.",
+    "cosa_si_vede": "Eiffel Tower at dusk",
+    "ricerca_video": "Eiffel Tower at dusk",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Secondo te, un giorno lo ripagheremo? Sì o no?",
+    "cosa_si_vede": "coin flip",
+    "ricerca_video": "coin flip",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
