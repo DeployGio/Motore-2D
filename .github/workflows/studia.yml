@@ -2,7 +2,7 @@ name: Studia i concorrenti
 
 # Giro di miglioramento (Gio 18/12). Per ogni canale in canali.json con il campo "studio": cerca gli Short più visti
 # dei canali simili (solo elenchi pubblici e miniature, nessun video scaricato, 0 crediti, 0 quota YouTube API)
-# e li salva in data/studio/ DEL CANALE. Lo lancia la notte unica nelle notti di giro (docs/giro-miglioramento.md).
+# e li salva in data/studio/ DEL CANALE. Si lancia solo a mano.
 on:
   workflow_dispatch:
     inputs:

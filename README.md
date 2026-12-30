@@ -24,14 +24,7 @@ La pubblicazione la fa il repo del canale.
 
 Si aggiungono capacità, non si cambia quello che c'è: vedi [docs/regole-motore.md](docs/regole-motore.md).
 
-## La notte unica (Gio 18/12)
+## Chi fa i video
 
-Ogni notte **una sola sessione Claude** (compito programmato "Notte unica: copioni di tutti i canali", 01:44 Zurigo)
-scrive i copioni per **tutti i canali elencati in `canali.json`**, uno dopo l'altro, ognuno seguendo le regole del suo
-repo (`docs/claude-qui.md`). Per un canale nuovo basta aggiungerlo a `canali.json`: monta e notte lo prendono da soli.
-Un canale con `"notte": false` viene montato ma la notte lo salta (per esempio se ha ancora un suo compito notturno).
-
-**Giro di miglioramento (ogni 3 giorni, dentro la notte unica):** guarda i nostri numeri e gli Short più visti dei
-canali simili (workflow "Studia i concorrenti", 0 crediti) e fa un solo cambio per canale più al massimo un attrezzo
-nuovo nel motore. Regole in `docs/giro-miglioramento.md`, ogni quanto in `giro.json`.
-
+Ogni canale ha la sua attività programmata: una sessione per ogni video, che segue il `docs/claude-qui.md` del repo del
+canale. La notte unica e il giro di miglioramento sono spenti dal 28/12. Per un canale nuovo si aggiunge a `canali.json`.
