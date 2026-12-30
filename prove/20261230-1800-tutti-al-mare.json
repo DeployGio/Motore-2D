@@ -1,0 +1,514 @@
+{
+ "argomento": "Tutti gli italiani al mare lo stesso giorno: ci stanno sulle spiagge?",
+ "angolo": "30/12 ore 18. Esploratore: 'E se l'Italia si dividesse in Ovest ed Est' 233 mila in 3 settimane, 'E se si sciogliessero i ghiacciai? L'Italia sott'acqua' 155 mila in 2 giorni, nostro '8 miliardi in Italia' 43 mila. Leva: identità + numero assurdo + domanda sì/no + regioni che litigano (lombardi in Liguria, calabresi comodi). 10 idee: 1 tutti al mare (SCELTA), 2 tutte le auto d'Italia in autostrada, 3 tutti gli italiani saltano insieme, 4 tutta la pizza di un giorno, 5 tutti a Roma, 6 stretto di Messina prosciugato, 7 la mezzanotte di Capodanno in 26 ore, 8 la Sardegna alla deriva, 9 tutti accendono la luce, 10 un caffè a testa.",
+ "formato": "atlante mondo",
+ "format": "Tutti gli italiani in un posto",
+ "look": "D/G (spiagge viste dall'alto col drone, colori d'estate)",
+ "scala": "paese",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "mare",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2026-12-30",
+ "domanda_finale": "E tu, su quale spiaggia pianti l'ombrellone?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+6%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Tutta l'Italia corre in spiaggia lo stesso giorno: la sabbia di tutte le coste, due metri quadrati a testa, lombardi in piedi in Liguria, calabresi larghi, tuffo di massa, pipì in mare, coda del ritorno, e tu",
+  "titolo": "Tutti gli italiani al mare lo stesso giorno: ci stanno? 🏖️🇮🇹",
+  "descrizione": "58,9 milioni di italiani (Istat) e 120 km² di spiagge, 3.400 km di costa sabbiosa o ciottolosa (ISPRA): circa 2 metri quadrati a testa. In Liguria c'è circa il 2% delle spiagge, in Calabria circa il 20%. Il tuffo di massa: circa 3,8 milioni di metri cubi spostati, su 2,5 milioni di km² di Mediterraneo. E tu, su quale spiaggia pianti l'ombrellone? Scrivilo nei commenti!\n\n#shorts #italia #mare #spiaggia #curiosità",
+  "tag": [
+   "italia",
+   "italiani",
+   "mare",
+   "spiaggia",
+   "estate",
+   "liguria",
+   "calabria",
+   "lombardia",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-01",
+  "copertina": [
+   "TUTTI AL MARE",
+   "CI STANNO?"
+  ],
+  "copertina_etichetta": "59 MILIONI DI ITALIANI",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "ISPRA 2024: spiagge 120 km², circa 3.400 km (41% di 8.300 km), profondità media 35 m; Calabria circa 20% della superficie; Liguria circa 2%, 120 km di spiagge, 26 m",
+    "Istat 1/1/2026: Italia 58.907.354; Lombardia 10.056.347; Calabria circa 1,83 milioni",
+    "120 km² / 58,9 milioni = 2,04 m². San Marino 61,2 km² x 2 = 122",
+    "Liguria 120 km x 26 m = 3,1 km² (2,4 con il 2%): 10,06 milioni = 3,2-4,2 persone a m²",
+    "Calabria 24 km² / 1,83 milioni = 13,1 m²",
+    "Tuffo: 58,9 milioni x 0,065 m³ = 3,83 milioni m³ / 2,5 milioni km² = 0,0015 mm",
+    "Pipì: 58,9 milioni x 0,3 l = 17.700 m³ / 2.500 = 7 piscine olimpiche",
+    "Coda: 58,9 milioni / 4 = 14,7 milioni di auto x 5,5 m = 81.000 km"
+   ],
+   "fonti": [
+    "https://www.isprambiente.gov.it/it/istituto-informa/comunicati-stampa/anno-2024/linea-di-costa-in-italia-120-km2-di-superficie-complessiva-di-spiagge-oltre-due-terzi-nelle-regioni-del-sud-e-nelle-isole-maggiori",
+    "https://www.ivg.it/2024/06/in-liguria-le-spiagge-sono-un-terzo-di-tutta-lestensione-delle-coste-il-rapporto-ispra-che-smentisce-la-tesi-del-governo-risorsa-ridotta/",
+    "https://www.tuttitalia.it/regioni/popolazione/"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20261230-tutti-al-mare.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "mare",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "lo",
+     "suono": "swish-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 0,
+     "parola": "giorno",
+     "suono": "riser-1s-soft",
+     "volume": 0.32
+    },
+    {
+     "frase": 0,
+     "parola": "ci",
+     "suono": "boom-hit-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "59",
+     "suono": "data-countup-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 1,
+     "parola": "le",
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "sono",
+     "suono": "data-countup-medium",
+     "volume": 0.32
+    },
+    {
+     "frase": 1,
+     "parola": "chilometri",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "ma",
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "insieme",
+     "suono": "foley-fabric-slide",
+     "volume": 0.4
+    },
+    {
+     "frase": 2,
+     "parola": "due",
+     "suono": "impact-deep-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "san",
+     "suono": "impact-medium-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-medium-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 3,
+     "parola": "due",
+     "suono": "zip-in-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 3,
+     "parola": "testa",
+     "suono": "move-zoom-out",
+     "volume": 0.4
+    },
+    {
+     "frase": 3,
+     "parola": "ci",
+     "suono": "notification-success-fanfare",
+     "volume": 0.32
+    },
+    {
+     "frase": 3,
+     "parola": "stiamo",
+     "suono": "celebration-popper",
+     "volume": 0.38
+    },
+    {
+     "frase": 3,
+     "parola": "un",
+     "suono": "move-zoom-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 3,
+     "parola": "basta",
+     "suono": "impact-heavy-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "suono": "whoosh-slow-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "lombardi",
+     "suono": "pop-large-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "vanno",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "liguria",
+     "suono": "impact-deep-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "piu",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "parola": "tre",
+     "suono": "pop-large-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "parola": "persone",
+     "suono": "pop-small-in",
+     "volume": 0.4
+    },
+    {
+     "frase": 4,
+     "parola": "ogni",
+     "suono": "move-spring",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "si",
+     "suono": "whoosh-medium-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "solo",
+     "suono": "celebration-applause-small",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "calabria",
+     "suono": "impact-light-hard",
+     "volume": 0.4
+    },
+    {
+     "frase": 5,
+     "parola": "ogni",
+     "suono": "zip-in-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "parola": "tredici",
+     "suono": "pop-medium-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "quadrati",
+     "suono": "impact-medium-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "parola": "una",
+     "suono": "impact-heavy-firm",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "stanza",
+     "suono": "click-latch-medium",
+     "volume": 0.4
+    },
+    {
+     "frase": 5,
+     "parola": "intera",
+     "suono": "pop-small-bubble",
+     "volume": 0.4
+    },
+    {
+     "frase": 5,
+     "parola": "sulla",
+     "suono": "shimmer-short-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "suono": "whoosh-fast-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "tuffiamo",
+     "suono": "props-splash",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "insieme",
+     "suono": "boom-drop-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "il",
+     "suono": "whoosh-medium-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "sale",
+     "suono": "zip-in-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "un",
+     "suono": "tone-ding-high",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "millimetro",
+     "suono": "notification-failure-wobble",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "pipi",
+     "suono": "props-drip",
+     "volume": 0.45
+    },
+    {
+     "frase": 7,
+     "parola": "acqua",
+     "suono": "sting-playful-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "parola": "riempiamo",
+     "suono": "data-bar-grow",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "sette",
+     "suono": "pop-large-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "olimpiche",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "suono": "time-clock-fast",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "parola": "sette",
+     "suono": "props-doorbell",
+     "volume": 0.32
+    },
+    {
+     "frase": 8,
+     "parola": "quattro",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "macchina",
+     "suono": "click-clap-medium",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "parola": "coda",
+     "suono": "riser-1s-strong",
+     "volume": 0.32
+    },
+    {
+     "frase": 8,
+     "parola": "80",
+     "suono": "cinematic-drum-big",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "quale",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "pianti",
+     "suono": "impact-light-firm",
+     "volume": 0.42
+    },
+    {
+     "frase": 9,
+     "parola": "l'ombrellone",
+     "suono": "shimmer-medium-bright",
+     "volume": 0.34
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tutti gli italiani al mare, lo stesso giorno. Ci stanno?",
+    "cosa_si_vede": "crowded beach in Italy",
+    "ricerca_video": "crowded beach in Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Siamo 59 milioni, e le spiagge d'Italia sono lunghe 3.400 chilometri.",
+    "cosa_si_vede": "Italian coast from above",
+    "ricerca_video": "Italian coast from above",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Sembra tanto, ma tutta la sabbia insieme è grande appena come due San Marino.",
+    "cosa_si_vede": "sand and San Marino",
+    "ricerca_video": "sand and San Marino",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dividiamola: due metri quadrati a testa. Ci stiamo! Un asciugamano, e basta.",
+    "cosa_si_vede": "towels on the beach from above",
+    "ricerca_video": "towels on the beach from above",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Però i lombardi vanno tutti in Liguria: più di tre persone ogni metro quadrato. Si sta solo in piedi!",
+    "cosa_si_vede": "crowded beach in Liguria",
+    "ricerca_video": "crowded beach in Liguria",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "In Calabria, invece, ogni calabrese ha tredici metri quadrati: una stanza intera sulla sabbia.",
+    "cosa_si_vede": "empty beach in Calabria",
+    "ricerca_video": "empty beach in Calabria",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E se ci tuffiamo tutti insieme? Il Mediterraneo sale di un millesimo di millimetro.",
+    "cosa_si_vede": "people jumping into the sea",
+    "ricerca_video": "people jumping into the sea",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma se tutti fanno la pipì in acqua, riempiamo sette piscine olimpiche.",
+    "cosa_si_vede": "olympic swimming pool",
+    "ricerca_video": "olympic swimming pool",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Alle sette si torna a casa: quattro per macchina, e la coda è lunga 80 mila chilometri.",
+    "cosa_si_vede": "traffic jam at sunset",
+    "ricerca_video": "traffic jam at sunset",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, su quale spiaggia pianti l'ombrellone?",
+    "cosa_si_vede": "beach umbrella",
+    "ricerca_video": "beach umbrella",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
