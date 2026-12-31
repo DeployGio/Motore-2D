@@ -1,6 +1,6 @@
 """Mondo "libro da colorare": tutto bianco coi contorni neri, e il colore che arriva a colpi di matita.
 Ogni materiale appartiene a un gruppo: 'sempre' (gia' colorato), 'mondo' (si colora dentro le sfere MONDO), oppure un riempimento con nome (0-1) lungo la x di un oggetto."""
-import bpy, math, random
+import bpy, bmesh, math, random
 from mathutils import Vector
 C=bpy.context; D=bpy.data
 STILE='fumetto'   # 'fumetto' contorno sempre | 'giocattolo' il contorno sparisce dove arriva il colore | 'pastello' grana di pastello
@@ -75,9 +75,11 @@ def _fine(o,m,pad,loc,rot,bordo,liscio=True):
     if bordo and not (STILE=='giocattolo' and gr=='sempre'):
         o.data.materials.append(nero(gr)); s=o.modifiers.new('b','SOLIDIFY'); s.thickness=bordo*(1.7 if gr=='mondo' else 1); s.offset=1; s.use_flip_normals=True; s.material_offset=1; s.use_rim=False
     o.parent=pad; o.location=loc; o.rotation_euler=rot; return o
+def _prim(tipo,**k):   # come bpy.ops.mesh.primitive_*, ma senza aggiornare tutta la scena ogni volta (mondi grandi: minuti in meno)
+    b=bmesh.new(); getattr(bmesh.ops,tipo)(b,**k); e=D.meshes.new('m'); b.to_mesh(e); b.free(); o=D.objects.new('m',e); C.collection.objects.link(o); return o
 def palla(loc,sc,m,pad=None,rot=(0,0,0),bordo=.03,seg=28):
     if isinstance(sc,(int,float)): sc=(sc,)*3
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=seg*2//3,radius=1); o=C.object
+    o=_prim('create_uvsphere',u_segments=seg,v_segments=seg*2//3,radius=1)
     for v in o.data.vertices: v.co=(v.co.x*sc[0],v.co.y*sc[1],v.co.z*sc[2])
     return _fine(o,m,pad,loc,rot,bordo)
 def bastone(a,b,r1,r2,m,pad=None,bordo=.03,seg=20):
@@ -90,11 +92,11 @@ def bastone(a,b,r1,r2,m,pad=None,bordo=.03,seg=20):
     e=D.meshes.new('b'); e.from_pydata(vs,[],fs); e.update(); o=D.objects.new('bastone',e); C.collection.objects.link(o); q=Vector((0,0,1)).rotation_difference((b-a).normalized() if L>1e-6 else Vector((0,0,1)))
     return _fine(o,m,pad,a,q.to_euler(),bordo)
 def scatola(loc,d,m,pad=None,rot=(0,0,0),r=.08,bordo=.035):
-    bpy.ops.mesh.primitive_cube_add(size=1); o=C.object
+    o=_prim('create_cube',size=1)
     for v in o.data.vertices: v.co=(v.co.x*d[0],v.co.y*d[1],v.co.z*d[2])
     b=o.modifiers.new('s','BEVEL'); b.width=min(r,min(d)*.45); b.segments=3; return _fine(o,m,pad,loc,rot,bordo)
 def cono(loc,r1,r2,h,m,pad=None,rot=(0,0,0),bordo=.03,v=28,r=0):
-    bpy.ops.mesh.primitive_cone_add(vertices=v,radius1=r1,radius2=r2,depth=h); o=C.object
+    o=_prim('create_cone',cap_ends=True,cap_tris=False,segments=v,radius1=r1,radius2=r2,depth=h)
     if r: b=o.modifiers.new('s','BEVEL'); b.width=r; b.segments=3
     return _fine(o,m,pad,loc,rot,bordo,liscio=v>8)
 def fondi(parti,m,pad,loc=(0,0,0),vox=.05,bordo=.035,giri=10):
@@ -267,7 +269,7 @@ class Matita:
 def casa(x,y,giro,col,tetto,w=2.2,d=2.,h=2.2,tipo=0):
     r=vuoto('casa',(x,y,0)); r.rotation_euler=(0,0,giro); M=lambda c:mat(c,'mondo'); scatola((0,0,h/2),(w,d,h),M(col),r)
     if tipo==0:
-        bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=1,radius2=0,depth=1); o=C.object
+        o=_prim('create_cone',cap_ends=True,cap_tris=False,segments=4,radius1=1,radius2=0,depth=1)
         for v in o.data.vertices: a=v.co.copy(); q=Vector((a.x*math.cos(.785)-a.y*math.sin(.785),a.x*math.sin(.785)+a.y*math.cos(.785),a.z)); v.co=(q.x*w*.86,q.y*d*.86,q.z*1.25)
         b=o.modifiers.new('s','BEVEL'); b.width=.07; b.segments=3; _fine(o,M(tetto),r,(0,0,h+.6),(0,0,0),.035); scatola((w*.26,-.1,h+.75),(.28,.28,.7),M('#F2A07B'),r)
     elif tipo==1: palla((0,0,h),(w*.56,d*.56,.95),M(tetto),r); palla((0,0,h+1.0),.13,M('#FFD34D'),r)
