@@ -13,9 +13,9 @@ Blender come modulo Python (`pip install bpy==5.3.1 pillow`, Python 3.13): gira 
 - `film/<nome>/copertina.py` copertina: due facce e 2-4 parole enormi, fra y 230 e 1560.
 
 ## Render
-Scrivi `<film> <largo> <nome versione>` in `RENDER` e fai push su un ramo `claude/...`: 40 pezzi, 20 macchine di GitHub alla volta (se una si pianta riparte da sola), poi il grezzo arriva in `uscita/` nello stesso ramo.
+Scrivi `<film> <largo> <nome versione>` in `RENDER` e fai push su un ramo `claude/...`: 40 pezzi, 20 macchine di GitHub alla volta (se una si pianta riparte da sola), poi il grezzo arriva in **Motore-3D** (privato), ramo `regioni3d-<film>-<nome>`, cartella `uscita/`: si prende con `git fetch` da lì. Questo repo è pubblico: niente mp4 qui, neanche nei rami (Gio 31/12).
 Un quarto numero nella riga rifà solo da quel fotogramma in poi (`sicilia-ponte 900 v2 1275`); poi si incolla al video vecchio con ffmpeg.
-360 = bozza, 900 o 1080 = buono. Togliere `uscita/` prima di unire il ramo.
+360 = bozza, 900 o 1080 = buono.
 
 ## Trappole
 - In `film.py` non usare per le variabili i nomi delle funzioni (`out`, `voce`, `back`).

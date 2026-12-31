@@ -1,7 +1,8 @@
 name: Regioni 3D
 # Render dei film con le regioni in 3D (attrezzi/regioni3d), diviso in 40 pezzi, 20 in parallelo, senza usare nessun PC.
 # Parte quando si scrive il nome del film in attrezzi/regioni3d/RENDER su un ramo di lavoro. Non pubblica niente: unisce i pezzi e lascia il video
-# grezzo nello stesso ramo, in attrezzi/regioni3d/uscita (da togliere prima di unire il ramo).
+# grezzo in Motore-3D (privato), ramo regioni3d-<film>-<nome>, cartella uscita/. Questo repo è pubblico: qui il video non deve mai comparire
+# (Gio 31/12), quindi anche i pezzi passano cifrati da un lavoro all'altro.
 on:
   push:
     branches: ["claude/**"]
@@ -12,7 +13,22 @@ concurrency:
   group: regioni3d-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  posto:   # prima di un'ora di render: Motore-3D si può scrivere?
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chiave per Motore-3D
+        id: token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: 6273695
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: DeployGio
+          repositories: Motore-3D
+      - env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: test "$(gh api repos/DeployGio/Motore-3D --jq .permissions.push)" = true
   pezzo:
+    needs: posto
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -35,29 +51,42 @@ jobs:
           test -f "out/pos-$(printf %02d ${{ matrix.k }}).json"
           K=$(printf %02d ${{ matrix.k }}); cd out; S=$(ls *.jpg | head -1 | cut -d. -f1)
           ffmpeg -v error -framerate 30 -start_number $((10#$S)) -i %05d.jpg -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p pezzo-$K.mp4; ls -la pezzo-*
+      - name: Cifra il pezzo
+        env:
+          CHIAVE: ${{ secrets.APP_PRIVATE_KEY }}
+        run: tar c -C out $(cd out && ls pezzo-*.mp4 pos-*.json) | openssl enc -aes-256-cbc -pbkdf2 -pass env:CHIAVE -out pezzo-${{ matrix.k }}.cif
       - uses: actions/upload-artifact@v4
         with:
           name: pezzo-${{ matrix.k }}
-          path: |
-            out/pezzo-*.mp4
-            out/pos-*.json
+          path: pezzo-${{ matrix.k }}.cif
           retention-days: 3
   unisci:
     needs: pezzo
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/create-github-app-token@v1
+        id: token
+        with:
+          app-id: 6273695
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: DeployGio
+          repositories: Motore-3D
       - uses: actions/download-artifact@v4
-        with: {path: pezzi, merge-multiple: true}
-      - run: |
+        with: {path: cifrati, merge-multiple: true}
+      - name: Unisci e consegna in Motore-3D
+        env:
+          CHIAVE: ${{ secrets.APP_PRIVATE_KEY }}
+          TOKEN: ${{ steps.token.outputs.token }}
+        run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; O=attrezzi/regioni3d/uscita; mkdir -p $O
-          ls pezzi/pezzo-*.mp4 | sort | sed "s/.*/file '&'/" > l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy $O/$FILM-$NOME.mp4
+          mkdir pezzi; for f in cifrati/*.cif; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHIAVE -in "$f" | tar x -C pezzi; done
+          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; R="regioni3d-$FILM-$NOME"; mkdir -p consegna/uscita; O=consegna/uscita
+          ls pezzi/pezzo-*.mp4 | sort | sed "s/.*/file '&'/" > l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy "$O/$FILM-$NOME.mp4"
           python3 -c "
           import json,glob;d={}
           for f in glob.glob('pezzi/pos-*.json'): d.update(json.load(open(f)))
           json.dump(d,open('$O/$FILM-$NOME.json','w'));print(len(d),'fotogrammi')"
-          ls -la $O; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f $O; git commit -qm "Grezzo $FILM $NOME [skip ci]"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin HEAD:"$GITHUB_REF_NAME"
+          ls -la $O; cd consegna; git init -q -b "$R"; git config user.name "motore-bot"; git config user.email "motore-bot@users.noreply.github.com"
+          git add -A; git commit -qm "Grezzo $FILM $NOME"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/DeployGio/Motore-3D.git" "HEAD:refs/heads/$R"; echo "Consegnato in Motore-3D, ramo $R"
