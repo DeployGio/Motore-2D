@@ -3,7 +3,7 @@ Ogni materiale appartiene a un gruppo: 'sempre' (gia' colorato), 'mondo' (si col
 import bpy, math, random
 from mathutils import Vector
 C=bpy.context; D=bpy.data
-STILE='giocattolo'   # 'fumetto' contorno sempre | 'giocattolo' il contorno sparisce dove arriva il colore | 'pastello' grana di pastello
+STILE='fumetto'   # 'fumetto' contorno sempre | 'giocattolo' il contorno sparisce dove arriva il colore | 'pastello' grana di pastello
 def rgb(h): 
     h=h.lstrip('#'); v=[int(h[i:i+2],16)/255 for i in (0,2,4)]; return tuple(((x+.055)/1.055)**2.4 if x>.04045 else x/12.92 for x in v)+(1,)
 def pulisci():
@@ -117,15 +117,18 @@ class Faccia:
         s.o=[];s.r=r; ink=mat(INK,luce=0)
         for k in (-1,1):
             e=vuoto('occhio',(k*dx,y,z),pad); palla((0,0,0),(r*.86,r*.5,r*1.08),mat('#FFFFFF'),e,bordo=r*.14)
-            p=vuoto('pup',(0,-r*.36,0),e); palla((0,0,0),(r*.56,r*.22,r*.7),ink,p,bordo=0); palla((r*.2,-r*.17,r*.26),(r*.19,r*.1,r*.22),mat('#FFFFFF',luce=1),p,bordo=0); s.o.append((e,p,k))
+            p=vuoto('pup',(0,-r*.36,0),e); palla((0,0,0),(r*.56,r*.22,r*.7),ink,p,bordo=0); palla((r*.2,-r*.17,r*.26),(r*.19,r*.1,r*.22),mat('#FFFFFF',luce=1),p,bordo=0); ch=filo([(-r*.85,.02,r*.12),(-r*.4,-.03,-r*.3),(r*.4,-.03,-r*.3),(r*.85,.02,r*.12)],r*.15,ink,pad,(k*dx,y-r*.28,z)); s.o.append((e,p,k,ch))
         s.so=[]
         for k in (-1,1): s.so.append((filo([(-r*.7,0,-.02),(0,-r*.12,r*.18),(r*.7,0,-.02)],r*.13,ink,pad,(k*dx,y-r*.2,z+r*1.55)),z+r*1.55,k))
         s.su=filo([(-bl,.02,bl*.25),(-bl*.5,-.03,-bl*.35),(bl*.5,-.03,-bl*.35),(bl,.02,bl*.25)],r*.13,ink,pad,(0,by,bz))
         s.b=vuoto('bocca',(0,by+.01,bz-bl*.12),pad); palla((0,0,0),(bl*.72,bl*.24,bl*.75),mat('#7A1F33',luce=.1),s.b,bordo=r*.13); palla((0,-bl*.1,-bl*.38),(bl*.42,bl*.2,bl*.3),mat('#FF7C8F'),s.b,bordo=0)
     def occhi(s,apri=1,sx=0,sz=0,grandi=1):
-        for e,p,k in s.o: e.scale=(grandi,1,max(.07,apri)*grandi); p.location=(sx*s.r*.26,-s.r*.36,sz*s.r*.3)
+        for i,(e,p,k,ch) in enumerate(s.o):
+            a=apri[i] if isinstance(apri,(tuple,list)) else apri; giu=a<.2; ch.hide_render=not giu
+            for o in list(e.children)+list(p.children): o.hide_render=giu
+            e.scale=(grandi,1,max(.2,a)*grandi); p.location=(sx*s.r*.26,-s.r*.36,sz*s.r*.3)
     def ciglia(s,su=0,piega=0):
-        for o,z,k in s.so: o.location.z=z+su*s.r; o.rotation_euler=(0,piega*k,0)
+        for o,z,k in s.so: o.location.z=z+su*s.r; o.rotation_euler=(0,(piega-.14)*k,0)
     def bocca(s,a=0,larga=1):
         s.su.hide_render=a>.06; s.b.hide_render=a<=.06
         for c in s.b.children: c.hide_render=a<=.06
@@ -165,6 +168,45 @@ class Bimbo:
     def gambe(s,a=0,b=0): s.g[0].rotation_euler=(-a,0,0); s.g[1].rotation_euler=(-b,0,0)
     def capo(s,giu=0,lato=0,piega=0): s.testa.rotation_euler=(giu,piega,lato)
     def salto(s,h,k=0): s.root.location.z+=h; s.busto.scale=(1-k*.5,1-k*.5,1+k)
+class Insetto:
+    """Lalla la coccinella e Mina la farfalla (alte circa 1.8). Stessi comandi di Bimbo; ali(a) apre e batte le ali"""
+    def __init__(s,nome):
+        L=nome=='lalla'; s.root=vuoto(nome); s.busto=vuoto('busto',(0,0,.42),s.root); B=s.busto; ink=mat('#26222E'); pelle=mat('#FFD9BD'); rosso=mat('#F0323C')
+        ab=mat('#A6DB3A') if L else mat('#FFC72E'); arti=ink if L else pelle; scarpe=mat('#F0323C') if L else mat('#FF8A2B')
+        cono((0,0,.2),.35,.17,.5,ab,B,r=.05); palla((0,0,.42),(.2,.17,.14),ab,B)
+        for k in range(9):   # colletto a petali
+            a=2*math.pi*k/9; palla((.15*math.cos(a),.13*math.sin(a),.5),(.085,.075,.045),mat('#FFFFFF'),B,seg=16)
+        s.g=[]
+        for k in (-1,1):
+            g=vuoto('gamba',(k*.12,0,.05),B); bastone((0,0,0),(0,0,-.3),.08,.075,arti,g); palla((0,-.05,-.36),(.115,.17,.09),scarpe,g); s.g.append(g)
+        s.a=[]
+        for k in (-1,1):
+            a=vuoto('braccio',(k*.2,0,.42),B); palla((k*.01,0,-.03),(.11,.1,.1),ab,a); bastone((0,0,0),(k*.03,0,-.3),.07,.062,arti,a); palla((k*.035,-.01,-.37),.088,arti,a); s.a.append(a)
+        s.al=[]
+        for k in (-1,1):
+            w=vuoto('ala',(k*.05,.17,.42),B); s.al.append((w,k))
+            if L:   # elitre rosse coi punti neri
+                palla((k*.19,.13,-.17),(.27,.21,.4),rosso,w,seg=36)
+                for x,z,r in ((.24,.05,.075),(.36,-.17,.07),(.17,-.24,.08),(.26,-.44,.06)):
+                    q=Vector(((x-.19)/.27,0,(z+.17)/.4)); y=math.sqrt(max(0,1-q.x**2-q.z**2)); n=Vector((q.x/.27,y/.21,q.z/.4)).normalized(); palla((k*x,.13+.21*y,z),(r,r,.02),ink,w,rot=Vector((n.x*k,n.y,n.z)).to_track_quat('Z','Y').to_euler(),bordo=0,seg=18)
+            else:
+                for x,z,rx,rz,c,c2 in ((.5,.33,.44,.36,'#FF8A2B','#FFD34D'),(.4,-.22,.31,.29,'#3FA9F5','#B07CFF')):
+                    palla((k*x,.05,z),(rx,.035,rz),mat(c),w,rot=(0,-k*.5,0)); palla((k*x,.045,z),(rx*.6,.045,rz*.6),mat(c2),w,rot=(0,-k*.5,0)); palla((k*(x+rx*.55),.045,z+rz*.5),(.06,.05,.06),mat('#FFFFFF'),w,seg=14)
+        s.testa=vuoto('testa',(0,0,.56),B); T=s.testa; palla((0,0,.4),(.48,.43,.44),pelle,T,seg=36)
+        h=ink if L else mat('#FFC94A')
+        palla((0,.085,.47),(.505,.44,.455),h,T,seg=40)
+        if not L:
+            for x in (-.24,-.08,.08,.24): palla((x,-.29+abs(x)*.12,.71-abs(x)*.2),(.13,.12,.1),h,T,rot=(.5,0,-x*2.2))
+            for k in (-1,1):
+                for i in range(4): palla((k*(.5+.035*i),.02,.24-.17*i),(.115-.012*i,.1,.115),h,T,seg=18)
+                palla((k*.62,.02,-.42),(.07,.06,.06),mat('#FF5FA0'),T,seg=14)
+        for k in (-1,1): filo([(k*.17,.02,.86),(k*.2,-.02,1.08),(k*.33,-.1,1.2)],.022,ink,T); palla((k*.34,-.11,1.22),.07,rosso if L else mat('#FF8A2B'),T,seg=18)
+        palla((0,-.435,.31),(.045,.04,.04),mat('#FFB999'),T)
+        for k in (-1,1): palla((k*.295,-.34,.24),(.09,.03,.06),mat('#FF8F95'),T,bordo=0,rot=(0,0,k*.7))
+        s.f=Faccia(T,.165,-.395,.4,.12,-.425,.2,.1)
+    def ali(s,a):
+        for w,k in s.al: w.rotation_euler=(0,-k*a*.9,-k*a*.5) if len(w.children)<7 and False else (0,-k*a*.55,k*a*.9)
+Insetto.metti=Bimbo.metti; Insetto.braccia=Bimbo.braccia; Insetto.gambe=Bimbo.gambe; Insetto.capo=Bimbo.capo; Insetto.salto=Bimbo.salto
 class Drago:
     """root = appiattibile (scala y: 0.02 disegno, 1 vivo); corpo = girato di tre quarti. Alto circa 3."""
     def __init__(s):
@@ -209,12 +251,16 @@ class Drago:
     def scod(s,t,f=.16):
         for i,o in enumerate(s.coda): o.rotation_euler=(.1 if i else 0,0,f*math.sin(t*4-i*.7)+.12)
 class Tartaruga:
+    """guarda verso -y, lunga: si disegna quasi di profilo"""
     def __init__(s):
-        s.root=vuoto('tarta'); s.gira=vuoto('g',(0,0,0),s.root); gruppo_matita('tarta',s.root,-2,2); V=mat('#7BD66B','tarta'); G_=mat('#E8963C','tarta'); g=mat('#FFE08A','tarta'); B=s.gira
-        palla((0,0,.62),(1.05,.95,.72),G_,B,seg=36); palla((0,0,.45),(1.14,1.04,.2),g,B)
-        for x,y,z in ((0,-.72,.95),(-.55,-.55,.92),(.55,-.55,.92),(0,-.2,1.32),(-.8,-.1,.98),(.8,-.1,.98)): palla((x,y,z),(.2,.14,.17),V,B,bordo=.02)
-        for x,y in ((-.75,-.6),(.75,-.6),(-.7,.6),(.7,.6)): palla((x,y,.2),(.26,.3,.24),V,B)
-        s.testa=vuoto('t',(.0,-1.05,.55),B); fondi([palla((0,0,.38),(.5,.45,.46),V),palla((0,-.25,.24),(.36,.32,.26),V)],V,s.testa,vox=.04); s.f=Faccia(s.testa,.2,-.36,.5,.15,-.57,.2,.13)
+        s.root=vuoto('tarta'); s.gira=vuoto('g',(0,0,0),s.root); gruppo_matita('tarta',s.root,-2,2); V=mat('#7BD66B','tarta'); G_=mat('#E8963C','tarta'); g=mat('#FFE08A','tarta'); m2=mat('#C96F2E','tarta'); B=s.gira
+        palla((0,0,.55),(.82,1.08,.86),G_,B,seg=40); palla((0,0,.5),(.95,1.22,.17),g,B,seg=40)
+        for a,e,q in [(k*math.pi/3,.42,.27) for k in range(6)]+[(k*math.pi/2+.5,.98,.21) for k in range(4)]+[(0,1.57,.18)]:
+            n=Vector((math.cos(e)*math.sin(a),-math.cos(e)*math.cos(a),math.sin(e))); pt=Vector((n.x*.82,n.y*1.08,.55+n.z*.86)); nn=Vector((n.x/.82,n.y/1.08,n.z/.86)).normalized(); palla(pt,(q,q,.03),m2,B,rot=nn.to_track_quat('Z','Y').to_euler(),bordo=.022,seg=6 if q>.2 else 20)
+        for x in (-.55,.55):
+            for y in (-.62,.68): bastone((x,y,.38),(x*1.05,y,.12),.23,.24,V,B)
+        bastone((0,-.95,.5),(0,-1.4,.85),.24,.21,V,B); cono((0,1.32,.42),.13,.01,.42,V,B,rot=(-1.75,0,0),v=16)
+        s.testa=vuoto('t',(0,-1.5,.75),B); palla((0,0,.38),(.46,.46,.44),V,s.testa,seg=36); palla((0,-.3,.26),(.33,.27,.24),V,s.testa,seg=30,bordo=.02); s.f=Faccia(s.testa,.2,-.33,.52,.15,-.56,.24,.13)
 class Matita:
     def __init__(s,col,L=2.6):
         s.root=vuoto('matita'); m=mat(col); bastone((0,0,.62),(0,0,.63),.02,.02,m,s.root,bordo=0); cono((0,0,.1),.0,.075,.2,m,s.root,v=18); cono((0,0,.36),.075,.2,.34,mat('#F3CFA0'),s.root,v=18); cono((0,0,.53+L/2),.2,.2,L,m,s.root,v=6); cono((0,0,.53+L+.08),.2,.2,.16,mat('#C9CED8'),s.root,v=18); palla((0,0,.53+L+.22),(.2,.2,.17),mat('#FF8FA8'),s.root)
