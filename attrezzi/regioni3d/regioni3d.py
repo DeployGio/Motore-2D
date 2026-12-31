@@ -127,16 +127,19 @@ class Regione:
             b = sfera('sopracciglio', r*.5, mat('scuro', '2A1B14', .6), s.viso, (1.3, .3, .34)); b.location = (d*r*1.05, r*1.12, r*.62); s.sop.append((d, b))
         s.boc = sfera('bocca', r*.8, mat('bocca', '5A1420', .35), s.viso, (1, .1, .3)); s.boc.location = (0, -r*1.5, r*1.05)
         s.lin = sfera('lingua', r*.4, mat('lingua', 'F0707A', .3), s.boc, (.9, .5, .8)); s.lin.location = (0, -r*.3, r*.42)
+        s.ris = sfera('riso', r*.95, mat('bocca', '5A1420', .35), s.viso, (1, .1, .3), taglio=(0, 1, 0)); s.ris.location = (0, -r*1.28, r*1.02)   # bocca che ride: mezza luna
+        s.lir = sfera('lingua', r*.42, mat('lingua', 'F0707A', .3), s.ris, (1.1, .55, .8)); s.lir.location = (0, -r*.62, r*.5)
         s.palpebre(.15); s.sguardo(0, 0); s.bocca(0)
-    def bocca(s, k, largo=1, f=None):
-        """0 chiusa, 1 spalancata. Per parlare: k = volume della voce"""
-        s.boc.scale = (.62*largo*(1-.18*k), .09+.75*k, .3); s._k(s.boc, 'scale', f)
+    def bocca(s, k, largo=1, f=None, ride=False):
+        """0 chiusa, 1 spalancata. Per parlare: k = volume della voce. ride = mezza luna col sorriso"""
+        a, b = (.62*largo*(1-.18*k), .09+.75*k, .3), (.8*largo, .3+.75*k, .3); n = (.001,)*3
+        s.boc.scale = n if ride else a; s.ris.scale = b if ride else n; s._k(s.boc, 'scale', f); s._k(s.ris, 'scale', f)
     def _k(s, o, p, f):
         if f is not None: o.keyframe_insert(p, frame=f)
     def sguardo(s, x, y, f=None):
         for p in s.pup: p.rotation_euler = (-y*.55, x*.55, 0); s._k(p, 'rotation_euler', f)
     def palpebre(s, k, f=None):
-        for p in s.pal: p.rotation_euler = (math.radians(-75 + 205*k), 0, 0); s._k(p, 'rotation_euler', f)
+        for p in s.pal: p.rotation_euler = (math.radians(min(102, -75 + 205*k)), 0, 0); s._k(p, 'rotation_euler', f)
     def sopracciglia(s, a, f=None, su=0):
         """a > 0 arrabbiato, a < 0 preoccupato"""
         for d, b in s.sop:

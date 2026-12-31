@@ -2,7 +2,7 @@
 import os, sys; w=int(sys.argv[1]) if len(sys.argv)>1 else 1080
 D=os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(D,'film.py')).read().split("\nif __name__")[0])
 from PIL import Image, ImageDraw, ImageFont
-costruisci(w,w*16//9,48 if w>700 else 12); stato(T['a3'][0]+1.0); sic,cal=R['Sicilia'],R['Calabria']
+costruisci(w,w*16//9,20 if w>700 else 12); stato(T['a3'][0]+1.0); sic,cal=R['Sicilia'],R['Calabria']
 sic.muovi(dx=-.05,dy=.02,z=.1,ry=.06,rz=.04); sic.palpebre(.3); sic.sopracciglia(.5); sic.sguardo(.75,.3); sic.bocca(.16,1.5); cal.palpebre(0); cal.sguardo(-.9,-.75); cal.sopracciglia(-.55,su=.3); cal.bocca(.85)
 bpy.context.view_layer.update(); guarda(cam,None,sic.casa.lerp(cal.casa,.47)+Vector((.02,.12,.1)),7.0,46,2)
 S.render.filepath=os.path.join(D,'cop.jpg'); bpy.ops.render.render(write_still=True)

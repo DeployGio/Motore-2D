@@ -75,7 +75,7 @@ def stato(t):
         if t<via-.35:
             u=(t+.17)/.42; g=abs(math.sin(u*math.pi)); fz=.6+.4*(int(u)%3==0); sic.muovi(dx=P.x+tre,dy=P.y,z=.2*g*fz,ry=.05*(-1)**int(u)*g,sc=(1+.05*(1-g)*fz,1+.05*(1-g)*fz,1-.13*(1-g)**2*fz))
         sic.palpebre((.36 if not arr else .12) if ((t+.4)%2.9)>.1 else 1); sic.sopracciglia(.42 if not arr else -.12); sic.sguardo((.55 if t<BUM else .15)+.0,.35)
-        sic.bocca(max(voce('sic',t),.5*fel),1.25 if fel else 1); 
+        sic.bocca(max(voce('sic',t),.55*fel),1.1 if fel else 1,ride=fel>.02)
         if t<.5: sic.palpebre(.36)
         # Calabria si accorge
         if t<BUM and t>T['a3'][0]:
@@ -89,9 +89,9 @@ def stato(t):
         c=R['Lombardia']
         if T['a8'][0]<t<T['a9'][0]: d=1-tr(t,T['lom'][0]-.1,T['lom'][0]+.1); c.sguardo(0,-1*d); c.palpebre(.3+.1*d); c.sopracciglia(.35); c.bocca(voce('lom',t)); c.muovi(z=.05*abs(math.sin(t*14)))
         ff=T['a9'][0]+.9; k2=out((t-ff)/.9)
-        if t>T['a9'][0]: fri.muovi(dx=FRI.x*k2+.04*mol(t,ff+.55,4,4),dy=FRI.y,z=.3*math.sin(min(1,max(0,(t-ff)/.5))*math.pi),ry=.25*math.sin(min(1,max(0,(t-ff)/.6))*math.pi)); fri.palpebre(0 if (t%2.3)>.1 else 1); fri.sguardo(.8*k2*(t<T['fri'][0]),-.1); fri.sopracciglia(-.4 if t<T['fri'][0] else 0); fri.bocca(max(voce('fri',t),.5*(ff<t<ff+.8)))
+        if t>T['a9'][0]: fri.muovi(dx=FRI.x*k2+.04*mol(t,ff+.55,4,4),dy=FRI.y,z=.3*math.sin(min(1,max(0,(t-ff)/.5))*math.pi),ry=.25*math.sin(min(1,max(0,(t-ff)/.6))*math.pi)); fri.palpebre(0 if (t%2.3)>.1 else 1); fri.sguardo(.8*k2*(t<T['fri'][0]),-.1); fri.sopracciglia(-.4 if t<T['fri'][0] else 0); fri.bocca(max(voce('fri',t),.5*(ff<t<ff+.8)),ride=t>T['fri'][0]-.1)
         # Sardegna
-        sar.palpebre(.55 if t<T['sar'][0] else .1 if (t%2.6)>.1 else 1); sar.sguardo(.9 if t<T['sar'][0]+.4 else .1,.2 if t<T['sar'][0]+.4 else 0); sar.sopracciglia(0 if t<T['sar'][0] else -.1,su=.35*tr(t,T['a11'][1]-.4,T['a11'][1]-.2)); sar.bocca(voce('sar',t))
+        sar.palpebre(.55 if t<T['sar'][0] else .1 if (t%2.6)>.1 else 1); sar.sguardo(.9 if t<T['sar'][0]+.4 else .1,.2 if t<T['sar'][0]+.4 else 0); sar.sopracciglia(0 if t<T['sar'][0] else -.1,su=.35*tr(t,T['a11'][1]-.4,T['a11'][1]-.2)); sar.bocca(voce('sar',t),ride=t>T['sar'][0]+.9)
         g=T['sar'][1]; vv=max(0,t-g-.18); sar.muovi(dx=1.0*vv*vv*9+(.02*math.sin(t*75) if t>g-.3 else 0),dy=.35*vv*vv*9,z=.08*(t>g),ry=.2*tr(t,g,g+.3)-.1*tr(t,g-.3,g)*(t<g))
     else:
         k=tr(t,T['a13'][0]+1.7,T['a14'][1]); sic.muovi(dx=-.12*k,dy=-.10*k,z=.02*math.sin(t*2.2),sc=(1,1,1+.06*math.sin(t*2.2))); w=T['a15'][0]
