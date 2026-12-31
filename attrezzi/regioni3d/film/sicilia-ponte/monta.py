@@ -46,11 +46,11 @@ def sopra(im,t,P):
     if 0<=u<.6: testo(im,(560,560),'BUM!',F(AN,300),'#FFD42A',20,rot=9,k=back(u/.16)*(1 if u<.45 else 1-(u-.45)/.16))
     ff=T['a9'][0]+1.75
     if ff<t<T['a10'][0]-.08:
-        x,y=P['slo']; x=min(.8,max(.2,x))*W; y=max(230,y*H-190); k=back((t-ff)/.25); q=Image.new('RGBA',(470,150)); d=ImageDraw.Draw(q); d.rounded_rectangle((5,5,465,145),26,fill='#1F6FE0',outline='#FFFFFF',width=9); d.text((235,75),'SLOVENIA',font=F(MO,72),fill='white',anchor='mm'); q=q.resize((int(470*k)+1,int(150*k)+1)); im.alpha_composite(q,(int(x-q.width/2),int(y-q.height/2)))
+        x,y=P['slo']; x=min(.8,max(.2,x))*W; y=max(230,y*H-330); k=back((t-ff)/.25); q=Image.new('RGBA',(470,150)); d=ImageDraw.Draw(q); d.rounded_rectangle((5,5,465,145),26,fill='#1F6FE0',outline='#FFFFFF',width=9); d.text((235,75),'SLOVENIA',font=F(MO,72),fill='white',anchor='mm'); q=q.resize((int(470*k)+1,int(150*k)+1)); im.alpha_composite(q,(int(x-q.width/2),int(y-q.height/2)))
     if FLASH+.15<t<T['a15'][0]+.3:
         x,y=P['sic']; r=T['a13'][0]
         for i in range(3):
-            v=((t*.55+i/3)%1); q=Image.new('RGBA',(200,200)); ImageDraw.Draw(q).text((100,100),'Z',font=F(MO,int(60+70*v)),fill=(255,255,255,int(255*min(1,v*5)*(1-v))),anchor='mm',stroke_width=7,stroke_fill=(16,24,46,int(255*min(1,v*5)*(1-v)))); X=int(x*W+120+v*150+20*np.sin(v*9)-100); Y=int(y*H-120-v*320-100)
+            v=((t*.55+i/3)%1); q=Image.new('RGBA',(200,200)); ImageDraw.Draw(q).text((100,100),'Z',font=F(MO,int(60+70*v)),fill=(255,255,255,int(255*min(1,v*5)*(1-v))),anchor='mm',stroke_width=7,stroke_fill=(16,24,46,int(255*min(1,v*5)*(1-v)))); X=int(x*W-150-v*150+20*np.sin(v*9)-100); Y=int(y*H-120-v*320-100)
             if -190<X<W: im.alpha_composite(q.crop((max(0,-X),0,200,200)),(max(0,X),max(0,Y)))
         if t<T['a13'][0]+4.9 and t>r: testo(im,(W/2,240),'NELLA REALTÀ',F(MO,58),'#9FD0FF',9)
     if T['a14'][0]-.05<t<T['a15'][0]: testo(im,(W/2,265),"+1 MM ALL'ANNO",F(AN,120),'#FFD42A',14,k=back((t-T['a14'][0]+.05)/.22))
