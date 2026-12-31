@@ -72,9 +72,11 @@ def stato(t):
         q=mol(t,BUM,3.4,4); arr=t>=BUM; P=Vector((-.62,-.55,0))*(ease(tr(t,via-.9,via+.1)))*(1-k)+SICV*k
         fel=tr(t,T['a10'][0],T['a10'][0]+.3)*(1-tr(t,T['a10'][1],T['a10'][1]+.2)); hop=abs(math.sin((t-T['a10'][0])*7))*.28*fel
         sic.muovi(dx=P.x+tre-.1*q,dy=P.y-.1*q,z=hop+(.1*tr(t,via,via+.3)*(1-tr(t,BUM-.1,BUM))),rx=-.12*car+.1*q,ry=.14*(tr(t,via,via+.4)*(1-tr(t,BUM-.15,BUM)))+.05*math.sin(t*9)*(via<t<BUM),sc=(1+.05*q,1+.05*q,1-.12*q))
+        if t<via-.35:
+            u=(t+.17)/.42; g=abs(math.sin(u*math.pi)); fz=.6+.4*(int(u)%3==0); sic.muovi(dx=P.x+tre,dy=P.y,z=.2*g*fz,ry=.05*(-1)**int(u)*g,sc=(1+.05*(1-g)*fz,1+.05*(1-g)*fz,1-.13*(1-g)**2*fz))
         sic.palpebre((.36 if not arr else .12) if ((t+.4)%2.9)>.1 else 1); sic.sopracciglia(.42 if not arr else -.12); sic.sguardo((.55 if t<BUM else .15)+.0,.35)
         sic.bocca(max(voce('sic',t),.5*fel),1.25 if fel else 1); 
-        if t<a1[0]+1.2: sic.palpebre(.92-.56*back((t-.02)/.22))
+        if t<.5: sic.palpebre(.36)
         # Calabria si accorge
         if t<BUM and t>T['a3'][0]:
             sv=out((t-T['a3'][0]-.5)/.2); cal.palpebre(.92*(1-sv)); cal.sguardo(-.6*sv,-.7*sv); cal.sopracciglia(-.5*sv,su=.3*sv); cal.bocca(max(voce('cal',t),.3*sv)); s=.03*math.sin(t*60)*sv; cal.muovi(dx=s,z=.03*sv)
@@ -83,7 +85,7 @@ def stato(t):
         c=R['Campania']
         if T['a6'][0]<t<T['a7'][0]: d=tr(t,T['a6'][0]+.5,T['a6'][0]+.8)*(1-tr(t,T['cam'][0]-.1,T['cam'][0]+.1)); c.sguardo(-.9*d,-.2*d); c.sopracciglia(-.4*d); c.bocca(voce('cam',t)); c.palpebre(0 if (t%2.7)>.1 else 1)
         c=R['Lazio']
-        if T['a7'][0]<t<T['a8'][0]: c.palpebre(.55); c.sguardo(.7*math.sin(t*1.6),-.1); c.sopracciglia(0); c.bocca(0)
+        if T['a7'][0]<t<T['a8'][0]: g=T['a7'][0]+.55; e=t-g; sf=max(0,math.sin(min(1,max(0,e)/.8)*math.pi)); c.palpebre(.12 if 0<e<.8 else .55+.2*tr(t,g+1.2,g+1.8)); c.sguardo(.7*math.sin(t*1.6),-.1); c.sopracciglia(.35*sf); c.bocca(.3*sf); c.muovi(dx=.02*math.sin(t*70)*sf,z=.2*sf,rx=.05*mol(t,g+.8,4,4),sc=(1,1,1-.1*mol(t,g+.8,4,5)))
         c=R['Lombardia']
         if T['a8'][0]<t<T['a9'][0]: d=1-tr(t,T['lom'][0]-.1,T['lom'][0]+.1); c.sguardo(0,-1*d); c.palpebre(.3+.1*d); c.sopracciglia(.35); c.bocca(voce('lom',t)); c.muovi(z=.05*abs(math.sin(t*14)))
         ff=T['a9'][0]+.9; k2=out((t-ff)/.9)
@@ -106,7 +108,7 @@ def stato(t):
     for i,o in enumerate(X['fumo']): u=(t*.5+i/16)%1; o.location=(X['ves'][0]+.1*math.sin(i*2+t)+.14*u+.05*math.sin(i*5),X['ves'][1]+.05*u+.04*math.cos(i*7),SP+.3+u*.6); o.scale=[.3+1.5*u*(1-u*.7)]*3
     rab=(1 if t<BUM else max(0,1-(t-BUM)*2)) if sogno else .12; rab=max(rab,.8*(T['a10'][0]<t<T['a11'][0]))
     for i,o in enumerate(X['fumoE']):
-        u=(t*(.35+.9*rab)+i/22)%1; o.location=(X['etn'][0]+(.05+.2*u)*math.sin(i*5+t),X['etn'][1]+.06*u*math.cos(i*7),SP+.45+u*(.35+.75*rab)); o.scale=[(.25+1.5*u*(1-u*.75))*(.4+.55*rab)*(.55 if T['cal'][0]-.05<t<T['a4'][0]-.05 else 1)]*3
+        u=(t*(.35+.9*rab)+i/22)%1; o.location=(X['etn'][0]-(.75 if sogno else .2)*u**1.3+(.05+.16*u)*math.sin(i*5+t),X['etn'][1]+.06*u*math.cos(i*7),SP+.45+u*(.35+.75*rab)); o.scale=[(.25+1.5*u*(1-u*.75))*(.4+.55*rab)*(.55 if T['cal'][0]-.05<t<T['a4'][0]-.05 else 1)]*3
     # traghetto: va e viene, poi la botta lo lancia sulla Calabria
     nv=X['nave']; m=Vector((*xy(15.63,38.02),0)); w=(t-BUM)/.95; nv.hide_render=False
     if not sogno: nv.location=m+Vector((.12*math.sin(t*.7),.12*math.cos(t*.7),.01*math.sin(t*3))); nv.rotation_euler=(0,.03*math.sin(t*2),.7)
@@ -124,16 +126,16 @@ def stato(t):
     L.energy=3.1*(1-n)+1.35*n; L.color=(1-.5*n,.93-.25*n,.8+.2*n); B.inputs[0].default_value=(.55-.42*n,.75-.52*n,1-.35*n,1); B.inputs[1].default_value=0.55+.1*n
     # camera
     sc=0; c=lambda n:R[n].casa; pr=Vector(c('Sicilia'))+Vector((.25,.1,.35)); INI=(pr,5.7,40,8)
-    if t<via-.1: p=tr(t,0,via); C=(pr+Vector((-.1,-.05,0))*p,5.7-.6*p,40,8)
+    if t<via-.1: p=out(t/.7); p2=tr(t,.7,via); C=(pr+Vector((-.1,-.05,0))*p2,4.0+1.7*p-.7*p2,40,8); sc=.02
     elif t<T['a3'][0]: p=tr(t,via-.1,T['a3'][0]); C=(sic.ob.location+Vector((.35,.35,.3)),6.6-.9*p,33+4*p,30)
     elif t<T['cal'][0]-.05: p=(t-T['a3'][0])/1.5; C=(sic.casa.lerp(cal.casa,.42)+Vector((-.1,.1,0)),8.2-.5*p,50,-4)
     elif t<T['a4'][0]-.05: p=tr(t,T['cal'][0],T['cal'][1]); C=(cal.casa+Vector((.05,.05,.4)),4.6-.8*p,38,-14)
     elif t<BUM+.32: p=tr(t,T['a4'][0],BUM); C=(sic.casa.lerp(cal.casa,.56)+Vector((0,0,.1)),6.3-1.0*p,44,4); sc=.09*max(0,1-(t-BUM)/.32) if t>BUM else 0
     elif t<T['a6'][0]-.05: p=out((t-BUM-.32)/2.1); C=(Vector((.1,-.2,0)).lerp(Vector((-.2,.1,0)),p),15+6*p,50+6*p,10-10*p); sc=.05*max(0,1-(t-BUM-.32)/.6)
     elif t<T['a7'][0]-.05: p=tr(t,T['a6'][0],T['a7'][0]); C=(c('Campania')+Vector((0,.05,.35)),4.0-.5*p,42,-6+5*p)
-    elif t<T['a8'][0]-.05: p=tr(t,T['a7'][0],T['a8'][0]); C=(c('Lazio')+Vector((R['Lazio'].ob['centro'][0]*.8,R['Lazio'].ob['centro'][1]*.6,.3)),5.6-.8*p,50,12-10*p)
-    elif t<T['a9'][0]-.05: p=tr(t,T['a8'][0],T['a9'][0]); C=(c('Lombardia')+Vector((R['Lombardia'].ob['centro'][0],R['Lombardia'].ob['centro'][1]-.15,.4)),4.9-.7*p,40,-6)
-    elif t<T['a10'][0]-.05: p=tr(t,T['a9'][0]+.6,T['a9'][0]+1.7); C=(fri.casa+Vector((.1+.85*p,.0,.3)),6.0-.4*p,42,-6)
+    elif t<T['a8'][0]-.05: p=tr(t,T['a7'][0],T['a8'][0]); C=(c('Lazio')+Vector((R['Lazio'].ob['centro'][0]*.8,R['Lazio'].ob['centro'][1]*.6,.3)),5.1-.9*p,50,12-10*p)
+    elif t<T['a9'][0]-.05: p=tr(t,T['a8'][0],T['a9'][0]); C=(c('Lombardia')+Vector((R['Lombardia'].ob['centro'][0],R['Lombardia'].ob['centro'][1]-.42,.3)),4.8-.8*p,49,-6)
+    elif t<T['a10'][0]-.05: p=tr(t,T['a9'][0]+.6,T['a9'][0]+1.7); p2=tr(t,T['a9'][0]+1.9,T['fri'][1]); C=(fri.casa+Vector((.1+.85*p,-.12,.3)),5.6-.5*p-1.3*p2,46,-6+10*p2)
     elif t<T['a11'][0]-.05: p=tr(t,T['a10'][0],T['a11'][0]); C=(pr+Vector((.45,.35,.05)),6.0-.7*p,40,-4)
     elif t<T['sar'][0]-.05: p=tr(t,T['a11'][0],T['sar'][0]); C=(c('Sardegna').lerp(Vector((-1.2,-1.2,0)),.6*(1-p))+Vector((0,0,.2*p)),12.5-7.0*p,40,0+6*p)
     elif sogno: p=tr(t,T['sar'][0],T['sar'][1]); C=(c('Sardegna')+Vector((.15,0,.3)),5.0-.8*p,38,6)
