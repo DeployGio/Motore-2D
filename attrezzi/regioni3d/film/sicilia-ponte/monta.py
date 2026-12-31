@@ -39,7 +39,8 @@ def sopra(im,t,P):
             break
     via=T['a2'][0]+.9
     if T['a3'][0]-.05<t<BUM+.45:
-        k=min(1,max(0,(t-via)/(BUM-via)))**1.35; km=max(0,3.2*(1-k)); d=ImageDraw.Draw(im); y=250
+        A4=T['a4']; Q=[(via,3.2),(T['a3'][0]+.3,3.05),(T['a3'][1],2.95),(A4[0]-.1,2.2),(A4[0]+.1,2.0),(A4[0]+(A4[1]-A4[0])*.6,1.0),(BUM,0)]   # il contatore dice gli stessi numeri della voce
+        km=next((a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]) for a,b in zip(Q,Q[1:]) if a[0]<=t<b[0]),3.2 if t<via else 0); d=ImageDraw.Draw(im); y=250
         d.rounded_rectangle((W/2-250,y-95,W/2+250,y+105),38,fill='#FFFFFF',outline='#10182E',width=9); d.text((W/2,y-55),'AL CONTATTO MANCANO',font=F(MO,32),fill='#5B6785',anchor='mm'); d.text((W/2,y+28),f'{km:.1f} KM'.replace('.',','),font=F(AN,104),fill='#E4393C' if km<1.2 else '#10182E',anchor='mm')
     u=t-BUM
     if 0<=u<.6: testo(im,(560,560),'BUM!',F(AN,300),'#FFD42A',20,rot=9,k=back(u/.16)*(1 if u<.45 else 1-(u-.45)/.16))

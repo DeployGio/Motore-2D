@@ -100,9 +100,9 @@ def vicini(geojson, col='D6C99E', alt=.13):
             for a, p in zip(sp.points, r): a.co = (p[0], p[1], 0, 1)
             o = bpy.data.objects.new(n, cu); bpy.context.collection.objects.link(o); cu.materials.append(mat('terra'+n, {'Slovenia': '8FBF6A'}.get(n, col), .8))
 
-def sfera(nome, r, m, p, sc=(1, 1, 1), taglio=None):
-    import bmesh; me = bpy.data.meshes.new(nome); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=r)
-    if taglio: bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=(0, 0, 0), plane_no=taglio, clear_outer=True)
+def sfera(nome, r, m, p, sc=(1, 1, 1), taglio=None, quota=0):
+    import bmesh; me = bpy.data.meshes.new(nome); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32 if not quota else 48, v_segments=20 if not quota else 90, radius=r)
+    if taglio: bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=(0, 0, quota), plane_no=taglio, clear_outer=True)
     bm.to_mesh(me); bm.free(); me.shade_smooth(); me.materials.append(m); o = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(o); o.parent = p; o.scale = sc; return o
 
 OCCHI = {'Campania': (15.03, 40.78)}                               # dove mettere gli occhi se non al centro
@@ -118,12 +118,14 @@ class Regione:
         for d in (-1, 1):
             e = bpy.data.objects.new('occhio', None); bpy.context.collection.objects.link(e); e.parent = s.viso; e.location = (d*r*1.02, 0, 0)
             sfera('bianco', r, mat('bianco', 'FFFFFF', .12, coat=1), e, (1, 1.12, .8))
-            pv = bpy.data.objects.new('perno', None); bpy.context.collection.objects.link(pv); pv.parent = e; s.pup.append(pv)
-            n = sfera('pupilla', r*.5, mat('nero', '17120F', .1, coat=1), pv, (1, 1.1, .3)); n.location = (0, 0, r*.7)
-            l = sfera('luce', r*.15, mat('luce', 'FFFFFF', .1), pv); l.location = (r*.18, r*.22, r*.83); l.scale = (1, 1, .35)
+            # pupilla e luce = calotte della stessa sfera del bianco: girano nello spazio schiacciato dell'occhio e non ci entrano mai dentro
+            sch = bpy.data.objects.new('schiaccio', None); bpy.context.collection.objects.link(sch); sch.parent = e; sch.scale = (1, 1.12, .8)
+            pv = bpy.data.objects.new('perno', None); bpy.context.collection.objects.link(pv); pv.parent = sch; s.pup.append(pv)
+            sfera('pupilla', r*1.02, mat('nero', '17120F', .1, coat=1), pv, taglio=(0, 0, -1), quota=r*1.02*.86)
+            l = sfera('luce', r*1.035, mat('luce', 'FFFFFF', .1), pv, taglio=(0, 0, -1), quota=r*1.035*.985); l.rotation_euler = (-.24, .2, 0)
             lp = sfera('palpebra', r*1.12, pelle, e, (1, 1.1, .96), (0, -1, 0)); s.pal.append(lp)
             b = sfera('sopracciglio', r*.5, mat('scuro', '2A1B14', .6), s.viso, (1.3, .3, .34)); b.location = (d*r*1.05, r*1.12, r*.62); s.sop.append((d, b))
-        s.boc = sfera('bocca', r*.62, mat('bocca', '5A1420', .35), s.viso, (1, .1, .3)); s.boc.location = (0, -r*1.5, r*1.05)
+        s.boc = sfera('bocca', r*.8, mat('bocca', '5A1420', .35), s.viso, (1, .1, .3)); s.boc.location = (0, -r*1.5, r*1.05)
         s.lin = sfera('lingua', r*.4, mat('lingua', 'F0707A', .3), s.boc, (.9, .5, .8)); s.lin.location = (0, -r*.3, r*.42)
         s.palpebre(.15); s.sguardo(0, 0); s.bocca(0)
     def bocca(s, k, largo=1, f=None):

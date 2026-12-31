@@ -1,5 +1,5 @@
 name: Regioni 3D
-# Render dei film con le regioni in 3D (attrezzi/regioni3d), diviso in 20 pezzi in parallelo, senza usare nessun PC.
+# Render dei film con le regioni in 3D (attrezzi/regioni3d), diviso in 40 pezzi, 20 in parallelo, senza usare nessun PC.
 # Parte quando si scrive il nome del film in attrezzi/regioni3d/RENDER su un ramo di lavoro. Non pubblica niente: unisce i pezzi e lascia il video
 # grezzo nello stesso ramo, in attrezzi/regioni3d/uscita (da togliere prima di unire il ramo).
 on:
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,9 @@ jobs:
       - name: Render
         run: |
           read FILM LARGO NOME < attrezzi/regioni3d/RENDER
-          python "attrezzi/regioni3d/film/$FILM/film.py" ${{ matrix.k }} 20 out "$LARGO" | grep -v Saved | tail -5
+          # se si pianta riparte da dove era rimasto
+          for g in 1 2 3; do timeout 1500 python "attrezzi/regioni3d/film/$FILM/film.py" ${{ matrix.k }} 40 out "$LARGO" > log.txt 2>&1 && break; tail -5 log.txt; done
+          test -f "out/pos-$(printf %02d ${{ matrix.k }}).json"
           K=$(printf %02d ${{ matrix.k }}); cd out; S=$(ls *.jpg | head -1 | cut -d. -f1)
           ffmpeg -v error -framerate 30 -start_number $((10#$S)) -i %05d.jpg -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p pezzo-$K.mp4; ls -la pezzo-*
       - uses: actions/upload-artifact@v4

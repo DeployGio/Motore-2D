@@ -26,6 +26,15 @@ def costruisci(w,h,camp):
     c=R['Campania']; x,y=xy(14.43,40.83); x-=c.casa.x; y-=c.casa.y
     bpy.ops.mesh.primitive_cone_add(vertices=24,radius1=.2,radius2=.065,depth=.3); o=bpy.context.object; o.data.materials.append(mat('vulc','6B4A3C',.8)); o.parent=c.ob; o.location=(x-.1,y+.03,SP+.12); o.data.shade_smooth()
     l=sf('lava',.062,'FF5A1E',c.ob); l.location=(x-.1,y+.03,SP+.265); l.scale=(1,1,.4); X['ves']=(x-.1,y+.03); X['fumo']=[sf('f',.08,'E8E8EE',c.ob,.9) for _ in range(16)]
+    # Etna: fuma quando la Sicilia è arrabbiata
+    c=R['Sicilia']; x,y=xy(15.08,37.84); x-=c.casa.x; y-=c.casa.y
+    bpy.ops.mesh.primitive_cone_add(vertices=28,radius1=.3,radius2=.07,depth=.42); o=bpy.context.object; o.data.materials.append(mat('etna','5A4A52',.85)); o.parent=c.ob; o.location=(x,y,SP+.2); o.data.shade_smooth()
+    bpy.ops.mesh.primitive_cone_add(vertices=28,radius1=.155,radius2=.078,depth=.14); o=bpy.context.object; o.data.materials.append(mat('neve','FFFFFF',.7)); o.parent=c.ob; o.location=(x,y,SP+.36); o.data.shade_smooth()
+    l=sf('lava2',.066,'FF5A1E',c.ob); l.location=(x,y,SP+.43); l.scale=(1,1,.4); X['etn']=(x,y); X['fumoE']=[sf('fe',.1,'F2F2F6',c.ob,.9) for _ in range(22)]
+    # traghetto dello Stretto
+    o=bpy.data.objects.new('nave',None); bpy.context.collection.objects.link(o); X['nave']=o
+    for sz,ps,cc in (((.46,.17,.1),(0,0,.06),'F7F7F7'),((.47,.175,.03),(0,0,.02),'1E5FC4'),((.26,.13,.08),(-.03,0,.15),'FFFFFF'),((.2,.135,.025),(-.03,0,.155),'2A3B55'),((.07,.07,.09),(-.1,0,.23),'E8453C')):
+        bpy.ops.mesh.primitive_cube_add(size=1); q=bpy.context.object; q.scale=sz; q.location=ps; q.parent=o; q.data.materials.append(mat('n'+cc,cc,.35)); b=q.modifiers.new('b','BEVEL'); b.width=.02; b.segments=2
     # raccordo
     c=R['Lazio']; cx,cy=c.ob['centro']; rr=c.r*2.75; bpy.ops.mesh.primitive_torus_add(major_radius=rr,minor_radius=.075,major_segments=64); o=bpy.context.object; o.scale.z=.35; o.parent=c.ob; o.location=(cx,cy,SP+.13); o.data.materials.append(mat('asf','3B3F48',.8)); X['gra']=o; X['auto']=[]
     for i in range(15):
@@ -59,7 +68,7 @@ def stato(t):
         elif not sogno: r.palpebre(1); r.sguardo(0,0); r.sopracciglia(0); r.bocca(0); r.muovi(z=.02*math.sin(t*2.2+i),sc=(1,1,1+.05*math.sin(t*2.2+i)))
     # --- Sicilia
     if sogno:
-        k=tr(t,via+.35,BUM); k=k**1.35; car=tr(t,via-.35,via)*(1-tr(t,via,via+.18)); tre=.018*math.sin(t*70)*(1 if t<via else .4 if t<BUM else 0)
+        k=tr(t,via+.35,BUM); k=k**1.35; car=tr(t,via-.35,via)*(1-tr(t,via,via+.18)); tre=.024*math.sin(t*70)*(1 if t<via else .4 if t<BUM else 0)
         q=mol(t,BUM,3.4,4); arr=t>=BUM; P=Vector((-.62,-.55,0))*(ease(tr(t,via-.9,via+.1)))*(1-k)+SICV*k
         fel=tr(t,T['a10'][0],T['a10'][0]+.3)*(1-tr(t,T['a10'][1],T['a10'][1]+.2)); hop=abs(math.sin((t-T['a10'][0])*7))*.28*fel
         sic.muovi(dx=P.x+tre-.1*q,dy=P.y-.1*q,z=hop+(.1*tr(t,via,via+.3)*(1-tr(t,BUM-.1,BUM))),rx=-.12*car+.1*q,ry=.14*(tr(t,via,via+.4)*(1-tr(t,BUM-.15,BUM)))+.05*math.sin(t*9)*(via<t<BUM),sc=(1+.05*q,1+.05*q,1-.12*q))
@@ -95,6 +104,15 @@ def stato(t):
         a=rnd.uniform(0,6.28); v=rnd.uniform(.8,2.6); o.hide_render=not(0<u<1.0)
         if 0<u<1.0: o.location=imp+Vector((math.cos(a)*v*u,math.sin(a)*v*u,.1+3.4*rnd.random()*u-5*u*u*.6)); o.scale=[(1-u)*rnd.uniform(.7,1.9)]*3
     for i,o in enumerate(X['fumo']): u=(t*.5+i/16)%1; o.location=(X['ves'][0]+.1*math.sin(i*2+t)+.14*u+.05*math.sin(i*5),X['ves'][1]+.05*u+.04*math.cos(i*7),SP+.3+u*.6); o.scale=[.3+1.5*u*(1-u*.7)]*3
+    rab=(1 if t<BUM else max(0,1-(t-BUM)*2)) if sogno else .12; rab=max(rab,.8*(T['a10'][0]<t<T['a11'][0]))
+    for i,o in enumerate(X['fumoE']):
+        u=(t*(.35+.9*rab)+i/22)%1; o.location=(X['etn'][0]+(.05+.2*u)*math.sin(i*5+t),X['etn'][1]+.06*u*math.cos(i*7),SP+.45+u*(.35+.75*rab)); o.scale=[(.25+1.5*u*(1-u*.75))*(.4+.55*rab)*(.55 if T['cal'][0]-.05<t<T['a4'][0]-.05 else 1)]*3
+    # traghetto: va e viene, poi la botta lo lancia sulla Calabria
+    nv=X['nave']; m=Vector((*xy(15.63,38.02),0)); w=(t-BUM)/.95; nv.hide_render=False
+    if not sogno: nv.location=m+Vector((.12*math.sin(t*.7),.12*math.cos(t*.7),.01*math.sin(t*3))); nv.rotation_euler=(0,.03*math.sin(t*2),.7)
+    elif t<BUM: nv.location=m+Vector((.05+.1*math.sin(t*1.2),-.28*tr(t,BUM-1.2,BUM)+.1*math.cos(t),.015*math.sin(t*4))); nv.rotation_euler=(.06*math.sin(t*5),.05*math.sin(t*4),.7)
+    else:
+        A=m+Vector((.05,-.28,0)); B2=cal.casa+Vector((.12,-.62,SP+.16)); w=min(1,w); nv.location=A.lerp(B2,w)+Vector((0,0,2.0*4*w*(1-w)*.6+cal.ob.location.z*(w>=1))); nv.rotation_euler=(0,-2*math.pi*w+.12*mol(t,BUM+.95,3,4),.7+.9*w)
     lz=T['a7'][0]-.4<t<T['a8'][0]; X['gra'].hide_render=not lz
     for p,a,cx,cy,rr in X['auto']:
         for q in p.children: q.hide_render=not lz
@@ -137,5 +155,7 @@ def scatta(t,file): P=stato(t); S.render.filepath=file; bpy.ops.render.render(wr
 if __name__=='__main__':   # python film.py <pezzo> <pezzi> <cartella> [largo] [campioni]
     k,n,dove=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; w=int(sys.argv[4]) if len(sys.argv)>4 else 1080; os.makedirs(dove,exist_ok=True)
     costruisci(w,w*16//9,int(sys.argv[5]) if len(sys.argv)>5 else 14); N=int(DUR*FPS); pos={}
-    for f in range(N*k//n,N*(k+1)//n): pos[f]=scatta(f/FPS,os.path.join(os.path.abspath(dove),f'{f:05d}.jpg'))
+    for f in range(N*k//n,N*(k+1)//n):
+        q=os.path.join(os.path.abspath(dove),f'{f:05d}.jpg'); fatto=os.path.exists(q) and f'{f+1:05d}.jpg' in os.listdir(dove)   # se riparte, non rifà i fotogrammi già pronti
+        pos[f]=stato(f/FPS) if fatto else scatta(f/FPS,q)
     json.dump(pos,open(os.path.join(dove,f'pos-{k:02d}.json'),'w'))
