@@ -113,7 +113,7 @@ def stato(t):
                 (s,z),_=lungo(pr,0 if b is ni or t<g1+.35 else 0); sede(b,s,z,0,x0,y0); b.braccia((0,2.4+.3*math.sin(t*12+s)),(0,2.4-.3*math.sin(t*12+s))); b.f.bocca(max(.5,parla(t,'ti' if b is ti else 'ni'))); b.f.occhi(1,0,.2,1.05); b.capo(0,-.35)
                 if b is ti: b.root.location.z+=.04*abs(math.sin(t*9))
             elif t<ini+D1:
-                x=((t-ini)/D1)**1.5; (s,z),an=lungo(pr,x); sede(b,s,z,an,x0,y0); b.braccia((0,2.6),(0,2.6)); b.f.bocca(1); b.f.occhi(1,0,0,1.12); b.f.ciglia(.45); b.capo(0,-.3)
+                x=lim((t-ini)/D1)**1.5; (s,z),an=lungo(pr,x); sede(b,s,z,an,x0,y0); b.braccia((0,2.6),(0,2.6)); b.f.bocca(1); b.f.occhi(1,0,0,1.12); b.f.ciglia(.45); b.capo(0,-.3)
                 k=math.exp(-((x-.75)/.2)**2); dr.corpo.scale=(1+.03*k,1,1-.05*k)
             elif t<ini+D1+D2:
                 x=(t-ini-D1)/D2; sx,sz=x0+SC[-1][0],SC[-1][1]-.4; b.root.location=(sx+(fx-sx)*x,y0+(fy-y0)*x,sz*(1-x)+1.35*4*x*(1-x)*.8); b.root.rotation_euler=(-6.283*x if b is ti else -.2,0,math.pi/2-.35-(math.pi/2-.1)*x); c_=Vector((0,0,.85)); b.root.location+=(c_-b.root.rotation_euler.to_matrix()@c_) if b is ti else Vector(); b.gambe(1.2*(1-x),1.2*(1-x)); b.braccia((0,2.5),(0,2.5)); b.f.bocca(1); b.f.occhi(1,0,0,1.1)

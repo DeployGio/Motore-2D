@@ -1,0 +1,73 @@
+name: Regioni 3D, completa
+# Rimedio quando un solo pezzo di un render e' fallito: rifa' quel pezzo (diviso in 5) e lo unisce agli altri 39 gia' fatti.
+# Si scrive "<id del run> <pezzo>" in attrezzi/regioni3d/COMPLETA. Se il run vecchio non e' finito, "unisci" si ferma: poi si rilanciano i lavori falliti.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["attrezzi/regioni3d/COMPLETA"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pezzo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libgl1 libegl1 libsm6 libxkbcommon0 libxfixes3 ffmpeg
+          pip install -q bpy==5.3.1 pillow
+      - name: Render e cifra
+        env:
+          CHIAVE: ${{ secrets.APP_PRIVATE_KEY }}
+          S: ${{ matrix.s }}
+        run: |
+          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; read RUN PZ < attrezzi/regioni3d/COMPLETA
+          for g in 1 2 3; do timeout 1000 python "attrezzi/regioni3d/film/$FILM/film.py" $((PZ*5+S)) 200 out "$LARGO" > log.txt 2>&1 && break; tail -5 log.txt; done
+          K=$(printf %02d $PZ)$(echo abcde | cut -c$((S+1))); cd out; mv pos-*.json pos-$K.json; I=$(ls *.jpg | head -1 | cut -d. -f1)
+          ffmpeg -v error -framerate 30 -start_number $((10#$I)) -i %05d.jpg -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p pezzo-$K.mp4; ls *.jpg | wc -l
+          tar c pezzo-$K.mp4 pos-$K.json | openssl enc -aes-256-cbc -pbkdf2 -pass env:CHIAVE -out ../pezzo-$K.cif
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rifatto-${{ matrix.s }}
+          path: pezzo-*.cif
+          retention-days: 3
+  unisci:
+    needs: pezzo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/create-github-app-token@v1
+        id: token
+        with:
+          app-id: 6273695
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: DeployGio
+          repositories: Mappamondo
+      - id: run
+        run: read RUN PZ < attrezzi/regioni3d/COMPLETA; echo "id=$RUN" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: cifrati, merge-multiple: true, pattern: "rifatto-*"}
+      - uses: actions/download-artifact@v4
+        with: {path: cifrati, merge-multiple: true, pattern: "pezzo-*", run-id: "${{ steps.run.outputs.id }}", github-token: "${{ github.token }}"}
+      - name: Unisci e consegna di nascosto
+        env:
+          CHIAVE: ${{ secrets.APP_PRIVATE_KEY }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          ls cifrati | wc -l; test "$(ls cifrati/*.cif | wc -l)" = 44
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir pezzi; for f in cifrati/*.cif; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHIAVE -in "$f" | tar x -C pezzi; done
+          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; V="grezzo-$FILM-$NOME"
+          ls pezzi/pezzo-*.mp4 | LC_ALL=C sort | sed "s/.*/file '&'/" > l.txt; cat l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy "$V.mp4"
+          python3 -c "
+          import json,glob;d={}
+          for f in glob.glob('pezzi/pos-*.json'): d.update(json.load(open(f)))
+          json.dump(d,open('$V.json','w'));print(len(d),'fotogrammi')"
+          gh release upload anteprime-nascoste "$V.mp4" "$V.json" --clobber -R DeployGio/Mappamondo; echo "Consegnato: $V"
