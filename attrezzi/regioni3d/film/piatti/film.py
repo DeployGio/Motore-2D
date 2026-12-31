@@ -77,9 +77,10 @@ def costruisci(w,h,camp):
         bpy.ops.mesh.primitive_torus_add(major_radius=.035,minor_radius=.018); o=bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(mat('tortellino','F0C24E',.5)); o.parent=g; X['tort'].append(o)
     # Sicilia: arancino (a punta, Catania) e arancina (tonda, Palermo)
     sic=R['Sicilia']; cx,cy=sic.ob['centro']
-    X['ara1']=gruppo('arancino',sic.ob,Vector((cx+.55,cy-.05,SP))); sfera('palla',.11,mat('frittura','E39B36',.8),X['ara1']).location=(0,0,.11)
-    bpy.ops.mesh.primitive_cone_add(radius1=.105,depth=.13); o=bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(mat('frittura','E39B36',.8)); o.parent=X['ara1']; o.location=(0,0,.24)
-    X['ara2']=gruppo('arancina',sic.ob,Vector((cx-.6,cy+.08,SP))); sfera('palla',.13,mat('frittura','E39B36',.8),X['ara2']).location=(0,0,.13)
+    X['ara1']=gruppo('arancino',sic.ob,Vector((cx+.8,cy-.12,SP))); sfera('palla',.11,mat('frittura','C26A22',.85),X['ara1']).location=(0,0,.11)
+    bpy.ops.mesh.primitive_cone_add(radius1=.105,depth=.13); o=bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(mat('frittura','C26A22',.85)); o.parent=X['ara1']; o.location=(0,0,.24)
+    X['ara2']=gruppo('arancina',sic.ob,Vector((cx-.85,cy+.02,SP))); sfera('palla',.13,mat('frittura','C26A22',.85),X['ara2']).location=(0,0,.13)
+    for g in (X['ara1'],X['ara2']): cil('piattino','FFFFFF',.17,.025,g,.2).location=(0,0,.012)
     # Piemonte: tartufo + monete
     g=gruppo('tartufo',R['Piemonte'].ob,sul('Piemonte',-.38,.3)); X['tart']=g
     o=sfera('tartufo',.14,mat('tartufo','6B5440',.85),g,(1.1,1,.85)); o.location=(0,0,.12)
@@ -100,7 +101,7 @@ def camere():
         (T['a3'][0]-.2,c('Lazio')+v((.15,-.1,.3)),6.0,5.3,48,18,10),
         (T['a4'][0]-.2,c('Liguria')+v((0,0,.3)),5.6,5.0,52,-6,2),
         (T['a5'][0]-.2,c('Emilia-Romagna')+v((.25,-.1,.25)),5.6,5.0,56,6,-2),
-        (T['a6'][0]-.2,c('Sicilia')+v((0,-.1,.3)),6.6,6.0,50,0,0),
+        (T['a6'][0]-.2,c('Sicilia')+v((0,-.1,.3)),8.2,7.4,50,0,0),
         (T['a8'][0]-.2,c('Piemonte')+v((-.15,.15,.35)),6.0,5.2,52,-12,-4),
         (T['a9'][0]-.1,v((.4,-.4,.4)),9.0,14.5,56,-4,2)]
 def parcam(i,t):
