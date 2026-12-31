@@ -34,8 +34,8 @@ def sopra(im,t):
             k=back(u/.14)*(1 if u<dur-.17 else 1-(u-dur+.17)/.18); f=F(sz); s='ETCIÙ!' if n else 'etciù!'; q=Image.new('RGBA',(1080,440)); e=ImageDraw.Draw(q)
             L=e.textlength(s,font=f); f=F(int(sz*min(1,960/L))); arco(e,(1080-e.textlength(s,font=f))/2,220,s,f,18); q=q.rotate((-5,7,-4)[n]+(3*np.sin(u*40)*np.exp(-u*4) if n==2 else 0),resample=Image.BICUBIC); q=q.resize((max(1,int(q.width*k)),max(1,int(q.height*k)))); im.alpha_composite(q.crop((max(0,(q.width-W)//2),0,min(q.width,(q.width+W)//2),q.height)),(max(0,(W-q.width)//2),max(0,int(y-q.height/2))))
     for k0,fine in (('ni1',T['co1']-.05),('ti4',DUR-.05)):   # punto interrogativo mentre aspettano la risposta
-        v=next(v for v in V if v['k']==k0); u=t-T[k0]-v['fine']-.08
-        if u>0 and t<fine: f=F(300); q=Image.new('RGBA',(400,440)); arco(ImageDraw.Draw(q),110,220,'?',f,20) if k0!='ni1' else ImageDraw.Draw(q).text((110,220),'?',font=f,fill='#4CCB5F',anchor='lm',stroke_width=20,stroke_fill=INK); q=q.rotate(8*np.sin(u*9),resample=Image.BICUBIC); k=back(u/.18); q=q.resize((max(1,int(400*k)),max(1,int(440*k)))); im.alpha_composite(q,(int(W/2-q.width/2),int(1440-q.height/2)))
+        v=next(v for v in V if v['k']==k0); u=t-T[k0]-v['fine']-(.08 if k0=='ni1' else .28)
+        if u>0 and t<fine: f=F(300); q=Image.new('RGBA',(400,440)); arco(ImageDraw.Draw(q),110,220,'?',f,20) if k0!='ni1' else ImageDraw.Draw(q).text((110,220),'?',font=f,fill='#4CCB5F',anchor='lm',stroke_width=20,stroke_fill=INK); q=q.rotate(8*np.sin(u*9),resample=Image.BICUBIC); k=back(u/.18); q=q.resize((max(1,int(400*k)),max(1,int(440*k)))); im.alpha_composite(q,(int(W/2-q.width/2),int((1440 if k0=='ni1' else 1690)-q.height/2)))
     return im
 def audio(out,mus):
     SR=48000; L=int(DUR*SR); leggi=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
