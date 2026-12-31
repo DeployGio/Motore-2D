@@ -1,0 +1,41 @@
+name: Regioni 3D
+# Render dei film con le regioni in 3D (attrezzi/regioni3d), diviso in 20 pezzi in parallelo, senza usare nessun PC.
+# Parte quando si scrive il nome del film in attrezzi/regioni3d/RENDER su un ramo di lavoro. Non pubblica niente: lascia i pezzi come artefatti.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["attrezzi/regioni3d/RENDER"]
+permissions:
+  contents: read
+concurrency:
+  group: regioni3d-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pezzo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libgl1 libegl1 libsm6 libxkbcommon0 libxfixes3 ffmpeg
+          pip install -q bpy==5.3.1 pillow
+      - name: Render
+        run: |
+          read FILM LARGO < attrezzi/regioni3d/RENDER
+          python "attrezzi/regioni3d/film/$FILM/film.py" ${{ matrix.k }} 20 out "$LARGO" | grep -v Saved | tail -5
+          K=$(printf %02d ${{ matrix.k }}); cd out; S=$(ls *.jpg | head -1 | cut -d. -f1)
+          ffmpeg -v error -framerate 30 -start_number $((10#$S)) -i %05d.jpg -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p pezzo-$K.mp4; ls -la pezzo-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pezzo-${{ matrix.k }}
+          path: |
+            out/pezzo-*.mp4
+            out/pos-*.json
+          retention-days: 3
