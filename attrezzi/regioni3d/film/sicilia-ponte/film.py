@@ -135,7 +135,7 @@ def stato(t):
 def scatta(t,file): P=stato(t); S.render.filepath=file; bpy.ops.render.render(write_still=True); return P
 
 if __name__=='__main__':   # python film.py <pezzo> <pezzi> <cartella> [largo] [campioni]
-    k,n,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; w=int(sys.argv[4]) if len(sys.argv)>4 else 1080; os.makedirs(out,exist_ok=True)
+    k,n,dove=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; w=int(sys.argv[4]) if len(sys.argv)>4 else 1080; os.makedirs(dove,exist_ok=True)
     costruisci(w,w*16//9,int(sys.argv[5]) if len(sys.argv)>5 else 14); N=int(DUR*FPS); pos={}
-    for f in range(N*k//n,N*(k+1)//n): pos[f]=scatta(f/FPS,os.path.join(os.path.abspath(out),f'{f:05d}.jpg'))
-    json.dump(pos,open(os.path.join(out,f'pos-{k:02d}.json'),'w'))
+    for f in range(N*k//n,N*(k+1)//n): pos[f]=scatta(f/FPS,os.path.join(os.path.abspath(dove),f'{f:05d}.jpg'))
+    json.dump(pos,open(os.path.join(dove,f'pos-{k:02d}.json'),'w'))
