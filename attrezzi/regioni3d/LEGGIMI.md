@@ -25,3 +25,5 @@ Un quarto numero nella riga rifà solo da quel fotogramma in poi (`sicilia-ponte
 - Oggetti sopra una regione (orologio, vulcano): spostarli dal viso, con `OCCHI` si spostano gli occhi.
 - Le regioni piccole (Valle d'Aosta, Molise) hanno occhi piccoli: avvicinare la camera.
 - Personaggi nostri: niente braccia nere, guanti e scarpe come quelli di ZynnClipps.
+- La fine è il punto dove si molla: niente facce ferme per più di 2 secondi, anche di notte qualcuno si muove o apre un occhio.
+- 40 pezzi a 900 = circa un'ora. Un pezzo che resta fermo da solo per più di 25 minuti: annullare e rilanciare solo i falliti (`rerun-failed-jobs`), gli altri restano.
