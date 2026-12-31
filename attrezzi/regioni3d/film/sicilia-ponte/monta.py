@@ -72,6 +72,10 @@ def audio(out):
         ('shimmer-medium-soft',FLASH,-7),('writing-chalk-tick',T['a14'][0]+.1,-10),('shimmer-short-soft',T['a15'][0]+.7,-12)]:
         m=max(.02,np.abs(a:=leggi(f'{E}/{n}.ogg')).max()); metti(fx,a/m*.8*10**(g/20),t-C[n].get('sincro',0))
     for i in range(18): metti(fx,(a:=leggi(f"{E}/{['pop-small-in','pop-medium-in','pop-small-bubble','pop-small-out'][i%4]}.ogg"))/max(.02,np.abs(a).max())*.8*10**(-13/20),BUM+.08+.075*i)
+    # la Sicilia che pesta i piedi all'inizio
+    for i in range(1,9):
+        t=.42*i-.17
+        if t<via-.35: metti(fx,(a:=leggi(f'{E}/impact-heavy-hard.ogg'))/max(.02,np.abs(a).max())*.8*10**((-8 if (i-1)%3==0 else -15)/20),t-C['impact-heavy-hard'].get('sincro',0))
     # clacson sul raccordo (fatti col codice)
     for t,f,d in ((.35,410,.13),(.55,410,.2),(1.5,350,.32),(2.3,466,.12),(2.48,466,.16),(2.9,370,.3)):
         x=np.arange(int(d*SR))/SR; a=(np.sign(np.sin(2*np.pi*f*x))+np.sign(np.sin(2*np.pi*f*1.26*x)))*.035*np.minimum(1,np.minimum(x/.008,(d-x)/.02)); metti(fx,np.convolve(a,np.ones(9)/9,'same'),T['a7'][0]+t)

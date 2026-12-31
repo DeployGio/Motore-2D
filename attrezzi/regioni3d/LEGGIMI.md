@@ -9,15 +9,18 @@ Blender come modulo Python (`pip install bpy==5.3.1 pillow`, Python 3.13): gira 
 - `film/<nome>/film.py` un film = una funzione `stato(t)` che decide tutto al secondo t (niente chiavi: si può fare un fotogramma qualsiasi da solo).
 - `film/<nome>/voci.py` voci Edge con i tempi delle parole e il volume (`amp.json`), che apre e chiude le bocche.
 - `film/<nome>/prova.py` foglio di fotogrammi piccoli in circa 1 minuto: SEMPRE prima del render.
-- `film/<nome>/monta.py` scritte, contatori, suoni, musica.
+- `film/<nome>/monta.py` scritte, contatori, suoni, musica: `VOCI=<cartella dei v_*.wav> python monta.py <grezzo.mp4> <pos.json> <uscita.mp4>`. Le voci si rifanno con `voci.py`.
+- `film/<nome>/copertina.py` copertina: due facce e 2-4 parole enormi, fra y 230 e 1560.
 
 ## Render
-Scrivi `<film> <largo> <nome versione>` in `RENDER` e fai push su un ramo `claude/...`: 20 macchine di GitHub in parallelo, poi il grezzo arriva in `uscita/` nello stesso ramo.
+Scrivi `<film> <largo> <nome versione>` in `RENDER` e fai push su un ramo `claude/...`: 40 pezzi, 20 macchine di GitHub alla volta (se una si pianta riparte da sola), poi il grezzo arriva in `uscita/` nello stesso ramo.
 360 = bozza, 900 o 1080 = buono. Togliere `uscita/` prima di unire il ramo.
 
 ## Trappole
 - In `film.py` non usare per le variabili i nomi delle funzioni (`out`, `voce`, `back`).
-- Le pupille devono stare sotto la palpebra (raggio 1,12): se no bucano la palpebra e si vede solo in grande.
+- Pupille e luce sono calotte della stessa sfera del bianco: non usare palline schiacciate, che ruotando entrano nell'occhio.
+- Fumo e schiuma: guardarli in fila di fotogrammi, coprono facilmente gli occhi di chi sta dietro.
+- Il primo fotogramma ha già occhi aperti e azione; i numeri dei contatori sono gli stessi che dice la voce in quel momento.
 - Oggetti sopra una regione (orologio, vulcano): spostarli dal viso, con `OCCHI` si spostano gli occhi.
 - Le regioni piccole (Valle d'Aosta, Molise) hanno occhi piccoli: avvicinare la camera.
 - Personaggi nostri: niente braccia nere, guanti e scarpe come quelli di ZynnClipps.
