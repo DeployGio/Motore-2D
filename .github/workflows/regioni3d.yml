@@ -29,9 +29,9 @@ jobs:
           pip install -q bpy==5.3.1 pillow
       - name: Render
         run: |
-          read FILM LARGO NOME < attrezzi/regioni3d/RENDER
+          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; export DA=${DA:-0}   # DA (facoltativo) = rifare solo da quel fotogramma in poi
           # se si pianta riparte da dove era rimasto
-          for g in 1 2 3; do timeout 1500 python "attrezzi/regioni3d/film/$FILM/film.py" ${{ matrix.k }} 40 out "$LARGO" > log.txt 2>&1 && break; tail -5 log.txt; done
+          for g in 1 2 3; do timeout 1000 python "attrezzi/regioni3d/film/$FILM/film.py" ${{ matrix.k }} 40 out "$LARGO" > log.txt 2>&1 && break; tail -5 log.txt; done
           test -f "out/pos-$(printf %02d ${{ matrix.k }}).json"
           K=$(printf %02d ${{ matrix.k }}); cd out; S=$(ls *.jpg | head -1 | cut -d. -f1)
           ffmpeg -v error -framerate 30 -start_number $((10#$S)) -i %05d.jpg -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p pezzo-$K.mp4; ls -la pezzo-*
@@ -53,7 +53,7 @@ jobs:
         with: {path: pezzi, merge-multiple: true}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          read FILM LARGO NOME < attrezzi/regioni3d/RENDER; O=attrezzi/regioni3d/uscita; mkdir -p $O
+          read FILM LARGO NOME DA < attrezzi/regioni3d/RENDER; O=attrezzi/regioni3d/uscita; mkdir -p $O
           ls pezzi/pezzo-*.mp4 | sort | sed "s/.*/file '&'/" > l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy $O/$FILM-$NOME.mp4
           python3 -c "
           import json,glob;d={}

@@ -49,7 +49,8 @@ def costruisci(w,h,camp):
     X['lan']=[]
     for L,sp in ((.13,.03),(.18,.022)):
         p=bpy.data.objects.new('l',None); bpy.context.collection.objects.link(p); p.parent=o; p.location=(0,0,.09); bpy.ops.mesh.primitive_cube_add(size=1); q=bpy.context.object; q.scale=(sp,L,.02); q.location=(0,L/2,0); q.parent=p; q.data.materials.append(mat('nero2','1A1A22',.4)); X['lan'].append(p)
-    X['bordo']={r['n']:[Vector(xy(*p))-R[r['n']].casa.to_2d() for p in max(r['p'],key=len)] for r in json.load(open(os.path.join(QUI,'reg.json'))) if r['n'] in ('Sicilia','Sardegna')}
+    X['bordo']={r['n']:[Vector(xy(*p))-R[r['n']].casa.to_2d() for p in max(r['p'],key=len)] for r in json.load(open(os.path.join(QUI,'reg.json'))) if r['n'] in ('Sicilia','Sardegna','Calabria')}
+    X['stretto']=min(((a,b) for a in X['bordo']['Sicilia'] for b in X['bordo']['Calabria']),key=lambda c:(c[0]+R['Sicilia'].casa.to_2d()-c[1]-R['Calabria'].casa.to_2d()).length)
     S.frame_set(0)
 
 SIC0=(0,0); SICV=Vector((.36,.30,0)); FRI=Vector((1.02,.0,0))
@@ -94,7 +95,13 @@ def stato(t):
         sar.palpebre(.55 if t<T['sar'][0] else .1 if (t%2.6)>.1 else 1); sar.sguardo(.9 if t<T['sar'][0]+.4 else .1,.2 if t<T['sar'][0]+.4 else 0); sar.sopracciglia(0 if t<T['sar'][0] else -.1,su=.35*tr(t,T['a11'][1]-.4,T['a11'][1]-.2)); sar.bocca(voce('sar',t),ride=t>T['sar'][0]+.9)
         g=T['sar'][1]; vv=max(0,t-g-.18); sar.muovi(dx=1.0*vv*vv*9+(.02*math.sin(t*75) if t>g-.3 else 0),dy=.35*vv*vv*9,z=.08*(t>g),ry=.2*tr(t,g,g+.3)-.1*tr(t,g-.3,g)*(t<g))
     else:
-        k=tr(t,T['a13'][0]+1.7,T['a14'][1]); sic.muovi(dx=-.12*k,dy=-.10*k,z=.02*math.sin(t*2.2),sc=(1,1,1+.06*math.sin(t*2.2))); w=T['a15'][0]
+# notte: la Sicilia si allontana sonnambula, a passetti; la Calabria apre un occhio e la segue
+        g=T['a13'][0]+1.55; u=max(0,t-g)/.62; n=min(int(u),9); q=u-int(u) if u<9 else 0; k=(n+ease(q/.6))/9 if u<9 else 1; h=math.sin(min(1,q/.6)*math.pi) if t>g and u<9 else 0
+        k*=t<T['a15'][0]-.05; h*=t<T['a15'][0]-.05; sic.muovi(dx=-.46*k,dy=-.36*k,z=.02*math.sin(t*2.2)+.13*h,ry=.07*h*(-1)**n,rz=.03*h*(-1)**n,sc=(1,1,1+.05*math.sin(t*2.2)))
+        o1=back((t-g-1.0)/.25); o2=back((t-T['a14'][0]-.35)/.2); fin=1-tr(t,T['a15'][0]+.1,T['a15'][0]+.35)
+        cal.palpebre(1-.6*max(0,o1-.01)*fin); cal.pal[1].rotation_euler=(math.radians(min(102,-75+205*(1-.95*max(0,o2-.01)*fin))),0,0)
+        if t>T['a14'][0]+.35 and fin>0: cal.pal[0].rotation_euler=(math.radians(min(102,-75+205*(1-(.6+.35*out((t-T['a14'][0]-.35)/.2))*fin))),0,0); cal.bocca(.35*fin)
+        cal.sguardo(-.75,-.65); cal.sopracciglia(.3*o1*fin-.6*o2*fin,su=.25*max(0,o2)*fin); w=T['a15'][0]
         if t>w: sic.palpebre(1-.08*tr(t,w,w+.5)); sic.sopracciglia(.42*tr(t,w+.5,w+1.1))
     # scia della Sicilia e della Sardegna
     for lista,ob,on in ((X['scia'],sic,sogno and via<t<BUM+.5),(X['scias'],sar,sogno and t>T['sar'][1])):
@@ -141,7 +148,7 @@ def stato(t):
     elif sogno: p=tr(t,T['sar'][0],T['sar'][1]); C=(c('Sardegna')+Vector((.15,0,.3)),5.0-.8*p,38,6)
     else:
         if t<T['a13'][0]-.05: p=tr(t,FLASH,T['a13'][0]); C=(pr,6.0-.3*p,40,8)
-        elif t<T['a15'][0]-.05: p=tr(t,T['a13'][0],T['a15'][0]); C=(sic.casa.lerp(cal.casa,.42)+Vector((0,.05,0)),7.6-1.0*p,52,-2)
+        elif t<T['a15'][0]-.05: p=tr(t,T['a13'][0],T['a15'][0]); C=(sic.casa.lerp(cal.casa,.46)+Vector((-.06-.16*p,.05,0)),8.3-.3*p,48,-2+5*p)
         else: p=tr(t,T['a15'][0],DUR); C=(pr,6.0-.3*p,40,8)
     random.seed(f); guarda(cam,None,*C[:4],scossa=sc)
     n=bpy.data.materials['mare'].node_tree
@@ -151,13 +158,15 @@ def stato(t):
             q.inputs['W'].default_value=t*.45
     bpy.context.view_layer.update()
     def pp(v): q=W2C(S,cam,v); return [round(q.x,4),round(1-q.y,4)]
-    return {'sic':pp(sic.ob.matrix_world@sic.viso.location),'sars':pp(sar.casa+Vector((0,.8,.6))),'slo':pp(Vector((*xy(14.9,46.45),.4))),'cal':pp(cal.ob.matrix_world@cal.viso.location)}
+    m1,m2=X['stretto']
+    return {'st1':pp(sic.ob.matrix_world@Vector((*m1,.25))),'st2':pp(cal.ob.matrix_world@Vector((*m2,.25))),'sic':pp(sic.ob.matrix_world@sic.viso.location),'sars':pp(sar.casa+Vector((0,.8,.6))),'slo':pp(Vector((*xy(14.9,46.45),.4))),'cal':pp(cal.ob.matrix_world@cal.viso.location)}
 def scatta(t,file): P=stato(t); S.render.filepath=file; bpy.ops.render.render(write_still=True); return P
 
 if __name__=='__main__':   # python film.py <pezzo> <pezzi> <cartella> [largo] [campioni]
     k,n,dove=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; w=int(sys.argv[4]) if len(sys.argv)>4 else 1080; os.makedirs(dove,exist_ok=True)
     costruisci(w,w*16//9,int(sys.argv[5]) if len(sys.argv)>5 else 14); N=int(DUR*FPS); pos={}
-    for f in range(N*k//n,N*(k+1)//n):
+    da=int(os.environ.get('DA','0')); M=N-da   # DA = primo fotogramma, per rifare solo la fine
+    for f in range(da+M*k//n,da+M*(k+1)//n):
         q=os.path.join(os.path.abspath(dove),f'{f:05d}.jpg'); fatto=os.path.exists(q) and f'{f+1:05d}.jpg' in os.listdir(dove)   # se riparte, non rifà i fotogrammi già pronti
         pos[f]=stato(f/FPS) if fatto else scatta(f/FPS,q)
     json.dump(pos,open(os.path.join(dove,f'pos-{k:02d}.json'),'w'))

@@ -54,6 +54,12 @@ def sopra(im,t,P):
             if -190<X<W: im.alpha_composite(q.crop((max(0,-X),0,200,200)),(max(0,X),max(0,Y)))
         if t<T['a13'][0]+4.9 and t>r: testo(im,(W/2,240),'NELLA REALTÀ',F(MO,58),'#9FD0FF',9)
     if T['a14'][0]-.05<t<T['a15'][0]: testo(im,(W/2,265),"+1 MM ALL'ANNO",F(AN,120),'#FFD42A',14,k=back((t-T['a14'][0]+.05)/.22))
+    if T['a13'][0]+1.5<t<T['a15'][0]+.1 and 'st1' in P:   # freccia che si allunga fra le due coste
+        a,b=np.array(P['st1'])*(W,H),np.array(P['st2'])*(W,H); v=b-a; L=max(1,np.hypot(*v)); v/=L; o=np.array((-v[1],v[0])); d=ImageDraw.Draw(im)
+        if L>60:
+            for w,c in ((26,'#10182E'),(12,'#FFD42A')):
+                d.line([tuple(a+v*26),tuple(b-v*26)],fill=c,width=w)
+                for p,s in ((a,1),(b,-1)): e=(w-12)*.6; d.polygon([tuple(p-v*s*e),tuple(p+v*s*(40+e)+o*(26+e)),tuple(p+v*s*(40+e)-o*(26+e))],fill=c)
     a=max(0,1-abs(t-FLASH)/.2)
     if a: im.alpha_composite(Image.new('RGBA',(W,H),(255,255,255,int(255*a))))
     return im

@@ -14,6 +14,7 @@ Blender come modulo Python (`pip install bpy==5.3.1 pillow`, Python 3.13): gira 
 
 ## Render
 Scrivi `<film> <largo> <nome versione>` in `RENDER` e fai push su un ramo `claude/...`: 40 pezzi, 20 macchine di GitHub alla volta (se una si pianta riparte da sola), poi il grezzo arriva in `uscita/` nello stesso ramo.
+Un quarto numero nella riga rifà solo da quel fotogramma in poi (`sicilia-ponte 900 v2 1275`); poi si incolla al video vecchio con ffmpeg.
 360 = bozza, 900 o 1080 = buono. Togliere `uscita/` prima di unire il ramo.
 
 ## Trappole
