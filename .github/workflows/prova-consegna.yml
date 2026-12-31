@@ -16,17 +16,15 @@ jobs:
           app-id: 6273695
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: DeployGio
-          repositories: Motore-3D
+          repositories: Mappamondo
       - env:
           CHIAVE: ${{ secrets.APP_PRIVATE_KEY }}
           TOKEN: ${{ steps.token.outputs.token }}
           GH_TOKEN: ${{ steps.token.outputs.token }}
         run: |
-          gh api repos/DeployGio/Motore-3D --jq .permissions
+          gh release view anteprime-nascoste -R DeployGio/Mappamondo --json isDraft --jq .isDraft | grep -x true
           mkdir a b; echo ciao > a/pezzo-00.mp4
           tar c -C a pezzo-00.mp4 | openssl enc -aes-256-cbc -pbkdf2 -pass env:CHIAVE -out x.cif
           openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHIAVE -in x.cif | tar x -C b; cmp a/pezzo-00.mp4 b/pezzo-00.mp4 && echo CIFRA OK
-          cd b; git init -q -b prova-consegna; git config user.name motore-bot; git config user.email motore-bot@users.noreply.github.com
-          git add -A; git commit -qm "Prova consegna"; U="https://x-access-token:$TOKEN@github.com/DeployGio/Motore-3D.git"
-          git push -q -f "$U" HEAD:refs/heads/prova-consegna && echo CONSEGNA OK
-          git push -q "$U" --delete prova-consegna && echo TOLTO
+          mv b/pezzo-00.mp4 grezzo-prova-zz.mp4; gh release upload anteprime-nascoste grezzo-prova-zz.mp4 --clobber -R DeployGio/Mappamondo && echo CONSEGNA OK
+          gh release delete-asset anteprime-nascoste grezzo-prova-zz.mp4 -y -R DeployGio/Mappamondo && echo TOLTO
