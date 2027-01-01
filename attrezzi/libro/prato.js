@@ -15,3 +15,7 @@ export const fiore=(x,z,c)=>{const g=gruppo(s,x,0,z); pezzo(new T.CylinderGeomet
 export const staccionata=(x0,x1,z)=>{const m=M('#FFFFFF'),id=nuovoId(); for(let x=x0;x<=x1;x+=.8){const o=pezzo(new T.BoxGeometry(.24,1.15,.1),m,s,x,.57,z,nuovoId()); } for(const y of [.4,.85])pezzo(new T.BoxGeometry(x1-x0+.3,.14,.07),m,s,(x0+x1)/2,y,z-.07,id)};
 export const carota=(p,foglie=true)=>{const g=gruppo(p),A=mat('#FF8F2E'); const o=pezzo(new T.LatheGeometry([[0,-1.1],[.12,-.95],[.34,-.3],[.42,.1],[.36,.32],[.15,.44],[0,.46]].map(v=>new T.Vector2(...v)),28),A,g,0,0,0); if(foglie)for(const [x,a] of [[0,0],[-.1,.5],[.1,-.5]]){const q=palla(.085,.42,.05,mat('#3FAE49'),g,x*1.4,.8,0); q.rotation.z=a} return g};
 export const MC=M;
+
+// sera: cielo arancione e luce calda (k 0..1)
+const cs=new T.Color('#FFB98A'),so=new T.Color('#FFF1DA'),ss=new T.Color('#FFB070'); export const sera=k=>{if(k>0)s.background.lerp(cs,k); sole.color.copy(so).lerp(ss,k); sole.intensity=mix(2.35,1.9,k)};
+export const largo=(q=9)=>{Object.assign(sole.shadow.camera,{left:-q,right:q}); sole.shadow.camera.updateProjectionMatrix()};

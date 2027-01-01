@@ -1,6 +1,6 @@
 // Grafica "Fumetto" veloce: three.js, contorni neri disegnati dove cambia il pezzo, colore che arriva a matita
 import * as T from 'three'; export {T};
-export const W=1080,H=1920,SS=+(new URLSearchParams(location.search).get('ss')||1);
+const QP=new URLSearchParams(location.search); export const W=+(QP.get('w')||1080),H=+(QP.get('h')||1920),SS=+(QP.get('ss')||1);   // storie in orizzontale: ORIZ=1 node rendi.mjs ...
 export const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; document.body.append(r.domElement);
 export const s=new T.Scene(), cam=new T.PerspectiveCamera(38,W/H,.5,80);
 export const stile={vero:0};   // vero=1: luci e ombre piu' morbide e profonde (mondi in 3D)
