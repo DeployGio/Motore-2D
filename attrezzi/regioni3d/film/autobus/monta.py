@@ -6,7 +6,7 @@ V=json.load(open(D+'/voci.json')); J=json.load(open(D+'/tempi.json')); T,DUR,CIU
 if not os.path.exists(FN): FN=D+'/../drago-bianco/LilitaOne-Regular.ttf'
 F=lambda s:ImageFont.truetype(FN,s); INK='#1B1A24'
 ARC=('#FF5A6A','#FFC928','#4CCB5F','#3FA9F5','#B07CFF','#FF8FC0'); COL={'co':'#FFFFFF','ca':'#FFFFFF','N':'#FFFFFF','ni':'#FFD23C','ti':'#6FC3FF','bu':'#FF8B80','ra':'#7BE58A','ma':'#FFA6CB','le':'#FFB04A','po':'#C9A2FF','el':'#7DB8FF','pu':'#FFE04D'}
-SPEC={'Rosso!':'#FF4B4B','Verde!':'#4CCB5F','Rosa!':'#FF8FC0','Arancione!':'#FFA32E','Viola!':'#A46BF5','Blu!':'#4C9BFF','Giallo!':'#FFD52E'}; ALTO={'ti5':1690,'ni5':1590,'ca2':1540}; NIENTE=('le1','ur1','ri1')
+SPEC={'Rosso!':'#FF4B4B','Verde!':'#4CCB5F','Rosa!':'#FF8FC0','Arancione!':'#FFA32E','Viola!':'#A46BF5','Blu!':'#4C9BFF','Giallo!':'#FFD52E'}; ALTO={'pu1':1640,'ti4':1640,'ti5':1690,'ni5':1590,'ca2':1540}; NIENTE=('le1','ur1','ri1')
 G=[]
 for v in sorted(V,key=lambda v:T[v['k']]):
     if not v['t'] or v['k'] in NIENTE: continue
@@ -15,7 +15,7 @@ for v in sorted(V,key=lambda v:T[v['k']]):
         g.append((p.rstrip(','),w[i])); vir=p[-1]
         if i==len(par)-2 and len(par[-1])<=4 and vir not in '.!?,': continue   # mai l'ultima parolina da sola
         if len(g)==3 or vir in '.!?,' or i==len(par)-1 or len(' '.join(x[0] for x in g))>14: G.append([g,v['chi'],None,ALTO.get(v['k'],1440)]); g=[]
-    G[-1][2]=T[v['k']]+v['fine']+.25
+    G[-1][2]=min(T[v['k']]+v['fine']+.25,J['TAG']['pulcino'] if v['k']=='a2' else 1e9)
 for a,b in zip(G,G[1:]): a[2]=b[0][0][1] if a[2] is None else min(a[2],b[0][0][1])
 def back(x): x=min(1,max(0,x)); return max(.01,1+2.7*(x-1)**3+1.7*(x-1)**2)
 def arco(e,x,y,p,f,sw,on=True):
@@ -35,7 +35,7 @@ def sopra(im,t):
         if 0<=u<dur:
             k=back(u/.14)*(1 if u<dur-.17 else 1-(u-dur+.17)/.18); f=F(sz); q=Image.new('RGBA',(1080,440)); e=ImageDraw.Draw(q)
             L=e.textlength(s,font=f); f=F(int(sz*min(1,960/L))); arco(e,(1080-e.textlength(s,font=f))/2,220,s,f,18); q=q.rotate((-5,7,-4)[n]+(3*np.sin(u*40)*np.exp(-u*4) if n==0 else 0),resample=Image.BICUBIC); q=q.resize((max(1,int(q.width*k)),max(1,int(q.height*k)))); im.alpha_composite(q.crop((max(0,(q.width-W)//2),0,min(q.width,(q.width+W)//2),q.height)),(max(0,(W-q.width)//2),max(0,int(y-q.height/2))))
-    for k0,fine,y,c in (('ti1',T['co2']-.05,1440,'#4CCB5F'),('ti4',T['co7']-.05,1480,'#FFD52E'),('ti5',DUR-.05,610,None)):   # punto interrogativo mentre aspettano la risposta
+    for k0,fine,y,c in (('ti1',T['co2']-.05,1440,'#4CCB5F'),('ti4',T['co7']-.05,1560,'#FFD52E'),('ti5',DUR-.05,610,None)):   # punto interrogativo mentre aspettano la risposta
         v=next(v for v in V if v['k']==k0); u=t-T[k0]-v['fine']-(.28 if c else -.5)
         if u>0 and t<fine: f=F(300 if c else 520); q=Image.new('RGBA',(700,760)); L=f.getlength('?'); ImageDraw.Draw(q).text((350-L/2,380),'?',font=f,fill=c or ARC[int(u*5)%6],anchor='lm',stroke_width=20,stroke_fill=INK); q=q.rotate(8*np.sin(u*9),resample=Image.BICUBIC); k=back(u/.18); q=q.resize((max(1,int(700*k)),max(1,int(760*k)))); im.alpha_composite(q,(int(W/2-q.width/2),int(y-q.height/2)))
     return im
