@@ -1,0 +1,6 @@
+// Pezzi comuni a tutte le storie: tempi delle voci, matita che colora, occhi che spiano
+import {T,s,cl,u,su,mix,molla,batti,gruppo} from './motore.js'; import {PH} from './libro.js'; import {Viso} from './animali.js';
+export const voci=async st=>{const V=await (await fetch(`storie/${st}-voci.json`)).json(),P={},F={},A={},WD={}; for(const v of V){F[v.k]=v.fine;A[v.k]=v.amp;WD[v.k]=v.w.map(x=>x[0])} return {P,F,A,WD,dopo:(k,p,x)=>P[k]=P[p]+F[p]+x,parla:(t,k)=>{const i=(t-P[k])*30,a=A[k];return i<0||i>=a.length-1?0:mix(a[i|0],a[(i|0)+1],i%1)}}};
+const WP=new T.Vector3();
+export const colora=(m,root,t,z,a,b,x0,giri=6.5)=>{const en=su(t,a-.45,a),us=su(t,b,b+.45); m.visible=en>0&&us<1; if(!m.visible)return; const k=u(t,a,b),o=Math.sin(k*Math.PI*2*giri),d=z.d.value,f=mix(z.e.value.x-.3,z.e.value.y+.3,k),c=z.rad*(.2+.8*Math.sin(Math.PI*cl(k,.08,.92)))*o*.8+x0; WP.set(d.x*f-d.y*c,d.y*f+d.x*c,0); root.localToWorld(WP); const q=Math.max(1-en,us); m.position.set(WP.x+5*q,WP.y-2.5*q,WP.z+.16+2*q); m.rotation.set(.75,0,-.62+.14*o)};
+export const spia=()=>{const g=gruppo(s),f=new Viso(g,0,.45,0,.4); f.s.visible=f.b.visible=false; f.gu.forEach(o=>o.visible=false); return (t,k,x,y=-.05)=>{g.visible=k>.02; g.position.set(0,PH-1+1.65*k,-2.2); for(const e of f.o){e.scale.y=batti(t,.3); e.q.position.x=.06*x; e.q.position.y=y}}};

@@ -22,7 +22,7 @@ def c(f,*a):
     if k not in K: K[k]=f(*a)
     return K[k]
 CANTI=[]; BAR=4*B   # qui racconta la voce: nessuna canzoncina sopra
-griglia=[]; t0=J['BAT0']-BAR; bat=0   # le battute partono in modo che la canzoncina cada sempre su un "uno"
+griglia=[]; t0=J['BAT0']-BAR; bat=J.get('BATTUTA',0)   # le battute partono in modo che la canzoncina cada sempre su un "uno"
 while t0<DUR+1:
     canto=any(abs(t0-c_)<.01 for c_ in CANTI); fine=min([c_ for c_ in CANTI if c_>t0+.01]+[1e9]); griglia.append((t0,canto,min(fine,t0+BAR),bat)); t0=griglia[-1][2]; bat+=1
 def su_(f,a,t,g,fine):
