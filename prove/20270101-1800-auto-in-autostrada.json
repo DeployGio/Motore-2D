@@ -1,0 +1,582 @@
+{
+ "argomento": "Tutte le auto d'Italia in autostrada nello stesso momento: ci stanno?",
+ "angolo": "1/1 ore 18. Leva dai NOSTRI video: '8 miliardi in Italia: ci stanno?' (118 mila) e 'Tutti al mare: ci stanno?' (20 mila in 29 ore): Italia che si riempie, numero enorme, domanda sì/no; in più la coda del rientro dalle feste, che tutti conoscono. Idee: 1 tutte le auto in autostrada (SCELTA), 2 un solo palazzo per tutti, 3 tutti allo stadio, 4 tutti a sciare, 5 tutta Europa in Sicilia, 6 un solo supermercato, 7 tutti i cani d'Italia, 8 un solo tavolo di Capodanno, 9 tutti in Vaticano, 10 tutti sui treni.",
+ "formato": "atlante mondo",
+ "format": "Tutte le X in un posto",
+ "look": "D (plastico 3D dell'Italia con autostrade vere e auto giocattolo 3D)",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "auto",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-01",
+ "domanda_finale": "Chi si siede dietro nella tua auto?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+10%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Le auto riempiono le autostrade vere una alla volta, non ci stanno, invadono tutte le strade; poi la sorpresa: ci staremmo tutti seduti davanti",
+  "titolo": "Tutte le auto d'Italia in autostrada: ci stanno? 🚗🇮🇹",
+  "descrizione": "In Italia ci sono circa 41,3 milioni di auto (ACI 2024), 701 ogni mille abitanti. Le autostrade sono circa 7.000 km: contando tutte le corsie, con 5 metri per auto, ce ne stanno circa 6,7 milioni, una su sei. In fila indiana sarebbero 206 mila km, cinque giri della Terra. In Valle d'Aosta risultano immatricolate 1.931 auto ogni mille abitanti: molte sono auto a noleggio registrate lì, senza contarle sono 781 (Istat). Siamo 59 milioni e i posti davanti sono 82 milioni: ci staremmo tutti! Chi si siede dietro nella tua auto? Scrivilo nei commenti!\n\n#shorts #italia #auto #autostrada #curiosità",
+  "tag": [
+   "italia",
+   "auto",
+   "autostrada",
+   "traffico",
+   "A1",
+   "sardegna",
+   "valle d'aosta",
+   "mappa",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-07",
+  "copertina": [
+   "TUTTE LE AUTO",
+   "CI STANNO?"
+  ],
+  "copertina_etichetta": "41 MILIONI IN AUTOSTRADA",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Autovetture 41,3 milioni, 701 ogni 1.000 abitanti (ACI/Istat 2024)",
+    "Autostrade 7.016 km + 355 km di raccordi; 1.870 km a 3 corsie, 129 a 4, il resto a 2 per senso: circa 33.750 km di corsie / 5 m = 6,75 milioni di auto",
+    "Regionali e provinciali 131.095 km + altre 30.193 km (Istat 2023) x 2 corsie / 5 m = 64,5 milioni; 34,5 milioni = 53%",
+    "41,3 milioni x 5 m = 206.500 km = 5,15 giri della Terra (40.075 km)",
+    "Valle d'Aosta 1.931 auto ogni 1.000 abitanti immatricolate (781 dopo la correzione per il noleggio, Istat)",
+    "Sardegna: nessuna autostrada",
+    "58,9 milioni di abitanti, 82,6 milioni di posti davanti"
+   ],
+   "fonti": [
+    "https://www.istat.it/wp-content/uploads/2026/02/Statistica-Today_Indicatori-del-parco-veicolare_Anno-2024.pdf",
+    "https://www.istat.it/storage/ASI/2025/capitoli/C20.pdf",
+    "https://en.wikipedia.org/wiki/Autostrade_of_Italy",
+    "https://www.auto.it/news/attualita/2025/12/11-8561700/quante-auto-ci-sono-in-italia-dato-sorprende"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tutte le auto d'Italia in autostrada, nello stesso momento. Ci stanno?",
+    "cosa_si_vede": "Italian highway traffic",
+    "ricerca_video": "Italian highway traffic",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Sono 41 milioni. Le mettiamo su tutte le corsie, paraurti contro paraurti.",
+    "cosa_si_vede": "cars in a parking lot",
+    "ricerca_video": "cars in a parking lot",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Si riempie la A1, da Milano a Napoli. Poi la A4, l'Adriatica, la Salerno Reggio Calabria e la Sicilia.",
+    "cosa_si_vede": "Italian motorway from above",
+    "ricerca_video": "Italian motorway from above",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La Sardegna invece ride: non ha neanche un'autostrada!",
+    "cosa_si_vede": "Sardinia coast",
+    "ricerca_video": "Sardinia coast",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Fine, non c'è più posto. E sono entrate meno di 7 milioni: una su sei!",
+    "cosa_si_vede": "traffic jam highway",
+    "ricerca_video": "traffic jam highway",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Fuori ne restano 34 milioni. Allora apriamo statali e provinciali, e se ne riempie più della metà.",
+    "cosa_si_vede": "toll booth queue",
+    "ricerca_video": "toll booth queue",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Messe in fila, farebbero cinque giri della Terra.",
+    "cosa_si_vede": "planet earth",
+    "ricerca_video": "planet earth",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E in Valle d'Aosta? Risultano quasi due auto a testa, neonati compresi.",
+    "cosa_si_vede": "Aosta valley mountains",
+    "ricerca_video": "Aosta valley mountains",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma la cosa più assurda è questa: nelle nostre auto ci stiamo tutti seduti davanti.",
+    "cosa_si_vede": "people driving a car",
+    "ricerca_video": "people driving a car",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E dietro? Dietro c'è posto solo per il cane.",
+    "cosa_si_vede": "dog in a car",
+    "ricerca_video": "dog in a car",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ],
+  "su_misura": {
+   "file": "prove/20270101-auto-in-autostrada.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "clacson-doppio",
+     "volume": 0.13,
+     "ritardo": 0.1
+    },
+    {
+     "frase": 0,
+     "parola": "auto",
+     "suono": "clacson-corto",
+     "volume": 0.11,
+     "ritardo": 0.2
+    },
+    {
+     "frase": 0,
+     "parola": "autostrada",
+     "suono": "clacson-corto",
+     "volume": 0.1,
+     "ritardo": -0.05
+    },
+    {
+     "frase": 0,
+     "parola": "nello",
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "stesso",
+     "suono": "shimmer-medium-bright",
+     "volume": 0.32
+    },
+    {
+     "frase": 0,
+     "parola": "ci",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "suono": "data-countup-medium",
+     "volume": 0.3
+    },
+    {
+     "frase": 1,
+     "parola": "41",
+     "suono": "pop-large-bubble",
+     "volume": 0.36,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 1,
+     "parola": "41",
+     "suono": "impact-heavy-firm",
+     "volume": 0.38
+    },
+    {
+     "frase": 1,
+     "parola": "milioni",
+     "suono": "pop-medium-bubble",
+     "volume": 0.34,
+     "ritardo": 0.2
+    },
+    {
+     "frase": 1,
+     "parola": "le",
+     "suono": "whoosh-medium-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "tutte",
+     "suono": "move-bounce",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "paraurti",
+     "suono": "impact-heavy-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "contro",
+     "suono": "impact-medium-hard",
+     "volume": 0.38
+    },
+    {
+     "frase": 1,
+     "parola": "contro",
+     "suono": "cinematic-slam-big",
+     "volume": 0.34,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 1,
+     "parola": "contro",
+     "suono": "clacson-corto",
+     "volume": 0.11,
+     "ritardo": 0.55
+    },
+    {
+     "frase": 2,
+     "parola": "la",
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 2,
+     "parola": "a1",
+     "suono": "swipe-medium-firm",
+     "volume": 0.36,
+     "ritardo": -0.25
+    },
+    {
+     "frase": 2,
+     "parola": "a1",
+     "suono": "riser-1s-soft",
+     "volume": 0.32,
+     "ritardo": 1.1
+    },
+    {
+     "frase": 2,
+     "parola": "napoli",
+     "suono": "notification-success-pluck",
+     "volume": 0.32,
+     "ritardo": 0.4
+    },
+    {
+     "frase": 2,
+     "parola": "a4",
+     "suono": "swish-hard",
+     "volume": 0.36,
+     "ritardo": -0.05
+    },
+    {
+     "frase": 2,
+     "parola": "l'adriatica",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.36,
+     "ritardo": 0.1
+    },
+    {
+     "frase": 2,
+     "parola": "salerno",
+     "suono": "swipe-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "sicilia",
+     "suono": "pop-large-in",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "sicilia",
+     "suono": "clacson-doppio",
+     "volume": 0.09,
+     "ritardo": 0.45
+    },
+    {
+     "frase": 3,
+     "suono": "move-zoom-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "sardegna",
+     "suono": "pop-large-out",
+     "volume": 0.38
+    },
+    {
+     "frase": 3,
+     "parola": "ride",
+     "suono": "move-spring",
+     "volume": 0.38
+    },
+    {
+     "frase": 3,
+     "parola": "ride",
+     "suono": "sting-playful-short",
+     "volume": 0.3,
+     "ritardo": 0.15
+    },
+    {
+     "frase": 3,
+     "parola": "neanche",
+     "suono": "props-shop-bell",
+     "volume": 0.3
+    },
+    {
+     "frase": 4,
+     "parola": "fine",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "posto",
+     "suono": "clacson-coro",
+     "volume": 0.12,
+     "ritardo": -0.1
+    },
+    {
+     "frase": 4,
+     "parola": "sono",
+     "suono": "data-countup-short",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "7",
+     "suono": "impact-heavy-soft",
+     "volume": 0.38
+    },
+    {
+     "frase": 4,
+     "parola": "una",
+     "suono": "appear-burst",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "sei",
+     "suono": "notification-success-chime",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "sei",
+     "suono": "notification-failure-thud",
+     "volume": 0.3,
+     "ritardo": 0.15
+    },
+    {
+     "frase": 5,
+     "parola": "fuori",
+     "suono": "whoosh-medium-hard",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "34",
+     "suono": "boom-hit-strong",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "parola": "34",
+     "suono": "clacson-coro",
+     "volume": 0.13,
+     "ritardo": 0.45
+    },
+    {
+     "frase": 5,
+     "parola": "allora",
+     "suono": "move-zoom-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "statali",
+     "suono": "digital-power-up",
+     "volume": 0.32,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 5,
+     "parola": "provinciali",
+     "suono": "swipe-fast-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "riempie",
+     "suono": "transform-fill",
+     "volume": 0.38,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 5,
+     "parola": "metà",
+     "suono": "impact-medium-firm",
+     "volume": 0.38
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "reverse-whoosh-medium-strong",
+     "volume": 0.34
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "tone-step-1",
+     "volume": 0.36,
+     "ritardo": 0.45
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "tone-step-2",
+     "volume": 0.36,
+     "ritardo": 0.8300000000000001
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "tone-step-3",
+     "volume": 0.36,
+     "ritardo": 1.21
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "tone-step-4",
+     "volume": 0.36,
+     "ritardo": 1.59
+    },
+    {
+     "frase": 6,
+     "parola": "messe",
+     "suono": "tone-step-5",
+     "volume": 0.36,
+     "ritardo": 1.97
+    },
+    {
+     "frase": 6,
+     "parola": "terra",
+     "suono": "notification-success-sparkle",
+     "volume": 0.32
+    },
+    {
+     "frase": 7,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "valle",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "due",
+     "suono": "impact-deep-firm",
+     "volume": 0.38,
+     "ritardo": 0.12
+    },
+    {
+     "frase": 7,
+     "parola": "due",
+     "suono": "impact-medium-soft",
+     "volume": 0.38,
+     "ritardo": 0.35
+    },
+    {
+     "frase": 7,
+     "parola": "testa",
+     "suono": "pop-small-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "neonati",
+     "suono": "appear-poof",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "neonati",
+     "suono": "impact-heavy-firm",
+     "volume": 0.36,
+     "ritardo": 0.33
+    },
+    {
+     "frase": 7,
+     "parola": "compresi",
+     "suono": "celebration-popper",
+     "volume": 0.3
+    },
+    {
+     "frase": 8,
+     "parola": "ma",
+     "suono": "sting-airy-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 8,
+     "parola": "assurda",
+     "suono": "cinematic-drum-big",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "nelle",
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "tutti",
+     "suono": "data-number-land",
+     "volume": 0.36,
+     "ritardo": -0.2
+    },
+    {
+     "frase": 8,
+     "parola": "davanti",
+     "suono": "celebration-applause-small",
+     "volume": 0.34
+    },
+    {
+     "frase": 9,
+     "parola": "dietro",
+     "suono": "move-zoom-in",
+     "volume": 0.38,
+     "ritardo": -0.3
+    },
+    {
+     "frase": 9,
+     "parola": "cane",
+     "suono": "pop-large-bubble",
+     "volume": 0.42,
+     "ritardo": -0.28
+    },
+    {
+     "frase": 9,
+     "parola": "cane",
+     "suono": "cane-bau",
+     "volume": 0.3,
+     "ritardo": 0.14
+    },
+    {
+     "frase": 9,
+     "parola": "cane",
+     "suono": "sting-playful-long",
+     "volume": 0.28,
+     "ritardo": 0.3
+    }
+   ]
+  }
+ }
+}
