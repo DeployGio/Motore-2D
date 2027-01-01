@@ -1,0 +1,7 @@
+// matita, coriandoli, camera: servono a tutte le storie
+import {T,s,cam,mat,pezzo,palla,gruppo,nuovoId,u} from './motore.js';
+export const matita=(c)=>{const g=gruppo(s),m=mat(c),k=gruppo(g); pezzo(new T.ConeGeometry(.1,.26,20),m,k,0,-.13,0).rotation.x=Math.PI; const a=pezzo(new T.CylinderGeometry(.27,.1,.42,24),mat('#FFE0B0'),k,0,.21,0); pezzo(new T.CylinderGeometry(.27,.27,2.2,24),m,k,0,1.52,0); pezzo(new T.CylinderGeometry(.285,.285,.22,24),mat('#D9DEE8'),k,0,2.7,0); pezzo(new T.SphereGeometry(.27,24,16),mat('#FF9CB8'),k,0,2.85,0); k.position.y=.26; return g};
+const TC=['#FF5A6A','#FFC928','#4CCB5F','#3FA9F5','#B07CFF','#FF8FC0']; export const COL=TC;
+const cor=Array.from({length:70},(_,i)=>{const o=(i%2?palla(.09,.09,.09,mat(TC[i%6]),s,0,0,0,null,false):pezzo(new T.BoxGeometry(.17,.17,.05),mat(TC[i%6]),s,0,0,0,null,false)); const f=x=>{const v=Math.sin(i*12.9+x*78.2)*43758.5;return v-Math.floor(v)}; o.v=[(f(1)-.5)*7,4+5*f(2),1+3.2*f(3),f(4)*6]; return o});
+export const scoppio=(t,L)=>{let e=null; for(const q of L)if(t>=q[0])e=q; const x=e?t-e[0]:9; cor.forEach((o,i)=>{const [vx,vy,vz,f]=o.v; o.visible=x<2.4; if(!o.visible)return; o.position.set(e[1]+vx*(.18+x*.8),e[2]+vy*x-4.6*x*x,e[3]+vz*x); if(o.position.y<.1)o.visible=false; o.rotation.set(f+x*7,f+x*5,0); const k=1-u(x,1.7,2.4); o.scale.setScalar((i%2?.09:1)*Math.max(.01,k))})};
+export const guarda=(p,m,f=38)=>{cam.position.set(...p); cam.fov=f; cam.updateProjectionMatrix(); cam.lookAt(...m)};

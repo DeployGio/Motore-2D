@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 from concurrent.futures import ProcessPoolExecutor
 D=os.path.dirname(os.path.abspath(__file__)); MOT=D+'/../..'; E=MOT+'/suoni/effetti'; VOCI=os.environ['VOCI']; W,H=1080,1920; ST=sys.argv[1]
 V=json.load(open(f'{D}/storie/{ST}-voci.json')); J=json.load(open(f'{D}/storie/{ST}-tempi.json')); P,DUR=J['P'],J['DUR']; INK='#1B1A24'; F=lambda s:ImageFont.truetype(D+'/LilitaOne-Regular.ttf',s)
-COL={'N':'#FFFFFF','B':J.get('COLB','#8BEB84')}; SPEC={'verde':'#4CCB5F','marrone':'#D08A4A','tartaruga':'#6FDB6A','azzurre':'#5CC4FF','azzurri':'#5CC4FF','elefante':'#5CC4FF',"l'elefante":'#5CC4FF','arcobaleno':'#FF8FC0','giallo':'#FFD52E','rosso':'#FF4B4B','blu':'#4C9BFF','rosa':'#FF8FC0','grigio':'#B9C2D0','arancione':'#FFA32E','viola':'#A46BF5'}; G=[]
+COL={'N':'#FFFFFF','NI':'#FFD23C','TI':'#6FC3FF','B':J.get('COLB','#8BEB84')}; SPEC={'verde':'#4CCB5F','marrone':'#D08A4A','tartaruga':'#6FDB6A','azzurre':'#5CC4FF','azzurri':'#5CC4FF','elefante':'#5CC4FF',"l'elefante":'#5CC4FF','arcobaleno':'#FF8FC0','giallo':'#FFD52E','rosso':'#FF4B4B','blu':'#4C9BFF','rosa':'#FF8FC0','grigio':'#B9C2D0','arancione':'#FFA32E','viola':'#A46BF5'}; G=[]
 for v in V:
     par=v['t'].split(); w=[P[v['k']]+x[0] for x in v['w']]; g=[]
     for i,p in enumerate(par):
