@@ -23,3 +23,9 @@ Esempio: `storie/canzone.js` (2:23, 22 scene, 120 battiti). Ogni scena e' indipe
 2. Scene in `storie/<nome>.js` con `sc(nome, da, a, fn)`; `balla(personaggio, t, mossa)` con mosse molle, mani, lato, giro, batti, pugno. Luoghi in `luoghi.js` (foglio, cameretta, festa, astuccio), Leone in `animali.js`.
 3. Prove: `foglio16.sh <nome> t,t,t`; tavola da mandare a Gio: `tavola.py`.
 4. `scene.sh <nome> <cartella> [scene]` (25 minuti per 2:23), poi `monta_canzone.py` (1 minuto e mezzo). Copertina mezza bianca e mezza colorata: `BIANCO=1` + `copertina_canzone.py`.
+
+### Canzone che conta (`storie/conta.js`, 1/1/2027)
+- Pezzi nuovi riusabili: `ballo.js` (balli a tempo, salto, inchino: `inizia({TUT,WT,B})` con i battiti della canzone), `Numero(1..10)` vivi che si colorano e `Cane` in `animali.js`, `palco`, `arco`, `tappetone`, `baule`, `cappello`, `cieloacq`, `stella` in `luoghi.js`.
+- Ogni canzone ha `storie/<nome>-parole.json` e `storie/<nome>-montaggio.json` (colore delle parole, effetti, volume: circa -14 LUFS).
+- Copertina: `BIANCO=1` bianca, `BIANCO=2` a colori, `TAGLIO=.515` sposta la riga in mezzo.
+- TRAPPOLA: un pezzo lungo che passa dietro la camera (assi del pavimento) lascia righe nere sopra i personaggi nei primi piani: farlo a pezzi da 1.
