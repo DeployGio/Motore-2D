@@ -3,12 +3,14 @@ import certifi, os
 if os.path.exists('/root/.ccr/ca-bundle.crt'): certifi.where=lambda:'/root/.ccr/ca-bundle.crt'   # solo nel cloud di Claude
 import asyncio, edge_tts, json, subprocess, wave, numpy as np, pyworld as pw
 OUT=os.environ.get('VOCI','.'); SR=48000; Q=os.path.dirname(os.path.abspath(__file__)); BPM=116; B=60/BPM
-N=('it-IT-IsabellaNeural','+4%','+6Hz'); NI=('it-IT-ElsaNeural','+10%','+42Hz'); TI=('it-IT-ElsaNeural','+6%','+12Hz'); BU=('it-IT-DiegoNeural','+6%','+14Hz'); GI='it-IT-GiuseppeMultilingualNeural'
-RA=('it-IT-DiegoNeural','+0%','+40Hz'); MA=('it-IT-IsabellaNeural','+6%','+48Hz'); PO=('it-IT-IsabellaNeural','+14%','+24Hz'); EL=(GI,'-14%','-16Hz'); PU=('it-IT-ElsaNeural','+0%','+70Hz'); LE=(GI,'-6%','+0Hz')
-L=[('a1',N,"C'è un autobus da colorare!"),('co1',(NI,TI),'Rosso!'),('bu1',BU,'Bip bip! Chi sale?'),('ni2',NI,'La rana!'),('ti1',TI,'Di che colore è?'),('co2',(NI,TI),'Verde!'),('ra1',RA,'Cra cra!'),
-('bu2',BU,'Chi sale?'),('ti2',TI,'Il maialino!'),('co3',(NI,TI),'Rosa!'),('ma1',MA,'Oink oink!'),('bu3',BU,'Chi sale?'),('ni3',NI,'Il leone!'),('co4',(NI,TI),'Arancione!'),('bu4',BU,'Chi sale?'),('ti3',TI,'Il polpo!'),('co5',(NI,TI),'Viola!'),('po1',PO,'Ciao, ciao, ciao, ciao!'),
-('ni4',NI,"L'elefante!"),('co6',(NI,TI),'Blu!'),('el1',EL,'Arrivo!'),('bu5',BU,'Aiuto!'),('a2',N,"L'autobus non parte più!"),('pu1',PU,'Provo io?'),('ti4',TI,'Di che colore è?'),('co7',(NI,TI),'Giallo!'),('pu2',PU,'Pio pio!'),('co8',(NI,TI),'Evviva!'),('ni5',NI,'Bravo, pulcino!'),('ti5',TI,'E tu, che animale sei?')]
-PIC={'ra':1.12,'ma':1.1,'po':1.08,'pu':1.22,'el':.9,'bu':1.04}   # voci piu' piccole o piu' grandi
+N=('it-IT-IsabellaNeural','-6%','+2Hz'); NI=('it-IT-ElsaNeural','+2%','+42Hz'); TI=('it-IT-ElsaNeural','+0%','+14Hz'); BU=('it-IT-DiegoNeural','-2%','+12Hz'); GI='it-IT-GiuseppeMultilingualNeural'
+RA=('it-IT-DiegoNeural','-2%','+34Hz'); MA=('it-IT-IsabellaNeural','+0%','+44Hz'); PO=('it-IT-IsabellaNeural','+4%','+24Hz'); PU=('it-IT-ElsaNeural','-4%','+64Hz'); LE=(GI,'-6%','-4Hz')
+# la voce N racconta tutto: dove si va, chi sale e PERCHE' succedono le cose (Gio 1/1)
+L=[('a1',N,'Nina e Tito colorano un autobus.'),('co1',(NI,TI),'Rosso!'),('a2',N,"E l'autobus si sveglia!"),('bu1',BU,'Ciao, vi porto alla festa!'),
+('a3',N,"Per strada c'è una rana, tutta bianca."),('ni1',NI,'La coloriamo di verde!'),('ra1',RA,"Grazie, vengo anch'io alla festa!"),('a4',N,'Poi sale il maialino, rosa.'),('ma1',MA,'Oink oink!'),('a5',N,'Poi il leone, arancione.'),('a6',N,'E poi il polpo, viola.'),('po1',PO,'Ciao, ciao!'),
+('a7',N,"Adesso arriva l'elefante, blu."),('a8',N,'È grande e pesante!'),('bu2',BU,'Aiuto, pesi troppo!'),('a9',N,"L'autobus si alza davanti, e non può più partire."),('pu1',PU,'Ci penso io!'),('le2',LE,'Ma tu sei piccolo!'),
+('a10',N,'Il pulcino, giallo, salta proprio davanti.'),('a11',N,"E l'autobus torna giù!"),('co2',(NI,TI),'Evviva!'),('a12',N,'Anche chi è piccolo può fare una cosa grande.'),('bu3',BU,'Siamo arrivati alla festa!'),('ti1',TI,'E a te, quale animale piace di più?')]
+PIC={'ra':1.08,'ma':1.08,'po':1.06,'pu':1.15}   # voci piu' piccole o piu' grandi
 def wav(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f64le','-'],capture_output=True).stdout,np.float64)
 def salva(k,x): x=x/np.abs(x).max()*.85; w=wave.open(f'{OUT}/v_{k}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes()); w.close(); return x
 async def dici(v,t,rate=None):
@@ -38,12 +40,9 @@ async def go():
         if isinstance(v[0],tuple):
             xs=[await dici(q,t) for q in v]; n=max(len(x[0]) for x in xs); x=sum(np.pad(a/np.abs(a).max(),(0,n-len(a))) for a,_ in xs); w=xs[0][1]; fine=max(z[1][-1][0]+z[1][-1][1] for z in xs)
         else: x,w=await dici(v,t); fine=w[-1][0]+w[-1][1]
-        q=PIC.get(k[:-1])
+        q=PIC.get(k.rstrip('0123456789'))
         if q: f,sp,ap=analizza(x); x=pw.synthesize(f,np.ascontiguousarray(bimbo(sp,q)),ap,SR,P)
-        salva(k,x); out.append({'k':k,'t':t,'chi':k[:-1] if k[0]!='a' else 'N','w':w,'fine':fine})
-    V2=os.environ['VOCI_VECCHIE']; import shutil   # la canzoncina del canale e' sempre la stessa: si copia da drago-gioca
-    for o in json.load(open(Q+'/../drago-gioca/voci.json')):
-        if o['k'] in ('ca1','ca2'): shutil.copyfile(f"{V2}/v_{o['k']}.wav",f"{OUT}/v_{o['k']}.wav"); out.append(o)
+        salva(k,x); out.append({'k':k,'t':t,'chi':k.rstrip('0123456789') if k[0]!='a' else 'N','w':w,'fine':fine})
     da,_=await dici(LE,'Aaah!'); a,_=await dici(NI,'Aaah!'); y=glissa(da,150,85,1.15,.92,.0); t_=np.arange(len(y))/SR; y=y*(1+.75*np.sin(2*np.pi*31*t_))+.25*np.abs(y).max()*np.tanh(3*y/np.abs(y).max())*np.sin(2*np.pi*47*t_)
     p,q=glissa(a,520,900,.9,1.14,.05),glissa(a,430,760,.9,1.0,.05); r1,r2=risata(a,590,6,1.14),risata(a,470,6,1.0,.165); r=np.zeros(max(len(r1),len(r2)+4000)); r[:len(r1)]+=r1; r[4000:4000+len(r2)]+=r2
     for k,x,t,chi in (('le1',y,'Roaaar!','le'),('ur1',p+q,'Aaaah!','co'),('ri1',r,'','co')): salva(k,x); out.append({'k':k,'t':t,'chi':chi,'w':[[0,.4,t]],'fine':len(x)/SR-.05})

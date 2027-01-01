@@ -1,4 +1,4 @@
-"""Musichetta originale del canale, fatta col codice (nessun diritto di altri): ukulele, marimba, fischio, basso, battimani. python musica.py uscita.wav (legge tempi.json: canzoncina a BAT0 e CA2, silenzio prima di ruggito, elefante e pulcino)"""
+"""Musichetta originale del canale, fatta col codice (nessun diritto di altri): ukulele, marimba, fischio, basso, battimani. python musica.py uscita.wav (legge tempi.json: parte a BAT0, silenzio prima di ruggito, elefante e pulcino)"""
 import sys, os, json, numpy as np, subprocess
 SR=48000; out=sys.argv[1]; J=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/tempi.json')); DUR=J['DUR']; rng=np.random.default_rng(3); BPM=116; B=60/BPM; N=int((DUR+2)*SR); mix=np.zeros(N)
 hz=lambda m:440*2**((m-69)/12)
@@ -21,8 +21,8 @@ def c(f,*a):
     k=(f.__name__,)+a
     if k not in K: K[k]=f(*a)
     return K[k]
-CANTI=[J['BAT0'],J['CA2']]; BAR=4*B
-griglia=[]; t0=CANTI[0]-int(CANTI[0]/BAR+1)*BAR; bat=0   # le battute partono in modo che la canzoncina cada sempre su un "uno"
+CANTI=[]; BAR=4*B   # qui racconta la voce: nessuna canzoncina sopra
+griglia=[]; t0=J['BAT0']-BAR; bat=0   # le battute partono in modo che la canzoncina cada sempre su un "uno"
 while t0<DUR+1:
     canto=any(abs(t0-c_)<.01 for c_ in CANTI); fine=min([c_ for c_ in CANTI if c_>t0+.01]+[1e9]); griglia.append((t0,canto,min(fine,t0+BAR),bat)); t0=griglia[-1][2]; bat+=1
 def su_(f,a,t,g,fine):

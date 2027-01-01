@@ -6,7 +6,7 @@ V=json.load(open(D+'/voci.json')); J=json.load(open(D+'/tempi.json')); T,DUR,CIU
 if not os.path.exists(FN): FN=D+'/../drago-bianco/LilitaOne-Regular.ttf'
 F=lambda s:ImageFont.truetype(FN,s); INK='#1B1A24'
 ARC=('#FF5A6A','#FFC928','#4CCB5F','#3FA9F5','#B07CFF','#FF8FC0'); COL={'co':'#FFFFFF','ca':'#FFFFFF','N':'#FFFFFF','ni':'#FFD23C','ti':'#6FC3FF','bu':'#FF8B80','ra':'#7BE58A','ma':'#FFA6CB','le':'#FFB04A','po':'#C9A2FF','el':'#7DB8FF','pu':'#FFE04D'}
-SPEC={'Rosso!':'#FF4B4B','Verde!':'#4CCB5F','Rosa!':'#FF8FC0','Arancione!':'#FFA32E','Viola!':'#A46BF5','Blu!':'#4C9BFF','Giallo!':'#FFD52E'}; ALTO={'pu1':1640,'ti4':1640,'ti5':1690,'ni5':1590,'ca2':1540}; NIENTE=('le1','ur1','ri1')
+SPEC={'rosso':'#FF4B4B','verde':'#4CCB5F','rosa':'#FF8FC0','arancione':'#FFA32E','viola':'#A46BF5','blu':'#4C9BFF','giallo':'#FFD52E','bianca':'#FFFFFF'}; ALTO={'pu1':1640,'le2':1640,'ti1':1690,'a12':1590,'bu3':1540}; NIENTE=('le1','ur1','ri1')
 G=[]
 for v in sorted(V,key=lambda v:T[v['k']]):
     if not v['t'] or v['k'] in NIENTE: continue
@@ -15,7 +15,7 @@ for v in sorted(V,key=lambda v:T[v['k']]):
         g.append((p.rstrip(','),w[i])); vir=p[-1]
         if i==len(par)-2 and len(par[-1])<=4 and vir not in '.!?,': continue   # mai l'ultima parolina da sola
         if len(g)==3 or vir in '.!?,' or i==len(par)-1 or len(' '.join(x[0] for x in g))>14: G.append([g,v['chi'],None,ALTO.get(v['k'],1440)]); g=[]
-    G[-1][2]=min(T[v['k']]+v['fine']+.25,J['TAG']['pulcino'] if v['k']=='a2' else 1e9)
+    G[-1][2]=min(T[v['k']]+v['fine']+.25,J['TAG']['pulcino'] if v['k']=='a9' else 1e9)
 for a,b in zip(G,G[1:]): a[2]=b[0][0][1] if a[2] is None else min(a[2],b[0][0][1])
 def back(x): x=min(1,max(0,x)); return max(.01,1+2.7*(x-1)**3+1.7*(x-1)**2)
 def arco(e,x,y,p,f,sw,on=True):
@@ -28,14 +28,14 @@ def sopra(im,t):
             if L>920: f=F(int(sz*920/L)); L=d.textlength(s,font=f)
             q=Image.new('RGBA',(W,300)); e=ImageDraw.Draw(q); x=(W-L)/2
             for i,(p,z) in enumerate(g):
-                on=t>=z-.03; e.text((x,150-(10 if on and (i==len(g)-1 or t<g[i+1][1]-.03) else 0)),p,font=f,fill=SPEC.get(p,COL[chi]) if on else COL[chi],anchor='lm',stroke_width=13,stroke_fill=INK) if chi!='ca' else arco(e,x,150-(16 if on and (i==len(g)-1 or t<g[i+1][1]-.03) else 0),p,f,13,on); x+=e.textlength(p+' ',font=f)
+                on=t>=z-.03; e.text((x,150-(10 if on and (i==len(g)-1 or t<g[i+1][1]-.03) else 0)),p,font=f,fill=SPEC.get(p.strip('.!?,').lower(),COL[chi]) if on else COL[chi],anchor='lm',stroke_width=13,stroke_fill=INK) if chi!='ca' else arco(e,x,150-(16 if on and (i==len(g)-1 or t<g[i+1][1]-.03) else 0),p,f,13,on); x+=e.textlength(p+' ',font=f)
             k=back((t-a+.05)/.16); q=q.resize((max(1,int(W*k)),max(1,int(300*k)))); X,Y=int((W-q.width)/2),int(alt-q.height/2); im.alpha_composite(q.crop((max(0,-X),0,min(q.width,W-X),q.height)),(max(0,X),Y)); break
     for n,(c,sz,dur,y,s) in enumerate(((T['le1'],230,1.05,330,'ROAAAR!'),(CIU[1],230,.85,1500,'PATAPÙM!'),(CIU[2],300,.95,1480,'BUM!'))):
         u=t-c
         if 0<=u<dur:
             k=back(u/.14)*(1 if u<dur-.17 else 1-(u-dur+.17)/.18); f=F(sz); q=Image.new('RGBA',(1080,440)); e=ImageDraw.Draw(q)
             L=e.textlength(s,font=f); f=F(int(sz*min(1,960/L))); arco(e,(1080-e.textlength(s,font=f))/2,220,s,f,18); q=q.rotate((-5,7,-4)[n]+(3*np.sin(u*40)*np.exp(-u*4) if n==0 else 0),resample=Image.BICUBIC); q=q.resize((max(1,int(q.width*k)),max(1,int(q.height*k)))); im.alpha_composite(q.crop((max(0,(q.width-W)//2),0,min(q.width,(q.width+W)//2),q.height)),(max(0,(W-q.width)//2),max(0,int(y-q.height/2))))
-    for k0,fine,y,c in (('ti1',T['co2']-.05,1440,'#4CCB5F'),('ti4',T['co7']-.05,1560,'#FFD52E'),('ti5',DUR-.05,610,None)):   # punto interrogativo mentre aspettano la risposta
+    for k0,fine,y,c in (('ti1',DUR-.05,610,None),):   # punto interrogativo mentre aspettano la risposta
         v=next(v for v in V if v['k']==k0); u=t-T[k0]-v['fine']-(.28 if c else -.5)
         if u>0 and t<fine: f=F(300 if c else 520); q=Image.new('RGBA',(700,760)); L=f.getlength('?'); ImageDraw.Draw(q).text((350-L/2,380),'?',font=f,fill=c or ARC[int(u*5)%6],anchor='lm',stroke_width=20,stroke_fill=INK); q=q.rotate(8*np.sin(u*9),resample=Image.BICUBIC); k=back(u/.18); q=q.resize((max(1,int(700*k)),max(1,int(760*k)))); im.alpha_composite(q,(int(W/2-q.width/2),int(y-q.height/2)))
     return im
@@ -43,7 +43,7 @@ def audio(out,mus):
     SR=48000; L=int(DUR*SR); leggi=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
     voce=np.zeros(L); fx=np.zeros(L); C=json.load(open(os.path.join(MOT,'suoni/catalogo.json')))['effetti']
     def metti(b,a,t): i=max(0,int(t*SR)); a=a[:max(0,L-i)]; b[i:i+len(a)]+=a
-    for v in V: a=leggi(f"{VOCI}/v_{v['k']}.wav"); r=np.sqrt((a[np.abs(a)>.01]**2).mean()); metti(voce,a*(.17/r)*{'le1':1.15,'ur1':.6,'ri1':.6,'pu1':.95,'el1':1.1}.get(v['k'],1),T[v['k']])
+    for v in V: a=leggi(f"{VOCI}/v_{v['k']}.wav"); r=np.sqrt((a[np.abs(a)>.01]**2).mean()); metti(voce,a*(.17/r)*{'le1':1.15,'ur1':.6,'ri1':.6,'pu1':.95}.get(v['k'],1),T[v['k']])
     def fxs(n,t,g): a=leggi(f'{E}/{n}.ogg'); metti(fx,a/max(.02,np.abs(a).max())*.8*10**(g/20),t-C[n].get('sincro',0))
     p=T; _,C2,C3=CIU; POP,SALE,GIU,TAG=J['POP'],J['SALE'],J['GIU'],J['TAG']; pops=['pop-small-in','pop-medium-bubble','pop-small-bubble','pop-small-out']
     def scrive(a,b,g=-11):
@@ -52,20 +52,20 @@ def audio(out,mus):
         for d in (0,.33):
             t=np.arange(int(.24*SR))/SR; x=sum(np.tanh(2.2*np.sin(2*np.pi*f*t))*a for f,a in ((392,1),(494,.8)))*np.minimum(1,t/.012)*np.minimum(1,(.24-t)/.04); metti(fx,np.convolve(x,np.ones(6)/6,'same').astype(np.float32)*g,t0+d)
     fxs('whoosh-medium-soft',.05,-10); fxs('pop-medium-in',.5,-12); fxs('move-spring',.75,-15); fxs('whoosh-fast-soft',p['co1']-.06,-12); scrive(p['co1']+.12,p['co1']+1.3); fxs('notification-success-sparkle',p['co1']+1.4,-13)
-    w=next(v for v in V if v['k']=='ca1')['w'][4][0]; fxs('pop-small-bubble',p['ca1']+w,-9); fxs('pop-small-bubble',p['ca1']+w+.4,-8)
-    fxs('pop-large-out',J['USC']+.02,-3); fxs('foley-paper-slide',J['USC'],-6); fxs('impact-medium-soft',J['USC']+.5,-4); tromba(p['bu1']+.08); [fxs('move-spring',p['bu1']+1.45+.14*i,-11) for i in (0,1)]; [fxs('pop-medium-bubble',p['bu1']+1.95+.14*i,-9) for i in (0,1)]
+    w=next(v for v in V if v['k']=='a2')['w'][3][0]; fxs('pop-small-bubble',p['a2']+w,-9); fxs('pop-small-bubble',p['a2']+w+.4,-8)
+    fxs('pop-large-out',J['USC']+.02,-3); fxs('foley-paper-slide',J['USC'],-6); fxs('impact-medium-soft',J['USC']+.5,-4); tromba(p['bu1']+.08); [fxs('move-spring',p['bu1']+.96+.1+.14*i,-11) for i in (0,1)]; [fxs('pop-medium-bubble',p['bu1']+.96+.6+.14*i,-9) for i in (0,1)]
     for n in ('rana','maiale','leone','polpo','elefante','pulcino'):
-        co={'rana':'co2','maiale':'co3','leone':'co4','polpo':'co5','elefante':'co6','pulcino':'co7'}[n]; q=POP[n]
+        co=J['TC'][n]; q=POP[n]
         if n!='pulcino': fxs('whoosh-medium-medium',TAG[n]+.05,-9); fxs('foley-plastic-slide',TAG[n]+.25,-12); tromba(TAG[n]+.02,.05) if n!='rana' else None
-        fxs('whoosh-fast-soft',p[co]-.12,-13); scrive(p[co]+.08,q-.2); fxs('pop-large-out',q,-4); fxs('celebration-popper',q+.04,-12); fxs('shimmer-short-sparkle',q+.1,-12)
+        fxs('whoosh-fast-soft',co-.12,-13); scrive(co+.08,q-.2); fxs('pop-large-out',q,-4); fxs('celebration-popper',q+.04,-12); fxs('shimmer-short-sparkle',q+.1,-12)
         for i in range(8): fxs(pops[i%4],q+.35+.08*i,-17)
         if n not in ('elefante','pulcino'): fxs('move-spring',SALE[n],-8); fxs('whoosh-medium-soft',SALE[n]+.2,-10); fxs('pop-medium-bubble',GIU[n],-5); fxs('impact-light-soft',GIU[n],-5)
     fxs('bass-rumble-short',p['le1'],-8); fxs('whoosh-slow-medium',p['le1']+.05,-10)
-    fxs('riser-1s-strong',C2-.05,-11); fxs('transform-stretch',SALE['elefante'],-11); fxs('boom-hit-soft',C2,0); fxs('impact-heavy-soft',C2,-3); fxs('move-spring',C2+.12,-6); fxs('notification-failure-wobble',p['a2']+1.3,-12); [fxs('foley-plastic-slide',p['a2']+.2+.4*i,-11) for i in range(3)]
-    fxs('pop-small-in',p['pu1']-.05,-11); a=SALE['pulcino']; [fxs('move-bounce',a+x,-9) for x in (0,.3,.6)]; fxs('pop-small-bubble',GIU['pulcino'],-6); fxs('tone-ding-high',GIU['pulcino']+.04,-12); fxs('foley-wood-slide',C3-.33,-9)
+    fxs('riser-1s-strong',C2-.05,-11); fxs('transform-stretch',SALE['elefante'],-11); fxs('boom-hit-soft',C2,0); fxs('impact-heavy-soft',C2,-3); fxs('move-spring',C2+.12,-6); fxs('notification-failure-wobble',p['a9']+1.3,-12); [fxs('foley-plastic-slide',p['a9']+.2+.4*i,-11) for i in range(3)]
+    fxs('pop-small-in',p['pu1']-.05,-11); a=SALE['pulcino']; [fxs('move-bounce',a+x,-9) for x in (0,.34,.68)]; fxs('pop-small-bubble',GIU['pulcino'],-6); fxs('tone-ding-high',GIU['pulcino']+.04,-12); fxs('foley-wood-slide',C3-.33,-9)
     fxs('boom-hit-soft',C3,0); fxs('impact-medium-soft',C3,-3); fxs('celebration-confetti',C3+.05,-5); fxs('move-spring',C3+.15,-9); fxs('celebration-applause-small',C3+.35,-10)
     for i in range(20): fxs(pops[i%4],C3+.5+.07*i,-15)
-    fxs('shimmer-long-bright',C3+.6,-12); fxs('whoosh-medium-medium',J['S_CA'],-10); fxs('whoosh-slow-soft',J['S_CA']+1.2,-10); fxs('whoosh-medium-soft',J['S_FI'],-11); [fxs('pop-small-bubble',J['S_FI']+.4+.06*i,-14) for i in range(8)]; fxs('pop-medium-out',p['ti5']+1.15,-8); fxs('shimmer-short-soft',p['ti5']+1.6,-10)
+    fxs('shimmer-long-bright',C3+.6,-12); fxs('whoosh-medium-medium',J['S_CA'],-10); tromba(J['S_CA']+.15); fxs('whoosh-medium-soft',J['S_FI'],-11); fxs('celebration-popper',J['S_FI']+.1,-9); fxs('celebration-confetti',J['S_FI']+.15,-8); fxs('celebration-applause-small',J['S_FI']+.2,-11); [fxs('pop-small-bubble',J['S_FI']+.4+.06*i,-14) for i in range(8)]; q=p['ti1']+next(v for v in V if v['k']=='ti1')['fine']; fxs('pop-medium-out',q-.45,-8); fxs('shimmer-short-soft',q,-10)
     m=leggi(mus)[:L]; m=np.pad(m,(0,L-len(m))); m=m/np.sqrt((m**2).mean())*.17; t=np.arange(L)/SR; att=np.convolve((np.abs(voce)>.02).astype(float),np.ones(9600)/9600,'same'); m*=10**((-9-2.5*np.clip(att*1.5,0,1))/20)*np.clip((DUR-t)/.35,0,1)
     x=np.tanh((voce+fx*.75+m)*1.05)*.93; subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-ac','2',out],input=x.astype(np.float32).tobytes())
 if __name__=='__main__':
