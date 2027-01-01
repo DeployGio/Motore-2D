@@ -1,0 +1,450 @@
+{
+ "argomento": "150 anni di emigrazione italiana: perché pensavi che fossimo ancora 60 milioni",
+ "angolo": "PROVA chiesta da Gio 2/1 00:20-00:26 (dati statistici emigrazione, finale 'ecco perché pensavi 60 milioni'); stile chiesto 00:26: mappa 3D, palazzi, folle di omini che si spostano.",
+ "formato": "atlante mondo",
+ "format": "Storia in numeri",
+ "look": "B/G (Italia in rilievo con palazzi e omini, globo con rotte, altalena, borgo)",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "emigrazione",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-02",
+ "domanda_finale": "E tu, partiresti?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+10%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Dal 1876 a oggi: navi, record del 1913, treni del dopoguerra, il ritorno del 1973, la crisi del 2008, i giovani, le culle vuote, e perché oggi non siamo più 60 milioni",
+  "titolo": "Perché pensi ancora che siamo 60 milioni? 🇮🇹🧳",
+  "descrizione": "Perché pensi ancora che in Italia siamo 60 milioni? Dal 1876 alla Prima guerra mondiale partono circa 14 milioni di italiani, soprattutto verso Stati Uniti, Argentina e Brasile; il record è il 1913 con quasi 900 mila partenze (872.598). Dopo la Seconda guerra si parte in treno verso Germania, Svizzera e Belgio. Nel 1973 per la prima volta tornano più italiani di quanti ne partono. Dopo la crisi del 2008 si riparte: nel 2024 sono partiti 141 mila italiani e ne sono tornati 58 mila (ISTAT), uno su tre ha tra 25 e 34 anni. Nel 2025 sono nati 355 mila bambini contro 652 mila morti. Nel 2014 eravamo circa 60,3 milioni, al 1° gennaio 2026 siamo 58,9 milioni. E tu, partiresti? Scrivilo nei commenti!\n\n#shorts #italia #emigrazione #italiani #storia",
+  "tag": [
+   "italia",
+   "emigrazione",
+   "italiani all'estero",
+   "istat",
+   "popolazione",
+   "storia d'italia",
+   "1913",
+   "fuga dei cervelli",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Away",
+  "copertina": [
+   "60 MILIONI?",
+   "NON PIÙ"
+  ],
+  "copertina_etichetta": "150 ANNI DI PARTENZE",
+  "copertina_secondo": 3,
+  "durata_max": 75,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "1876-1915 circa 14 milioni di partenze; 1913 record 872.598",
+    "1946-metà anni 70 oltre 7 milioni, metà tornati; 1973 primo saldo migratorio positivo",
+    "ISTAT 2024: 141 mila italiani espatriati, 58 mila rimpatriati",
+    "Rapporto Italiani nel Mondo 2025: 37% tra 25 e 34 anni; mete UK, Germania, Svizzera, Francia, Spagna",
+    "ISTAT indicatori 2025: nati 355 mila, morti 652 mila; residenti 1/1/2026 58,943 milioni",
+    "Popolazione 2014 circa 60,3 milioni (serie ricostruita ISTAT)"
+   ],
+   "fonti": [
+    "ISTAT, Migrazioni interne e internazionali della popolazione residente, anno 2024",
+    "ISTAT, Indicatori demografici, anno 2025",
+    "Fondazione Migrantes, Rapporto Italiani nel Mondo 2025",
+    "bpb.de, Länderprofil Italien (storia dell'emigrazione)"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Se pensi che in Italia siamo 60 milioni, non è più vero. E tutto comincia nel 1876.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Da quell'anno si parte con le navi: Stati Uniti, Argentina, Brasile.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 1913, in un anno solo, partono quasi 900 mila. È il record.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Fino alla Prima guerra mondiale partono in 14 milioni.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dopo la Seconda si riparte, ma in treno: Germania, Svizzera, Belgio, fabbriche e miniere.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 1973 succede una cosa nuova: tornano più italiani di quanti ne partono.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Per trent'anni si parte poco, poi con la crisi del 2008 si ricomincia.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Nel 2024 partono 141 mila italiani, e ne tornano solo 58 mila.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Uno su tre ha tra 25 e 34 anni: vanno a Londra, in Germania, in Svizzera.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E intanto nascono sempre meno bambini: 355 mila in un anno, contro 652 mila morti.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ecco perché pensavi che fossimo 60 milioni: lo eravamo, nel 2014. Oggi siamo 58 milioni e 900 mila.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, partiresti? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italian emigration",
+    "ricerca_video": "italian emigrants ship",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ],
+  "su_misura": {
+   "file": "prove/20270102-emigrazione.tsx",
+   "suoni": [
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.34
+    },
+    {
+     "suono": "impact-medium-firm",
+     "volume": 0.36,
+     "parola": "60"
+    },
+    {
+     "suono": "notification-failure-wobble",
+     "volume": 0.38,
+     "parola": "non"
+    },
+    {
+     "suono": "impact-heavy-hard",
+     "volume": 0.34,
+     "parola": "più"
+    },
+    {
+     "suono": "riser-1s-soft",
+     "volume": 0.32,
+     "parola": "comincia"
+    },
+    {
+     "suono": "cinematic-drum-big",
+     "volume": 0.36,
+     "parola": "1876"
+    },
+    {
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34,
+     "frase": 1
+    },
+    {
+     "suono": "props-splash",
+     "volume": 0.32,
+     "frase": 1,
+     "parola": "navi"
+    },
+    {
+     "suono": "pop-medium-out",
+     "volume": 0.38,
+     "frase": 1,
+     "parola": "stati"
+    },
+    {
+     "suono": "pop-small-bubble",
+     "volume": 0.42,
+     "frase": 1,
+     "parola": "argentina"
+    },
+    {
+     "suono": "pop-large-out",
+     "volume": 0.38,
+     "frase": 1,
+     "parola": "brasile"
+    },
+    {
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34,
+     "frase": 2
+    },
+    {
+     "suono": "impact-deep-firm",
+     "volume": 0.38,
+     "frase": 2,
+     "parola": "1913"
+    },
+    {
+     "suono": "data-countup-medium",
+     "volume": 0.34,
+     "frase": 2,
+     "parola": "900"
+    },
+    {
+     "suono": "cinematic-slam-big",
+     "volume": 0.36,
+     "frase": 2,
+     "parola": "record"
+    },
+    {
+     "suono": "bass-rumble-medium",
+     "volume": 0.34,
+     "frase": 3,
+     "parola": "guerra"
+    },
+    {
+     "suono": "impact-heavy-firm",
+     "volume": 0.38,
+     "frase": 3,
+     "parola": "14"
+    },
+    {
+     "suono": "data-number-land",
+     "volume": 0.34,
+     "frase": 3,
+     "parola": "milioni"
+    },
+    {
+     "suono": "whoosh-slow-hard",
+     "volume": 0.32,
+     "frase": 4
+    },
+    {
+     "suono": "time-clock",
+     "volume": 0.3,
+     "frase": 4,
+     "parola": "treno"
+    },
+    {
+     "suono": "pop-medium-in",
+     "volume": 0.38,
+     "frase": 4,
+     "parola": "germania"
+    },
+    {
+     "suono": "pop-medium-bubble",
+     "volume": 0.38,
+     "frase": 4,
+     "parola": "svizzera"
+    },
+    {
+     "suono": "pop-large-in",
+     "volume": 0.36,
+     "frase": 4,
+     "parola": "belgio"
+    },
+    {
+     "suono": "impact-light-firm",
+     "volume": 0.36,
+     "frase": 4,
+     "parola": "fabbriche"
+    },
+    {
+     "suono": "swish-medium",
+     "volume": 0.34,
+     "frase": 5
+    },
+    {
+     "suono": "impact-medium-hard",
+     "volume": 0.36,
+     "frase": 5,
+     "parola": "1973"
+    },
+    {
+     "suono": "celebration-confetti",
+     "volume": 0.36,
+     "frase": 5,
+     "parola": "tornano"
+    },
+    {
+     "suono": "notification-success-chime",
+     "volume": 0.36,
+     "frase": 5,
+     "parola": "partono"
+    },
+    {
+     "suono": "faller-1s-soft",
+     "volume": 0.32,
+     "frase": 6,
+     "parola": "poco"
+    },
+    {
+     "suono": "boom-hit-medium",
+     "volume": 0.4,
+     "frase": 6,
+     "parola": "crisi"
+    },
+    {
+     "suono": "whoosh-fast-medium",
+     "volume": 0.34,
+     "frase": 6,
+     "parola": "ricomincia"
+    },
+    {
+     "suono": "foley-wood-slide",
+     "volume": 0.34,
+     "frase": 7
+    },
+    {
+     "suono": "data-countup-short",
+     "volume": 0.36,
+     "frase": 7,
+     "parola": "141"
+    },
+    {
+     "suono": "move-spring",
+     "volume": 0.36,
+     "frase": 7,
+     "parola": "tornano"
+    },
+    {
+     "suono": "impact-heavy-hard",
+     "volume": 0.34,
+     "frase": 7,
+     "parola": "58"
+    },
+    {
+     "suono": "swish-soft",
+     "volume": 0.34,
+     "frase": 8
+    },
+    {
+     "suono": "tone-ding-high",
+     "volume": 0.34,
+     "frase": 8,
+     "parola": "uno"
+    },
+    {
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36,
+     "frase": 8,
+     "parola": "vanno"
+    },
+    {
+     "suono": "pop-medium-out",
+     "volume": 0.38,
+     "frase": 8,
+     "parola": "londra"
+    },
+    {
+     "suono": "pop-small-bubble",
+     "volume": 0.42,
+     "frase": 8,
+     "parola": "germania"
+    },
+    {
+     "suono": "pop-large-out",
+     "volume": 0.38,
+     "frase": 8,
+     "parola": "svizzera"
+    },
+    {
+     "suono": "faller-2s-soft",
+     "volume": 0.32,
+     "frase": 9
+    },
+    {
+     "suono": "click-toggle-on-firm",
+     "volume": 0.4,
+     "frase": 9,
+     "parola": "355"
+    },
+    {
+     "suono": "impact-deep-firm",
+     "volume": 0.38,
+     "frase": 9,
+     "parola": "652"
+    },
+    {
+     "suono": "bass-sub-drop-long",
+     "volume": 0.34,
+     "frase": 9,
+     "parola": "morti"
+    },
+    {
+     "suono": "move-zoom-out",
+     "volume": 0.36,
+     "frase": 10
+    },
+    {
+     "suono": "impact-light-firm",
+     "volume": 0.38,
+     "frase": 10,
+     "parola": "60"
+    },
+    {
+     "suono": "tone-ding-high",
+     "volume": 0.32,
+     "frase": 10,
+     "parola": "2014"
+    },
+    {
+     "suono": "data-countup-long",
+     "volume": 0.32,
+     "frase": 10,
+     "parola": "oggi"
+    },
+    {
+     "suono": "impact-heavy-hard",
+     "volume": 0.36,
+     "frase": 10,
+     "parola": "900"
+    },
+    {
+     "suono": "move-zoom-in",
+     "volume": 0.36,
+     "frase": 11,
+     "parola": "tu"
+    },
+    {
+     "suono": "pop-large-in",
+     "volume": 0.4,
+     "frase": 11,
+     "parola": "partiresti"
+    }
+   ]
+  }
+ }
+}
