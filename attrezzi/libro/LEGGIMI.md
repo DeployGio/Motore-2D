@@ -16,3 +16,10 @@ Qwen3-TTS (Apache 2.0, gira su CPU, circa 6 s per ogni secondo di voce). I campi
 - Ambiente: `uv venv -p python3.12 v && uv pip install --python v/bin/python qwen-tts soundfile`; modello `Qwen/Qwen3-TTS-12Hz-1.7B-Base` scaricato con curl da huggingface.co (4,3 GB, meno di 1 minuto).
 - `naturali.py registra` in 2 processi, 2 prese a frase (circa 3 minuti), poi `naturali.py scegli` (rilegge ogni presa, tiene la piu' chiara, scrive i tempi delle parole). Rifare solo le frasi capite male: `registra ... 0 1 3 r1`. Cancellare una presa per usarne un'altra.
 - "Uno... due... tre!" nel 4° campo del copione per far contare piano. Descrizioni "excited, high, bright" danno bambini striduli (oltre 500 Hz): meglio "natural conversational, not shrill".
+
+## Canzoni in orizzontale (video lungo, Gio 1/1)
+Esempio: `storie/canzone.js` (2:23, 22 scene, 120 battiti). Ogni scena e' indipendente e finisce in un file suo: se Gio ne boccia una si rifa' solo quella.
+1. Parole e tempi: faster-whisper large-v3 (Systran, da huggingface.co) a pezzi di 25-40 s con `word_timestamps`; correggere a mano e salvare `storie/<nome>-parole.json` (righe di [secondo, parola]). Ritmo: flusso spettrale, qui battito ogni 0,5 s esatti.
+2. Scene in `storie/<nome>.js` con `sc(nome, da, a, fn)`; `balla(personaggio, t, mossa)` con mosse molle, mani, lato, giro, batti, pugno. Luoghi in `luoghi.js` (foglio, cameretta, festa, astuccio), Leone in `animali.js`.
+3. Prove: `foglio16.sh <nome> t,t,t`; tavola da mandare a Gio: `tavola.py`.
+4. `scene.sh <nome> <cartella> [scene]` (25 minuti per 2:23), poi `monta_canzone.py` (1 minuto e mezzo). Copertina mezza bianca e mezza colorata: `BIANCO=1` + `copertina_canzone.py`.
