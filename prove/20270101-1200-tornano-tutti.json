@@ -1,0 +1,448 @@
+{
+ "argomento": "Tornano in Italia tutti gli italiani del mondo, con figli, nipoti e pronipoti: ci stanno?",
+ "angolo": "1/1 ore 12. Leva dai NOSTRI video: '8 miliardi in Italia: ci stanno?' (118 mila) e 'Tutti al mare: ci stanno?' (20 mila in 29 ore): Italia che si riempie, numero enorme, domanda sì/no; in più identità e famiglia (tutti hanno un parente emigrato). 10 idee: 1 tornano tutti gli italiani del mondo (SCELTA), 2 tutti a sciare lo stesso giorno, 3 tutta Europa in Sicilia, 4 tutti in Vaticano, 5 tutti in un solo palazzo, 6 un solo tavolo per il pranzo di Capodanno, 7 tutte le auto in autostrada, 8 tutti tornano nella regione dei nonni, 9 tutti sul Monte Bianco, 10 tutti in Sardegna.",
+ "formato": "atlante mondo",
+ "format": "Tutti tornano a casa",
+ "look": "B/G (Italia in rilievo piena di omini coi cappellini, altalena, borgo, cucina)",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "emigrazione",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-01",
+ "domanda_finale": "Chi tornerebbe a casa tua?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+10%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Gli italiani del mondo volano a casa, raddoppiano Nord, Sud e Centro, siamo quasi quanti i russi, eppure ci stiamo; i borghi si riaccendono e la nonna non ha abbastanza pasta",
+  "titolo": "Tornano tutti gli italiani del mondo: ci stanno? 🇮🇹🧳",
+  "descrizione": "In Italia siamo 59 milioni, ma le persone di origine italiana nel mondo sono almeno 80 milioni (stime): circa 32 in Brasile, 25 in Argentina, 18 negli Stati Uniti. Se tornassero tutti saremmo quasi 140 milioni: 460 persone per km², poco più della Lombardia di oggi (421). La distribuzione tra Nord, Centro e Sud è un gioco. Pasta: 80 grammi a testa per 80 milioni = 6.400 tonnellate. Chi tornerebbe a casa tua? Scrivilo nei commenti!\n\n#shorts #italia #italiani #emigrazione #curiosità",
+  "tag": [
+   "italia",
+   "italiani nel mondo",
+   "emigrazione",
+   "oriundi",
+   "brasile",
+   "argentina",
+   "stati uniti",
+   "lombardia",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-10",
+  "copertina": [
+   "TORNANO TUTTI",
+   "CI STANNO?"
+  ],
+  "copertina_etichetta": "80 MILIONI DI ITALIANI",
+  "copertina_secondo": 41,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Italia 58,9 milioni (Istat 1/1/2026): Nord 27,5, Centro 11,7, Sud e isole 19,7",
+    "Persone di origine italiana nel mondo: circa 80 milioni (stima); Brasile 32, Argentina 25, Stati Uniti 18 (Italian American Studies Association), Francia 5,5, Venezuela 5, Australia 1",
+    "59 + 80 = 139 milioni; Russia circa 144-146 milioni; superficie 17,1 milioni km² / 302 mila = 57",
+    "139 milioni / 302.068 km² = 460 per km²; Lombardia 10,06 milioni / 23.863 km² = 421",
+    "Messi: trisavolo Angelo Messi di Recanati (Marche). Lady Gaga: famiglia Germanotta di Naso (Messina)",
+    "80 g x 80 milioni = 6.400 tonnellate"
+   ],
+   "fonti": [
+    "https://en.wikipedia.org/wiki/Italian_diaspora",
+    "https://italianismo.com.br/it/mapa-revela-onde-vivem-os-descendentes-de-italianos-no-mundo/",
+    "https://www.tuttitalia.it/regioni/popolazione/",
+    "https://www.9colonne.it/620947/lionel-messi-s-italian-roots-a-family-story-stretching-from-the-marche-region-to-argentina",
+    "https://www.balarm.it/news/da-messina-alla-trattoria-siciliana-a-new-york-lady-gaga-e-le-origini-mai-dimenticate-123394"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tornano a casa tutti gli italiani del mondo. Ci stanno?",
+    "cosa_si_vede": "Italian emigrants globe",
+    "ricerca_video": "crowded beach in Italy",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "In Italia siamo 59 milioni. Ma i discendenti di chi è partito sono almeno 80: siamo di più fuori che dentro!",
+    "cosa_si_vede": "crowd of people Italy",
+    "ricerca_video": "Italian coast from above",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dal Brasile ne arrivano 32 milioni, e il Nord raddoppia.",
+    "cosa_si_vede": "Brazil flag crowd",
+    "ricerca_video": "sand and San Marino",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dall'Argentina 25 milioni: raddoppia anche il Sud. E Messi torna nelle Marche.",
+    "cosa_si_vede": "Argentina flag crowd",
+    "ricerca_video": "towels on the beach from above",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dagli Stati Uniti 18 milioni, e raddoppia il Centro. Lady Gaga va in Sicilia, in un paese che si chiama Naso.",
+    "cosa_si_vede": "United States flag crowd",
+    "ricerca_video": "crowded beach in Liguria",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Poi Francia, Venezuela e Australia.",
+    "cosa_si_vede": "France flag",
+    "ricerca_video": "empty beach in Calabria",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Adesso siamo quasi 140 milioni, come la Russia, che è 57 volte più grande!",
+    "cosa_si_vede": "Russia map",
+    "ricerca_video": "people jumping into the sea",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Eppure sì, ci stanno! Tutta l'Italia sarebbe affollata poco più della Lombardia di oggi.",
+    "cosa_si_vede": "Italy map crowd",
+    "ricerca_video": "olympic swimming pool",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E i paesi vuoti? Si riaccendono, una finestra alla volta.",
+    "cosa_si_vede": "Italian village night lights",
+    "ricerca_video": "traffic jam at sunset",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "C'è solo un problema: la nonna. Ha buttato la pasta per 59 milioni. Ne mancano seimila tonnellate!",
+    "cosa_si_vede": "Italian grandmother cooking pasta",
+    "ricerca_video": "beach umbrella",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ],
+  "su_misura": {
+   "file": "prove/20270101-tornano-tutti.tsx",
+   "suoni": [
+    {
+     "suono": "whoosh-slow-medium",
+     "volume": 0.34
+    },
+    {
+     "parola": "italiani",
+     "suono": "impact-medium-firm",
+     "volume": 0.34
+    },
+    {
+     "parola": "stanno",
+     "suono": "riser-1s-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "suono": "pop-medium-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "italia",
+     "suono": "pop-large-bubble",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "59",
+     "suono": "impact-light-firm",
+     "volume": 0.38
+    },
+    {
+     "frase": 1,
+     "parola": "ma",
+     "suono": "swish-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "discendenti",
+     "suono": "data-countup-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "80",
+     "suono": "tone-ding-high",
+     "volume": 0.34
+    },
+    {
+     "frase": 1,
+     "parola": "più",
+     "suono": "props-splash",
+     "volume": 0.4,
+     "ritardo": 0.2
+    },
+    {
+     "frase": 1,
+     "parola": "fuori",
+     "suono": "move-spring",
+     "volume": 0.38
+    },
+    {
+     "frase": 2,
+     "parola": "dal",
+     "suono": "whoosh-medium-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 2,
+     "parola": "arrivano",
+     "suono": "transform-fill",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "nord",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "raddoppia",
+     "suono": "notification-success-pluck",
+     "volume": 0.4,
+     "ritardo": 0.25
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.32
+    },
+    {
+     "frase": 3,
+     "parola": "25",
+     "suono": "data-countup-long",
+     "volume": 0.3
+    },
+    {
+     "frase": 3,
+     "parola": "raddoppia",
+     "suono": "notification-success-chime",
+     "volume": 0.38,
+     "ritardo": 0.25
+    },
+    {
+     "frase": 3,
+     "parola": "messi",
+     "suono": "impact-deep-firm",
+     "volume": 0.4
+    },
+    {
+     "frase": 3,
+     "parola": "torna",
+     "suono": "celebration-applause-small",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "dagli",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.34
+    },
+    {
+     "frase": 4,
+     "parola": "18",
+     "suono": "transform-grow",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "raddoppia",
+     "suono": "notification-success-warm",
+     "volume": 0.38,
+     "ritardo": 0.2
+    },
+    {
+     "frase": 4,
+     "parola": "lady",
+     "suono": "impact-medium-hard",
+     "volume": 0.36,
+     "ritardo": 0.1
+    },
+    {
+     "frase": 4,
+     "parola": "sicilia",
+     "suono": "sting-playful-short",
+     "volume": 0.32
+    },
+    {
+     "frase": 4,
+     "parola": "naso",
+     "suono": "pop-large-in",
+     "volume": 0.42
+    },
+    {
+     "frase": 5,
+     "parola": "poi",
+     "suono": "swish-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 5,
+     "parola": "francia",
+     "suono": "pop-medium-out",
+     "volume": 0.38
+    },
+    {
+     "frase": 5,
+     "parola": "venezuela",
+     "suono": "pop-small-bubble",
+     "volume": 0.42
+    },
+    {
+     "frase": 5,
+     "parola": "australia",
+     "suono": "pop-large-out",
+     "volume": 0.38
+    },
+    {
+     "frase": 6,
+     "parola": "adesso",
+     "suono": "move-zoom-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "russia",
+     "suono": "boom-hit-medium",
+     "volume": 0.38
+    },
+    {
+     "frase": 6,
+     "parola": "57",
+     "suono": "data-countup-short",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "grande",
+     "suono": "impact-heavy-firm",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "sì",
+     "suono": "cinematic-drum-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "stanno",
+     "suono": "celebration-applause-big",
+     "volume": 0.38
+    },
+    {
+     "frase": 7,
+     "parola": "tutta",
+     "suono": "celebration-confetti",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "affollata",
+     "suono": "shimmer-medium-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 7,
+     "parola": "lombardia",
+     "suono": "move-bounce",
+     "volume": 0.4
+    },
+    {
+     "frase": 8,
+     "parola": "e",
+     "suono": "faller-1s-soft",
+     "volume": 0.34
+    },
+    {
+     "frase": 8,
+     "parola": "riaccendono",
+     "suono": "shimmer-long-bright",
+     "volume": 0.38
+    },
+    {
+     "frase": 8,
+     "parola": "finestra",
+     "suono": "click-toggle-on-firm",
+     "volume": 0.45
+    },
+    {
+     "frase": 8,
+     "parola": "volta",
+     "suono": "celebration-fireworks",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "suono": "foley-wood-slide",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "nonna",
+     "suono": "move-zoom-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "buttato",
+     "suono": "transform-empty",
+     "volume": 0.36,
+     "ritardo": 0.3
+    },
+    {
+     "frase": 9,
+     "parola": "59",
+     "suono": "pop-medium-bubble",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "milioni",
+     "suono": "props-doorbell",
+     "volume": 0.42,
+     "ritardo": 0.35
+    },
+    {
+     "frase": 9,
+     "parola": "mancano",
+     "suono": "impact-heavy-hard",
+     "volume": 0.36,
+     "ritardo": -0.25
+    },
+    {
+     "frase": 9,
+     "parola": "seimila",
+     "suono": "notification-failure-wobble",
+     "volume": 0.38
+    },
+    {
+     "frase": 9,
+     "parola": "tonnellate",
+     "suono": "celebration-popper",
+     "volume": 0.34,
+     "ritardo": 0.6
+    }
+   ]
+  }
+ }
+}
