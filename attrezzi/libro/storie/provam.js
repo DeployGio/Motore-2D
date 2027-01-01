@@ -1,0 +1,5 @@
+import {T,s,rendi,luci,guarda,post} from '../morbido.js'; import {bimba,bimbo,animale,pastello,balla} from '../pupi.js'; import {soffitta,libro,camera,giardino} from '../mondi.js';
+const A=soffitta(0),B=libro(100),C=camera(200),D=giardino(300),L=[bimba(s),animale(s,'leone'),animale(s,'coniglio'),bimbo(s),pastello(s,'#FF8A1F')]; export const DUR=10,TEMPI={DUR,SCENE:[]};
+export const disegna=t=>{ const c=Math.floor(t)%5,X=[0,100,200,300,0][c],y=c==2?C.yl:0; [A,B,C,D].forEach((g,i)=>{g.visible=[0,1,2,3,0][c]==i;g.zo.inv.value.makeTranslation(-g.position.x,0,-1);g.zo.k.value=t>=5?.45:1;if(g.visible)g.vivi(t)}); B.foglio.visible=t>5;
+ luci(X,0,c==2?{cs:'#9FA8FF',ct:'#6A5AA0',ci:1.7,so:'#FFD9A0',si:2.2,sp:[7,9,8],co:'#7FA0FF',ki:1.2}:c==3?{cs:'#B9A8FF',ct:'#5A8A70',ci:1.6,so:'#FFC890',si:2.3,co:'#FF9AD0',ki:1.3}:{});
+ L.forEach((q,i)=>{q.posa();q.metti(X+(i-2)*1.9,y,1,-(i-2)*.1);balla(q,t,x=>x*2,['su','onda','twist','stella','pugno'][i]);q.f.bocca(.7);q.colore(1);q.applica()}); guarda([X,2.9+y*.6,c==4?8:11.5],[X,1.9+y*.6,0],.5); rendi() };
