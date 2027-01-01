@@ -23,7 +23,7 @@ def scena(s):
 def audio(o):
     SR=48000; L=int(DUR*SR); le=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2); m=le(CANZ)[:L].astype(np.float64).copy(); C=json.load(open(SU+'catalogo.json'))['effetti']; t=np.arange(len(m))/SR; m*=np.clip((DUR-t)/1.2,0,1)[:,None]
     for n,a,g in MO['effetti']: x=le(f'{SU}effetti/{n}.ogg'); i=max(0,int((a-C[n].get('sincro',0))*SR)); x=x[:max(0,L-i)]; m[i:i+len(x)]+=x/np.abs(x).max()*.8*10**(g/20)
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={MO["volume"]}dB,alimiter=limit=.84:level=0','-c:a','pcm_s16le',o],input=m.astype(np.float32).tobytes(),check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={MO["volume"]}dB,alimiter=limit=.74:level=0','-c:a','pcm_s16le',o],input=m.astype(np.float32).tobytes(),check=True)
 if __name__=='__main__':
     S=J['SCENE']; fa=sys.argv[5].split(',') if len(sys.argv)>5 else None
     with ProcessPoolExecutor(4) as x: f=x.submit(audio,'/tmp/canz.wav'); print(list(x.map(scena,[s for s in S if not fa or s[0] in fa]))); f.result()
