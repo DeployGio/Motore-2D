@@ -1,9 +1,10 @@
 """Canzone in orizzontale: parole che si accendono, canzone ed effetti. python monta_canzone.py <storia> <canzone.mp3> <cartella scene> <uscita.mp4> [scena,scena: solo queste da rifare]   (circa 3 minuti)"""
+# storie/<nome>-montaggio.json: parole colorate, effetti [nome, secondo, dB], volume
 import sys,json,os,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from concurrent.futures import ProcessPoolExecutor
 D=os.path.dirname(os.path.abspath(__file__)); ST,CANZ,SCE,OUT=sys.argv[1:5]; W,H=1920,1080; J=json.load(open(f'{D}/storie/{ST}-tempi.json')); DUR=J['DUR']; PAR=json.load(open(f'{D}/storie/{ST}-parole.json')); INK='#1B1A24'; SU=D+'/../../suoni/'
-MO=json.load(open(f'{D}/storie/{ST}-montaggio.json')); SPEC=MO['parole']  # parole colorate, effetti [nome, secondo, dB], volume; F=ImageFont.truetype(D+'/LilitaOne-Regular.ttf',92)
+MO=json.load(open(f'{D}/storie/{ST}-montaggio.json')); SPEC=MO['parole']; F=ImageFont.truetype(D+'/LilitaOne-Regular.ttf',92)
 def sopra(im,t):
     for i,r in enumerate(PAR):
         a=r[0][0]-.3; b=min(r[-1][0]+1.5,PAR[i+1][0][0]-.3 if i+1<len(PAR) else 1e9)
