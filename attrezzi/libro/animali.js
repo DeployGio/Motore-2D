@@ -1,0 +1,21 @@
+// Animali: stessi pezzi da disegno piatto (schiacciati sulla pagina) e da vivi. Davanti = +z sulla pagina.
+import {T,mat,pezzo,palla,tubo,gruppo,nuovoId,zona,mix,cl} from './motore.js';
+const NERO='#1B1A24';
+export class Viso{ constructor(p,z,dx,y,rr){ this.g=gruppo(p); this.o=[-1,1].map(k=>{const e=gruppo(this.g,k*dx,y,z); palla(rr,rr*1.15,rr*.5,mat('#FFFFFF'),e,0,0,0,null,false); const q=gruppo(e,0,0,rr*.34); const i=nuovoId(); palla(rr*.62,rr*.74,rr*.3,mat(NERO),q,0,0,0,i,false); palla(rr*.22,rr*.24,rr*.1,mat('#FFFFFF'),q,-rr*.18,rr*.3,rr*.27,i,false); e.q=q; return e});
+  this.gu=[-1,1].map(k=>palla(.13,.09,.05,mat('#FF9C9C'),this.g,k*(dx+rr*1.05),y-rr*1.35,z-.06,nuovoId(),false)); const P=[]; for(let i=0;i<=10;i++){const a=i/10*2-1;P.push([a*.25,y-rr*1.62+.17*a*a,z+.03-.03*a*a])} this.s=tubo(P,.034,mat(NERO),this.g,null,false,20); this.b=gruppo(this.g,0,y-rr*1.55,z); palla(.23,.24,.06,mat('#8E2338'),this.b,0,0,0,null,false); palla(.14,.1,.05,mat('#FF7C8C'),this.b,0,-.11,.03,null,false); }
+  occhi(ap,x=0,y=0){ for(const e of this.o){e.scale.y=Math.max(.06,ap); e.q.position.x=x*.055; e.q.position.y=y*.055} }
+  bocca(k){ this.b.visible=k>.06; this.s.visible=!this.b.visible; this.b.scale.set(.75+.35*k,Math.max(.12,k),1) } }
+export class Tartaruga{ constructor(p){ const r=this.root=gruppo(p), c=this.corpo=gruppo(r); this.zc=zona(.5,-1.9,2.6,1.5); this.zg=zona(.5,-1.75,1.6,1.1); const V=mat('#5CCB5A',this.zc),V2=mat('#4DB84F',this.zc),G=mat('#B5713A',this.zg),G2=mat('#8E5228',this.zg),G3=mat('#E0A860',this.zg);
+  const cap=(rr,h,m,x,y,z,id)=>{const g=gruppo(c,x,y,z); g.add; const o=pezzo(new T.CapsuleGeometry(rr,h,10,24),m,g,0,-h/2,0,id); return g};
+  this.z=[cap(.33,.34,V,.72,.72,.48),cap(.33,.34,V,-.98,.72,.48),cap(.31,.34,V2,1.05,.74,-.42),cap(.31,.34,V2,-.62,.74,-.42)];
+  this.pancia=gruppo(c,-.05,.86,0); palla(1.3,.42,.92,mat('#8EDB7C',this.zc),this.pancia,0,0,0);
+  this.coda=gruppo(c,-1.45,.82,0); { const o=pezzo(new T.ConeGeometry(.2,.6,20),V,this.coda,-.22,-.03,0); o.rotation.z=1.75 }
+  this.testa=gruppo(c,1.18,1.0,.05); const idt=nuovoId(); this.collo=tubo([[-.1,-.1,0],[.25,.25,.05],[.42,.75,.12]],.27,V,this.testa,idt); this.capo=gruppo(this.testa,.46,1.12,.2); palla(.76,.72,.66,V,this.capo,0,0,0,idt); this.f=new Viso(this.capo,.56,.27,.1,.25);
+  this.guscio=gruppo(c,-.13,.86,0); const sg=new T.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2); const d=pezzo(sg,G,this.guscio); d.scale.set(1.38,1.22,1.08); this.bordo=palla(1.5,.2,1.2,G3,this.guscio,0,.02,0); 
+  const S=[[0,.62,.5],[-.72,.5,.36],[.72,.5,.36],[-.36,1.02,.3],[.38,1.02,.3],[-1.12,.27,.2],[1.12,.27,.2]]; for(const k of [1,-1])for(const [x,y,q] of S){const z=Math.sqrt(Math.max(.02,1-(x/1.38)**2-(y/1.22)**2))*1.08; const n=new T.Vector3(x/1.9,y/1.49,z/1.17).normalize(); const o=palla(q*.62,q*.52,.05,G2,this.guscio,x,y,z*k,null,false); n.z*=k; o.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n)}
+  this.limbi=[...this.z,this.coda,this.testa,this.pancia]; this.lp=this.limbi.map(o=>o.position.clone()); this.ld=this.limbi.map(o=>o.rotation.clone()); this.h=0; }
+  posa(){ this.limbi.forEach((o,i)=>{o.position.copy(this.lp[i]); o.rotation.set(0,0,0); o.scale.setScalar(1); o.visible=true}); this.capo.rotation.set(0,0,0); this.corpo.position.set(0,0,0); this.corpo.rotation.set(0,0,0); this.corpo.scale.setScalar(1); this.root.scale.setScalar(1); this.root.rotation.set(0,0,0); this.root.visible=true }
+  nascondi(h){ this.limbi.forEach((o,i)=>{const k=cl(1-h,.02,1); o.position.lerp(new T.Vector3(-.1,.95,0),h); o.scale.multiplyScalar(k); if(h>.97)o.visible=false}); this.corpo.position.y-=.66*cl(h) }
+  ombre(v){ this.root.traverse(o=>{if(o.isMesh){if(o.userData.om===undefined)o.userData.om=o.castShadow; o.castShadow=v&&o.userData.om}}) }
+  zone(){ this.root.updateWorldMatrix(true,false); for(const z of [this.zc,this.zg])z.inv.value.copy(this.root.matrixWorld).invert() } }
+export class Elefantino{ constructor(p){ const r=this.root=gruppo(p),B=mat('#FFFFFF'); palla(.95,1.1,.5,B,r,-1.25,.25,0,null,false); palla(.95,1.1,.5,B,r,1.25,.25,0,null,false); palla(.62,.78,.4,B,r,-1.25,.2,.3,null,false); palla(.62,.78,.4,B,r,1.25,.2,.3,null,false); palla(1.15,1.12,.8,B,r,0,0,.45,null,false) } }
