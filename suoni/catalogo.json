@@ -6654,6 +6654,81 @@
 "evita_per": [
 "Long counts (use a count-up run)"
 ]
+},
+"clacson-corto": {
+"categoria": "strada",
+"durata": 0.45,
+"sincro": 0.01,
+"sincro_su": "attacco",
+"lufs": -15.6,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Short friendly car horn. (fatto col codice per il motore, 1/1/2027)",
+"usa_per": [
+"Traffico",
+"Auto che compare"
+],
+"evita_per": [
+"Sopra la voce a volume alto"
+]
+},
+"clacson-doppio": {
+"categoria": "strada",
+"durata": 0.7,
+"sincro": 0.01,
+"sincro_su": "attacco",
+"lufs": -15.6,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Double car horn, bip-beep. (fatto col codice per il motore, 1/1/2027)",
+"usa_per": [
+"Auto impazienti",
+"Coda"
+],
+"evita_per": [
+"Sopra la voce a volume alto"
+]
+},
+"clacson-coro": {
+"categoria": "strada",
+"durata": 1.9,
+"sincro": 0.01,
+"sincro_su": "attacco",
+"lufs": -17.9,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Many horns together: a traffic jam. (fatto col codice per il motore, 1/1/2027)",
+"usa_per": [
+"Ingorgo",
+"Casello"
+],
+"evita_per": [
+"Sopra la voce a volume alto"
+]
+},
+"cane-bau": {
+"categoria": "strada",
+"durata": 0.8,
+"sincro": 0.01,
+"sincro_su": "attacco",
+"lufs": -20.1,
+"velocita": [
+0.85,
+1.2
+],
+"cosa": "Small dog barking twice. (fatto col codice per il motore, 1/1/2027)",
+"usa_per": [
+"Cane che compare"
+],
+"evita_per": [
+"Sopra la voce a volume alto"
+]
 }
 }
 }
