@@ -14,8 +14,8 @@
  "domanda_finale": "E tu, quanti spaghetti mangi stasera?",
  "copione": {
   "voce": {
-   "voce": "it-IT-IsabellaNeural",
-   "velocita": "+6%",
+   "voce": "it-IT-DiegoNeural",
+   "velocita": "+8%",
    "tono": "+2Hz"
   },
   "filo_narrativo": "La pasta di un anno fatta di spaghetti, uno sopra l'altro: più alti di te, del Colosseo, dell'Everest, della Stazione Spaziale, della Luna, 500 volte andata e ritorno, oltre il Sole, 6,5 km a testa, la luce ci mette 21 minuti",
