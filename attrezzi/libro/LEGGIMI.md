@@ -29,3 +29,11 @@ Esempio: `storie/canzone.js` (2:23, 22 scene, 120 battiti). Ogni scena e' indipe
 - Ogni canzone ha `storie/<nome>-parole.json` e `storie/<nome>-montaggio.json` (colore delle parole, effetti, volume: circa -14 LUFS).
 - Copertina: `BIANCO=1` bianca, `BIANCO=2` a colori, `TAGLIO=.515` sposta la riga in mezzo.
 - TRAPPOLA: un pezzo lungo che passa dietro la camera (assi del pavimento) lascia righe nere sopra i personaggi nei primi piani: farlo a pezzi da 1.
+
+## Grafica "Morbida" (Gira il colore versione 2, 2/1/2027)
+Pupazzi pelosi 3D morbidi: bianco = disegno a linea nera, colorato = vero, il pelo cresce.
+- `morbido.js` motore (luci, zone di colore `zona().k`, pelo, arti di gomma), `pupi.js` personaggi (bimba, bimbo, `animale(s,tipo)`: leone coniglio panda volpe rana elefante topo, `pastello`) con un'ossatura sola e i balli `balla(q,t,B,mossa)`, `mondi.js` luoghi (soffitta, libro/savana, camera, giardino).
+- `storie/canzone2.js`: una funzione per scena. `piatto(q,0..1)` = disegno sul foglio che si gonfia.
+- Render: `./blocchi.sh canzone2 <cartella>` (circa 40 minuti, 4 processi; se la macchina si riavvia si rilancia e riparte). Una scena: terzo argomento `09-ruggito,...`.
+- Poi `monta_canzone.py canzone2 <mp3> <cartella> <uscita>`. Copertina: fotogramma 201 + `copertina2.py <img> <uscita> "GIRA IL" "COLORE!"`.
+- Lezioni: coniglio non oltre scala 1 (orecchie fuori quadro), salti sotto .95, in gruppo bimbi davanti al centro ed elefante grande dietro, pelo nascosto quando e' disegno (altrimenti scarabocchi neri).

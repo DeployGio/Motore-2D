@@ -6,6 +6,6 @@ python3 - $st $o <<'P'
 import json,sys,glob,subprocess
 st,o=sys.argv[1:]
 for n,a,b in json.load(open(f'storie/{st}-tempi.json'))['SCENE']:
-    L=sorted(glob.glob(f'{o}/p/{n}-*.mp4')); N=round(b*30)-round(a*30)
+    L=sorted(glob.glob(f'{o}/p/{n}-*.mp4')); N=int(b*30+.5)-int(a*30+.5)
     if len(L)==-(-N//45): open(f'{o}/p/{n}.txt','w').write(''.join(f"file '{x}'\n" for x in L)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{o}/p/{n}.txt','-c','copy',f'{o}/{n}.mp4'],check=True); print('unita',n)
 P
