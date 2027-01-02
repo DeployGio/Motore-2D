@@ -369,12 +369,12 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
   const t = useT(), [d, setD] = useState<Dati | null>(null), [h] = useState(() => delayRender('dati', {timeoutInMilliseconds: 120000}));
   useEffect(() => { carica().then((x) => { setD(x); setTimeout(() => continueRender(h), 400); }); }, [h]);
   const q = (f: number, p?: string) => quando(frasi, parole, f, p);
-  const T = useMemo(() => ({s: frasi.map((f) => f.s), italia: q(0, 'italia'), giorno: q(0, 'stesso'), stanno: q(0, 'ci'), n140: q(1, 'arrivano') + 0.4, mil: q(1, 'milioni'), dop: q(1, 'doppio'), met: q(2, 'meta'), de: q(2, 'tedeschi'), us: q(2, 'americani'), fr: q(2, 'francesi'),
+  const T = useMemo(() => ({s: frasi.map((f) => f.s), italia: q(0, 'italia'), giorno: q(0, 'stesso'), stanno: q(0, 'ci'), n140: q(1, 'arrivano'), mil: q(1, 'milioni'), dop: q(1, 'doppio'), met: q(2, 'meta'), de: q(2, 'tedeschi'), us: q(2, 'americani'), fr: q(2, 'francesi'),
     dor: q(3, 'dove'), ho: q(3, 'hotel'), ca: q(3, 'campeggi'), bb: q(3, 'bed'), cin: q(3, 'cinque'), v25: q(4, 'venticinque'), tut: q(4, 'tutti'), ins: q(4, 'insieme'), col: q(5, 'colosseo'), cq: q(5, 'cinquantamila'), ser: q(5, 'servono'), tre: q(5, 'tremila'),
     palco: q(6, 'palco'), basta: q(6, 'basta'), ott: q(6, 'ottavo'), mi: q(6, 'milano'), cis: q(6, 'ci'), casa: q(7, 'casa'), ogni: q(7, 'ogni'), due: q(7, 'due'), piu: q(7, 'piu'), div: q(7, 'divano'), quanti: q(8, 'quanti'), scrivi: q(8, 'scrivilo')}), [frasi, parole]);
   if (!d) return <AbsoluteFill style={{background: '#050914'}} />;
   const s = T.s, c1 = s[1] - 0.12, cL = s[3] - 0.12, cC = s[5] - 0.12, cK = s[6] - 0.12, cM = T.basta - 0.1, cD = s[7] - 0.12, cF = s[8] - 0.12;
-  const sp = (T.dop + 0.3 - T.n140) / 8, NAS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => T.n140 - 0.1 + i * sp);
+  const n0 = s[1] + 0.15, sp = (T.dop + 0.3 - n0) / 8, NAS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => n0 + i * sp);
   const tagli = [c1, cL, T.v25 - 0.1 > s[4] ? s[4] - 0.1 : s[4] - 0.1, cC, cK, cM, cD, cF], tg = tagli.reduce((m, x) => Math.max(m, t >= x - 0.02 ? Math.exp(-(t - x) * 9) : 0), 0);
   const colpi = [T.italia, T.mil, T.de, T.us, T.fr, T.cin, T.ins, T.cq, T.tre, T.mi, T.due], bot = colpi.reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 8) : 0), 0);
   const inG = t < c1, inI = t >= c1 && t < cL, inL = t >= cL && t < cC, inC = t >= cC && t < cK, inK = t >= cK && t < cM, inM = t >= cM && t < cD, inD = t >= cD && t < cF, inF = t >= cF;
@@ -382,7 +382,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
   const vi: [number, number, number, number, number][] = [[c1, 12.6, 42.2, 3300, 30], [s[1] + 1.0, 12.5, 42.0, 5450, 40], [s[2] - 0.25, 12.4, 42.0, 5700, 40], [T.de - 0.1, 11.3, 45.4, 9400, 46], [T.us - 0.1, 12.5, 41.95, 9800, 46], [T.fr - 0.1, 11.2, 43.6, 9800, 46], [cL, 11.6, 43.2, 8200, 44]];
   const V = (i: 1 | 2 | 3 | 4) => K(t, vi.map((v) => [v[0], v[i]] as [number, number]));
   const camI: Cam = {lon: V(1), lat: V(2), R: V(3), inc: V(4), y: K(t, [[c1, 700], [s[2] - 0.25, 700], [T.de, 780], [cL, 780]])};
-  const camC: Cam = {lon: 12.45, lat: K(t, [[cC, 41.9], [T.ser, 41.9], [cK, 42.1]]), R: K(t, [[cC, 30000], [T.cq + 0.2, 30000], [T.ser + 0.3, 6400], [cK, 5900]], Easing.inOut(Easing.cubic)), inc: K(t, [[cC, 55], [T.ser + 0.3, 40]]), y: K(t, [[cC, 900], [T.ser + 0.3, 760]])};
+  const camC: Cam = {lon: 12.45, lat: K(t, [[cC, 41.9], [T.ser, 41.9], [cK, 42.1]]), R: K(t, [[cC, 34000], [T.cq + 0.2, 27000], [T.ser + 0.3, 6400], [cK, 5900]], Easing.inOut(Easing.cubic)), inc: K(t, [[cC, 55], [T.ser + 0.3, 40]]), y: K(t, [[cC, 900], [T.ser + 0.3, 760]])};
   const camF: Cam = {lon: K(t, [[cF, 12.0], [durata, 13.1]], Easing.linear), lat: 41.9, R: K(t, [[cF, 7800], [cF + 0.7, 6300], [durata, 6050]], Easing.out(Easing.cubic)), inc: K(t, [[cF, 50], [durata, 38]]), y: 700};
   const vivo = NAS.reduce((m, x, i) => t >= x ? i : m, -1), pI = pro(camI), pC = pro(camC), [rox, roy] = pC(12.49, 41.89);
   const veloc = Math.abs(camI.R - K(t - 0.03, vi.map((v) => [v[0], v[3]] as [number, number])));
@@ -396,7 +396,7 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
         <Arrivi t={t} da={T.de - 0.15} a={T.us - 0.3} dir={88} x={dex} y={dey} col={'#FFCE00'} /><Arrivi t={t} da={T.us - 0.15} a={T.fr - 0.3} dir={178} x={usx} y={usy} col={'#3D7BFF'} /><Arrivi t={t} da={T.fr - 0.15} a={cL - 0.2} dir={160} x={frx} y={fry} col={'#19C3DB'} /></AbsoluteFill> : null}
       {inL ? <Letti t={t} a={cL} ho={T.ho} ca={T.ca} bb={T.bb} cin={T.cin} s4={s[4]} v25={T.v25} tut={T.tut} ins={T.ins} /> : null}
       {inC ? <><Terra d={d} cam={camC} notte={0} /><Italia d={d} cam={camC} t={t} T={NAS.map(() => 1e6)} /><Colossei cam={camC} t={t} da={T.ser} dur={T.tre - T.ser + 0.6} />
-        {t < T.ser + 0.35 ? <svg width={W} height={H} style={{position: 'absolute'}}><g transform={`translate(${rox},${roy - 20}) scale(${9 * molla(t, T.col - 0.1, 60, 10) * (1 - tra(t, T.ser, T.ser + 0.35))})`}><image href={(colCache || (colCache = colosseino())).toDataURL()} x={-32} y={-30} width={64} height={44} /></g></svg> : null}</> : null}
+        {t < T.ser + 0.35 ? <svg width={W} height={H} style={{position: 'absolute'}}><g transform={`translate(${rox},${roy - 20}) scale(${9 * molla(t, cC + 0.05, 60, 10) * (1 - tra(t, T.ser, T.ser + 0.35))})`}><image href={(colCache || (colCache = colosseino())).toDataURL()} x={-32} y={-30} width={64} height={44} /></g></svg> : null}</> : null}
       {inK ? <Concerto t={t} a={cK} /> : null}
       {inM ? <Milano t={t} a={cM} /> : null}
       {inD ? <Divano t={t} a={cD} uno={T.ogni} due={T.due} piu={T.piu} div={T.div} /> : null}
