@@ -513,63 +513,75 @@ const torre = (L: Lista, g: G2, v: Vi, x: number, y: number, hU: number, col0: s
     g.strokeStyle = lux > 0 ? '#FFFFFF' : 'rgba(8,12,28,.55)'; g.lineWidth = lux > 0 ? Math.max(3, w * 0.1) : Math.max(1.5, w * 0.06); g.strokeRect(x0, Y - h, w, h); }]); };
 
 export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
-  const t = useT(), [pl, setP] = useState<Pla | null>(null), [hh] = useState(() => delayRender('dati', {timeoutInMilliseconds: 120000}));
-  useEffect(() => { caricaP().then((y) => { setP(y); pieni(); lati(); setTimeout(() => continueRender(hh), 400); }); }, [hh]);
+  const t = useT(), [pl, setP] = useState<Pla | null>(null), [d, setD] = useState<Dati | null>(null), [hh] = useState(() => delayRender('dati', {timeoutInMilliseconds: 120000}));
+  useEffect(() => { Promise.all([caricaP(), carica()]).then(([y, x]) => { setP(y); setD(x); pieni(); lati(); setTimeout(() => continueRender(hh), 400); }); }, [hh]);
   const q = (f: number, p?: string) => quando(frasi, parole, f, p);
   const T = useMemo(() => ({s: frasi.map((f) => f.s), taglia: q(0, 'tagliamo'), due0: q(0, 'due'), nord0: q(0, 'nord'), sud0: q(0, 'sud'), sei: q(1, 'sei'), scegli: q(1, 'scegli'),
     lav: q(2, 'lavoro'), n74: q(2, '74'), n56: q(2, '56'), p1: q(2, 'punto'), stip: q(3, 'stipendio'), n24: q(3, '24'), n18: q(3, '18'), p2: q(3, 'due'),
     osp: q(4, 'ospedali'), n14: q(4, '14'), n9: q(4, '9'), p3: q(4, 'tre'), casa: q(5, 'casa'), n62: q(5, '62'), n79: q(5, '79'), p4: q(5, 'tre'),
     sic: q(6, 'sicurezza'), n3700: q(6, '3700'), n2900: q(6, '2900'), p5: q(6, 'tre'), umo: q(7, 'lumore'), terzo: q(7, 'terzo'), p6: q(7, 'tre'),
     par: q(8, 'pareggio'), decidi: q(8, 'decidi'), stare: q(8, 'staresti'), scrivilo: q(8, 'scrivilo'), fine: durata}), [frasi, parole, durata]);
-  if (!pl) return <AbsoluteFill style={{background: '#050914'}} />;
+  if (!pl || !d) return <AbsoluteFill style={{background: '#050914'}} />;
   const s = T.s, numero = (n: number) => n.toLocaleString('it-IT').replace(/,/g, '.');
   // punti: [quando, chi vince (0 Nord, 1 Sud)]
   const PT: [number, number][] = [[T.p1, 0], [T.p2, 0], [T.p3, 0], [T.p4, 1], [T.p5, 1], [T.p6, 1]];
   const punti = (l: number) => PT.filter((p) => p[1] === l && t >= p[0]).length;
   const salto = (l: number) => PT.reduce((m, p) => p[1] === l && t >= p[0] ? Math.max(m, Math.exp(-(t - p[0]) * 4) * Math.abs(Math.sin((t - p[0]) * 9))) : m, 0);
   // la spaccatura: le due metà si allontanano, quella che vince un punto fa un salto
-  const ap = back((t - T.taglia - 0.15) / 0.9), ri = tra(t, T.par + 0.2, T.par + 1.1) * (1 - tra(t, T.decidi, T.decidi + 0.8)), sep = 1 + 0.6 * ri;
-  const off = (l: number): [number, number] => l ? [4.6 * ap * sep, 5.0 * ap * sep - 2.2 * salto(1)] : [-2.2 * ap * sep, -3.0 * ap * sep - 2.2 * salto(0)];
-  const cam: [number, number, number, number, number][] = [[0, ...vLL(12.6, 42.6, 11.5, 1040)], [T.taglia + 1.2, ...vLL(13.1, 41.7, 8.9, 1000)], [s[2] - 0.2, ...vLL(13.1, 41.7, 8.6, 1040)]];
-  PT.forEach(([p, l], k) => { const a = s[2 + k] - 0.1, [lo, la] = l ? [15.0, 40.2] : [11.4, 43.9]; cam.push([a + 0.3, ...vLL(13.1, 41.7, 8.6, 1040)]); cam.push([p - 0.05, ...vLL(13.1 + (lo - 13.1) * 0.35, 41.7 + (la - 41.7) * 0.35, 9.6, 1040)]); cam.push([Math.min(p + 0.9, s[3 + k] - 0.15), ...vLL(13.1, 41.7, 8.7, 1040)]); });
-  cam.push([T.par + 1, ...vLL(13.1, 41.7, 8.2, 1040)], [T.fine, ...vLL(13.1, 41.8, 9.2, 1040)]);
-  const v = VK(t, cam), P = pieni(), LA = lati();
+  const ap = back((t - T.taglia - 0.1) / 0.8), ri = tra(t, T.par + 0.2, T.par + 1.1) * (1 - tra(t, T.decidi, T.decidi + 0.8)), sep = 1 + 0.5 * ri;
+  // le due metà si staccano dal mappamondo: si alzano, si allontanano, chi vince un punto salta
+  const off = (l: number): [number, number] => l ? [1.5 * ap * sep, -1.3 * ap * sep] : [-0.7 * ap * sep, 0.7 * ap * sep];
+  const alto = (l: number) => 1 + 0.02 * Math.min(1.2, Math.max(0, ap)) + 0.03 * salto(l);
+  type CK = [number, number, number, number, number, number];
+  const CEN = (tt: number, R = 5000): CK => [tt, 13.2, 41.6, R, 36, 1060];
+  const ck: CK[] = [[0, 12.5, 42, 2300, 24, 1000], CEN(T.taglia + 1.1, 4700), CEN(s[2] - 0.2, 4900)];
+  PT.forEach(([p, l], k) => { const a = s[2 + k] - 0.1, [lo, la] = l ? [15.2, 40.0] : [11.6, 44.0]; ck.push(CEN(a + 0.3, 4900)); ck.push([p - 0.05, 13.2 + (lo - 13.2) * 0.45, 41.6 + (la - 41.6) * 0.45, 5900, 40, 1080]); ck.push(CEN(Math.min(p + 0.9, s[3 + k] - 0.15), 5000)); });
+  ck.push(CEN(T.par + 1, 4600), [T.fine, 13.2, 41.6, 3200, 28, 1030]);
+  const kk2 = (i: number) => K(t, ck.map((k) => [k[0], k[i]] as [number, number]));
+  const cam: Cam = {lon: kk2(1), lat: kk2(2), R: Math.exp(K(t, ck.map((k) => [k[0], Math.log(k[3])] as [number, number]))), inc: kk2(4), y: kk2(5)};
+  const P3 = pro(cam), ID: Vi = {x: 540, y: 0, z: 1, yc: 0}, P = pieni(), LA = lati(), wo = Math.max(12, cam.R * 0.0046);
+  const via = (g: G2, l: number, dx: number, dy: number, su: number, solo?: typeof REG[number]) => { g.beginPath(); for (const R of REG) { if (solo ? R !== solo : (SUDR.includes(R.n) ? 1 : 0) !== l) continue; for (const r of R.p) { r.forEach((q, i) => { const [X, Y] = P3(q[0] + dx, q[1] + dy, su); if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); } } };
   const SF: {v: [number, number]; g: [number, number]}[] = [{v: [74, 56], g: [T.n74, T.n56]}, {v: [24700, 18400], g: [T.n24, T.n18]}, {v: [9, 14], g: [T.n9, T.n14]}, {v: [79, 62], g: [T.n79, T.n62]}, {v: [3700, 2900], g: [T.n3700, T.n2900]}, {v: [23.2, 18], g: [T.umo + 0.4, T.umo + 0.7]}];
   const sf = () => { for (let k = 0; k < 6; k++) if (t >= s[2 + k] - 0.1 && t < s[3 + k] - 0.1) return k; return -1; };
-  const base = (l: number): [number, number] => { const [dx, dy] = off(l), [lo, la] = l ? [15.9, 40.5] : [12.0, 42.95]; return [PX(lo) + dx, PY(la) + dy]; };
-  const scena = (g: G2) => { piano(g, pl, v, 0);
-    // via la terra ferma al suo posto (diventa mare), poi le due metà spostate
-    g.save(); traccia(g, v, 0, 0, 0); traccia(g, v, 1, 0, 0); g.fillStyle = MARE_C; g.strokeStyle = MARE_C; g.lineWidth = 0.35 * v.z; g.lineJoin = 'round'; g.globalAlpha = Math.min(1, ap * 3); g.stroke(); traccia(g, v, 0, 0, 0); g.fill(); traccia(g, v, 1, 0, 0); g.fill(); g.restore();
-    for (const l of [0, 1]) { const [dx, dy] = off(l); g.save(); traccia(g, v, l, dx + 0.5, dy + 0.9); g.fillStyle = 'rgba(4,14,34,.45)'; g.fill(); g.restore();
-      g.save(); traccia(g, v, l, dx, dy); g.clip(); piano(g, pl, {...v, x: v.x - dx, y: v.y - dy}, 0); g.restore();
-      g.save(); traccia(g, v, l, dx, dy); g.strokeStyle = l ? 'rgba(255,110,90,.95)' : 'rgba(110,180,255,.95)'; g.shadowColor = g.strokeStyle as string; g.shadowBlur = 14; g.lineWidth = Math.max(4, 0.55 * v.z) * Math.min(1, ap * 2); g.stroke(); g.restore(); }
-    // crepa che corre da nord a sud prima di aprirsi
-    const cr = tra(t, T.taglia - 0.05, T.taglia + 0.5, lin); if (cr > 0 && ap < 0.6) { const A = [PX(13.92), PY(42.9)], B = [PX(13.77), PY(41.22)]; g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.shadowColor = '#FFF4B0'; g.shadowBlur = 18; g.beginPath(); g.moveTo(sx(v, A[0]), sy(v, A[1])); for (let i = 1; i <= 12; i++) { const k = i / 12 * cr, x = A[0] + (B[0] - A[0]) * k + (i % 2 ? 0.35 : -0.35), y = A[1] + (B[1] - A[1]) * k; g.lineTo(sx(v, x), sy(v, y)); } g.stroke(); g.shadowBlur = 0; }
-    // omini: quelli vicino al taglio corrono verso la loro metà, chi vince salta
+  const base = (l: number): [number, number] => { const [dx, dy] = off(l), [lo, la] = l ? [15.9, 40.6] : [11.6, 43.6], p = P3(lo + dx, la + dy, alto(l)); return [p[0], p[1]]; };
+  const HT = cam.R * 0.052, LT = Math.max(50, cam.R * 0.016);
+  const scena = (g: G2) => { const a0 = Math.min(1, Math.max(0, ap) * 2.5);
+    // il buco lasciato sul mappamondo
+    if (a0 > 0) { g.save(); g.globalAlpha = a0; for (const l of [0, 1]) { via(g, l, 0, 0, 1); g.fillStyle = '#0B2E5E'; g.fill(); g.strokeStyle = '#08213F'; g.lineWidth = cam.R * 0.0012; g.lineJoin = 'round'; g.stroke(); } g.restore(); }
+    // prima del taglio: le due metà colorate sopra l'Italia vera, poi il raggio che taglia
+    const ordine = off(0)[1] > 0 ? [0, 1] : [1, 0];
+    for (const l of ordine) { const [dx, dy] = off(l), h = alto(l), col = l ? '#E5392E' : '#2F7BE5', scuro = l ? '#7A1712' : '#123F86', N = 7;
+      if (h > 1.0005) { g.save(); via(g, l, dx + 0.25, dy - 0.3, 1); g.fillStyle = 'rgba(2,8,24,.4)'; g.fill(); g.restore(); for (let i = 0; i < N; i++) { via(g, l, dx, dy, 1 + (h - 1) * i / N); g.fillStyle = misto(scuro, '#000000', 0.25 * (1 - i / N)); g.fill(); } }
+      via(g, l, dx, dy, h); const c = P3((l ? 15.6 : 10.9) + dx, (l ? 39.9 : 44.6) + dy, h), gr = g.createLinearGradient(0, c[1] - cam.R * 0.05, 0, c[1] + cam.R * 0.06); gr.addColorStop(0, misto(col, '#FFFFFF', 0.28)); gr.addColorStop(1, misto(col, '#0B1024', 0.12)); g.fillStyle = gr; g.globalAlpha = 0.55 + 0.45 * a0; g.fill(); g.globalAlpha = 1;
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 2; for (const R of REG) { if ((SUDR.includes(R.n) ? 1 : 0) !== l) continue; via(g, l, dx, dy, h, R); g.stroke(); } g.restore();
+      g.save(); via(g, l, dx, dy, h); g.strokeStyle = '#FFFFFF'; g.shadowColor = col; g.shadowBlur = 18; g.lineWidth = Math.max(4, cam.R * 0.0011); g.lineJoin = 'round'; g.stroke(); g.restore(); }
+    // il raggio che taglia da costa a costa
+    const cr = tra(t, T.taglia - 0.1, T.taglia + 0.45, lin); if (cr > 0 && ap < 0.7) { const A = P3(14.05, 42.95, 1.002), B = P3(13.7, 41.2, 1.002), x = A[0] + (B[0] - A[0]) * cr, y = A[1] + (B[1] - A[1]) * cr; g.save(); g.strokeStyle = '#FFFFFF'; g.lineWidth = 9; g.shadowColor = '#FFF4B0'; g.shadowBlur = 30; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(x, y); g.stroke(); for (let i = 0; i < 14; i++) { const an = caso(i + Math.floor(t * 30)) * 6.28, d = 20 + caso(i * 3 + Math.floor(t * 30)) * 90; g.fillStyle = '#FFE54C'; g.fillRect(x + Math.cos(an) * d, y + Math.sin(an) * d, 7, 7); } g.restore(); }
+    // omini sopra le due metà: quelli vicino al taglio scappano dalla loro parte, chi vince salta
     const L: Lista = [];
-    for (let j = 0; j < P.length; j += 2) { const [lo, la, i] = P[j], l = LA[j], [dx, dy] = off(l), x0 = PX(lo), y0 = PY(la), vic = Math.abs(lo - 13.85) < 1.3 && la > 41.0 && la < 43.0;
-      const fu = vic ? tra(t, T.taglia + 0.1 + caso(i) * 0.5, T.taglia + 1.3 + caso(i) * 0.5, io) : 0, ex = vic ? (l ? 1.6 : -1.6) * fu : 0, ey = vic ? (l ? 0.8 : -0.8) * fu : 0;
-      const x = x0 + dx + ex, y = y0 + dy + ey, X = sx(v, x), Y = sy(v, y), w = 2.4 * v.z * kk(v) * 0.42, sa = salto(l) * w * 0.6 * (0.6 + 0.4 * caso(i + 2)); if (X < -30 || X > W + 30 || Y < -30 || Y > H + 30) continue; const corre = fu > 0 && fu < 1;
-      L.push([Y, () => spr(g, pl, 'gente', corre ? dir8(l ? 1 : -1, l ? 0.5 : -0.5) : i % 8, Math.floor(caso(i + 1) * 8), X, Y - sa - Math.abs(Math.sin(t * (corre ? 14 : 4) + i)) * w * (corre ? 0.09 : 0.03), w)]); }
+    for (let j = 0; j < P.length; j += 2) { const [lo, la, i] = P[j], l = LA[j], [dx, dy] = off(l), vic = Math.abs(lo - 13.85) < 1.3 && la > 41.0 && la < 43.0;
+      const fu = vic ? tra(t, T.taglia + 0.05 + caso(i) * 0.4, T.taglia + 1.1 + caso(i) * 0.4, io) : 0, ex = vic ? (l ? 0.5 : -0.5) * fu : 0, ey = vic ? (l ? -0.3 : 0.3) * fu : 0;
+      const [X, Y] = P3(lo + dx + ex, la + dy + ey, alto(l)), sa = salto(l) * wo * 0.9 * (0.5 + 0.5 * caso(i + 2)); if (X < -30 || X > W + 30 || Y < -30 || Y > H + 30) continue; const corre = fu > 0 && fu < 1;
+      L.push([Y, () => spr(g, pl, 'gente', corre ? dir8(l ? 1 : -1, l ? 0.5 : -0.5) : (i + Math.floor(t * 1.5 + caso(i) * 8)) % 8, Math.floor(caso(i + 1) * 8), X, Y - sa - Math.abs(Math.sin(t * (corre ? 14 : 5) + i)) * wo * (corre ? 0.12 : 0.05), wo)]); }
     // la sfida in corso: due colonne che crescono, una per metà
-    const k = sf(); if (k >= 0) { const S = SF[k], mx = Math.max(S.v[0], S.v[1]); for (const l of [0, 1]) { const [bx, by] = base(l), u = back((t - S.g[l]) / 0.6) * (1 - tra(t, s[3 + k] - 0.35, s[3 + k] - 0.1)); torre(L, g, v, bx, by, Math.max(0, u) * S.v[l] / mx * 16, l ? '#E5392E' : '#2F7BE5', k * 2 + l, t >= PT[k][0] && PT[k][1] === l ? 1 : 0, 0, 74); } }
+    const k = sf(); if (k >= 0) { const S = SF[k], mx = Math.max(S.v[0], S.v[1]); for (const l of [0, 1]) { const [bx, by] = base(l), u = back((t - S.g[l]) / 0.6) * (1 - tra(t, s[3 + k] - 0.35, s[3 + k] - 0.1)); torre(L, g, ID, bx, by, Math.max(0, u) * S.v[l] / mx * HT, l ? '#FF5A4A' : '#4C9BFF', k * 2 + l, t >= PT[k][0] && PT[k][1] === l ? 1 : 0, 0, LT); } }
     // ospedali: malati che attraversano il mare dal Sud al Nord
-    if (k === 2) { const [ax, ay] = base(1), [bx2, by2] = base(0); for (let i = 0; i < 16; i++) { const u = tra(t, T.n14 - 0.2 + i * 0.12, T.n14 + 1.6 + i * 0.12, io); if (u <= 0 || u >= 1) continue; const x = ax - 2 + (bx2 + 2 - ax) * u + Math.sin(i) * 1.2, y = ay - 1 + (by2 + 1 - ay) * u + Math.cos(i * 1.3) * 1.2, X = sx(v, x), Y = sy(v, y), w = 2.4 * v.z * kk(v) * 0.5;
-      L.push([Y, () => { spr(g, pl, 'gente', dir8(bx2 - ax, by2 - ay), Math.floor(caso(i + 4) * 8), X, Y - Math.abs(Math.sin(t * 14 + i)) * w * 0.09, w); g.fillStyle = '#FFFFFF'; g.fillRect(X - 11, Y - w * 0.95 - 11, 22, 22); g.fillStyle = '#E5392E'; g.fillRect(X - 3.5, Y - w * 0.95 - 9, 7, 18); g.fillRect(X - 9, Y - w * 0.95 - 3.5, 18, 7); }]); } }
+    if (k === 2) { const A = [15.9 + off(1)[0], 40.6 + off(1)[1]], B = [11.6 + off(0)[0], 43.6 + off(0)[1]]; for (let i = 0; i < 18; i++) { const u = tra(t, T.n14 - 0.2 + i * 0.11, T.n14 + 1.5 + i * 0.11, io); if (u <= 0 || u >= 1) continue; const [X, Y] = P3(A[0] + (B[0] - A[0]) * u + Math.sin(i) * 0.4 - 0.4, A[1] + (B[1] - A[1]) * u + Math.cos(i * 1.3) * 0.4 + 0.3, 1 + 0.02 + 0.02 * Math.sin(u * 3.14)), w = wo * 1.5;
+      L.push([Y, () => { spr(g, pl, 'gente', dir8(-1, -1), Math.floor(caso(i + 4) * 8), X, Y - Math.abs(Math.sin(t * 14 + i)) * w * 0.1, w); g.fillStyle = '#FFFFFF'; g.fillRect(X - 11, Y - w * 0.95 - 11, 22, 22); g.fillStyle = '#E5392E'; g.fillRect(X - 3.5, Y - w * 0.95 - 9, 7, 18); g.fillRect(X - 9, Y - w * 0.95 - 3.5, 18, 7); }]); } }
     disegna(L);
     // umore: pillole che cadono, al Nord quasi un terzo in più
-    if (k === 5) for (const l of [0, 1]) { const [bx, by] = base(l), n = l ? 36 : 46, da = l ? T.umo + 0.7 : T.umo + 0.4; for (let i = 0; i < n; i++) { const d0 = da + caso(i * 3 + l) * 1.4, u = tra(t, d0, d0 + 0.5, Easing.in(Easing.quad)); if (u <= 0) continue; const X = sx(v, bx + (caso(i + 7 + l * 50) - 0.5) * 9), Y0 = sy(v, by + (caso(i + 9 + l * 50) - 0.5) * 6), Y = Y0 - (1 - u) * 900, r = caso(i) * 3;
+    if (k === 5) for (const l of [0, 1]) { const [bx, by] = base(l), n = l ? 36 : 46, da = l ? T.umo + 0.7 : T.umo + 0.4; for (let i = 0; i < n; i++) { const d0 = da + caso(i * 3 + l) * 1.4, u = tra(t, d0, d0 + 0.5, Easing.in(Easing.quad)); if (u <= 0) continue; const X = bx + (caso(i + 7 + l * 50) - 0.5) * cam.R * 0.06, Y0 = by + (caso(i + 9 + l * 50) - 0.5) * cam.R * 0.035, Y = Y0 - (1 - u) * 900, r = caso(i) * 3;
       g.save(); g.translate(X, Y); g.rotate(r); g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(-16, -7, 16, 14, 7); g.fill(); g.fillStyle = l ? '#FF8A7A' : '#7FB6FF'; g.beginPath(); g.roundRect(0, -7, 16, 14, 7); g.fill(); g.strokeStyle = 'rgba(8,12,28,.5)'; g.lineWidth = 2; g.beginPath(); g.roundRect(-16, -7, 32, 14, 7); g.stroke(); g.restore(); } }
   };
   // etichette sulle due metà
-  const centro = (l: number): [number, number] => { const [dx, dy] = off(l), [lo, la] = l ? [15.6, 39.9] : [10.9, 44.6]; return [sx(v, PX(lo) + dx), sy(v, PY(la) + dy)]; };
-  const cima = (l: number): [number, number] => { const k = sf(); if (k < 0) return centro(l); const S = SF[k], [bx, by] = base(l), u = Math.max(0, back((t - S.g[l]) / 0.6)); return [sx(v, bx), sy(v, by) - u * S.v[l] / Math.max(S.v[0], S.v[1]) * 16 * v.z - 80]; };
-  const valore = (g: G2, l: number, txt: string, da: number, a: number, vince: number) => { if (t < da || t > a + 0.2) return; const [X, Y] = cima(l), k = back((t - da) / 0.3) * (1 - tra(t, a, a + 0.2)), v2 = vince >= 0 && t >= vince; pillola(g, txt, Math.max(210, Math.min(W - 210, X)), Y, v2 ? 74 : 64, v2 ? '#3ED67A' : '#FFFFFF', INK, k * (v2 ? 1 + 0.2 * Math.exp(-(t - vince) * 6) : 1)); };
+  const centro = (l: number): [number, number] => { const [dx, dy] = off(l), [lo, la] = l ? [15.6, 39.9] : [10.9, 44.6], p = P3(lo + dx, la + dy, alto(l)); return [p[0], p[1]]; };
+  const cima = (l: number): [number, number] => { const k = sf(); if (k < 0) return centro(l); const S = SF[k], [bx, by] = base(l), u = Math.max(0, back((t - S.g[l]) / 0.6)); return [bx, by - u * S.v[l] / Math.max(S.v[0], S.v[1]) * HT - 90]; };
+  const valore = (g: G2, l: number, txt: string, da: number, a: number, vince: number) => { if (t < da || t > a + 0.2) return; const [X, Y] = cima(l), k = back((t - da) / 0.3) * (1 - tra(t, a, a + 0.2)), v2 = vince >= 0 && t >= vince; pillola(g, txt, Math.max(210, Math.min(W - 210, X)), Math.max(610, Y), v2 ? 74 : 64, v2 ? '#3ED67A' : '#FFFFFF', INK, k * (v2 ? 1 + 0.2 * Math.exp(-(t - vince) * 6) : 1)); };
   const sfida = (g: G2, tit: string, sotto: string, da: number, a: number) => { scritta(g, t, tit, 330, 130, da - 0.1, a, '#FFE54C', -2); if (sotto) scritta(g, t, sotto, 440, 54, da + 0.2, a, '#FFFFFF'); };
   const bot = [T.taglia + 0.2, ...PT.map((p) => p[0]), T.par].reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 8) : 0), 0);
-  return <AbsoluteFill style={{background: '#060B1A', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translate(${Math.sin(t * 83) * bot * 10}px,${Math.cos(t * 71) * bot * 10}px)`}}><Tela f={scena} /></AbsoluteFill>
-    <AbsoluteFill style={{background: 'linear-gradient(rgba(4,8,24,.6) 0%, rgba(4,8,24,0) 26%), radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(2,5,18,.45) 100%)'}} />
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, #16305C 0%, #060B1A 60%, #03050D 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${Math.sin(t * 83) * bot * 10}px,${Math.cos(t * 71) * bot * 10}px)`}}><Stelle t={t} k={t * 10} /><Alone cam={cam} /><Terra d={d} cam={cam} notte={0} /><Tela f={scena} /></AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(rgba(4,8,24,.55) 0%, rgba(4,8,24,0) 26%), radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(2,5,18,.45) 100%)'}} />
     <Tela f={(g) => {
       if (t < s[1] - 0.1) { scritta(g, t, "L'ITALIA IN DUE", 230, 150, T.taglia - 0.1, s[1] - 0.15, '#FFFFFF', -2); }
       if (t > T.nord0 - 0.1 && t < s[2] - 0.1) { valore(g, 0, 'NORD E CENTRO', T.nord0 - 0.1, s[2] - 0.15, -1); valore(g, 1, 'SUD E ISOLE', T.sud0 - 0.1, s[2] - 0.15, -1); }
