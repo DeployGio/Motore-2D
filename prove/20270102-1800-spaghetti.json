@@ -1,0 +1,369 @@
+{
+ "argomento": "Tutti gli spaghetti che mangiamo in un anno, in fila: arrivano fino alla Luna?",
+ "angolo": "2/1/2027 ore 18 (fatto di notte, in anticipo, chiesto da Gio per oggi). Leva dei nostri migliori (numero assurdo + domanda sì/no + Italia): torre in scala vera come il debito in monete (30/12), zoom per potenze di dieci fino alla Luna, poi il colpo di scena (arriva al Sole). 10 idee: 1 spaghetti di un anno in fila (SCELTA), 2 tutti i caffè di un giorno, 3 tutti i nati del 2026 in una piazza, 4 tutti i cani d'Italia, 5 tutte le pizze di un anno impilate, 6 tutte le bici d'Italia in fila, 7 tutti gli studenti in una scuola, 8 tutta l'acqua che beviamo, 9 tutti i gatti, 10 tutte le lettere scritte in un anno.",
+ "formato": "atlante mondo",
+ "format": "Arriva fino alla Luna?",
+ "look": "I (torre a scala vera con zoom per potenze di dieci) + Sole e piatto disegnati",
+ "scala": "paese",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "cibo",
+ "soggetto": "cose",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-02",
+ "domanda_finale": "E tu, quanti spaghetti mangi stasera?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+6%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "La pasta di un anno fatta di spaghetti, uno sopra l'altro: più alti di te, del Colosseo, dell'Everest, della Stazione Spaziale, della Luna, 500 volte andata e ritorno, oltre il Sole, 6,5 km a testa, la luce ci mette 21 minuti",
+  "titolo": "Tutti gli spaghetti di un anno in fila: arrivano alla Luna? 🍝🌙",
+  "descrizione": "In Italia mangiamo 23,3 kg di pasta a testa all'anno (Unione Italiana Food, 2024): 1,37 milioni di tonnellate per 58,9 milioni di italiani. Uno spaghetto pesa circa 0,9 grammi ed è lungo 25 cm: se tutta la pasta fosse spaghetti, sarebbero circa 1.500 miliardi di spaghetti, 381 milioni di km. La Luna è a 384.400 km, il Sole a 150 milioni di km. E tu, quanti spaghetti mangi stasera? Scrivilo nei commenti!\n\n#shorts #italia #pasta #spaghetti #curiosità",
+  "tag": [
+   "italia",
+   "pasta",
+   "spaghetti",
+   "luna",
+   "sole",
+   "spazio",
+   "cibo",
+   "curiosità",
+   "numeri",
+   "shorts"
+  ],
+  "musica": "Energica-04",
+  "copertina": [
+   "SPAGHETTI IN FILA",
+   "FINO ALLA LUNA?"
+  ],
+  "copertina_etichetta": "UN ANNO DI PASTA",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Unione Italiana Food / AGI 25/10/2025: consumo 2024 23,3 kg a testa, produzione 4,2 milioni di tonnellate",
+    "Istat: 58,9 milioni di italiani; 23,3 x 58,9 = 1,372 milioni di tonnellate",
+    "Spaghetto n.5 circa 0,9 g (11 spaghetti = 10 g) e 25 cm: 1,525 mila miliardi di spaghetti, 381 milioni di km",
+    "Luna 384.400 km: 991 volte, 496 andata e ritorno; 1,54 miliardi di spaghetti per arrivarci",
+    "Sole 149,6 milioni di km: 2,55 volte",
+    "A testa 25.900 spaghetti = 6,5 km; al giorno 17,7 m",
+    "Luce 299.792 km/s: 381 milioni di km = 1.271 s = 21 minuti",
+    "10 spaghetti 2,5 m; 200 = 50 m (Colosseo 48,5); 36.000 = 9 km (Everest 8,85); 1,7 milioni = 425 km (ISS circa 420)"
+   ],
+   "fonti": [
+    "https://www.agi.it/cronaca/news/2025-10-25/world-pasta-day-italia-simbolo-made-in-italy-33838565/",
+    "https://qualcherisposta.it/quanti-spaghetti-sono-80-gr"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20270102-spaghetti.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "pasta",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "messa",
+     "suono": "riser-1s-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "luna",
+     "suono": "boom-hit-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "alti",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "colosseo",
+     "suono": "impact-deep-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-medium-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "l'everest",
+     "suono": "impact-medium-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "saluti",
+     "suono": "pop-large-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "stazione",
+     "suono": "shimmer-short-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "suono": "move-zoom-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "luna",
+     "suono": "impact-heavy-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "miliardo",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "suono": "swish-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "millecinquecento",
+     "suono": "data-countup-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "miliardi",
+     "suono": "boom-drop-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "suono": "whoosh-fast-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "luna",
+     "suono": "pop-medium-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "torna",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "riparte",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "quasi",
+     "suono": "time-clock-fast",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "andata",
+     "suono": "notification-success-fanfare",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "sole",
+     "suono": "impact-deep-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "supera",
+     "suono": "riser-1s-strong",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "due",
+     "suono": "cinematic-drum-big",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "sei",
+     "suono": "data-countup-short",
+     "volume": 0.36
+    },
+    {
+     "frase": 9,
+     "parola": "diciotto",
+     "suono": "pop-large-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "suono": "whoosh-slow-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "correre",
+     "suono": "zip-in-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 10,
+     "parola": "ventun",
+     "suono": "tone-ding-high",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "parola": "quanti",
+     "suono": "pop-medium-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 11,
+     "parola": "scrivilo",
+     "suono": "shimmer-medium-bright",
+     "volume": 0.36
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tutta la pasta che mangiamo in un anno, fatta di spaghetti e messa in fila. Arriva fino alla Luna?",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Dieci spaghetti sono già più alti di te.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con duecento superi il Colosseo.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con trentaseimila, anche l'Everest.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Con un milione e settecentomila saluti gli astronauti della Stazione Spaziale.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E per toccare la Luna ne basta un miliardo e mezzo.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma noi in un anno ne mangiamo millecinquecento miliardi.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La fila va sulla Luna, torna indietro e riparte. Quasi cinquecento volte, andata e ritorno.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Anzi, arriva fino al Sole, e lo supera: due volte e mezzo la distanza.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Sono sei chilometri e mezzo a testa: diciotto metri di spaghetti al giorno.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E la luce, per correre lungo tutta la fila, ci mette ventun minuti.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, quanti spaghetti mangi stasera? Scrivilo nei commenti.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
