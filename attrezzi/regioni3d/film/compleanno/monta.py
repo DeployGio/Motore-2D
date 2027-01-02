@@ -53,13 +53,13 @@ def sopra(im,t,P):
             # le coppie restano insieme: se la precedente è stata chiamata meno di 1,2 s fa, si vedono tutte e due
             mostra=[n]+([fatte[-2]] if i>1 and TC[n]-TC[fatte[-2]]<1.3 and ETA[fatte[-2]]>=ETA[n]-.11 else [])
             if t<min(fine,T['a12'][0]-.1) and (e_<3.2 or ultimo) and not (T['a5'][0]-.1<t<T['a6'][0]-.1) and not (T['a9'][0]-.1<t<TC['Sardegna']):
-                for j,m in enumerate(reversed(mostra)):
-                    x,y=P.get(m,(.5,.5)); x=min(W-250,max(250,x*W)); y=min(1180,max(420,(1-y)*H-330)); em=t-TC[m]; k=back(em/.22)
-                    if len(mostra)==2: x=W*(.27 if P.get(mostra[1],(0,0))[0]<P.get(mostra[0],(1,0))[0] and m==mostra[1] or (P.get(mostra[1],(0,0))[0]>=P.get(mostra[0],(1,0))[0] and m==mostra[0]) else .73)
-                    pos=21-(ORD.index(m)+1); nome=CORTO.get(m,m.upper()); sz=78 if len(nome)<10 else 58
-                    if len(mostra)==2: sz=min(sz,62)
+                mostra.sort(key=lambda m:P.get(m,(.5,.5))[0])
+                for j,m in enumerate(mostra):
+                    x=W/2 if len(mostra)==1 else W*(.27+.46*j); y=300; em=t-TC[m]; k=back(em/.22)
+                    pos=21-(ORD.index(m)+1); nome=CORTO.get(m,m.upper()); sz=96 if len(nome)<10 else 72
+                    if len(mostra)==2: sz=min(sz,58 if len(nome)<10 else 50)
                     badge(im,(x,y),f'{pos}ª {nome}',k,'#'+CREG[m],'#FFFFFF',sz)
-                    if em>.3: badge(im,(x,y+118),(str(ETA[m]).replace('.',',')+' ANNI'),back((em-.3)/.2),'#FFD42A' if ultimo and m==n else '#FFFFFF','#10182E',72 if len(mostra)==1 else 62)
+                    if em>.3: badge(im,(x,y+(140 if len(mostra)==1 else 105)),(str(ETA[m]).replace('.',',')+' ANNI'),back((em-.3)/.2),'#FFD42A' if ultimo and m==n else '#FFFFFF','#10182E',92 if len(mostra)==1 else 66)
     if T['a5'][0]<t<T['a6'][0]-.15: badge(im,(W/2,330),'SIAMO A METÀ',back((t-T['a5'][0])/.25),'#FFD42A','#10182E',96)
     if T['a9'][0]<t<TC['Sardegna']-.2: badge(im,(W/2,330),'NE RESTANO 2',back((t-T['a9'][0])/.25)*(1+.04*math.sin(t*12)),'#FF3B4E','#FFFFFF',110)
     if t>TC['Liguria']+.1 and t<T['a12'][0]: badge(im,(W/2,170),'LA PIÙ VECCHIA',back((t-TC['Liguria']-.1)/.25),'#FFD42A','#10182E',84)
