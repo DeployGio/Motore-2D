@@ -273,7 +273,6 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
     {i10 ? <><Scritta t={t} da={T.luce - 0.1} a={T.min - 0.2} y={120} testo="LA LUCE" size={150} col="#FFE54C" /><Scritta t={t} da={T.min} y={110} testo="21 MINUTI" size={180} col="#FFE54C" /></> : null}
     {iF ? <><Scritta t={t} da={c11 + 0.15} y={150} testo="E TU?" size={190} col="#FFE54C" /><Scritta t={t} da={T.quanti} y={360} testo="QUANTI NE MANGI?" size={110} /></> : null}
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 58%, rgba(2,5,18,.45) 100%)'}} />
-    <AbsoluteFill style={{background: '#fff', opacity: 0.7 * tg}} />
   </AbsoluteFill>;
 };
 
@@ -283,7 +282,7 @@ export const Copertina: React.FC<CopertinaProps> = ({lines, tag}) => {
   if (!d) return <AbsoluteFill style={{background: '#050914'}} />;
   const cam: Cam = {lon: 12.5, lat: 41.9, R: 2300, inc: 58, y: 1370};
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2A4C9A 0%, #0A1436 60%, #03050D 100%)'}}><Stelle t={1} /><Luna d={d} x={CX} y={800} r={360} rot={-14} /><Alone cam={cam} /><Terra d={d} cam={cam} notte={0} />
-    <Tela f={(g) => { alone(g, CX, 860, 560, '255,205,90', 0.75); g.fillStyle = 'rgba(5,10,25,.5)'; g.beginPath(); g.ellipse(CX + 16, 1374, 150, 34, 0, 0, 7); g.fill(); pila(g, d, CX, 860, 1370, 200); for (let i = 0; i < 26; i++) { const a = caso(i) * 6.28, r = 330 + 330 * caso(i + 30), x = CX + Math.cos(a) * r, y = 1010 + Math.sin(a) * r * 1.1; if (y < 690 || y > 1560) continue; gira(g, d.uno, x, y, 38 + 40 * caso(i + 60), 0.5 + caso(i + 90) * 1.2, (caso(i + 9) - 0.5) * 2); } gira(g, d.uno, CX, 800, 165, 0.42, -0.12); }} />
+    <Tela f={(g) => { alone(g, CX, 860, 560, '255,205,90', 0.75); g.fillStyle = 'rgba(5,10,25,.5)'; g.beginPath(); g.ellipse(CX + 16, 1374, 150, 34, 0, 0, 7); g.fill(); pila(g, d, CX, 860, 1370, 200); for (let i = 0; i < 26; i++) { const a = caso(i) * 6.28, r = 330 + 330 * caso(i + 30), x = CX + Math.cos(a) * r, y = 1010 + Math.sin(a) * r * 1.1; if (y < 690 || y > 1560) continue; gira(g, d.uno, x, y, 38 + 40 * caso(i + 60), 0.5 + caso(i + 90) * 1.2, (caso(i + 9) - 0.5) * 2); } }} />
     <AbsoluteFill style={{background: 'linear-gradient(rgba(3,6,20,.6) 0%, rgba(3,6,20,.15) 32%, rgba(0,0,0,0) 45%)'}} />
     <svg width={W} height={H} style={{position: 'absolute'}}><Titolone y={440} testo={lines[0] || ''} largo={900} alto={220} col="#FFE54C" /><Titolone y={610} testo={lines[1] || ''} largo={720} alto={125} fondo="#E5392E" rot={-2} />{tag ? <Titolone y={1556} testo={tag} largo={760} alto={70} /> : null}</svg></AbsoluteFill>;
 };
