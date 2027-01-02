@@ -601,13 +601,17 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
 };
 
 export const Copertina: React.FC<CopertinaProps> = ({lines, tag}) => {
-  const [pl, setP] = useState<Pla | null>(null), [h] = useState(() => delayRender('copertina', {timeoutInMilliseconds: 120000}));
-  useEffect(() => { caricaP().then((y) => { setP(y); setTimeout(() => continueRender(h), 300); }); }, [h]);
-  if (!pl) return <AbsoluteFill style={{background: '#050914'}} />;
-  const v = VK(0, [[0, ...vLL(12.9, 41.6, 9.6, 1000)]]);
-  return <AbsoluteFill><Tela f={(g) => { piano(g, pl, v, 0); traccia(g, v, 0, 0, 0); g.fillStyle = MARE_C; g.fill(); traccia(g, v, 1, 0, 0); g.fill();
-      for (const [l, dx, dy] of [[0, -1.8, -2.4], [1, 3.4, 3.8]] as [number, number, number][]) { g.save(); traccia(g, v, l, dx + 0.5, dy + 0.9); g.fillStyle = 'rgba(4,14,34,.45)'; g.fill(); g.restore(); g.save(); traccia(g, v, l, dx, dy); g.clip(); piano(g, pl, {...v, x: v.x - dx, y: v.y - dy}, 0); g.restore(); g.save(); traccia(g, v, l, dx, dy); g.strokeStyle = l ? '#FF6E5A' : '#6EB4FF'; g.lineWidth = 4; g.stroke(); g.restore(); }
-      pillola(g, 'NORD', 300, 1250, 90, '#2F7BE5', '#FFFFFF', 1); pillola(g, 'SUD', 800, 1420, 90, '#E5392E', '#FFFFFF', 1); }} />
+  const [d, setD] = useState<Dati | null>(null), [h] = useState(() => delayRender('copertina', {timeoutInMilliseconds: 120000}));
+  useEffect(() => { carica().then((x) => { setD(x); setTimeout(() => continueRender(h), 400); }); }, [h]);
+  if (!d) return <AbsoluteFill style={{background: '#050914'}} />;
+  const cam: Cam = {lon: 13.4, lat: 41.0, R: 5300, inc: 36, y: 1240}, P3 = pro(cam);
+  const via = (g: G2, l: number, dx: number, dy: number, su: number, solo?: typeof REG[number]) => { g.beginPath(); for (const R of REG) { if (solo ? R !== solo : (SUDR.includes(R.n) ? 1 : 0) !== l) continue; for (const r of R.p) { r.forEach((q, i) => { const [X, Y] = P3(q[0] + dx, q[1] + dy, su); if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); } } };
+  return <AbsoluteFill style={{background: '#060B1A'}}><Terra d={d} cam={cam} notte={0} /><Tela f={(g) => { for (const l of [0, 1]) { via(g, l, 0, 0, 1); g.fillStyle = '#0B2E5E'; g.fill(); }
+      for (const l of [0, 1]) { const [dx, dy] = l ? [1.7, -1.5] : [-0.8, 0.8], h = 1.03, col = l ? '#E5392E' : '#2F7BE5', scuro = l ? '#7A1712' : '#123F86';
+        via(g, l, dx + 0.25, dy - 0.3, 1); g.fillStyle = 'rgba(2,8,24,.4)'; g.fill(); for (let i = 0; i < 9; i++) { via(g, l, dx, dy, 1 + (h - 1) * i / 9); g.fillStyle = misto(scuro, '#000000', 0.25 * (1 - i / 9)); g.fill(); }
+        via(g, l, dx, dy, h); g.fillStyle = misto(col, '#FFFFFF', 0.12); g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; for (const R of REG) { if ((SUDR.includes(R.n) ? 1 : 0) !== l) continue; via(g, l, dx, dy, h, R); g.stroke(); }
+        g.save(); via(g, l, dx, dy, h); g.strokeStyle = '#FFFFFF'; g.shadowColor = col; g.shadowBlur = 24; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); g.restore();
+        const c = P3((l ? 15.8 : 10.6) + dx, (l ? 40.3 : 44.4) + dy, h); pillola(g, l ? 'SUD' : 'NORD', c[0], c[1], 100, col, '#FFFFFF', 1); } }} />
     <AbsoluteFill style={{background: 'linear-gradient(rgba(4,8,24,.85) 0%, rgba(4,8,24,.35) 30%, rgba(0,0,0,0) 42%)'}} />
-    <svg width={W} height={H} style={{position: 'absolute'}}><Titolone y={330} testo={lines[0] || ''} largo={960} alto={190} col="#FFE54C" /><Titolone y={510} testo={lines[1] || ''} largo={700} alto={110} fondo="#E5392E" rot={-2} />{tag ? <Titolone y={1700} testo={tag} largo={720} alto={70} /> : null}</svg></AbsoluteFill>;
+    <svg width={W} height={H} style={{position: 'absolute'}}><Titolone y={330} testo={lines[0] || ''} largo={960} alto={190} col="#FFE54C" /><Titolone y={510} testo={lines[1] || ''} largo={700} alto={110} fondo="#E5392E" rot={-2} />{tag ? <Titolone y={1760} testo={tag} largo={720} alto={70} /> : null}</svg></AbsoluteFill>;
 };
