@@ -1,0 +1,5 @@
+v_*.mp3
+v_*.wav
+__pycache__
+*.jpg
+*.png
