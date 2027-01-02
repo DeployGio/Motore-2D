@@ -609,13 +609,12 @@ export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
 };
 
 export const Copertina: React.FC<CopertinaProps> = ({lines, tag}) => {
-  const [pl, setP] = useState<Pla | null>(null), [h] = useState(() => delayRender('copertina', {timeoutInMilliseconds: 120000}));
-  useEffect(() => { caricaP().then((y) => { setP(y); pieni(); setTimeout(() => continueRender(h), 300); }); }, [h]);
-  if (!pl) return <AbsoluteFill style={{background: '#050914'}} />;
-  const v = VK(0, [[0, ...vLL(11.6, 43.6, 11.2, 1560)]]), L: Lista = [], mi = iP('Milano'), vi = iP('Vibo Valentia');
-  const testa = (i: number) => [sx(v, PV[i].x), sy(v, PV[i].y) - (PV[i].s / SMAX) * HU * v.z] as [number, number];
-  return <AbsoluteFill><Tela f={(g) => { piano(g, pl, v, 0); PV.forEach((p, i) => torre(L, g, v, p.x, p.y, (p.s / SMAX) * HU, rampa(COL_S, (p.s - 14500) / (SMAX - 14500)), i, i === mi ? 1 : 0)); disegna(L);
-      const [mx, my] = testa(mi); pillola(g, 'MILANO 36.714 €', Math.min(W - 230, Math.max(230, mx)), my - 60, 60, '#FFE54C', INK, 1); }} />
+  const [pl, setP] = useState<Pla | null>(null), [d, setD] = useState<Dati | null>(null), [h] = useState(() => delayRender('copertina', {timeoutInMilliseconds: 120000}));
+  useEffect(() => { Promise.all([caricaP(), carica()]).then(([y, x]) => { setP(y); setD(x); setTimeout(() => continueRender(h), 400); }); }, [h]);
+  if (!pl || !d) return <AbsoluteFill style={{background: '#050914'}} />;
+  const cam: Cam = {lon: 12.6, lat: 41.2, R: 5600, inc: 38, y: 1330}, P3 = pro(cam), HS = cam.R * 0.052, WS = cam.R * 0.0052, ID: Vi = {x: 540, y: 0, z: 1, yc: 0}, L: Lista = [], mi = iP('Milano');
+  return <AbsoluteFill style={{background: '#060B1A'}}><Terra d={d} cam={cam} notte={0} /><Tela f={(g) => { PV.forEach((p, i) => { if (i === mi) return; const [X, Y] = P3(PROV[i][1], PROV[i][2]); torre(L, g, ID, X, Y, (p.s / SMAX) * HS, rampa(COL_S, (p.s - 14500) / (SMAX - 14500)), i, 0, 0, WS); }); disegna(L);
+      const [mx, my] = P3(PROV[mi][1], PROV[mi][2]); g.save(); g.shadowColor = 'rgba(255,240,170,.95)'; g.shadowBlur = 50; torre(L, g, ID, mx, my, HS * 1.15, rampa(COL_S, 1), mi, 1, 0, WS * 1.7); disegna(L); g.restore(); pillola(g, 'MILANO 36.714 €', Math.min(W - 250, Math.max(250, mx)), Math.max(690, my - HS * 1.15 - 80), 64, '#FFE54C', INK, 1); }} />
     <AbsoluteFill style={{background: 'linear-gradient(rgba(4,8,24,.85) 0%, rgba(4,8,24,.35) 30%, rgba(0,0,0,0) 42%)'}} />
-    <svg width={W} height={H} style={{position: 'absolute'}}><Titolone y={330} testo={lines[0] || ''} largo={960} alto={190} col="#FFE54C" /><Titolone y={510} testo={lines[1] || ''} largo={700} alto={110} fondo="#E5392E" rot={-2} />{tag ? <Titolone y={1700} testo={tag} largo={720} alto={70} /> : null}</svg></AbsoluteFill>;
+    <svg width={W} height={H} style={{position: 'absolute'}}><Titolone y={330} testo={lines[0] || ''} largo={960} alto={190} col="#FFE54C" /><Titolone y={510} testo={lines[1] || ''} largo={700} alto={110} fondo="#E5392E" rot={-2} />{tag ? <Titolone y={1760} testo={tag} largo={720} alto={70} /> : null}</svg></AbsoluteFill>;
 };
