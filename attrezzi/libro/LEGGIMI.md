@@ -37,3 +37,8 @@ Pupazzi pelosi 3D morbidi: bianco = disegno a linea nera, colorato = vero, il pe
 - Render: `./blocchi.sh canzone2 <cartella>` (circa 40 minuti, 4 processi; se la macchina si riavvia si rilancia e riparte). Una scena: terzo argomento `09-ruggito,...`.
 - Poi `monta_canzone.py canzone2 <mp3> <cartella> <uscita>`. Copertina: fotogramma 201 + `copertina2.py <img> <uscita> "GIRA IL" "COLORE!"`.
 - Lezioni: coniglio non oltre scala 1 (orecchie fuori quadro), salti sotto .95, in gruppo bimbi davanti al centro ed elefante grande dietro, pelo nascosto quando e' disegno (altrimenti scarabocchi neri).
+
+## "Arancino" (terza canzone, 2/1/2027)
+- `storie/arancino.js` (36 scene, 2:47), luoghi in `mondi2.js` (citta', piazza, ovile, alto, festa), macchina viva `auto()` e cane, gatto, tartaruga, pecora in `pupi.js`, effetti comuni in `effetti.js`.
+- Short verticale: `storie/arancino-corto.js` + scene sotto `if(VERT)` in arancino.js (non si ritaglia l'orizzontale: tutti messi in profondita', parole in alto). `ORIZ= ./blocchi.sh arancino-corto <cartella>`, poi `monta_canzone.py arancino-corto <mp3> ...` (INIZIO nei tempi = da che secondo della canzone), copertina `copertina_corto.py`.
+- Lezioni: la macchina va girata verso la camera (g = DX-.5 o piu'), di lato non si vede la faccia. Porte, semaforo e saracinesca vanno rimessi a posto in `luogo()` a ogni fotogramma, se no scattano fra un blocco e l'altro. Chi sta sulla strada della macchina va spostato prima.

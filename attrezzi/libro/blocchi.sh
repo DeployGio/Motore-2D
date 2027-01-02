@@ -1,7 +1,7 @@
 #!/bin/bash
-# render che non si perde se la macchina si riavvia: blocchi.sh <storia> <cartella> [scene separate da virgola da rifare]. Rilanciarlo riparte da dove era.
+# render che non si perde se la macchina si riavvia: blocchi.sh <storia> <cartella> [scene separate da virgola da rifare]. Rilanciarlo riparte da dove era. ORIZ= davanti per il verticale.
 cd "$(dirname "$0")"; st=$1; o=$2; mkdir -p $o/p; rm -f $o/p/*.lock $o/p/*.tmp.mp4; [ -n "$3" ] && for s in ${3//,/ }; do rm -f $o/p/$s-*.mp4 $o/$s.mp4; done
-ORIZ=1 node rendi.mjs $st tempi >/dev/null; for i in 1 2 3 4; do (for g in 1 2 3; do ORIZ=1 node rendi.mjs $st blocchi $o $3 && break; done) & done; wait
+ORIZ=${ORIZ-1} node rendi.mjs $st tempi >/dev/null; for i in 1 2 3 4; do (for g in 1 2 3; do ORIZ=${ORIZ-1} node rendi.mjs $st blocchi $o $3 && break; done) & done; wait
 python3 - $st $o <<'P'
 import json,sys,glob,subprocess
 st,o=sys.argv[1:]
