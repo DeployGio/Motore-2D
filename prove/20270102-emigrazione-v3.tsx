@@ -432,13 +432,18 @@ type Vi = {x: number; y: number; z: number; yc: number};
 type P2 = [number, number];
 const PX = (lo: number) => (lo - 12.4) * 8.249 - 1.5, PY = (la: number, h = 1.3) => -(((la - 41.9) * 11.1 + 3) * 0.866 + h * 0.5);
 const sx = (v: Vi, x: number) => 540 + (x - v.x) * v.z, sy = (v: Vi, y: number) => v.yc + (y - v.y) * v.z;
-const VK = (t: number, k: [number, number, number, number, number][], e = io): Vi => ({x: KK(t, k, 1, e), y: KK(t, k, 2, e), z: Math.exp(KK(t, k.map((q) => [q[0], q[1], q[2], Math.log(q[3]), q[4]]), 3, e)), yc: KK(t, k, 4, e)});
+const VK = (t: number, k: [number, number, number, number, number][], e = io): Vi => { const x = KK(t, k, 1, e), y = KK(t, k, 2, e), yc = KK(t, k, 4, e), z = Math.exp(KK(t, k.map((q) => [q[0], q[1], q[2], Math.log(q[3]), q[4]]), 3, e));
+  // mai oltre il bordo del plastico (niente bande sopra e sotto)
+  return {x, y, yc, z: Math.max(z, (H - yc + 12) / Math.max(1, 100 - y), (yc + 12) / Math.max(1, 100 + y), 552 / Math.max(1, 56 - Math.abs(x)))}; };
 const vLL = (lo: number, la: number, z: number, yc = 860): [number, number, number, number] => [PX(lo), PY(la), z, yc];
 const piano = (g: G2, p: Pla, v: Vi, notte: number, grigio = 0) => { const f = (n: string, h: number) => { const im = p.im[n], x0 = Math.max(-56, v.x - 560 / v.z), x1 = Math.min(56, v.x + 560 / v.z), y0 = Math.max(-h / 2, v.y - (v.yc + 20) / v.z), y1 = Math.min(h / 2, v.y + (H - v.yc + 20) / v.z); if (x1 <= x0 || y1 <= y0) return;
-    const kx = im.width / 112, ky = im.height / h; g.drawImage(im, (x0 + 56) * kx, (y0 + h / 2) * ky, (x1 - x0) * kx, (y1 - y0) * ky, sx(v, x0), sy(v, y0), (x1 - x0) * v.z, (y1 - y0) * v.z); }; g.imageSmoothingQuality = 'high'; g.fillStyle = '#123A63'; g.fillRect(-60, -60, W + 120, H + 120);
+    const kx = im.width / 112, ky = im.height / h; g.drawImage(im, (x0 + 56) * kx, (y0 + h / 2) * ky, (x1 - x0) * kx, (y1 - y0) * ky, sx(v, x0), sy(v, y0), (x1 - x0) * v.z, (y1 - y0) * v.z);
+    if (h === 200) { const X0 = sx(v, x0), Wd = (x1 - x0) * v.z, yb = sy(v, 100), yt = sy(v, -100); // bordo dell'immagine: si allunga l'ultima riga, niente bande
+      if (yb < H + 20) g.drawImage(im, (x0 + 56) * kx, im.height - 3, (x1 - x0) * kx, 3, X0, yb - 1, Wd, H + 80 - yb);
+      if (yt > -20) g.drawImage(im, (x0 + 56) * kx, 0, (x1 - x0) * kx, 3, X0, -60, Wd, yt + 61); } }; g.imageSmoothingQuality = 'high'; g.fillStyle = '#123A63'; g.fillRect(-60, -60, W + 120, H + 120);
   if (grigio) g.filter = `saturate(${1 - 0.75 * grigio}) brightness(${1 - 0.25 * grigio})`;
   const due = (s: string) => { f('full' + s, 200); if (v.z > 11) f('hi' + s, 126); }; if (notte < 1) due(''); if (notte > 0) { g.globalAlpha = notte; due('_n'); g.globalAlpha = 1; } g.filter = 'none';
-  const sf = (y0: number, y1: number) => { const gr = g.createLinearGradient(0, sy(v, y0), 0, sy(v, y1)); gr.addColorStop(0, 'rgba(7,30,66,0)'); gr.addColorStop(1, 'rgba(7,30,66,1)'); g.fillStyle = gr; if (y1 > y0) g.fillRect(-60, sy(v, y0), W + 120, H * 2); else g.fillRect(-60, -3000, W + 120, sy(v, y0) + 3000); }; sf(45, 67); sf(-58, -69); };
+  const sf = (y0: number, y1: number) => { const gr = g.createLinearGradient(0, sy(v, y0), 0, sy(v, y1)); gr.addColorStop(0, 'rgba(7,30,66,0)'); gr.addColorStop(1, 'rgba(7,30,66,1)'); g.fillStyle = gr; if (y1 > y0) g.fillRect(-60, sy(v, y0), W + 120, H * 2); else g.fillRect(-60, -3000, W + 120, sy(v, y0) + 3000); }; sf(99, 150); sf(-99, -150); };
 // sprite: griglia, ancora = punto a terra
 const SPR: Record<string, [number, number, number, number]> = {gente: [8, 8, 2.4, 0.787], nave: [8, 1, 13, 0.587], treno: [8, 2, 6.6, 0.685], aereo: [8, 1, 9, 0.65], casa: [6, 1, 4, 0.654], palazzo: [4, 2, 5, 0.71]};
 const spr = (g: G2, p: Pla, n: string, c: number, r: number, x: number, y: number, w: number) => { const [nc, nr, , an] = SPR[n], im = p.im[n], cw = im.width / nc, ch = im.height / nr, h = w * ch / cw; g.drawImage(im, c * cw, r * ch, cw, ch, x - w / 2, y - h * an, w, h); };
