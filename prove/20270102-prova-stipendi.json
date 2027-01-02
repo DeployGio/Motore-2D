@@ -1,0 +1,273 @@
+{
+ "argomento": "Quanto ti pagano dove vivi? Stipendio medio di ogni provincia come grattacielo, poi mensilità per comprare casa",
+ "angolo": "Idea scelta da Gio 2/1 04:03 (card) dopo ricerca YouTube: 'Qual è la provincia più ricca d'Italia?' 293k in 1 giorno. Leva: la tua provincia in classifica + colpo di scena casa.",
+ "formato": "atlante mondo",
+ "format": "Classifica in 3D",
+ "look": "plastico 3D dell'Italia con 107 grattacieli e omini",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "soldi",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-02",
+ "domanda_finale": "La tua provincia quanto è alta?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-DiegoNeural",
+   "velocita": "+8%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "Ogni provincia diventa un grattacielo alto quanto lo stipendio: Milano in cima, Roma solo 17a, Vibo ultima. Colpo di scena: ora alto quanti stipendi servono per una casa, Roma in cima, Napoli 149 contro Avellino 36 con lo stesso stipendio.",
+  "titolo": "Quanto ti pagano dove vivi? 🏙️💶",
+  "descrizione": "Ogni provincia d'Italia diventa un grattacielo alto quanto lo stipendio medio dei lavoratori dipendenti (lordo annuo, Inps 2025): Milano è prima con 36.714 euro, poi Monza, Parma, Modena e Bologna; Roma è 17ª con 27.035 euro; ultima Vibo Valentia con 14.553 euro. Poi ogni palazzo diventa alto quante mensilità servono per comprare una casa di 60 metri quadrati in zona semicentrale: Roma 177 (più di 13 anni), Milano 138, Napoli 149, Avellino 36. Dati: Il Sole 24 Ore, Qualità della vita 2026 (elaborazioni su dati Inps e Scenari Immobiliari). La tua provincia quanto è alta? Scrivilo nei commenti!\n\n#shorts #italia #stipendi #province #casa",
+  "tag": [
+   "italia",
+   "stipendi",
+   "province",
+   "stipendio medio",
+   "casa",
+   "mutuo",
+   "milano",
+   "roma",
+   "napoli",
+   "qualità della vita",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-05",
+  "copertina": [
+   "QUANTO TI PAGANO?",
+   "LA TUA PROVINCIA"
+  ],
+  "copertina_etichetta": "107 PROVINCE IN 3D",
+  "copertina_secondo": 2,
+  "durata_max": 65,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Retribuzione media lavoratori dipendenti 2025 (Inps, QDV2026): Milano 36.714, Monza 29.822, Parma 29.555, Modena 29.441, Bologna 29.403, Roma 17ª 27.035, Napoli 19.599, Avellino 19.341, Vibo Valentia ultima 14.553",
+    "Mensilità per 60 mq semicentro (13 mensilità, set 2026): Roma 177, Venezia 174, Firenze 158, Napoli 149, Milano 138, Avellino 36 (ultima)"
+   ],
+   "fonti": [
+    "https://github.com/IlSole24ORE/QDV2026",
+    "https://lab24.ilsole24ore.com/qualita-della-vita/"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Quanto ti pagano dove vivi? Ogni provincia diventa un grattacielo, alto quanto lo stipendio medio.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Il più alto è Milano: 36 mila 700 euro l'anno.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Subito dietro ci sono Monza, Parma, Modena e Bologna.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Roma? Solo diciassettesima.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Più scendi verso sud, più i palazzi si abbassano.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "L'ultima è Vibo Valentia: 14 mila 500 euro. Meno della metà di Milano.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma guadagnare tanto non basta.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Adesso ogni palazzo è alto quanti stipendi servono per comprare una casa di 60 metri.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Roma schizza in cima: 177 stipendi, più di 13 anni di lavoro.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Milano 138. Napoli 149.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E ad Avellino, dove si guadagna come a Napoli, ne bastano 36.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Allora, dove conviene vivere? La tua provincia quanto è alta? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italian province skyscrapers",
+    "ricerca_video": "italy city skyline",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ],
+  "su_misura": {
+   "file": "prove/20270102-stipendi.tsx",
+   "suoni": [
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.34
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.34,
+     "frase": 0,
+     "parola": "ogni"
+    },
+    {
+     "suono": "impact-medium-firm",
+     "volume": 0.36,
+     "frase": 1,
+     "parola": "milano"
+    },
+    {
+     "suono": "money-register",
+     "volume": 0.36,
+     "frase": 1,
+     "parola": "36"
+    },
+    {
+     "suono": "pop-small-in",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "monza"
+    },
+    {
+     "suono": "pop-small-in",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "parma"
+    },
+    {
+     "suono": "pop-small-in",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "modena"
+    },
+    {
+     "suono": "pop-medium-in",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "bologna"
+    },
+    {
+     "suono": "notification-failure-wobble",
+     "volume": 0.36,
+     "frase": 3,
+     "parola": "diciass"
+    },
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.3,
+     "frase": 4,
+     "parola": "scendi"
+    },
+    {
+     "suono": "data-decrease-medium",
+     "volume": 0.34,
+     "frase": 4,
+     "parola": "abbass"
+    },
+    {
+     "suono": "impact-deep-firm",
+     "volume": 0.36,
+     "frase": 5,
+     "parola": "vibo"
+    },
+    {
+     "suono": "faller-1s-soft",
+     "volume": 0.32,
+     "frase": 6,
+     "parola": "ma"
+    },
+    {
+     "suono": "boom-drop-medium",
+     "volume": 0.38,
+     "frase": 6,
+     "parola": "basta"
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.34,
+     "frase": 7,
+     "parola": "casa"
+    },
+    {
+     "suono": "impact-heavy-firm",
+     "volume": 0.38,
+     "frase": 8,
+     "parola": "177"
+    },
+    {
+     "suono": "pop-medium-in",
+     "volume": 0.32,
+     "frase": 9,
+     "parola": "138"
+    },
+    {
+     "suono": "pop-medium-in",
+     "volume": 0.32,
+     "frase": 9,
+     "parola": "149"
+    },
+    {
+     "suono": "notification-success-chime",
+     "volume": 0.34,
+     "frase": 10,
+     "parola": "36"
+    },
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.3,
+     "frase": 11,
+     "parola": "allora"
+    },
+    {
+     "suono": "click-toggle-on-firm",
+     "volume": 0.34,
+     "frase": 11,
+     "parola": "tua"
+    }
+   ]
+  }
+ }
+}
