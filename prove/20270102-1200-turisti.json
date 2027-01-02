@@ -1,0 +1,360 @@
+{
+ "argomento": "Tutti i turisti di un anno in Italia lo stesso giorno: ci stanno?",
+ "angolo": "2/1/2027 ore 12 (fatto di notte, in anticipo, chiesto da Gio per oggi). Leva dei nostri video migliori: 8 miliardi in Italia 140k, tutti al mare 62k, tornano tutti 19k: tutti in un posto + numero assurdo + domanda sì/no. 10 idee: 1 tutti i turisti di un anno lo stesso giorno (SCELTA), 2 tutti i caffè di un giorno, 3 tutta la pasta di un anno, 4 tutti i nati del 2026 in una piazza, 5 tutti i cani d'Italia, 6 tutte le pizze di un anno in fila, 7 tutti gli studenti in una scuola, 8 tutte le auto rosse, 9 tutte le bici d'Italia, 10 tutti i gatti.",
+ "formato": "atlante mondo",
+ "format": "Tutti in un posto",
+ "look": "G (Italia in rilievo coi palazzi, come 8 miliardi) + scene disegnate (letto, Colossei, Milano, divano)",
+ "scala": "paese",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "turismo",
+ "soggetto": "persone",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-02",
+ "domanda_finale": "E tu, quanti turisti ti porti a casa?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+6%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "140 milioni di turisti in un anno arrivano tutti lo stesso giorno: riempiono l'Italia, 25 per letto, 2.800 Colossei, in piedi basta un ottavo di Milano, 2,4 sul tuo divano",
+  "titolo": "Tutti i turisti di un anno in Italia lo stesso giorno: ci stanno? 🧳🇮🇹",
+  "descrizione": "Nel 2024 in Italia sono arrivati 139,6 milioni di turisti (Istat), più della metà dall'estero. Posti letto in hotel, campeggi e B&B: circa 5,5 milioni, cioè 25 turisti per letto. Il Colosseo teneva circa 50.000 persone: ne servirebbero quasi 2.800. In piedi, a 6 persone per metro quadrato, bastano 23 km², un ottavo di Milano (182 km²). Per ogni italiano 2,4 turisti. E tu, quanti turisti ti porti a casa? Scrivilo nei commenti!\n\n#shorts #italia #turismo #turisti #curiosità",
+  "tag": [
+   "italia",
+   "turisti",
+   "turismo",
+   "istat",
+   "colosseo",
+   "milano",
+   "hotel",
+   "curiosità",
+   "viaggi",
+   "shorts"
+  ],
+  "musica": "Energica-09",
+  "copertina": [
+   "140 MILIONI",
+   "DI TURISTI"
+  ],
+  "copertina_etichetta": "TUTTI LO STESSO GIORNO?",
+  "copertina_secondo": 20,
+  "durata_max": 72,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Istat, flussi turistici 2024: 139,6 milioni di arrivi, 466,2 milioni di presenze; stranieri 53% degli arrivi",
+    "Posti letto: 2,3 milioni alberghieri + 3,2 milioni extra-alberghieri = 5,5 milioni; 139,6/5,5 = 25,4",
+    "Colosseo circa 50.000 spettatori: 139,6 milioni / 50.000 = 2.792",
+    "6 persone per m²: 23,3 km²; Milano 181,7 km²: 1/7,8",
+    "Italia 58,9 milioni: 139,6/58,9 = 2,37 turisti a testa",
+    "Primi paesi stranieri: Germania, Stati Uniti, Francia"
+   ],
+   "fonti": [
+    "https://www.istat.it/comunicato-stampa/i-flussi-turistici-anno-2024/"
+   ]
+  },
+  "su_misura": {
+   "file": "prove/20270102-turisti.tsx",
+   "suoni": [
+    {
+     "frase": 0,
+     "suono": "whoosh-slow-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "italia",
+     "suono": "impact-medium-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "stesso",
+     "suono": "swish-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 0,
+     "parola": "ci",
+     "suono": "boom-hit-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "suono": "whoosh-medium-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "arrivano",
+     "suono": "data-countup-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "milioni",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 1,
+     "parola": "doppio",
+     "suono": "impact-deep-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "meta",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "tedeschi",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "americani",
+     "suono": "whoosh-fast-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 2,
+     "parola": "francesi",
+     "suono": "whoosh-fast-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "hotel",
+     "suono": "pop-large-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "campeggi",
+     "suono": "pop-medium-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "bed",
+     "suono": "pop-large-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "cinque",
+     "suono": "data-countup-short",
+     "volume": 0.36
+    },
+    {
+     "frase": 3,
+     "parola": "letti",
+     "suono": "impact-medium-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "suono": "move-zoom-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "venticinque",
+     "suono": "pop-small-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "letto",
+     "suono": "pop-medium-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 4,
+     "parola": "insieme",
+     "suono": "impact-heavy-firm",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "suono": "whoosh-medium-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "colosseo",
+     "suono": "impact-medium-hard",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "cinquantamila",
+     "suono": "data-number-land",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "servono",
+     "suono": "move-zoom-out",
+     "volume": 0.36
+    },
+    {
+     "frase": 5,
+     "parola": "tremila",
+     "suono": "data-countup-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "suono": "whoosh-slow-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "palco",
+     "suono": "celebration-applause-small",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "basta",
+     "suono": "move-zoom-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "milano",
+     "suono": "impact-deep-soft",
+     "volume": 0.36
+    },
+    {
+     "frase": 6,
+     "parola": "ci",
+     "suono": "notification-success-fanfare",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "suono": "swish-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "casa",
+     "suono": "pop-medium-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "due",
+     "suono": "pop-large-in",
+     "volume": 0.36
+    },
+    {
+     "frase": 7,
+     "parola": "divano",
+     "suono": "foley-fabric-slide",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "suono": "whoosh-slow-medium",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "quanti",
+     "suono": "pop-medium-bubble",
+     "volume": 0.36
+    },
+    {
+     "frase": 8,
+     "parola": "scrivilo",
+     "suono": "shimmer-medium-bright",
+     "volume": 0.36
+    }
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tutti i turisti di un anno in Italia, lo stesso giorno. Ci stanno?",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "In un anno ne arrivano 140 milioni: più del doppio di noi italiani.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Più della metà vengono dall'estero: tedeschi, americani, francesi.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma dove dormono? Hotel, campeggi e bed and breakfast hanno in tutto cinque milioni e mezzo di letti.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Vuol dire venticinque turisti in ogni letto. Tutti insieme!",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E se li mettiamo nel Colosseo? Ne teneva cinquantamila: ne servono quasi tremila.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E in piedi, stretti come sotto il palco di un concerto? Basta un ottavo di Milano. Ci stanno!",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E se dormissero a casa nostra? Ogni italiano ne ospita più di due, sul divano.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E tu, quanti turisti ti porti a casa? Scrivilo nei commenti.",
+    "cosa_si_vede": "",
+    "ricerca_video": "",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ]
+ }
+}
