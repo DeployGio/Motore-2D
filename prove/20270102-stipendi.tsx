@@ -504,72 +504,107 @@ const PV = PROV.map((p, i) => ({n: p[0], x: PX(p[1]), y: PY(p[2]), s: p[3], c: p
 const iP = (n: string) => PV.findIndex((p) => p.n === n);
 const rampa = (a: string[], q: number) => { const x = Math.max(0, Math.min(0.9999, q)) * (a.length - 1), i = Math.floor(x); return misto(a[i], a[i + 1], x - i); };
 const COL_S = ['#E8483A', '#F4923B', '#FFD34D', '#9BE15D', '#3ED6B0'], COL_C = ['#3ED6B0', '#9BE15D', '#FFD34D', '#F4923B', '#E8483A'];
-/** un grattacielo in plastico: base (x,y), altezza hU in unità del plastico */
-const torre = (L: Lista, g: G2, v: Vi, x: number, y: number, hU: number, col0: string, seme: number, lux = 0, spento = 0) => { const col = spento > 0 ? misto(col0, '#5A6478', 0.45 * spento) : col0; const X = sx(v, x), Y = sy(v, y), w = Math.max(16, 2.4 * v.z), d = w * 0.5, h = hU * v.z; if (X < -w * 2 || X > W + w * 2 || Y < -40 || Y - h > H + 40 || h < 0.5) return;
+/** un grattacielo in plastico: base (x,y), altezza hU in unità del plastico; tetto = casetta rossa in cima; larg = larghezza in pixel */
+const torre = (L: Lista, g: G2, v: Vi, x: number, y: number, hU: number, col0: string, seme: number, lux = 0, spento = 0, larg = 0, tetto = 0) => { const col = spento > 0 ? misto(col0, '#5A6478', 0.45 * spento) : col0; const X = sx(v, x), Y = sy(v, y), w = larg || Math.max(16, 2.4 * v.z), d = w * 0.5, h = hU * v.z; if (X < -w * 2 || X > W + w * 2 || Y < -40 || Y - h > H + 40 || h < 0.5) return;
   L.push([Y, () => { g.fillStyle = 'rgba(6,14,30,.35)'; g.beginPath(); g.ellipse(X + w * 0.25, Y + 2, w * 0.95, w * 0.32, 0, 0, 7); g.fill();
     const x0 = X - w / 2, gr = g.createLinearGradient(0, Y - h, 0, Y); gr.addColorStop(0, misto(col, '#FFFFFF', 0.35)); gr.addColorStop(1, misto(col, '#0B1024', 0.25)); g.fillStyle = gr; g.fillRect(x0, Y - h, w, h);
     g.fillStyle = misto(col, '#0B1024', 0.5); g.beginPath(); g.moveTo(x0 + w, Y); g.lineTo(x0 + w + d, Y - d * 0.55); g.lineTo(x0 + w + d, Y - h - d * 0.55); g.lineTo(x0 + w, Y - h); g.fill();
     g.fillStyle = misto(col, '#FFFFFF', 0.6); g.beginPath(); g.moveTo(x0, Y - h); g.lineTo(x0 + d, Y - h - d * 0.55); g.lineTo(x0 + w + d, Y - h - d * 0.55); g.lineTo(x0 + w, Y - h); g.fill();
-    if (w > 16 && h > 14) { const rh = Math.max(7, w * 0.3), nr = Math.floor((h - 6) / rh), nc = w > 40 ? 3 : 2, cw = w / nc; for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) { const on = caso(seme * 91 + r * 7 + c) > 0.45 - 0.3 * lux; g.fillStyle = on ? 'rgba(255,246,200,.85)' : 'rgba(10,16,36,.35)'; g.fillRect(x0 + c * cw + cw * 0.25, Y - h + 5 + r * rh, cw * 0.5, rh * 0.5); } }
-    g.strokeStyle = lux > 0 ? '#FFFFFF' : 'rgba(8,12,28,.55)'; g.lineWidth = lux > 0 ? Math.max(3, w * 0.1) : Math.max(1.5, w * 0.06); g.strokeRect(x0, Y - h, w, h); }]); };
+    if (w > 16 && h > 14) { const rh = Math.max(7, w * 0.3), nr = Math.floor((h - 6) / rh), nc = w > 60 ? 4 : w > 40 ? 3 : 2, cw = w / nc; for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) { const on = caso(seme * 91 + r * 7 + c) > 0.45 - 0.3 * lux; g.fillStyle = on ? 'rgba(255,246,200,.85)' : 'rgba(10,16,36,.35)'; g.fillRect(x0 + c * cw + cw * 0.25, Y - h + 5 + r * rh, cw * 0.5, rh * 0.5); } }
+    g.strokeStyle = lux > 0 ? '#FFFFFF' : 'rgba(8,12,28,.55)'; g.lineWidth = lux > 0 ? Math.max(3, w * 0.08) : Math.max(1.5, w * 0.06); g.strokeRect(x0, Y - h, w, h);
+    if (tetto > 0) { const th = w * 0.7 * tetto; g.fillStyle = '#D9483B'; g.strokeStyle = 'rgba(8,12,28,.6)'; g.lineWidth = Math.max(1.5, w * 0.05); g.beginPath(); g.moveTo(x0 - w * 0.08, Y - h); g.lineTo(X + d * 0.3, Y - h - th); g.lineTo(x0 + w + d + w * 0.04, Y - h - d * 0.55); g.lineTo(x0 + w, Y - h); g.closePath(); g.fill(); g.stroke(); } }]); };
+/** monete che saltano fuori da un punto (X,Y) dello schermo al tempo da */
+const monete = (g: G2, t: number, X: number, Y: number, da: number, n: number, k: number, seme: number) => { const v0 = t - da; if (v0 < 0 || v0 > 1.6) return; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (caso(seme + i) - 0.5) * 2.2, sp = (260 + 380 * caso(seme + i + 50)) * k, x = X + Math.cos(a) * sp * v0, y = Y + Math.sin(a) * sp * v0 + 1100 * k * v0 * v0, r = 9 * k + 4, sq = Math.abs(Math.cos(t * 12 + i)); if (y > Y + 300 * k) continue;
+  g.fillStyle = '#E9A81E'; g.beginPath(); g.ellipse(x, y, r * Math.max(0.15, sq), r, 0, 0, 7); g.fill(); g.fillStyle = '#FFE070'; g.beginPath(); g.ellipse(x - r * 0.12 * sq, y - r * 0.12, r * 0.7 * Math.max(0.12, sq), r * 0.7, 0, 0, 7); g.fill(); } };
+/** polvere quando un palazzo crolla */
+const polvere = (g: G2, t: number, X: number, Y: number, da: number, w: number) => { const v0 = (t - da) / 0.9; if (v0 < 0 || v0 > 1) return; for (let i = 0; i < 7; i++) { const a = caso(i + X) * 6.28, r = w * (0.5 + v0 * 1.4) * (0.6 + 0.5 * caso(i + 3)); g.fillStyle = `rgba(215,205,190,${0.55 * (1 - v0)})`; g.beginPath(); g.arc(X + Math.cos(a) * w * v0 * 1.2, Y - w * 0.3 - v0 * w * 0.6 + Math.sin(a) * w * 0.3, r, 0, 7); g.fill(); } };
 
 export const Attuale: React.FC<SuMisuraProps> = ({parole, frasi, durata}) => {
-  const t = useT(), [pl, setP] = useState<Pla | null>(null), [hh] = useState(() => delayRender('dati', {timeoutInMilliseconds: 120000}));
-  useEffect(() => { caricaP().then((y) => { setP(y); pieni(); setTimeout(() => continueRender(hh), 400); }); }, [hh]);
+  const t = useT(), [pl, setP] = useState<Pla | null>(null), [d, setD] = useState<Dati | null>(null), [hh] = useState(() => delayRender('dati', {timeoutInMilliseconds: 120000}));
+  useEffect(() => { Promise.all([caricaP(), carica()]).then(([y, x]) => { setP(y); setD(x); pieni(); setTimeout(() => continueRender(hh), 400); }); }, [hh]);
   const q = (f: number, p?: string) => quando(frasi, parole, f, p);
-  const T = useMemo(() => ({s: frasi.map((f) => f.s), quanto: q(0, 'quanto'), ogni: q(0, 'ogni'), gratt: q(0, 'grattacielo'), stip0: q(0, 'stipendio'),
-    milano: q(1, 'milano'), m36: q(1, '36'), monza: q(2, 'monza'), parma: q(2, 'parma'), modena: q(2, 'modena'), bologna: q(2, 'bologna'), roma: q(3, 'roma'), dic: q(3, 'diciass'),
-    scendi: q(4, 'scendi'), abbassano: q(4, 'abbass'), vibo: q(5, 'vibo'), v14: q(5, '14'), meno: q(5, 'meno'), metamil: q(5, 'milano'), ma: q(6, 'ma'), basta: q(6, 'basta'),
-    adesso: q(7, 'adesso'), stip7: q(7, 'stipendi'), casa: q(7, 'casa'), m60: q(7, '60'), roma8: q(8, 'roma'), cima: q(8, 'cima'), r177: q(8, '177'), a13: q(8, '13'),
-    mil9: q(9, 'milano'), n138: q(9, '138'), nap9: q(9, 'napoli'), n149: q(9, '149'), avel: q(10, 'avellino'), guad: q(10, 'guadagna'), bastano: q(10, 'bastano'), n36: q(10, '36'),
-    allora: q(11, 'allora'), dove: q(11, 'dove'), tua: q(11, 'tua'), alta: q(11, 'alta'), scrivilo: q(11, 'scrivilo'), fine: durata}), [frasi, parole, durata]);
-  if (!pl) return <AbsoluteFill style={{background: '#050914'}} />;
+  const T = useMemo(() => ({s: frasi.map((f) => f.s), milano0: q(0, 'milano'), m36: q(0, '36'), vibo0: q(0, 'vibo'), meno0: q(0, 'meno'), ora: q(1, 'ora'), gratt: q(1, 'grattacielo'), stip1: q(1, 'stipendio'),
+    dietro: q(2, 'dietro'), monza: q(2, 'monza'), parma: q(2, 'parma'), modena: q(2, 'modena'), bologna: q(2, 'bologna'), roma: q(3, 'roma'), dic: q(3, 'diciass'), scendi: q(4, 'scendi'), abbassano: q(4, 'abbass'),
+    ma: q(5, 'ma'), basta: q(5, 'basta'), adesso: q(6, 'adesso'), stip7: q(6, 'stipendi'), casa: q(6, 'casa'), m60: q(6, '60'), roma8: q(7, 'roma'), cima: q(7, 'cima'), r177: q(7, '177'), a13: q(7, '13'),
+    mil9: q(8, 'milano'), n138: q(8, '138'), nap9: q(8, 'napoli'), n149: q(8, '149'), avel: q(9, 'avellino'), guad: q(9, 'guadagna'), bastano: q(9, 'bastano'), n36: q(9, '36'),
+    allora: q(10, 'allora'), dove: q(10, 'dove'), tua: q(10, 'tua'), scrivilo: q(10, 'scrivilo'), fine: durata}), [frasi, parole, durata]);
+  if (!pl || !d) return <AbsoluteFill style={{background: '#050914'}} />;
   const s = T.s, mi = iP('Milano'), ro = iP('Roma'), vi = iP('Vibo Valentia'), na = iP('Napoli'), av = iP('Avellino'), PL = [iP('Monza e Brianza'), iP('Parma'), iP('Modena'), iP('Bologna')], numero = (n: number) => n.toLocaleString('it-IT').replace(/,/g, '.');
-  const c6 = s[6] - 0.15, c7 = T.stip7 - 0.2;
-  // altezza di ogni torre: prima lo stipendio, poi le mensilità per la casa
-  const giu = tra(t, T.ma - 0.1, T.basta + 0.35, Easing.in(Easing.cubic));
-  const alt = (p: typeof PV[number], i: number) => { if (t < c7) { const a0 = i === mi ? tra(t, T.milano - 0.35, T.milano + 0.35, fuori) * 0.75 + 0.25 * tra(t, 0, 1.2) : tra(t, 0.05 + p.k * 1.3, 0.75 + p.k * 1.3, fuori); const sc = i === mi ? 1 : 0.15 + 0.85 * a0; return (p.s / SMAX) * HU * (i === mi ? a0 : sc) * (1 - giu) + 0.6; }
-    const d0 = c7 + 0.15 + p.k * 0.9 + (i === ro ? 1.1 : 0), u = tra(t, d0, d0 + 0.7, back as any); return (p.c / CMAX) * HU * Math.max(0, Math.min(1.08, back((t - d0) / 0.7))) + 0.6; };
-  const colr = (p: typeof PV[number]) => t < c7 ? rampa(COL_S, (p.s - 14500) / (SMAX - 14500)) : rampa(COL_C, (p.c - 36) / (CMAX - 36));
-  const cam: [number, number, number, number, number][] = [[0, ...vLL(11.2, 43.9, 11.5, 1110)], [T.ogni, ...vLL(11.0, 44.4, 12.5, 1124)], [T.milano - 0.45, ...vLL(9.5, 45.2, 15, 1154)], [T.milano + 0.1, ...vLL(9.12, 45.47, 21, 1169)], [T.monza - 0.3, ...vLL(9.3, 45.4, 20, 1154)],
-    [T.bologna + 0.2, ...vLL(10.6, 44.8, 17, 1139)], [T.roma - 0.35, ...vLL(12.4, 42.3, 17, 1139)], [T.dic + 0.5, ...vLL(12.57, 41.92, 19, 1154)], [T.scendi, ...vLL(14.2, 41.0, 14, 1095)], [T.vibo - 0.3, ...vLL(15.9, 39.2, 15, 1095)],
-    [T.v14, ...vLL(16.16, 38.62, 24, 1110)], [T.meno + 0.2, ...vLL(16.0, 38.8, 20, 1110)], [c6, ...vLL(12.6, 42.3, 10.4, 1050)], [T.basta + 0.4, ...vLL(12.6, 42.2, 10.2, 1050)], [c7 + 1.2, ...vLL(12.6, 42.6, 10.6, 1095)],
-    [T.roma8 - 0.2, ...vLL(12.6, 42.4, 13, 1154)], [T.r177, ...vLL(12.57, 42.1, 14.5, 1184)], [s[9] - 0.25, ...vLL(12.57, 42.1, 14.2, 1184)], [T.mil9 - 0.3, ...vLL(9.6, 45.2, 13, 1154)], [T.n138 + 0.2, ...vLL(9.2, 45.4, 14, 1169)], [T.nap9 - 0.25, ...vLL(14.2, 41.0, 14, 1169)],
-    [T.avel - 0.2, ...vLL(14.6, 40.95, 18, 1184)], [T.n36 + 0.2, ...vLL(14.75, 40.95, 21, 1198)], [T.allora - 0.1, ...vLL(12.5, 42.4, 10.2, 1065)], [T.fine, ...vLL(12.5, 42.6, 9.6, 1050)]];
-  const v = VK(t, cam);
-  const foco = (): number[] => { const f = (a: number, b: number) => t >= a && t < b; if (f(T.milano - 0.1, s[2] - 0.1)) return [mi]; if (f(s[2] - 0.1, s[3] - 0.1)) return [mi, ...PL]; if (f(T.roma - 0.1, s[4] - 0.1)) return [ro]; if (f(T.vibo - 0.1, c6)) return [vi, mi];
-    if (f(T.roma8 - 0.1, s[9] - 0.1)) return [ro]; if (f(T.mil9 - 0.1, T.nap9 - 0.1)) return [mi]; if (f(T.nap9 - 0.1, s[10] - 0.1)) return [na]; if (f(s[10] - 0.1, s[11] - 0.1)) return [na, av]; return []; };
-  // omini: corrono verso la torre più vicina; dopo "bastano" chi sta a Napoli va ad Avellino
+  const c1 = s[1] - 0.1, c5 = s[5] - 0.15, c6 = T.stip7 - 0.2;
+  // quando spunta ogni grattacielo: solo quando la voce lo nomina; gli altri nell'onda "più scendi verso sud"
+  const NOMINATI: Record<number, number> = {[mi]: c1, [vi]: c1, [PL[0]]: T.monza, [PL[1]]: T.parma, [PL[2]]: T.modena, [PL[3]]: T.bologna, [ro]: T.roma};
+  const LAT = PROV.map((p) => p[2]), LMAX = Math.max(...LAT), LMIN = Math.min(...LAT);
+  const spunta = (i: number) => NOMINATI[i] ?? T.scendi - 0.1 + (LMAX - LAT[i]) / (LMAX - LMIN) * 1.9 + PV[i].k * 0.15;
+  const crollo = (i: number) => T.basta - 0.3 + PV[i].k * 0.45;
+  const CASA: Record<number, number> = {[ro]: T.cima - 0.1, [mi]: T.mil9 - 0.05, [na]: T.nap9 - 0.05, [av]: T.avel - 0.05};
+  const alt = (i: number) => { const p = PV[i]; if (t < c6) { const u = Math.max(0, Math.min(1.1, back((t - spunta(i)) / 0.45))), cr = tra(t, crollo(i), crollo(i) + 0.35, Easing.in(Easing.quad)); return (p.s / SMAX) * u * (1 - cr); }
+    const d0 = CASA[i] ?? T.dove - 0.1 + (LMAX - LAT[i]) / (LMAX - LMIN) * 1.6 + PV[i].k * 0.15; return (p.c / CMAX) * Math.max(0, Math.min(1.1, back((t - d0) / (i === ro ? 0.9 : 0.5)))); };
+  const colr = (i: number) => t < c6 ? rampa(COL_S, (PV[i].s - 14500) / (SMAX - 14500)) : rampa(COL_C, (PV[i].c - 36) / (CMAX - 36));
+  // camera sul mappamondo
+  type CK = [number, number, number, number, number, number];
+  const LARGO = (tt: number, R = 5400): CK => [tt, 12.5, 41.9, R, 36, 1040];
+  const su = (tt: number, lo: number, la: number, R: number, y = 1120): CK => [tt, lo, la, R, 44, y];
+  const ck: CK[] = [[c1, 12.5, 41.9, 1500, 20, 1000], LARGO(c1 + 1.1, 5400), su(T.dietro - 0.2, 10.2, 44.9, 8800), su(T.bologna + 0.35, 10.6, 44.8, 9200), su(T.roma - 0.25, 12.5, 41.9, 9400), su(T.dic + 0.5, 12.5, 41.9, 10200), su(T.scendi - 0.1, 12.0, 43.0, 6400, 1080), su(T.abbassano + 0.7, 14.6, 40.2, 6600, 1060),
+    LARGO(c5 + 0.1, 5300), LARGO(c6 + 0.2, 5200), su(T.roma8 - 0.1, 12.5, 42.0, 7800, 1160), su(s[8] - 0.25, 12.5, 42.0, 8400, 1180), su(T.mil9 - 0.05, 10.8, 44.2, 6400, 1140), su(T.nap9 - 0.2, 11.5, 43.5, 6000, 1120), su(T.nap9 + 0.35, 13.6, 42.2, 6000, 1120), su(T.avel - 0.1, 14.7, 40.95, 11500, 1250), su(T.n36 + 0.3, 14.75, 40.95, 12500, 1260),
+    LARGO(T.allora - 0.1, 5600), LARGO(T.tua, 5000), [T.fine, 12.5, 41.9, 3000, 28, 1020]];
+  const kk2 = (i: number) => K(t, ck.map((k) => [k[0], k[i]] as [number, number]));
+  const cam: Cam = {lon: kk2(1), lat: kk2(2), R: Math.exp(K(t, ck.map((k) => [k[0], Math.log(k[3])] as [number, number]))), inc: kk2(4), y: kk2(5)};
+  const P3 = pro(cam), HS = cam.R * 0.062, WS = Math.max(18, cam.R * 0.0046), ID: Vi = {x: 540, y: 0, z: 1, yc: 0};
+  const base = (i: number) => P3(PROV[i][1], PROV[i][2]);
+  const testa = (i: number): [number, number] => { const [X, Y] = base(i); return [X, Y - alt(i) * HS - WS * 0.3]; };
+  const foco = (): number[] => { const f = (a: number, b: number) => t >= a && t < b; if (f(c1, s[2] - 0.1)) return [mi, vi]; if (f(s[2] - 0.1, s[3] - 0.1)) return [mi, ...PL]; if (f(T.roma - 0.1, s[4] - 0.1)) return [ro];
+    if (f(T.roma8 - 0.1, s[8] - 0.1)) return [ro]; if (f(T.mil9 - 0.1, T.nap9 - 0.1)) return [mi]; if (f(T.nap9 - 0.1, s[9] - 0.1)) return [na]; if (f(s[9] - 0.1, s[10] - 0.1)) return [na, av]; return []; };
   const P = pieni(), L: Lista = [];
-  const scena = (g: G2) => { piano(g, pl, v, 0); const A = PV[av];
-    for (let j = 0; j < P.length; j += 3) { const [lo, la, i] = P[j], x0 = PX(lo), y0 = PY(la); let b = 0, bd = 1e9; for (let k = 0; k < PV.length; k++) { const dd = (PV[k].x - x0) ** 2 + (PV[k].y - y0) ** 2; if (dd < bd) { bd = dd; b = k; } }
-      const B = PV[b], an = caso(i + 11) * 6.283, rr = 1.2 + 1.6 * caso(i + 13), tx = B.x + Math.cos(an) * rr, ty = B.y + Math.sin(an) * rr * 0.6, d0 = caso(i + 17) * 0.8, u = tra(t, d0, d0 + 1.6 + caso(i) * 0.8, io);
-      let x = x0 + (tx - x0) * u, y = y0 + (ty - y0) * u, dx = tx - x0, dy = ty - y0;
-      if (b === na && caso(i + 3) < 0.7) { const u2 = tra(t, T.bastano - 0.1 + caso(i + 5) * 0.6, T.bastano + 1.2 + caso(i + 5) * 0.6, io), ax = A.x + Math.cos(an) * rr, ay = A.y + Math.sin(an) * rr * 0.6; if (u2 > 0) { dx = ax - x; dy = ay - y; x = x + (ax - x) * u2; y = y + (ay - y) * u2; } }
-      const X = sx(v, x), Y = sy(v, y), w = 2.4 * v.z * kk(v) * 0.42; if (X < -30 || X > W + 30 || Y < -30 || Y > H + 30) continue; const va = u > 0 && u < 1;
-      L.push([Y, () => { spr(g, pl, 'gente', va ? dir8(dx, dy) : i % 8, Math.floor(caso(i + 1) * 8), X, Y - Math.abs(Math.sin(t * (va ? 14 : 5) + i)) * w * (va ? 0.09 : 0.03), w); }]); }
-    const fo = foco(); PV.forEach((p, i) => { if (!fo.includes(i)) torre(L, g, v, p.x, p.y, alt(p, i), colr(p), i, 0, fo.length ? 1 : 0); }); disegna(L);
-    if (fo.length) { g.fillStyle = 'rgba(6,10,26,.28)'; g.fillRect(0, 0, W, H); fo.forEach((i) => { const p = PV[i]; g.save(); g.shadowColor = 'rgba(255,240,170,.9)'; g.shadowBlur = 40; torre(L, g, v, p.x, p.y, alt(p, i), colr(p), i, 1, 0); disegna(L); g.restore(); }); } };
-  const testa = (i: number) => { const p = PV[i]; return [sx(v, p.x), sy(v, p.y) - alt(p, i) * v.z - Math.max(16, 2.4 * v.z) * 0.3] as [number, number]; };
-  const etic = (g: G2, i: number, txt: string, da: number, a: number, fondo = '#FFFFFF', col = INK, size = 62) => { if (t < da || t > a + 0.2) return; const [X, Y] = testa(i), k = back((t - da) / 0.3) * (1 - tra(t, a, a + 0.2)); pillola(g, txt, Math.max(150, Math.min(W - 150, X)), Math.max(560, Y - size * 0.9), size, fondo, col, k); };
-  const bot = [T.milano, T.roma, T.vibo, T.basta, T.r177, T.n36].reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 8) : 0), 0);
-  return <AbsoluteFill style={{background: '#060B1A', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translate(${Math.sin(t * 83) * bot * 9}px,${Math.cos(t * 71) * bot * 9}px)`}}><Tela f={scena} /></AbsoluteFill>
-    <AbsoluteFill style={{background: 'linear-gradient(rgba(4,8,24,.55) 0%, rgba(4,8,24,0) 24%), radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(2,5,18,.45) 100%)'}} />
+  const sulTetto = (g: G2, i: number, felice: boolean) => { const [X, Y] = testa(i), w = Math.max(40, WS * 1.6); spr(g, pl, 'gente', felice ? 0 : 4, (i * 3) % 8, X, Y + w * 0.06 - (felice ? Math.abs(Math.sin(t * 9 + i)) * w * 0.35 : 0), w); };
+  const sopra = (g: G2) => { const fo = foco(), tet = tra(t, c6, c6 + 0.6), A = base(av);
+    // omini sul mappamondo: corrono verso il grattacielo più vicino, scappano quando crolla, da Napoli vanno ad Avellino
+    const wo = Math.max(9, cam.R * 0.0034);
+    for (let j = 0; j < P.length; j += 2) { const [lo, la, i] = P[j]; let b = 0, bd = 1e9; for (let k = 0; k < PROV.length; k++) { const dd = (PROV[k][1] - lo) ** 2 + (PROV[k][2] - la) ** 2; if (dd < bd) { bd = dd; b = k; } }
+      const an = caso(i + 11) * 6.283, rr = 0.08 + 0.18 * caso(i + 13), tl = PROV[b][1] + Math.cos(an) * rr, ta = PROV[b][2] + Math.sin(an) * rr * 0.8, u = tra(t, spunta(b) - 0.2 + caso(i) * 0.3, spunta(b) + 0.9 + caso(i) * 0.5, io);
+      let lo2 = lo + (tl - lo) * u, la2 = la + (ta - la) * u, dl = tl - lo, da = ta - la; const fug = t < c6 + 0.6 ? tra(t, crollo(b) - 0.05, crollo(b) + 0.6, fuori) : 0; if (fug > 0) { lo2 += Math.cos(an) * 0.35 * fug; la2 += Math.sin(an) * 0.28 * fug; dl = Math.cos(an); da = Math.sin(an); }
+      if (b === na && caso(i + 3) < 0.8) { const u2 = tra(t, T.bastano - 0.7 + caso(i + 5) * 0.5, T.bastano + 0.7 + caso(i + 5) * 0.5, io), al = PROV[av][1] + Math.cos(an) * rr, aa = PROV[av][2] + Math.sin(an) * rr * 0.8; if (u2 > 0) { dl = al - lo2; da = aa - la2; lo2 += (al - lo2) * u2; la2 += (aa - la2) * u2; } }
+      const [X, Y, z] = P3(lo2, la2); if (z < 0.1 || X < -30 || X > W + 30 || Y < -30 || Y > H + 30) continue; const va = (u > 0 && u < 1) || (fug > 0 && fug < 1);
+      L.push([Y, () => spr(g, pl, 'gente', va ? dir8(dl, -da) : i % 8, Math.floor(caso(i + 1) * 8), X, Y - Math.abs(Math.sin(t * (va ? 15 : 5) + i)) * wo * (va ? 0.12 : 0.03), wo)]); }
+    PV.forEach((p, i) => { if (fo.includes(i)) return; const h = alt(i); if (h <= 0.002) return; const [X, Y] = base(i); torre(L, g, ID, X, Y, h * HS, colr(i), i, 0, fo.length ? 1 : 0, WS, t > c6 ? tet : 0); }); disegna(L);
+    if (fo.length) { g.fillStyle = 'rgba(6,10,26,.25)'; g.fillRect(0, 0, W, H); fo.forEach((i) => { const h = alt(i); if (h <= 0.002) return; const [X, Y] = base(i); g.save(); g.shadowColor = 'rgba(255,240,170,.9)'; g.shadowBlur = 40; torre(L, g, ID, X, Y, h * HS, colr(i), i, 1, 0, WS * 1.5, t > c6 ? 1 : 0); disegna(L); g.restore(); sulTetto(g, i, !(i === na && t > T.bastano) && !(i === vi)); }); }
+    if (t < c6) PV.forEach((p, i) => { const sp = spunta(i); if (t > sp + 0.3 && t < sp + 2) { const [X, Y] = testa(i); monete(g, t, X, Y, sp + 0.35, NOMINATI[i] !== undefined ? 16 : 4, NOMINATI[i] !== undefined ? 0.7 : 0.4, i * 13); } const cr = crollo(i); if (t > cr && t < cr + 1.2) { const [X, Y] = base(i); polvere(g, t, X, Y, cr + 0.15, WS * 1.2); } });
+    if (t > T.dove) PV.forEach((p, i) => { if (CASA[i] !== undefined) return; const d0 = T.dove - 0.1 + (LMAX - LAT[i]) / (LMAX - LMIN) * 1.6 + p.k * 0.15; if (t > d0 + 0.3 && t < d0 + 1.6) { const [X, Y] = testa(i); monete(g, t, X, Y, d0 + 0.3, 3, 0.4, i * 19); } });
+    Object.entries(CASA).forEach(([k, d0]) => { const i = +k; if (t > d0 + 0.3 && t < d0 + 2) { const [X, Y] = testa(i); monete(g, t, X, Y, d0 + 0.3, i === ro ? 30 : 12, i === ro ? 0.9 : 0.6, i * 17); } });
+    // la casa da 60 metri: tanti stipendi impilati
+    if (t > T.adesso - 0.2 && t < s[7]) { const k = back((t - T.casa + 0.2) / 0.35) * (1 - tra(t, s[7] - 0.35, s[7] - 0.05)); if (k > 0) { g.save(); g.translate(540, 820); g.scale(k, k); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.roundRect(-300, -210, 600, 420, 36); g.fill(); spr(g, pl, 'casa', 0, 0, -120, 120, 260); const n = Math.floor(tra(t, T.casa, s[7] - 0.3, lin) * 14); for (let j = 0; j < n; j++) { g.fillStyle = j % 2 ? '#6FCF72' : '#5DBB63'; g.strokeStyle = 'rgba(8,12,28,.6)'; g.lineWidth = 3; g.beginPath(); g.roundRect(60, 150 - j * 22, 190, 18, 4); g.fill(); g.stroke(); } g.font = '64px Anton'; g.fillStyle = INK; g.textAlign = 'center'; g.fillText('60 M²', -120, -130); g.fillText('= ?', 155, -130); g.restore(); } } };
+  // apertura: Milano e Vibo uno accanto all'altro, subito in movimento
+  const duello = (g: G2) => { const vb: Vi = {x: 0, y: 0, z: 30, yc: 1500}; g.fillStyle = 'rgba(6,12,30,.45)'; g.fillRect(0, 0, W, H);
+    const hm = 30 * back(t / 0.7), hv = (14553 / SMAX) * 30 * back((t - T.vibo0 + 0.15) / 0.5), L2: Lista = [];
+    torre(L2, g, vb, -6, 0, Math.max(0.3, hm), rampa(COL_S, 1), 1, 1, 0, 230); if (t > T.vibo0 - 0.15) torre(L2, g, vb, 6.5, 0, Math.max(0.3, hv), rampa(COL_S, 0), 2, 0, 0, 230);
+    for (let i = 0; i < 26; i++) { const x = (i % 2 ? 6.5 : -6) + (caso(i) - 0.5) * 11, y = 1 + caso(i + 4) * 5, dir = caso(i + 2) > 0.5 ? 1 : -1, ph = (t * 0.9 + caso(i + 8)) % 1, xx = x + (ph - 0.5) * 3 * dir, X = sx(vb, xx), Y = sy(vb, y), w = 110 + 30 * caso(i + 6);
+      L2.push([Y, () => spr(g, pl, 'gente', dir > 0 ? 2 : 6, Math.floor(caso(i + 1) * 8), X, Y - Math.abs(Math.sin(t * 14 + i)) * w * 0.1, w)]); }
+    disegna(L2); const tm: [number, number] = [sx(vb, -6), sy(vb, 0) - hm * 30], tv: [number, number] = [sx(vb, 6.5), sy(vb, 0) - hv * 30];
+    monete(g, t, tm[0], tm[1], 0.5, 26, 1, 5); monete(g, t, tm[0], tm[1], 1.4, 18, 1, 9); if (t > T.meno0 - 0.2) { const yh = sy(vb, 0) - 15 * 30; g.setLineDash([24, 16]); g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.beginPath(); g.moveTo(120, yh); g.lineTo(1000, yh); g.stroke(); g.setLineDash([]); }
+    spr(g, pl, 'gente', 0, 3, tm[0], tm[1] - 6 - Math.abs(Math.sin(t * 9)) * 40, 120); if (t > T.vibo0 + 0.3) spr(g, pl, 'gente', 4, 5, tv[0], tv[1] - 6, 120); };
+  const etic = (g: G2, i: number, txt: string, da: number, a: number, fondo = '#FFFFFF', col = INK, size = 60) => { if (t < da || t > a + 0.2) return; const [X, Y] = testa(i), k = back((t - da) / 0.3) * (1 - tra(t, a, a + 0.2)); pillola(g, txt, Math.max(170, Math.min(W - 170, X)), Math.max(500, Y - size * 1.7), size, fondo, col, k); };
+  const bot = [0.05, T.vibo0, c1 + 0.2, T.roma, T.basta, T.r177, T.n36].reduce((m, x) => Math.max(m, t >= x ? Math.exp(-(t - x) * 8) : 0), 0);
+  const camD: Cam = {lon: 11.6 + t * 0.05, lat: 44.3, R: 16000, inc: 58, y: 1500};
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, #16305C 0%, #060B1A 60%, #03050D 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${Math.sin(t * 83) * bot * 10}px,${Math.cos(t * 71) * bot * 10}px)`}}>
+      {t < c1 ? <><Terra d={d} cam={camD} notte={0} /><Tela f={duello} /></> : <><Stelle t={t} k={t * 10} /><Alone cam={cam} /><Terra d={d} cam={cam} notte={0} /><Tela f={sopra} /></>}
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(2,5,18,.45) 100%)'}} />
     <Tela f={(g) => {
-      if (t < s[1] - 0.1) { scritta(g, t, 'QUANTO TI PAGANO?', 230, 124, 0, T.gratt - 0.1, '#FFFFFF', -2); scritta(g, t, '1 PROVINCIA = 1 GRATTACIELO', 230, 92, T.gratt - 0.1, s[1] - 0.15, '#FFE54C'); scritta(g, t, 'ALTO QUANTO LO STIPENDIO', 350, 70, T.stip0 - 0.1, s[1] - 0.15, '#FFFFFF'); }
-      if (t >= s[1] - 0.1 && t < s[2] - 0.1) { scritta(g, t, 'MILANO', 220, 170, T.milano - 0.1, s[2] - 0.15, '#FFE54C', -3); etic(g, mi, `${numero(36714)} €`, T.m36 - 0.1, s[2] - 0.15, '#FFE54C'); }
-      if (t >= s[2] - 0.1 && t < s[3] - 0.1) { [T.monza, T.parma, T.modena, T.bologna].forEach((da, k) => etic(g, PL[k], `${k + 2}° ${PV[PL[k]].n === 'Monza e Brianza' ? 'MONZA' : PV[PL[k]].n.toUpperCase()}`, da - 0.08, s[3] - 0.15, '#FFFFFF', INK, 54)); scritta(g, t, 'SOPRA 29.000 €', 220, 120, T.monza - 0.1, s[3] - 0.15, '#FFFFFF'); }
-      if (t >= s[3] - 0.1 && t < s[4] - 0.1) { scritta(g, t, 'ROMA?', 220, 170, T.roma - 0.1, T.dic - 0.3, '#FFFFFF', -2); scritta(g, t, 'SOLO 17ª', 220, 180, T.dic - 0.08, s[4] - 0.15, '#FF6A5A', -3); etic(g, ro, `${numero(27035)} €`, T.dic, s[4] - 0.15); }
-      if (t >= s[4] - 0.1 && t < s[5] - 0.1) scritta(g, t, 'PIÙ A SUD, PIÙ BASSI', 220, 110, T.scendi - 0.1, s[5] - 0.15, '#FFFFFF');
-      if (t >= s[5] - 0.1 && t < c6) { scritta(g, t, 'ULTIMA: VIBO VALENTIA', 220, 100, T.vibo - 0.1, c6 - 0.05, '#FF6A5A'); etic(g, vi, `${numero(14553)} €`, T.v14 - 0.1, c6 - 0.05, '#FF6A5A', '#FFFFFF'); scritta(g, t, 'MENO DELLA METÀ DI MILANO', 340, 66, T.meno - 0.1, c6 - 0.05, '#FFFFFF'); }
-      if (t >= c6 && t < c7) { scritta(g, t, 'MA...', 250, 220, T.ma - 0.05, T.basta - 0.15, '#FFE54C', -4); scritta(g, t, 'NON BASTA', 250, 190, T.basta - 0.1, c7 - 0.05, '#FF6A5A', -3); }
-      if (t >= c7 && t < s[8] - 0.1) { scritta(g, t, 'QUANTI STIPENDI', 215, 120, T.stip7 - 0.1, s[8] - 0.15, '#FFFFFF'); scritta(g, t, 'PER UNA CASA DI 60 M²', 340, 86, T.casa - 0.1, s[8] - 0.15, '#FFE54C'); }
-      if (t >= s[8] - 0.1 && t < s[9] - 0.1) { scritta(g, t, 'ROMA', 215, 170, T.roma8 - 0.1, s[9] - 0.15, '#FF6A5A', -3); etic(g, ro, '177 STIPENDI', T.r177 - 0.1, s[9] - 0.15, '#FF6A5A', '#FFFFFF'); scritta(g, t, '13 ANNI DI LAVORO', 360, 92, T.a13 - 0.1, s[9] - 0.15, '#FFFFFF'); }
-      if (t >= s[9] - 0.1 && t < s[10] - 0.1) { etic(g, mi, 'MILANO 138', T.mil9 - 0.05, T.nap9 - 0.2, '#F4923B', '#FFFFFF'); etic(g, na, 'NAPOLI 149', T.nap9 - 0.05, s[10] - 0.15, '#E8483A', '#FFFFFF'); }
-      if (t >= s[10] - 0.1 && t < s[11] - 0.1) { etic(g, na, 'NAPOLI 149', s[10] - 0.1, s[11] - 0.15, '#E8483A', '#FFFFFF', 50); etic(g, av, 'AVELLINO 36', T.avel - 0.05, s[11] - 0.15, '#3ED6B0', INK, 58); scritta(g, t, 'STESSO STIPENDIO', 215, 120, T.guad - 0.1, s[11] - 0.15, '#FFFFFF'); scritta(g, t, `${numero(19599)} € / ${numero(19341)} €`, 330, 70, T.guad + 0.2, s[11] - 0.15, '#FFE54C'); }
-      if (t >= s[11] - 0.1) { scritta(g, t, 'DOVE CONVIENE VIVERE?', 225, 104, T.dove - 0.1, T.tua - 0.15, '#FFFFFF'); scritta(g, t, 'LA TUA?', 240, 220, T.tua - 0.08, 1e9, '#FFE54C', -3); scritta(g, t, 'SCRIVILO NEI COMMENTI', 400, 70, T.scrivilo - 0.1, 1e9, '#FFFFFF'); }
-      g.font = '30px Anton'; g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText(t < c7 ? 'STIPENDIO MEDIO LORDO · INPS 2025' : 'MENSILITÀ PER 60 M² · SOLE 24 ORE 2026', 1040, 1880); }} />
+      if (t < c1) { const vb: Vi = {x: 0, y: 0, z: 30, yc: 1500}, hv = (14553 / SMAX) * 30 * back((t - T.vibo0 + 0.15) / 0.5);
+        pillola(g, 'MILANO', sx(vb, -6), 250, 90, '#FFE54C', INK, back((t + 0.1) / 0.3)); if (t > T.m36 - 0.1) pillola(g, `${numero(36714)} €`, sx(vb, -6), 370, 74, '#FFFFFF', INK, back((t - T.m36 + 0.1) / 0.3));
+        if (t > T.vibo0 - 0.1) { pillola(g, 'VIBO VALENTIA', sx(vb, 6.5) - 20, Math.min(900, sy(vb, 0) - hv * 30 - 260), 64, '#FF6A5A', '#FFFFFF', back((t - T.vibo0 + 0.1) / 0.3)); pillola(g, `${numero(14553)} €`, sx(vb, 6.5), Math.min(1010, sy(vb, 0) - hv * 30 - 150), 64, '#FFFFFF', INK, back((t - T.vibo0 - 0.2) / 0.3)); }
+        scritta(g, t, 'MENO DELLA METÀ', 560, 80, T.meno0 - 0.1, c1, '#FFE54C', -2); }
+      if (t >= c1 && t < s[2] - 0.1) { scritta(g, t, '1 PROVINCIA = 1 GRATTACIELO', 230, 92, T.ora - 0.05, s[2] - 0.15, '#FFE54C'); scritta(g, t, 'ALTO QUANTO LO STIPENDIO', 340, 70, T.stip1 - 0.2, s[2] - 0.15, '#FFFFFF'); etic(g, mi, 'MILANO', c1 + 0.3, s[2] - 0.15, '#FFE54C', INK, 50); etic(g, vi, 'VIBO', c1 + 0.3, s[2] - 0.15, '#FF6A5A', '#FFFFFF', 50); }
+      if (t >= s[2] - 0.1 && t < s[3] - 0.1) { etic(g, mi, '1° MILANO', s[2] - 0.05, s[3] - 0.15, '#FFE54C', INK, 54); [T.monza, T.parma, T.modena, T.bologna].forEach((da, k) => etic(g, PL[k], `${k + 2}° ${PV[PL[k]].n === 'Monza e Brianza' ? 'MONZA' : PV[PL[k]].n.toUpperCase()}`, da - 0.08, s[3] - 0.15, '#FFFFFF', INK, 48)); }
+      if (t >= s[3] - 0.1 && t < s[4] - 0.1) { scritta(g, t, 'ROMA?', 230, 170, T.roma - 0.1, T.dic - 0.3, '#FFFFFF', -2); scritta(g, t, 'SOLO 17ª', 230, 180, T.dic - 0.08, s[4] - 0.15, '#FF6A5A', -3); etic(g, ro, `${numero(27035)} €`, T.dic, s[4] - 0.15); }
+      if (t >= s[4] - 0.1 && t < c5) scritta(g, t, 'PIÙ A SUD, PIÙ BASSI', 230, 110, T.scendi - 0.1, c5 - 0.05, '#FFFFFF');
+      if (t >= c5 && t < c6) { scritta(g, t, 'MA...', 250, 220, T.ma - 0.05, T.basta - 0.15, '#FFE54C', -4); scritta(g, t, 'NON BASTA', 250, 190, T.basta - 0.1, c6 - 0.05, '#FF6A5A', -3); }
+      if (t >= c6 && t < s[7] - 0.1) { scritta(g, t, 'QUANTI STIPENDI', 225, 120, T.stip7 - 0.1, s[7] - 0.15, '#FFFFFF'); scritta(g, t, 'PER COMPRARE CASA?', 350, 86, T.casa - 0.1, s[7] - 0.15, '#FFE54C'); }
+      if (t >= s[7] - 0.1 && t < s[8] - 0.1) { scritta(g, t, 'ROMA', 225, 170, T.roma8 - 0.1, s[8] - 0.15, '#FF6A5A', -3); etic(g, ro, '177 STIPENDI', T.r177 - 0.1, s[8] - 0.15, '#FF6A5A', '#FFFFFF'); scritta(g, t, '13 ANNI DI LAVORO', 360, 92, T.a13 - 0.1, s[8] - 0.15, '#FFFFFF'); }
+      if (t >= s[8] - 0.1 && t < s[9] - 0.1) { etic(g, mi, 'MILANO 138', T.mil9 - 0.05, T.nap9 - 0.2, '#F4923B', '#FFFFFF'); etic(g, na, 'NAPOLI 149', T.nap9 - 0.05, s[9] - 0.15, '#E8483A', '#FFFFFF'); }
+      if (t >= s[9] - 0.1 && t < s[10] - 0.1) { etic(g, na, 'NAPOLI 149', s[9] - 0.1, s[10] - 0.15, '#E8483A', '#FFFFFF', 50); etic(g, av, 'AVELLINO 36', T.avel - 0.05, s[10] - 0.15, '#3ED6B0', INK, 58); scritta(g, t, 'STESSO STIPENDIO', 225, 120, T.guad - 0.1, s[10] - 0.15, '#FFFFFF'); scritta(g, t, `${numero(19599)} € / ${numero(19341)} €`, 340, 70, T.guad + 0.2, s[10] - 0.15, '#FFE54C'); }
+      if (t >= s[10] - 0.1) { scritta(g, t, 'DOVE CONVIENE VIVERE?', 230, 104, T.dove - 0.1, T.tua - 0.15, '#FFFFFF'); scritta(g, t, 'LA TUA?', 240, 220, T.tua - 0.08, 1e9, '#FFE54C', -3); scritta(g, t, 'SCRIVILO NEI COMMENTI', 400, 70, T.scrivilo - 0.1, 1e9, '#FFFFFF'); }
+      g.font = '30px Anton'; g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText(t < c6 ? 'STIPENDIO MEDIO LORDO DEI DIPENDENTI · INPS 2025' : 'MENSILITÀ PER 60 M² · SOLE 24 ORE 2026', 1040, 1880); }} />
   </AbsoluteFill>;
 };
 
