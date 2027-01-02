@@ -38,7 +38,7 @@ def costruisci(w,h,camp):
     S.frame_set(0)
 def faccia(n): x,y,z=POSTO[n]; p=P[n]; cy=p.r.ob['centro'][1]; return Vector((x,y,z+(cy-p.y0)*p.k+p.gamba))
 def camere():
-    F=faccia; v=Vector; C=[(0,v((.2,-3.4,0)),12.5,10.5,84,-6,0),(T_SU+.1,v((0,.6,2.5)),23,20,7,-3,0),(parola('a1',7)-.1,v((0,.6,2.6)),19,16,7,6,-4),(parola('a1',18)-.1,v((-1.5,.4,1.3)),7.5,6.4,5,-16,12)]
+    F=faccia; v=Vector; C=[(0,v((.2,-3.4,0)),12.5,10.5,84,-6,0),(T_SU+.1,v((0,.6,2.5)),23,20,7,-3,0),(parola('a1',7)-.1,F('Campania')+v((0,0,.1)),8.5,7.5,4,-24,22),(parola('a1',13)-.1,v((0,-2.3,1.75)),7.5,4.6,10,14,-10),(parola('a1',18)-.1,v((-1.5,.4,1.3)),7.5,6.4,5,-16,12)]
     def vic(t0,n,d=5.4,g=0): C.append((t0,F(n)+v((0,0,.05)),d,d-.6,3,g-4,g+4))
     def due(t0,a,b,d=6.8,g=0): C.append((t0,(F(a)+F(b))/2,d,d-.6,3,g-3,g+3))
     vic(TC['Campania']-.8,'Campania',5.6,-6); vic(TC['Trentino-Alto Adige']-.3,'Trentino-Alto Adige',5.6,5); vic(TC['Sicilia']-.3,'Sicilia',5.8,-5); due(TC['Calabria']-.3,'Calabria','Lombardia',7.0,4); vic(T['lom'][0]-.15,'Lombardia',5.0,-6)
