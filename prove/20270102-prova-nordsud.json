@@ -1,0 +1,237 @@
+{
+ "argomento": "Se l'Italia si tagliasse in due: Nord e Centro contro Sud e isole, sei sfide coi dati, finisce 3 a 3",
+ "angolo": "Idea scelta da Gio 2/1 04:03 (card) dopo ricerca YouTube (mappe che cambiano forma: 'tagliare via l'America' 1,2M, 'Venezia allunga l'Italia' 294k). Leva: da che parte stai, pareggio che fa commentare.",
+ "formato": "atlante mondo",
+ "format": "Sfida Nord contro Sud",
+ "look": "plastico 3D che si spacca in due, omini, tabellone, colonne per ogni sfida",
+ "scala": "mondo",
+ "presentazione": "racconto",
+ "formula": "B",
+ "famiglia": "nord e sud",
+ "soggetto": "luoghi",
+ "scritto_da": "claude_qui",
+ "data": "2027-01-02",
+ "domanda_finale": "Da che parte staresti?",
+ "copione": {
+  "voce": {
+   "voce": "it-IT-IsabellaNeural",
+   "velocita": "+10%",
+   "tono": "+2Hz"
+  },
+  "filo_narrativo": "L'Italia si spacca: Nord e Centro contro Sud e isole. Il Nord vince lavoro, stipendio e ospedali (3-0), il Sud rimonta con casa, sicurezza e umore (3-3). Pareggio: decidi tu.",
+  "titolo": "Se l'Italia si tagliasse in due, da che parte staresti? 🇮🇹✂️",
+  "descrizione": "L'Italia tagliata in due: da una parte Nord e Centro, dall'altra Sud e isole (ripartizioni Istat). Sei sfide, con la media delle province: lavoro (occupati 20-64 anni: 74% contro 56%), stipendio medio lordo dei dipendenti (circa 24.700 contro 18.400 euro), ospedali (ricoveri in un'altra regione: 9% contro 14%), casa (mensilità per comprare 60 metri quadri: 79 contro 62), sicurezza (denunce ogni 100 mila abitanti: circa 3.700 contro 2.900), umore (antidepressivi a testa: 23 contro 18 dosi). Finisce 3 a 3. Dati: Il Sole 24 Ore, Qualità della vita 2026. E tu da che parte staresti? Scrivilo nei commenti!\n\n#shorts #italia #nord #sud #curiosità",
+  "tag": [
+   "italia",
+   "nord contro sud",
+   "nord e sud",
+   "mezzogiorno",
+   "qualità della vita",
+   "stipendi",
+   "lavoro",
+   "casa",
+   "curiosità",
+   "shorts"
+  ],
+  "musica": "Energica-06",
+  "copertina": [
+   "L'ITALIA IN DUE",
+   "DA CHE PARTE STAI?"
+  ],
+  "copertina_etichetta": "NORD CONTRO SUD",
+  "copertina_secondo": 2,
+  "durata_max": 65,
+  "pronuncia": {},
+  "ricerca": {
+   "fatti": [
+    "Media semplice delle province (QDV2026): occupazione 74,1 vs 56,4; retribuzione 24.730 vs 18.359; emigrazione ospedaliera 9,15 vs 13,64; mensilità casa 79,1 vs 62,4; delitti denunciati per 100k 3.707 vs 2.890; farmaci antidepressivi pillole pro capite 23,2 vs 17,95",
+    "Sud = Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria, Sicilia, Sardegna (ripartizione Istat Mezzogiorno)"
+   ],
+   "fonti": [
+    "https://github.com/IlSole24ORE/QDV2026"
+   ]
+  },
+  "scene": [
+   {
+    "testo": "Tagliamo l'Italia in due: da una parte Nord e Centro, dall'altra Sud e isole.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Sei sfide. Alla fine scegli tu da che parte stare.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Prima sfida, il lavoro: al Nord lavorano 74 persone su 100, al Sud 56. Punto al Nord.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Lo stipendio: 24 mila 700 euro contro 18 mila 400. Due a zero.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Gli ospedali: al Sud 14 ricoveri su 100 finiscono in un'altra regione, al Nord 9. Tre a zero.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Ma ora tocca alla casa: al Sud bastano 62 stipendi, al Nord ne servono 79. Tre a uno.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "La sicurezza: ogni 100 mila abitanti, 3700 denunce al Nord, 2900 al Sud. Tre a due.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "E l'umore: al Nord si prendono quasi un terzo di antidepressivi in più. Tre a tre.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   },
+   {
+    "testo": "Pareggio. Allora decidi tu: da che parte staresti? Scrivilo nei commenti.",
+    "cosa_si_vede": "Italy split north south",
+    "ricerca_video": "italy map",
+    "ricerche_alternative": [],
+    "visuals": []
+   }
+  ],
+  "su_misura": {
+   "file": "prove/20270102-nordsud.tsx",
+   "suoni": [
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.34
+    },
+    {
+     "suono": "cinematic-slam-big",
+     "volume": 0.4,
+     "frase": 0,
+     "parola": "tagliamo"
+    },
+    {
+     "suono": "bass-rumble-medium",
+     "volume": 0.32,
+     "frase": 0,
+     "parola": "due"
+    },
+    {
+     "suono": "click-toggle-on-firm",
+     "volume": 0.32,
+     "frase": 1,
+     "parola": "sei"
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "74"
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.32,
+     "frase": 2,
+     "parola": "56"
+    },
+    {
+     "suono": "notification-success-pluck",
+     "volume": 0.36,
+     "frase": 2,
+     "parola": "punto"
+    },
+    {
+     "suono": "money-register",
+     "volume": 0.34,
+     "frase": 3,
+     "parola": "24"
+    },
+    {
+     "suono": "notification-success-pluck",
+     "volume": 0.36,
+     "frase": 3,
+     "parola": "due"
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.32,
+     "frase": 4,
+     "parola": "14"
+    },
+    {
+     "suono": "notification-success-pluck",
+     "volume": 0.36,
+     "frase": 4,
+     "parola": "tre"
+    },
+    {
+     "suono": "whoosh-fast-hard",
+     "volume": 0.3,
+     "frase": 5,
+     "parola": "ma"
+    },
+    {
+     "suono": "notification-success-flourish",
+     "volume": 0.36,
+     "frase": 5,
+     "parola": "tre"
+    },
+    {
+     "suono": "data-bar-grow",
+     "volume": 0.32,
+     "frase": 6,
+     "parola": "3700"
+    },
+    {
+     "suono": "notification-success-flourish",
+     "volume": 0.36,
+     "frase": 6,
+     "parola": "tre"
+    },
+    {
+     "suono": "money-coins-pour",
+     "volume": 0.3,
+     "frase": 7,
+     "parola": "antidep"
+    },
+    {
+     "suono": "notification-success-flourish",
+     "volume": 0.36,
+     "frase": 7,
+     "parola": "tre"
+    },
+    {
+     "suono": "celebration-popper",
+     "volume": 0.36,
+     "frase": 8,
+     "parola": "pareggio"
+    },
+    {
+     "suono": "click-toggle-on-firm",
+     "volume": 0.34,
+     "frase": 8,
+     "parola": "staresti"
+    }
+   ]
+  }
+ }
+}
