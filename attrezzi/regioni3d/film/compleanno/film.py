@@ -44,7 +44,7 @@ def camere():
     vic(TC['Campania']-.8,'Campania',5.6,-6); vic(TC['Trentino-Alto Adige']-.3,'Trentino-Alto Adige',5.6,5); vic(TC['Sicilia']-.3,'Sicilia',5.8,-5); due(TC['Calabria']-.3,'Calabria','Lombardia',7.0,4); vic(T['lom'][0]-.15,'Lombardia',5.0,-6)
     due(TC['Lazio']-.3,'Lazio','Puglia',7.0,3); vic(TC['Emilia-Romagna']-.25,'Emilia-Romagna',5.8,-4); vic(TC['Veneto']-.25,'Veneto',5.4,5)
     C.append((T['a5'][0]-.1,v((0,.5,2.9)),25,20,8,-8,8))
-    due(TC['Abruzzo']-.3,'Abruzzo','Basilicata',6.0,-4); C.append((TC['Valle d\'Aosta']-.25,F('Valle d\'Aosta')+v((.5,0,.15)),4.3,3.7,4,-30,-22))   # di lato: davanti c'è il tavolo della torta; vic(TC['Marche']-.25,'Marche',4.8,-4); vic(TC['Piemonte']-.25,'Piemonte',5.8,4); vic(TC['Toscana']-.25,'Toscana',5.6,-5)
+    due(TC['Abruzzo']-.3,'Abruzzo','Basilicata',6.0,-4); C.append((TC['Valle d\'Aosta']-.25,F('Valle d\'Aosta')+v((.5,0,.15)),4.3,3.7,4,-30,-22)); C.append((TC['Marche']-.25,F('Marche')+v((-.5,0,.15)),4.5,3.9,4,30,22)); vic(TC['Piemonte']-.25,'Piemonte',5.8,4); vic(TC['Toscana']-.25,'Toscana',5.6,-5)
     due(TC['Umbria']-.3,'Umbria','Molise',5.6,3); vic(T['mol'][0]-.15,'Molise',3.8,-5); vic(TC['Friuli-Venezia Giulia']-.9,'Friuli-Venezia Giulia',4.8,5)
     C.append((T['a9'][0]-.1,v((0,-.4,1.35)),11,8.2,6,-6,6)); C.append((TC['Sardegna']-.9,v((-1.5,-.9,1.5)),6.4,5.6,6,-8,-2)); C.append((T['a11'][0]-.1,v((1.5,-.9,1.0)),6.6,4.6,6,8,2)); C.append((T['lig'][0]-.1,v((1.5,-.9,1.0)),4.4,4.0,5,-4,4))
     C.append((T['a12'][0]-.1,v((0,.6,2.5)),14,21,7,4,-2)); return C
